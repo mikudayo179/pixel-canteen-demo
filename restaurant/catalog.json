@@ -1,0 +1,334 @@
+{
+  "ingredients": [
+    {
+      "id": "rice",
+      "name": "大米",
+      "color": "E8D6A0",
+      "shape": "grain",
+      "buy_price": 3,
+      "stamina": 1,
+      "tags": [
+        "素食",
+        "清淡",
+        "饱腹",
+        "经济"
+      ]
+    },
+    {
+      "id": "egg",
+      "name": "鸡蛋",
+      "color": "F6C771",
+      "shape": "egg",
+      "buy_price": 4,
+      "stamina": 1,
+      "tags": [
+        "素食",
+        "清淡"
+      ]
+    },
+    {
+      "id": "pork",
+      "name": "猪肉",
+      "color": "D78781",
+      "shape": "meat",
+      "buy_price": 7,
+      "stamina": 2,
+      "tags": [
+        "荤食",
+        "饱腹"
+      ]
+    },
+    {
+      "id": "fish",
+      "name": "鱼肉",
+      "color": "78B5C2",
+      "shape": "fish",
+      "buy_price": 7,
+      "stamina": 2,
+      "tags": [
+        "荤食",
+        "鲜美"
+      ]
+    },
+    {
+      "id": "greens",
+      "name": "蔬菜",
+      "color": "82B76A",
+      "shape": "leaf",
+      "buy_price": 4,
+      "stamina": 1,
+      "tags": [
+        "素食",
+        "清淡",
+        "经济"
+      ]
+    },
+    {
+      "id": "mushroom",
+      "name": "蘑菇",
+      "color": "AB8BBD",
+      "shape": "mushroom",
+      "buy_price": 5,
+      "stamina": 1,
+      "tags": [
+        "素食",
+        "鲜美"
+      ]
+    },
+    {
+      "id": "tofu",
+      "name": "豆腐",
+      "color": "F2E5C5",
+      "shape": "cube",
+      "buy_price": 4,
+      "stamina": 1,
+      "tags": [
+        "素食",
+        "清淡",
+        "饱腹"
+      ]
+    },
+    {
+      "id": "chili",
+      "name": "辣椒",
+      "color": "E26C63",
+      "shape": "chili",
+      "buy_price": 4,
+      "stamina": 1,
+      "tags": [
+        "素食",
+        "辛辣"
+      ]
+    },
+    {
+      "id": "seasoning",
+      "name": "调味料",
+      "color": "D1AA77",
+      "shape": "bottle",
+      "buy_price": 3,
+      "stamina": 1,
+      "tags": [
+        "素食",
+        "鲜美"
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "egg_rice",
+      "name": "蛋炒饭",
+      "station": "wok",
+      "seconds": 5,
+      "price": 16,
+      "color": "F1C667",
+      "shape": "rice_dish",
+      "ingredients": {
+        "rice": 1,
+        "egg": 1
+      },
+      "tags": [
+        "素食",
+        "饱腹",
+        "经济"
+      ],
+      "description": "米饭和鸡蛋一起快炒，出锅前可以拌入额外食材。",
+      "unlock_day": 1
+    },
+    {
+      "id": "veg_rice",
+      "name": "蔬菜炒饭",
+      "station": "wok",
+      "seconds": 5,
+      "price": 15,
+      "color": "94BE72",
+      "shape": "rice_dish",
+      "ingredients": {
+        "rice": 1,
+        "greens": 1
+      },
+      "tags": [
+        "素食",
+        "清淡",
+        "饱腹",
+        "经济"
+      ],
+      "description": "清爽的蔬菜炒饭，适合想吃得清淡又饱的客人。",
+      "unlock_day": 1
+    },
+    {
+      "id": "pork_rice",
+      "name": "肉丝炒饭",
+      "station": "wok",
+      "seconds": 7,
+      "price": 23,
+      "color": "D99179",
+      "shape": "rice_dish",
+      "ingredients": {
+        "rice": 1,
+        "pork": 1
+      },
+      "tags": [
+        "荤食",
+        "饱腹"
+      ],
+      "description": "肉丝焦香，米饭饱满。",
+      "unlock_day": 1
+    },
+    {
+      "id": "grilled_fish",
+      "name": "烤鱼",
+      "station": "grill",
+      "seconds": 7,
+      "price": 24,
+      "color": "71AEC2",
+      "shape": "plate",
+      "ingredients": {
+        "fish": 1,
+        "seasoning": 1
+      },
+      "tags": [
+        "荤食",
+        "鲜美",
+        "高级"
+      ],
+      "description": "用少量调味料慢烤，突出鱼肉的鲜味。",
+      "unlock_day": 1
+    },
+    {
+      "id": "mushroom_soup",
+      "name": "蘑菇汤",
+      "station": "pot",
+      "seconds": 6,
+      "price": 17,
+      "color": "B599CA",
+      "shape": "bowl",
+      "ingredients": {
+        "mushroom": 1,
+        "seasoning": 1
+      },
+      "tags": [
+        "素食",
+        "清淡",
+        "鲜美"
+      ],
+      "description": "用蘑菇熬出清鲜的汤，可以按口味加料。",
+      "unlock_day": 1
+    },
+    {
+      "id": "mapo_tofu",
+      "name": "麻婆豆腐",
+      "station": "wok",
+      "seconds": 6,
+      "price": 19,
+      "color": "EB7662",
+      "shape": "rice_dish",
+      "ingredients": {
+        "tofu": 1,
+        "chili": 1,
+        "seasoning": 1
+      },
+      "tags": [
+        "素食",
+        "辛辣",
+        "饱腹"
+      ],
+      "description": "用辣椒和调味料炒豆腐，适合嗜辣的顾客。",
+      "unlock_day": 1
+    },
+    {
+      "id": "salad",
+      "name": "蔬菜沙拉",
+      "station": "grill",
+      "seconds": 4,
+      "price": 13,
+      "color": "87BE83",
+      "shape": "plate",
+      "ingredients": {
+        "greens": 1
+      },
+      "tags": [
+        "素食",
+        "清淡",
+        "经济"
+      ],
+      "description": "烤炉台的冷盘工位出品，蔬菜清脆爽口。",
+      "unlock_day": 1
+    },
+    {
+      "id": "fish_soup",
+      "name": "鱼肉汤",
+      "station": "pot",
+      "seconds": 7,
+      "price": 23,
+      "color": "83BCBF",
+      "shape": "bowl",
+      "ingredients": {
+        "fish": 1,
+        "tofu": 1
+      },
+      "tags": [
+        "荤食",
+        "鲜美",
+        "清淡"
+      ],
+      "description": "鲜鱼和豆腐煮成的汤。",
+      "unlock_day": 1
+    },
+    {
+      "id": "pepper_pork",
+      "name": "辣椒烤肉",
+      "station": "grill",
+      "seconds": 7,
+      "price": 27,
+      "color": "C26B67",
+      "shape": "plate",
+      "ingredients": {
+        "pork": 1,
+        "chili": 1
+      },
+      "tags": [
+        "荤食",
+        "辛辣",
+        "饱腹",
+        "高级"
+      ],
+      "description": "辣椒与肉同烤，适合预算充裕又爱吃辣的客人。",
+      "unlock_day": 2
+    },
+    {
+      "id": "tofu_soup",
+      "name": "菌菇豆腐汤",
+      "station": "pot",
+      "seconds": 7,
+      "price": 24,
+      "color": "A9B9CB",
+      "shape": "bowl",
+      "ingredients": {
+        "mushroom": 1,
+        "tofu": 1,
+        "seasoning": 1
+      },
+      "tags": [
+        "素食",
+        "鲜美",
+        "清淡",
+        "高级"
+      ],
+      "description": "豆腐吸足菌菇汤汁，口味清淡。",
+      "unlock_day": 3
+    },
+    {
+      "id": "chilled_tofu",
+      "name": "凉拌豆腐",
+      "station": "prep",
+      "seconds": 4,
+      "price": 20,
+      "color": "F0D9A8",
+      "shape": "plate",
+      "ingredients": { "tofu": 1, "greens": 1, "seasoning": 1 },
+      "tags": ["素食", "清淡", "鲜美"],
+      "description": "第三天开放的冷拌台出品，豆腐搭配鲜蔬。",
+      "unlock_day": 3
+    }
+  ]
+}

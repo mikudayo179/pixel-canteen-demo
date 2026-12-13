@@ -1,0 +1,254 @@
+[gd_scene format=3 uid="uid://dk8f3h2l7sv2x"]
+
+[ext_resource type="PackedScene" uid="uid://sr4voylu5luw" path="res://player.tscn" id="1_mjqe8"]
+[ext_resource type="Script" uid="uid://b3bckeo8tenhb" path="res://daytime.gd" id="2_daytime"]
+[ext_resource type="Script" path="res://day_prep_panel.gd" id="3_prep_panel"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_horizontal"]
+size = Vector2(992, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vertical"]
+size = Vector2(16, 520)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_merchant"]
+size = Vector2(80, 48)
+
+[node name="Daytime" type="Node2D" unique_id=1355541835]
+script = ExtResource("2_daytime")
+collect_distance = 60.0
+
+[node name="Map" type="Node2D" parent="." unique_id=674367859]
+
+[node name="Ground" type="Polygon2D" parent="Map" unique_id=154782452]
+color = Color(0.19, 0.32, 0.23, 1)
+polygon = PackedVector2Array(80, 64, 1072, 64, 1072, 584, 80, 584)
+
+[node name="CollectionPlots" type="Node2D" parent="Map" unique_id=74270910]
+
+[node name="PlotA" type="Polygon2D" parent="Map/CollectionPlots" unique_id=406215083]
+color = Color(0.29, 0.41, 0.25, 1)
+polygon = PackedVector2Array(144, 136, 496, 136, 496, 512, 144, 512)
+
+[node name="PlotB" type="Polygon2D" parent="Map/CollectionPlots" unique_id=67093614]
+color = Color(0.41, 0.32, 0.23, 1)
+polygon = PackedVector2Array(656, 136, 1008, 136, 1008, 512, 656, 512)
+
+[node name="PlotALabel" type="Label" parent="Map/CollectionPlots" unique_id=1128158435]
+offset_left = 158.0
+offset_top = 149.0
+offset_right = 382.0
+offset_bottom = 185.0
+theme_override_colors/font_color = Color(0.95, 0.92, 0.82, 1)
+theme_override_font_sizes/font_size = 24
+text = "西侧采集区"
+
+[node name="PlotBLabel" type="Label" parent="Map/CollectionPlots" unique_id=414388527]
+offset_left = 670.0
+offset_top = 149.0
+offset_right = 894.0
+offset_bottom = 185.0
+theme_override_colors/font_color = Color(0.95, 0.92, 0.82, 1)
+theme_override_font_sizes/font_size = 24
+text = "东侧采集区"
+
+[node name="MainPath" type="Polygon2D" parent="Map" unique_id=1700188460]
+color = Color(0.58, 0.47, 0.32, 1)
+polygon = PackedVector2Array(544, 80, 608, 80, 608, 568, 544, 568)
+
+[node name="CrossPath" type="Polygon2D" parent="Map" unique_id=1581652865]
+color = Color(0.58, 0.47, 0.32, 1)
+polygon = PackedVector2Array(96, 304, 1056, 304, 1056, 352, 96, 352)
+
+[node name="CollectionSpots" type="Node2D" parent="Map" unique_id=282878477]
+
+[node name="Merchant" type="StaticBody2D" parent="Map"]
+position = Vector2(576, 200)
+
+[node name="Counter" type="Polygon2D" parent="Map/Merchant"]
+color = Color(0.21, 0.23, 0.27, 1)
+polygon = PackedVector2Array(-40, -24, 40, -24, 40, 24, -40, 24)
+
+[node name="CounterTop" type="Polygon2D" parent="Map/Merchant"]
+color = Color(0.55, 0.62, 0.67, 1)
+polygon = PackedVector2Array(-36, -20, 36, -20, 36, 20, -36, 20)
+
+[node name="MerchantLabel" type="Label" parent="Map/Merchant"]
+offset_left = -80.0
+offset_top = -55.0
+offset_right = 80.0
+offset_bottom = -28.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.82, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.16, 0.14, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 18
+text = "食材商人"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PricesLabel" type="Label" parent="Map/Merchant"]
+offset_left = -130.0
+offset_top = 32.0
+offset_right = 130.0
+offset_bottom = 62.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.92, 0.82, 1)
+theme_override_colors/font_shadow_color = Color(0.13, 0.16, 0.14, 1)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 18
+text = "[E] 打开商店"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Map/Merchant"]
+shape = SubResource("RectangleShape2D_merchant")
+
+[node name="CanteenEntrance" type="Node2D" parent="Map" unique_id=662546293]
+position = Vector2(576, 536)
+
+[node name="EntranceMarker" type="Polygon2D" parent="Map/CanteenEntrance" unique_id=645774643]
+color = Color(0.78, 0.49, 0.24, 1)
+polygon = PackedVector2Array(-62, -21, 62, -21, 62, 21, -62, 21)
+
+[node name="EntranceLabel" type="Label" parent="Map/CanteenEntrance" unique_id=1484059371]
+offset_left = -62.0
+offset_top = -19.0
+offset_right = 62.0
+offset_bottom = 19.0
+theme_override_colors/font_color = Color(0.13, 0.09, 0.06, 1)
+theme_override_font_sizes/font_size = 17
+text = "食堂入口"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Boundary" type="StaticBody2D" parent="Map" unique_id=1530970113]
+
+[node name="TopWall" type="Polygon2D" parent="Map/Boundary" unique_id=1304533039]
+color = Color(0.1, 0.17, 0.13, 1)
+polygon = PackedVector2Array(80, 64, 1072, 64, 1072, 80, 80, 80)
+
+[node name="BottomWall" type="Polygon2D" parent="Map/Boundary" unique_id=1795178929]
+color = Color(0.1, 0.17, 0.13, 1)
+polygon = PackedVector2Array(80, 568, 1072, 568, 1072, 584, 80, 584)
+
+[node name="LeftWall" type="Polygon2D" parent="Map/Boundary" unique_id=1320338880]
+color = Color(0.1, 0.17, 0.13, 1)
+polygon = PackedVector2Array(80, 80, 96, 80, 96, 568, 80, 568)
+
+[node name="RightWall" type="Polygon2D" parent="Map/Boundary" unique_id=113346239]
+color = Color(0.1, 0.17, 0.13, 1)
+polygon = PackedVector2Array(1056, 80, 1072, 80, 1072, 568, 1056, 568)
+
+[node name="TopCollision" type="CollisionShape2D" parent="Map/Boundary" unique_id=1897925776]
+position = Vector2(576, 72)
+shape = SubResource("RectangleShape2D_horizontal")
+
+[node name="BottomCollision" type="CollisionShape2D" parent="Map/Boundary" unique_id=2120963961]
+position = Vector2(576, 576)
+shape = SubResource("RectangleShape2D_horizontal")
+
+[node name="LeftCollision" type="CollisionShape2D" parent="Map/Boundary" unique_id=1255492649]
+position = Vector2(88, 324)
+shape = SubResource("RectangleShape2D_vertical")
+
+[node name="RightCollision" type="CollisionShape2D" parent="Map/Boundary" unique_id=652690420]
+position = Vector2(1064, 324)
+shape = SubResource("RectangleShape2D_vertical")
+
+[node name="Player" parent="." unique_id=1020278197 instance=ExtResource("1_mjqe8")]
+position = Vector2(576, 324)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=65267231]
+
+[node name="HeaderBand" type="ColorRect" parent="HUD"]
+offset_right = 1152.0
+offset_bottom = 64.0
+mouse_filter = 2
+color = Color(0.15, 0.19, 0.15, 1)
+
+[node name="InventoryLabel" type="Label" parent="HUD" unique_id=294389907]
+offset_left = 80.0
+offset_top = 15.0
+offset_right = 1072.0
+offset_bottom = 50.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.98, 0.91, 0.76, 1)
+theme_override_font_sizes/font_size = 21
+text = "第 1 天   /   白天备货      体力 8/8      铜币 0      菜单 0/4"
+
+[node name="FooterBand" type="ColorRect" parent="HUD"]
+offset_top = 584.0
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0.15, 0.19, 0.15, 1)
+
+[node name="StatusLabel" type="Label" parent="HUD" unique_id=990896828]
+offset_left = 80.0
+offset_top = 587.0
+offset_right = 1072.0
+offset_bottom = 612.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.95, 0.90, 0.77, 1)
+theme_override_font_sizes/font_size = 16
+text = "采集或向商人买食材。备货完成后，到食堂入口按 E 开始营业。"
+
+[node name="QuickBar" type="HBoxContainer" parent="HUD"]
+offset_left = 80.0
+offset_top = 615.0
+offset_right = 1072.0
+offset_bottom = 646.0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="BagButton" type="Button" parent="HUD/QuickBar"]
+custom_minimum_size = Vector2(106, 29)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
+text = "B · 背包"
+
+[node name="RecipesButton" type="Button" parent="HUD/QuickBar"]
+custom_minimum_size = Vector2(106, 29)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
+text = "R · 菜谱"
+
+[node name="MenuButton" type="Button" parent="HUD/QuickBar"]
+custom_minimum_size = Vector2(132, 29)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
+text = "M · 今晚菜单"
+
+[node name="PauseButton" type="Button" parent="HUD/QuickBar"]
+custom_minimum_size = Vector2(108, 29)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme_override_font_sizes/font_size = 15
+text = "Esc · 暂停"
+
+[node name="ControlsHint" type="Label" parent="HUD/QuickBar"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.87, 0.84, 0.72, 1)
+theme_override_font_sizes/font_size = 14
+text = "WASD / 方向键移动  ·  E 互动"
+vertical_alignment = 1
+
+[node name="PrepPanel" type="Control" parent="HUD"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_prep_panel")

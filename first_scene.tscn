@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b6lmeg0baxni4"]
+
+[ext_resource type="Script" uid="uid://cfca2l660ft4a" path="res://first_scene.gd" id="1_5qpg1"]
+[ext_resource type="Texture2D" uid="uid://b83a32x0hejjh" path="res://icon.svg" id="1_y5rs1"]
+[ext_resource type="PackedScene" uid="uid://dn1doqambyann" path="res://stick_figure.tscn" id="2_5qpg1"]
+
+[node name="FirstScene" type="Node2D" unique_id=543578456]
+script = ExtResource("1_5qpg1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1244376634]
+texture = ExtResource("1_y5rs1")
+
+[node name="Sprite2D2" type="Sprite2D" parent="Sprite2D" unique_id=404676822]
+modulate = Color(1, 0.92156863, 0, 1)
+position = Vector2(228, 5)
+texture = ExtResource("1_y5rs1")
+
+[node name="StickFigure" parent="." unique_id=1248410232 instance=ExtResource("2_5qpg1")]
+position = Vector2(73, -18)

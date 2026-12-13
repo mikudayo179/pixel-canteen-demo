@@ -1,0 +1,60 @@
+[
+  {
+    "id": "light",
+    "name": "清淡食客",
+    "request": "清淡",
+    "likes": [
+      "素食"
+    ],
+    "avoids": [
+      "辛辣"
+    ],
+    "color": "#78a28a"
+  },
+  {
+    "id": "savory",
+    "name": "寻鲜食客",
+    "request": "鲜美",
+    "likes": [
+      "高级"
+    ],
+    "avoids": [
+      "辛辣"
+    ],
+    "color": "#668da8"
+  },
+  {
+    "id": "spicy",
+    "name": "嗜辣食客",
+    "request": "辛辣",
+    "likes": [
+      "饱腹"
+    ],
+    "avoids": [
+      "清淡"
+    ],
+    "color": "#b57770"
+  },
+  {
+    "id": "hearty",
+    "name": "饱腹食客",
+    "request": "饱腹",
+    "likes": [
+      "经济"
+    ],
+    "avoids": [],
+    "color": "#b18d5e"
+  },
+  {
+    "id": "vegetarian",
+    "name": "素食食客",
+    "request": "素食",
+    "likes": [
+      "清淡"
+    ],
+    "avoids": [
+      "荤食"
+    ],
+    "color": "#72986e"
+  }
+]

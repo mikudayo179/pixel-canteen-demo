@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://restaurant/kitchen/cooking_station.gd" id="1_station"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_station"]
+size = Vector2(112, 62)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_background"]
+bg_color = Color(0.19, 0.14, 0.12, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_left = 2
+corner_radius_bottom_right = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fill"]
+bg_color = Color(0.96, 0.77, 0.44, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_left = 2
+corner_radius_bottom_right = 2
+
+[node name="CookingStation" type="StaticBody2D"]
+script = ExtResource("1_station")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_station")
+
+[node name="Counter" type="Polygon2D" parent="."]
+color = Color(0.25, 0.15, 0.13, 1)
+polygon = PackedVector2Array(-56, -31, 56, -31, 56, 31, -56, 31)
+
+[node name="CounterTop" type="Polygon2D" parent="."]
+color = Color(0.84, 0.44, 0.32, 1)
+polygon = PackedVector2Array(-51, -26, 51, -26, 51, 25, -51, 25)
+
+[node name="ToolShape" type="Polygon2D" parent="."]
+color = Color(0.23, 0.17, 0.16, 1)
+
+[node name="ToolDetail" type="Polygon2D" parent="."]
+color = Color(0.45, 0.36, 0.31, 1)
+
+[node name="StationLabel" type="Label" parent="."]
+offset_left = -50.0
+offset_top = -25.0
+offset_right = 50.0
+offset_bottom = 2.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.19, 0.12, 0.11, 1)
+theme_override_font_sizes/font_size = 17
+text = "炒锅"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MealIcon" type="TextureRect" parent="."]
+visible = false
+offset_left = 22.0
+offset_top = -12.0
+offset_right = 53.0
+offset_bottom = 19.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Progress" type="ProgressBar" parent="."]
+visible = false
+offset_left = -56.0
+offset_top = 34.0
+offset_right = 56.0
+offset_bottom = 42.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_background")
+theme_override_styles/fill = SubResource("StyleBoxFlat_fill")
+show_percentage = false
+
+[node name="StatusLabel" type="Label" parent="."]
+offset_left = -95.0
+offset_top = 45.0
+offset_right = 95.0
+offset_bottom = 73.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.21, 0.13, 0.12, 1)
+theme_override_font_sizes/font_size = 15
+text = "[E] 打开菜谱"
+horizontal_alignment = 1
+vertical_alignment = 1

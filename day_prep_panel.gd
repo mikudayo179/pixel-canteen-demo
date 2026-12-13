@@ -1,0 +1,317 @@
+extends Control
+
+signal closed
+signal changed(message: String)
+signal title_requested
+
+const STATION_LABELS: Dictionary = {"wok": "炒锅", "grill": "烤架", "pot": "汤锅", "prep": "冷拌台"}
+
+var panel_kind: String = ""
+var _heading: Label
+var _subtitle: Label
+var _note: Label
+var _scroll: ScrollContainer
+var _rows: VBoxContainer
+var _stock_labels: Dictionary = {}
+var _action_buttons: Dictionary = {}
+
+func _ready() -> void:
+	_build_layout()
+	hide()
+
+func open_panel(kind: String) -> void:
+	panel_kind = kind
+	_note.text = ""
+	for child in _rows.get_children():
+		_rows.remove_child(child)
+		child.queue_free()
+	_stock_labels.clear()
+	_action_buttons.clear()
+
+	match kind:
+		"shop":
+			_heading.text = "食材商店"
+			_populate_ingredients(true)
+		"bag":
+			_heading.text = "食材背包"
+			_populate_ingredients(false)
+		"recipes":
+			_heading.text = "菜谱"
+			_populate_recipes(false)
+		"menu":
+			_heading.text = "今晚菜单"
+			_populate_recipes(true)
+		"pause":
+			_heading.text = "暂停"
+			_populate_pause()
+
+	_refresh_rows()
+	show()
+	_scroll.set_deferred("scroll_vertical", 0)
+
+func close_panel() -> void:
+	hide()
+	panel_kind = ""
+	closed.emit()
+
+func show_notice(message: String) -> void:
+	_note.text = message
+
+func _build_layout() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+
+	var dim := ColorRect.new()
+	dim.color = Color(0.08, 0.10, 0.09, 0.83)
+	add_child(dim)
+	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	var inset := Control.new()
+	add_child(inset)
+	inset.anchor_left = 0.12
+	inset.anchor_right = 0.88
+	inset.anchor_top = 0.09
+	inset.anchor_bottom = 0.91
+	inset.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	var panel := PanelContainer.new()
+	inset.add_child(panel)
+	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	panel.add_theme_stylebox_override("panel", _card_style(Color("#2d342b"), Color("#908456")))
+	var padding := MarginContainer.new()
+	padding.add_theme_constant_override("margin_left", 26)
+	padding.add_theme_constant_override("margin_right", 26)
+	padding.add_theme_constant_override("margin_top", 20)
+	padding.add_theme_constant_override("margin_bottom", 20)
+	panel.add_child(padding)
+
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 9)
+	padding.add_child(column)
+
+	var header := HBoxContainer.new()
+	column.add_child(header)
+	_heading = _label("", 28, Color("#ffe2a4"))
+	_heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	header.add_child(_heading)
+	var close_button := _button("关闭 · Esc")
+	header.add_child(close_button)
+	close_button.pressed.connect(close_panel)
+
+	_subtitle = _label("", 17, Color("#e6d6ae"))
+	_subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	column.add_child(_subtitle)
+	column.add_child(HSeparator.new())
+
+	_scroll = ScrollContainer.new()
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	column.add_child(_scroll)
+
+	_rows = VBoxContainer.new()
+	_rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_rows.add_theme_constant_override("separation", 7)
+	_scroll.add_child(_rows)
+
+	_note = _label("", 16, Color("#ffcf85"))
+	_note.custom_minimum_size.y = 22.0
+	_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	column.add_child(_note)
+
+func _populate_ingredients(for_shop: bool) -> void:
+	for key in GameState.catalog.ingredients.keys():
+		var id: String = str(key)
+		var ingredient: Dictionary = GameState.catalog.ingredients[id]
+		var row := _add_row(id, str(ingredient["name"]), _tag_caption(ingredient))
+		var stock := _label("", 16, Color("#d4dab9"))
+		stock.custom_minimum_size.x = 92.0
+		row.add_child(stock)
+		_stock_labels[id] = stock
+		if for_shop:
+			var buy_button := _button("")
+			buy_button.custom_minimum_size.x = 150.0
+			buy_button.pressed.connect(_buy_ingredient.bind(id))
+			row.add_child(buy_button)
+			_action_buttons[id] = buy_button
+
+func _populate_recipes(for_menu: bool) -> void:
+	for key in GameState.catalog.recipes.keys():
+		var id: String = str(key)
+		var recipe: Dictionary = GameState.catalog.recipes[id]
+		var needs: PackedStringArray = []
+		var ingredients: Dictionary = recipe["ingredients"]
+		for ingredient_key in ingredients.keys():
+			var ingredient_id: String = str(ingredient_key)
+			var ingredient: Dictionary = GameState.catalog.ingredients.get(ingredient_id, {})
+			needs.append("%s×%d" % [ingredient.get("name", ingredient_id), ingredients[ingredient_key]])
+		var station: String = str(STATION_LABELS.get(recipe["station"], recipe["station"]))
+		var detail: String = "%s  ·  %s  ·  %.1f 秒  ·  售价 %d" % [
+			"、".join(needs), station, float(recipe["seconds"]), int(recipe["price"])
+		]
+		var tags: String = _tag_caption(recipe)
+		if not tags.is_empty():
+			detail += "\n" + tags
+		var description: String = str(recipe.get("description", ""))
+		if not description.is_empty() and not for_menu:
+			detail += "\n" + description
+		var row := _add_row(id, str(recipe["name"]), detail)
+		if for_menu:
+			var menu_button := _button("")
+			menu_button.custom_minimum_size.x = 150.0
+			menu_button.pressed.connect(_toggle_recipe.bind(id))
+			row.add_child(menu_button)
+			_action_buttons[id] = menu_button
+		elif not GameState.is_recipe_unlocked(id):
+			row.add_child(_label("第 %d 天解锁" % int(recipe["unlock_day"]), 16, Color("#d4dab9")))
+
+func _tag_caption(entry: Dictionary) -> String:
+	var tags: PackedStringArray = []
+	for tag in entry.get("tags", []):
+		tags.append(str(tag))
+	if tags.is_empty():
+		return ""
+	return "标签：%s" % "、".join(tags)
+
+func _populate_pause() -> void:
+	var controls := _label("WASD / 方向键移动  ·  E 互动\nB 背包  ·  R 菜谱  ·  M 今晚菜单", 22, Color("#fff3d6"))
+	controls.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_rows.add_child(controls)
+	var resume := _button("继续准备")
+	resume.pressed.connect(close_panel)
+	_rows.add_child(resume)
+	var title_button := _button("返回标题")
+	title_button.pressed.connect(func() -> void: title_requested.emit())
+	_rows.add_child(title_button)
+
+func _add_row(id: String, row_title: String, detail: String) -> HBoxContainer:
+	var card := PanelContainer.new()
+	card.add_theme_stylebox_override("panel", _card_style(Color("#394438"), Color("#4d5c46")))
+	_rows.add_child(card)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	row.custom_minimum_size.y = 45.0
+	card.add_child(row)
+
+	var icon := TextureRect.new()
+	icon.texture = GameState.catalog.icon(id)
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.custom_minimum_size = Vector2(40.0, 40.0)
+	row.add_child(icon)
+
+	var details := VBoxContainer.new()
+	details.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	details.alignment = BoxContainer.ALIGNMENT_CENTER
+	details.add_theme_constant_override("separation", 2)
+	row.add_child(details)
+	details.add_child(_label(row_title, 19, Color("#fff3d6")))
+	if not detail.is_empty():
+		var caption := _label(detail, 15, Color("#d4dab9"))
+		caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		details.add_child(caption)
+	return row
+
+func _refresh_rows() -> void:
+	match panel_kind:
+		"shop":
+			_subtitle.text = "余额 %d  ·  点击购买，每次购入 1 份" % GameState.money
+		"bag":
+			_subtitle.text = "备货库存  ·  铜币 %d" % GameState.money
+		"recipes":
+			_subtitle.text = "查看食材、厨具、制作时间和售价"
+		"menu":
+			_subtitle.text = "已选 %d / %d  ·  至少保留 1 道菜" % [GameState.active_menu.size(), GameState.MENU_LIMIT]
+		"pause":
+			_subtitle.text = "返回标题后，本日未结算的准备进度会丢失。"
+
+	for key in _stock_labels:
+		var stock: Label = _stock_labels[key]
+		stock.text = "库存 %d" % int(GameState.inventory.get(key, 0))
+
+	for key in _action_buttons:
+		var button: Button = _action_buttons[key]
+		if panel_kind == "shop":
+			var ingredient: Dictionary = GameState.catalog.ingredients[key]
+			var price: int = int(ingredient["buy_price"])
+			button.disabled = GameState.money < price
+			var action: String = "余额不足" if button.disabled else "购买"
+			button.text = "%s · %d" % [action, price]
+		else:
+			var recipe: Dictionary = GameState.catalog.recipes[key]
+			var selected: bool = key in GameState.active_menu
+			button.disabled = not GameState.is_recipe_unlocked(str(key))
+			if button.disabled:
+				button.text = "第 %d 天解锁" % int(recipe["unlock_day"])
+			else:
+				button.text = "移出菜单" if selected else "加入菜单"
+
+func _buy_ingredient(id: String) -> void:
+	var ingredient: Dictionary = GameState.catalog.ingredients[id]
+	if not GameState.buy_ingredient(id):
+		show_notice("余额不足。")
+		_refresh_rows()
+		return
+	var message: String = "已购买 1 份%s，花费 %d 铜币。" % [ingredient["name"], int(ingredient["buy_price"])]
+	show_notice(message)
+	_refresh_rows()
+	changed.emit(message)
+
+func _toggle_recipe(id: String) -> void:
+	if not GameState.is_recipe_unlocked(id):
+		return
+	var recipe: Dictionary = GameState.catalog.recipes[id]
+	var verb: String
+	if id in GameState.active_menu:
+		if GameState.active_menu.size() <= 1:
+			show_notice("菜单至少需要保留 1 道菜。")
+			return
+		GameState.active_menu.erase(id)
+		verb = "已移出"
+	else:
+		if GameState.active_menu.size() >= GameState.MENU_LIMIT:
+			show_notice("菜单最多可以放入 %d 道菜。" % GameState.MENU_LIMIT)
+			return
+		GameState.active_menu.append(id)
+		verb = "已加入"
+	var message: String = "%s「%s」。" % [verb, recipe["name"]]
+	show_notice(message)
+	_refresh_rows()
+	changed.emit(message)
+
+func _label(value: String, font_size: int, color: Color) -> Label:
+	var label := Label.new()
+	label.text = value
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", color)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return label
+
+func _button(value: String) -> Button:
+	var button := Button.new()
+	button.text = value
+	button.custom_minimum_size = Vector2(118.0, 34.0)
+	button.focus_mode = Control.FOCUS_NONE
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.add_theme_font_size_override("font_size", 16)
+	button.add_theme_color_override("font_color", Color("#fff3d6"))
+	button.add_theme_color_override("font_hover_color", Color.WHITE)
+	button.add_theme_color_override("font_disabled_color", Color("#b5b2a1"))
+	button.add_theme_stylebox_override("normal", _card_style(Color("#664a2e"), Color("#9f784b")))
+	button.add_theme_stylebox_override("hover", _card_style(Color("#805736"), Color("#c6a268")))
+	button.add_theme_stylebox_override("pressed", _card_style(Color("#513b26"), Color("#c6a268")))
+	button.add_theme_stylebox_override("disabled", _card_style(Color("#45483d"), Color("#626354")))
+	return button
+
+func _card_style(fill: Color, border: Color) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = fill
+	style.border_color = border
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(6)
+	style.content_margin_left = 10.0
+	style.content_margin_right = 10.0
+	style.content_margin_top = 4.0
+	style.content_margin_bottom = 4.0
+	return style

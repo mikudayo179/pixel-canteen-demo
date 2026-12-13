@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://dwxowcbmh00sb"]
+
+[ext_resource type="Script" uid="uid://dm046mcud535j" path="res://tests/nighttime_test.gd" id="1_test"]
+
+[node name="NighttimeTest" type="Node" unique_id=780189351]
+script = ExtResource("1_test")
+starting_day = 3

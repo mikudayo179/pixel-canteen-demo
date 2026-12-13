@@ -1,0 +1,160 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://restaurant/kitchen/recipe_panel.gd" id="1_panel"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.22, 0.15, 0.13, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.69, 0.45, 0.29, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_list"]
+bg_color = Color(0.15, 0.11, 0.10, 1)
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_left = 5
+corner_radius_bottom_right = 5
+
+[node name="RecipePanel" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+script = ExtResource("1_panel")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.09, 0.07, 0.06, 0.75)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(710, 434)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Padding" type="MarginContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_top = 21
+theme_override_constants/margin_right = 25
+theme_override_constants/margin_bottom = 21
+
+[node name="Content" type="VBoxContainer" parent="Center/Panel/Padding"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Heading" type="HBoxContainer" parent="Center/Panel/Padding/Content"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Center/Panel/Padding/Content/Heading"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.85, 0.62, 1)
+theme_override_font_sizes/font_size = 26
+text = "选择菜谱"
+
+[node name="Close" type="Button" parent="Center/Panel/Padding/Content/Heading"]
+custom_minimum_size = Vector2(105, 36)
+layout_mode = 2
+focus_mode = 0
+text = "关闭（Esc）"
+
+[node name="Selection" type="HBoxContainer" parent="Center/Panel/Padding/Content"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 22
+
+[node name="Recipes" type="ItemList" parent="Center/Panel/Padding/Content/Selection"]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+theme_override_constants/v_separation = 12
+theme_override_constants/icon_margin = 10
+theme_override_styles/panel = SubResource("StyleBoxFlat_list")
+fixed_icon_size = Vector2i(28, 28)
+
+[node name="Details" type="VBoxContainer" parent="Center/Panel/Padding/Content/Selection"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="RecipeHeader" type="HBoxContainer" parent="Center/Panel/Padding/Content/Selection/Details"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Icon" type="TextureRect" parent="Center/Panel/Padding/Content/Selection/Details/RecipeHeader"]
+custom_minimum_size = Vector2(40, 40)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Center/Panel/Padding/Content/Selection/Details/RecipeHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 23
+text = "选择一道菜"
+
+[node name="Description" type="Label" parent="Center/Panel/Padding/Content/Selection/Details"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.76, 0.67, 1)
+autowrap_mode = 3
+
+[node name="IngredientTitle" type="Label" parent="Center/Panel/Padding/Content/Selection/Details"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.62, 1)
+text = "所需食材"
+
+[node name="Ingredients" type="VBoxContainer" parent="Center/Panel/Padding/Content/Selection/Details"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 3
+
+[node name="Extra" type="OptionButton" parent="Center/Panel/Padding/Content/Selection/Details"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+tooltip_text = "选择一份可选配料"
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Panel/Padding/Content"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Feedback" type="Label" parent="Center/Panel/Padding/Content/Buttons"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.85, 0.62, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="Start" type="Button" parent="Center/Panel/Padding/Content/Buttons"]
+custom_minimum_size = Vector2(156, 44)
+layout_mode = 2
+focus_mode = 0
+text = "确认并烹饪"
