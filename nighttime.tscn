@@ -213,7 +213,7 @@ offset_bottom = 644.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.97, 0.91, 0.8, 1)
 theme_override_font_sizes/font_size = 16
-text = "靠近顾客按 E 接单，靠近厨具按 E 查看菜谱。"
+text = "点击餐桌或订单接单，再点击厨具。也可走近按 E。"
 vertical_alignment = 1
 autowrap_mode = 3
 

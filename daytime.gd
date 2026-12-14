@@ -1,6 +1,7 @@
 extends Node2D
 
 const PlayerScript = preload("res://player.gd")
+const Letter = preload("res://dialogue_box.gd")
 const PrepPanel = preload("res://day_prep_panel.gd")
 const MERCHANT_DISTANCE: float = 80.0
 const MARKET_REACH := 96.0
@@ -22,10 +23,13 @@ const MARKET_REACH := 96.0
 @onready var vendor: Node2D = $Market/Seller
 @onready var exit_gate: Node2D = $Market/Exit
 
+@onready var letter: Letter = $HUD/MorningLetter
+
 var stamina: int = 0
 var _transitioning: bool = false
 
 func _ready() -> void:
+	GameState.sound.change_theme("day")
 	stamina = max_stamina
 	player.configure_room($Map)
 	player.reached.connect(_on_arrival)
@@ -33,6 +37,11 @@ func _ready() -> void:
 	_populate_collection_spots()
 	_refresh_hud()
 	status_label.text = tr("点击食材采集，向北进市场，按 M 换菜单。向南进食堂开店。")
+	var gifts := GameState.claim_morning_gifts()
+	if not gifts.is_empty():
+		player.controls_enabled = false
+		letter.dialogue_finished.connect(_on_panel_closed)
+		letter.play(gifts)
 	if GameState.last_save_error != OK:
 		status_label.text = tr("无法写入存档，本次进度可能丢失。")
 
@@ -45,13 +54,13 @@ func _ready() -> void:
 	$HUD/QuickBar/PauseButton.pressed.connect(_open_panel.bind("pause"))
 
 func _process(_delta: float) -> void:
-	if prep_panel.visible or _transitioning:
+	if prep_panel.visible or letter.visible or _transitioning:
 		player.set_interaction_hint("")
 		return
 	player.set_interaction_hint(_get_interaction_hint())
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _transitioning:
+	if _transitioning or letter.visible:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
 		var key: Key = event.physical_keycode if event.physical_keycode != KEY_NONE else event.keycode
@@ -150,7 +159,7 @@ func _handle_panel_shortcut(key: Key) -> void:
 		_open_panel(kind)
 
 func _open_panel(kind: String) -> void:
-	if _transitioning:
+	if _transitioning or letter.visible:
 		return
 	player.controls_enabled = false
 	player.set_interaction_hint("")

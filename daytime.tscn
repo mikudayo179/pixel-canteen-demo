@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://b3bckeo8tenhb" path="res://daytime.gd" id="2_daytime"]
 [ext_resource type="Script" path="res://day_prep_panel.gd" id="3_prep_panel"]
 
+[ext_resource type="PackedScene" path="res://dialogue_box.tscn" id="letter"]
 [ext_resource type="Script" path="res://restaurant/scenery.gd" id="decor"]
 
 [ext_resource type="PackedScene" path="res://restaurant/market.tscn" id="market"]
@@ -264,3 +265,5 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("3_prep_panel")
+
+[node name="MorningLetter" parent="HUD" instance=ExtResource("letter")]

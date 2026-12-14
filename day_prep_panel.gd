@@ -268,6 +268,7 @@ func _populate_pause() -> void:
 	var controls := _label(tr("WASD / 方向键移动  ·  E 互动\nB 背包  ·  R 菜谱  ·  M 今晚菜单"), 22, Color("#fff3d6"))
 	controls.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_rows.add_child(controls)
+	_rows.add_child(preload("res://restaurant/audio_controls.gd").new())
 	var resume := _button(tr("继续准备"))
 	resume.pressed.connect(close_panel)
 	_rows.add_child(resume)

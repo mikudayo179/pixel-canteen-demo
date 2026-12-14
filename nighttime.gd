@@ -46,6 +46,7 @@ var _story_event_id: String = ""
 var _leaving: bool = false
 
 func _ready() -> void:
+	GameState.sound.change_theme("night")
 	# 只记一次进入营业阶段，白天买菜的支出会保留下来。
 	GameState.begin_service()
 	title_label.text = tr("第 %d 天 · 夜间食堂") % GameState.day_number
@@ -179,7 +180,7 @@ func _time_heat(station: Station) -> void:
 	if station.try_heat_timing():
 		_show_notice(tr("火候恰好，成品品质提高。"))
 	else:
-		_show_notice(tr("等待厨具提示火候正好，再按空格。"))
+		_show_notice(tr("火候正好时点击厨具或按空格。"))
 
 func _handle_interaction(station: Station) -> void:
 	if station != null:
@@ -205,7 +206,8 @@ func _handle_interaction(station: Station) -> void:
 
 	match result.get("outcome"):
 		"served":
-			GameState.chime("serve")
+			var rating := int(result.get("satisfaction", 3))
+			GameState.chime("happy" if rating >= 4 else ("unhappy" if rating <= 2 else "serve"))
 		"ordered":
 			GameState.chime("pick")
 		_:
@@ -236,7 +238,7 @@ func start_cooking(station_id: String, recipe_id: String, extra_id: String = "")
 
 	GameState.chime("cook")
 	station.start_job(recipe_id, extra_id, float(recipe.get("seconds", 1.0)))
-	_show_notice(tr("%s开始制作%s。") % [tr(station.display_name), tr(recipe.get("name", recipe_id))])
+	_show_notice(tr("%s开始制作%s。火候正好时点击厨具或按空格。") % [tr(station.display_name), tr(recipe.get("name", recipe_id))])
 	_refresh_hud()
 	return true
 
@@ -251,7 +253,7 @@ func pickup_meal(station_id: String) -> bool:
 	_update_orders()
 	selected_meal_index = held_meals.size() - 1
 	_refresh_held_meals()
-	_show_notice(tr("已取餐：%s。靠近顾客按 E 上菜。") % str(meal.get("name", tr("餐品"))))
+	_show_notice(tr("已取餐：%s。点击餐桌或靠近按 E 上菜。") % str(meal.get("name", tr("餐品"))))
 	return true
 
 func choose_held_meal(index: int) -> void:
@@ -351,14 +353,14 @@ func _get_interaction_hint() -> String:
 	if phase == ServicePhase.DRAINING:
 		return tr("完成剩余订单")
 	if not held_meals.is_empty():
-		return tr("到餐桌按 E 上菜")
+		return tr("点击餐桌或按 E 上菜")
 	for tool in stations.values():
 		if not tool.ready_meal.is_empty():
 			return tr("到%s按 E 取餐") % tr(tool.display_name)
 	for guest in guest_manager.active_guests:
 		if guest.phase == Guest.Phase.ORDERED:
-			return tr("到左侧厨具按 E")
-	return tr("靠近餐桌按 E 接单")
+			return tr("点击厨具或按 E")
+	return tr("点击餐桌或按 E 接单")
 
 func close_service() -> void:
 	if phase != ServicePhase.OPEN:
@@ -444,7 +446,7 @@ func _on_meal_ready(station: Node) -> void:
 	if cooker != null:
 		GameState.chime("ready")
 		_update_orders()
-		_show_notice(tr("%s的%s已出锅，靠近按 E 取餐。") % [
+		_show_notice(tr("%s的%s已出锅，点击厨具或靠近按 E 取餐。") % [
 			tr(cooker.display_name), str(cooker.ready_meal.get("name", tr("餐品")))
 		])
 

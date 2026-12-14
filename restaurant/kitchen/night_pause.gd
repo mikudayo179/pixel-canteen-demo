@@ -11,6 +11,10 @@ signal title_requested
 var _confirming_title: bool = false
 
 func _ready() -> void:
+	var volume := preload("res://restaurant/audio_controls.gd").new()
+	var content := resume_button.get_parent()
+	content.add_child(volume)
+	content.move_child(volume, resume_button.get_index())
 	resume_button.pressed.connect(func() -> void: resume_requested.emit())
 	title_button.pressed.connect(_request_title)
 

@@ -28,6 +28,14 @@ static func read(path: String = PATH) -> Dictionary:
 		return {}
 	if not data.get("inventory") is Dictionary or not data.get("menu") is Array or not data.get("relationships") is Dictionary:
 		return {}
+	if not data.get("gifts", {}) is Dictionary:
+		return {}
+	for key: Variant in data.get("gifts", {}):
+		var gift: Variant = data.gifts[key]
+		if not key is String or not gift is Dictionary or not gift.get("day") is int:
+			return {}
+		if not gift.get("name") is String or not gift.get("item") is String:
+			return {}
 	if not data.get("seen", []) is Array:
 		return {}
 	for key: String in ["run_completed_orders", "run_total_orders", "run_total_income", "recorded_days", "last_recorded_day"]:

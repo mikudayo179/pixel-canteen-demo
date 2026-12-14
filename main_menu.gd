@@ -6,6 +6,7 @@ extends Control
 @onready var new_game_confirm: ConfirmationDialog = $NewGameConfirm
 
 func _ready() -> void:
+	GameState.sound.change_theme("")
 	_refresh_save_state()
 	$Language.visible = not OS.has_feature("web") and OS.get_name() == "Windows"
 	$Language.pressed.connect(_switch_language)

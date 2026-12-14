@@ -79,7 +79,7 @@ func get_interaction_hint(at_position: Vector2, carrying: bool, interaction_rang
 	if guest == null:
 		return ""
 	if guest.phase == Guest.Phase.ORDERED and not carrying:
-		return tr("到左侧厨具按 E")
+		return tr("点击厨具或按 E")
 	var action := tr("接单") if guest.phase == Guest.Phase.WAITING else tr("上菜")
 	return tr("E %s · %d 桌") % [action, guest.seat_index + 1]
 
@@ -224,6 +224,9 @@ func _load_profiles() -> void:
 		# speed 为可选像素/秒；缺少或无效时由顾客使用默认步速。
 		if (speed is float or speed is int) and float(speed) >= 100.0 and float(speed) <= 300.0:
 			profile["speed"] = float(speed)
+		var gift: Variant = row.get("gift")
+		if gift is Dictionary and GameState.catalog.ingredients.has(gift.get("item", "")):
+			profile["gift"] = {"item": gift.item, "points": maxi(1, int(gift.get("points", 2)))}
 		if row.get("dialogue_lines") is Array:
 			profile["dialogue_lines"] = row["dialogue_lines"]
 			profile["story_event_id"] = str(row.get("story_event_id", ""))
@@ -315,7 +318,9 @@ func _serve(guest: Guest, meal: Dictionary) -> Dictionary:
 	# 先退出可上菜状态，再记账和刷新，确保同一桌只能结算一次。
 	guest.start_reaction("%d/5 · %s" % [rating, rating_text], label_color)
 	guest.served_icon = GameState.catalog.icon(meal["id"])
-	GameState.record_service(payment, tip, rating * 20, guest.profile_id)
+	var special := not guest.order.requested_tag.is_empty()
+	var favorite := special and _has_tag(meal["tags"], guest.order.liked_tags)
+	var points := GameState.record_service(payment, tip, rating * 20, guest.profile_id, favorite)
 	changed.emit()
 	var message := tr("%d 桌：%s（%d/5），餐费 %d，另有小费 %d。") % [
 		guest.seat_index + 1, rating_text, rating, payment, tip
@@ -332,7 +337,12 @@ func _serve(guest: Guest, meal: Dictionary) -> Dictionary:
 	result["tip"] = tip
 	result["profile_id"] = guest.profile_id
 	for profile: Dictionary in _profiles:
-		if profile["id"] == guest.profile_id and profile.has("dialogue_lines"):
+		if profile["id"] != guest.profile_id:
+			continue
+		if special and points > 0:
+			GameState.queue_gift(profile)
+			result.message += tr("  好感 +%d") % points
+		if profile.has("dialogue_lines"):
 			result["dialogue_lines"] = profile["dialogue_lines"]
 			result["story_event_id"] = profile.get("story_event_id", "")
 			break
@@ -341,6 +351,7 @@ func _serve(guest: Guest, meal: Dictionary) -> Dictionary:
 func _expire_guest(guest: Guest) -> void:
 	guest.start_reaction(tr("等太久了"), Color("#f4a991"))
 	if guest.order.fail():
+		GameState.chime("unhappy")
 		GameState.record_failed_order()
 	notice.emit(tr("%d 桌等得太久，决定离开食堂。") % (guest.seat_index + 1))
 	changed.emit()

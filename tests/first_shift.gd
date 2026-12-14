@@ -92,8 +92,6 @@ func _run() -> void:
 	await get_tree().scene_changed
 	if not _check(GameState.day_number == 2 and get_tree().current_scene is Day, "next morning"):
 		return
-	if GameState._audio.playing:
-		await GameState._audio.finished
 	print("FIRST_SHIFT_PASS")
 	_exit(0)
 

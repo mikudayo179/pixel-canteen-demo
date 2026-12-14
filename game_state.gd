@@ -8,13 +8,13 @@ const DEFAULT_MENU := ["egg_rice", "grilled_fish", "mushroom_soup", "veg_rice"]
 var language := "en"
 var catalog := Catalog.new()
 var last_save_error := OK
-var _audio: AudioStreamPlayer
-var _sounds := {}
+var sound := preload("res://restaurant/soundscape.gd").new()
 
 var inventory: Dictionary[String, int] = {}
 var market_stock: Dictionary[String, int] = {}
 var active_menu: Array[String] = []
 var relationships: Dictionary[String, int] = {}
+var pending_gifts: Dictionary = {}
 var day_number: int = 1
 var money: int = 0
 var stage: String = "daytime"
@@ -44,7 +44,7 @@ var last_recorded_day: int = 0
 
 func _ready() -> void:
 	_load_english()
-	_prepare_audio()
+	add_child(sound)
 	start_new_game()
 
 # Keep the original labels as the Chinese source. No font files are taken from the OS.
@@ -61,37 +61,8 @@ func _load_english() -> void:
 	TranslationServer.add_translation(translation)
 	set_language("en")
 
-# Short two-note cues generated in memory. Playback begins after player input.
 func chime(event: String) -> void:
-	if DisplayServer.get_name() == "headless" or _audio == null or not _sounds.has(event):
-		return
-	_audio.stream = _sounds[event]
-	_audio.play()
-
-func _exit_tree() -> void:
-	if is_instance_valid(_audio):
-		_audio.stop()
-		_audio.stream = null
-
-func _prepare_audio() -> void:
-	_audio = AudioStreamPlayer.new()
-	_audio.volume_db = -12
-	add_child(_audio)
-	var notes := {"pick": [659, 880], "cook": [392, 523], "ready": [880, 1175],
-			"serve": [784, 1047], "miss": [330, 247], "open": [523, 784]}
-	for event: String in notes:
-		var stream := AudioStreamWAV.new()
-		stream.format = AudioStreamWAV.FORMAT_8_BITS
-		stream.mix_rate = 22050
-		var samples := PackedByteArray()
-		for hz: int in notes[event]:
-			for i in 2646:
-				var t := i / 22050.0
-				var envelope := minf(1.0, t * 250.0) * pow(1.0 - t / 0.12, 2)
-				samples.append(int(84.0 * envelope * sin(TAU * hz * t)) & 255)
-		stream.data = samples
-		_sounds[event] = stream
-
+	sound.play(event)
 
 func start_new_game() -> void:
 	day_number = 1
@@ -99,6 +70,7 @@ func start_new_game() -> void:
 	inventory.clear()
 	active_menu.assign(DEFAULT_MENU)
 	relationships.clear()
+	pending_gifts.clear()
 	seen_story_events.clear()
 	run_completed_orders = 0
 	run_total_orders = 0
@@ -199,12 +171,46 @@ func record_arrival() -> void:
 func record_failed_order() -> void:
 	daily_failed_orders += 1
 
-func record_service(payment: int, tip: int, satisfaction: int, profile_id: String) -> void:
+func record_service(payment: int, tip: int, satisfaction: int, profile_id: String, favorite := false) -> int:
 	completed_order_count += 1
 	daily_satisfaction_total += clampi(satisfaction, 0, 100)
 	record_sale(maxi(payment, 0), maxi(tip, 0))
 	if not profile_id.is_empty() and satisfaction >= 70:
-		relationships[profile_id] = int(relationships.get(profile_id, 0)) + (2 if satisfaction >= 90 else 1)
+		# The rating already includes quality, delays and avoided flavours.
+		var points := (2 if satisfaction >= 90 else 1) + int(favorite)
+		relationships[profile_id] = int(relationships.get(profile_id, 0)) + points
+		return points
+	return 0
+
+func queue_gift(profile: Dictionary) -> void:
+	var gift: Dictionary = profile.get("gift", {})
+	var id: String = profile.id
+	if gift.is_empty() or relationships.get(id, 0) < int(gift.points):
+		return
+	if not has_seen_story_event("thanks_" + id) and not pending_gifts.has(id):
+		pending_gifts[id] = {"day": day_number, "item": gift.item, "name": profile.name}
+
+func claim_morning_gifts() -> Array[Dictionary]:
+	var lines: Array[Dictionary] = []
+	if stage != "daytime":
+		return lines
+	for id: String in pending_gifts.keys():
+		var gift: Dictionary = pending_gifts[id]
+		if int(gift.day) >= day_number:
+			continue
+		pending_gifts.erase(id)
+		var event_id := "thanks_" + id
+		if has_seen_story_event(event_id) or not catalog.ingredients.has(gift.item):
+			continue
+		add_ingredient(gift.item, 1)
+		mark_story_event_seen(event_id)
+		lines.append({"speaker": tr("早安来信 · %s") % tr(gift.name),
+				"text": tr("谢谢昨晚的招待！送你一份食材。\n\n%s × 1    ·    好感 %d") % [
+					tr(catalog.ingredients[gift.item].name), relationships.get(id, 0)]})
+	# Save the item and its receipt together before the player can spend it.
+	if not lines.is_empty():
+		save_checkpoint("daytime")
+	return lines
 
 func record_sale(amount: int, tip: int = 0) -> void:
 	var payment: int = amount + tip
@@ -237,7 +243,7 @@ func save_checkpoint(phase: String) -> Error:
 		return OK
 	last_save_error = Checkpoint.write({
 		"day": day_number, "money": money, "inventory": inventory, "menu": active_menu,
-		"relationships": relationships, "seen": seen_story_events,
+		"relationships": relationships, "seen": seen_story_events, "gifts": pending_gifts,
 		"run_completed_orders": run_completed_orders, "run_total_orders": run_total_orders,
 		"run_total_income": run_total_income, "recorded_days": recorded_days,
 		"last_recorded_day": last_recorded_day
@@ -267,6 +273,7 @@ func load_checkpoint() -> String:
 	var saved_relationships: Dictionary = data["relationships"]
 	for id: String in saved_relationships:
 		relationships[id] = maxi(0, int(saved_relationships[id]))
+	pending_gifts = data.get("gifts", {}).duplicate(true)
 	seen_story_events.clear()
 	for value: Variant in data.get("seen", []):
 		if value is String:

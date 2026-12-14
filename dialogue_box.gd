@@ -11,6 +11,8 @@ signal dialogue_finished
 var dialogue_lines: Array[Dictionary] = []
 var current_line: int = 0
 var is_playing: bool = false
+var _elapsed := 0.0
+var _next_sound := 0.0
 
 func _ready() -> void:
 	# 只连接一次按钮点击信号，之后重复播放也不会重复触发。
@@ -37,7 +39,20 @@ func _render_line() -> void:
 	speaker_label.text = str(line.get("speaker", ""))
 	body_label.text = str(line.get("text", ""))
 	step_label.text = "%d/%d" % [current_line + 1, dialogue_lines.size()]
-	next_button.text = "CONTINUE" if current_line == dialogue_lines.size() - 1 else "NEXT"
+	next_button.text = tr("继续") if current_line == dialogue_lines.size() - 1 else tr("下一条")
+	body_label.visible_characters = 0
+	_elapsed = 0
+	_next_sound = 0
+
+func _process(delta: float) -> void:
+	if not is_playing or body_label.visible_characters >= body_label.text.length():
+		return
+	_elapsed += delta
+	var line := dialogue_lines[current_line]
+	body_label.visible_characters = mini(int(_elapsed * 48), body_label.text.length())
+	if _elapsed >= _next_sound:
+		GameState.sound.blip(float(line.get("pitch", 1.0)), int(line.get("tone", 0)))
+		_next_sound = _elapsed + clampf(float(line.get("interval", 0.105)), 0.06, 0.5)
 
 func _advance_dialogue() -> void:
 	if not is_playing:

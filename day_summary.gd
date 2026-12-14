@@ -9,6 +9,7 @@ extends Control
 @onready var title_button: Button = $Center/ResultPanel/Padding/Content/TitleButton
 
 func _ready() -> void:
+	GameState.sound.change_theme("")
 	GameState.stage = "summary"
 	var tomorrow: Label = $Center/ResultPanel/Padding/Content/Tomorrow
 	match GameState.day_number:

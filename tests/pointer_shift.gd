@@ -35,6 +35,8 @@ func _run() -> void:
 	var day := get_tree().current_scene as Day
 	await _frames(4)
 	var actor := day.player
+	if not _check(GameState.sound.theme == "day" and GameState.sound.fades.day > 0, "day music fades in"):
+		return
 	_click(Vector2(872, 322))
 	await _frames(5)
 	if not _check(actor.walking(), "ground click starts walking"):
@@ -90,17 +92,60 @@ func _run() -> void:
 		return
 	if not await _until(func() -> bool: return not night.ticket_board.tickets.is_empty(), "first ticket"):
 		return
-	actor = night.player
-	var guest: Guest = night.guest_manager.seat_assignments[night.ticket_board.tickets[0].seat]
-	await _go(actor, night.ticket_board.global_position + Vector2(75, 30))
-	if not _check(guest.phase == Guest.Phase.ORDERED, "click ticket to take order"):
+	if not _check(GameState.sound.theme == "night" and GameState.sound.fades.night == 1.0 and GameState.sound.fades.day == 0.0,
+			"crossfade completes on night entry"):
 		return
+	while night.phase != Night.ServicePhase.FINISHED:
+		var guest: Guest
+		for diner in night.guest_manager.active_guests:
+			if diner.phase == Guest.Phase.WAITING:
+				guest = diner
+				break
+		if not guest:
+			await _frames(4)
+			continue
+		if not await _serve_by_click(night, guest):
+			return
+	if not _check(GameState.completed_order_count == 9 and GameState.daily_failed_orders == 0,
+			"all nine diners served by pointer at normal pace"):
+		return
+	_click(night.finish_button.get_global_rect().get_center())
+	await get_tree().scene_changed
+	await _frames(3)
+	var summary := get_tree().current_scene as Summary
+	_click(summary.restart_button.get_global_rect().get_center())
+	await get_tree().scene_changed
+	day = get_tree().current_scene as Day
+	if not _check(GameState.day_number == 2 and day.letter.visible and GameState.market_stock.rice == stock,
+			"next morning mail arrives and market restocks"):
+		return
+	await _frames(4)
+	for i in 5:
+		if not day.letter.visible:
+			break
+		_click(day.letter.next_button.get_global_rect().get_center())
+		await _frames(3)
+	if not _check(day.player.controls_enabled and not day.player.walking(), "dismissed mail without click-through"):
+		return
+	print("POINTER_SHIFT_PASS ", _assertions)
+	_exit(0)
+
+func _serve_by_click(night: Night, guest: Guest) -> bool:
+	var actor := night.player
+	var click := guest.position
+	if GameState.completed_order_count % 2 == 0:
+		for index in night.ticket_board.tickets.size():
+			if night.ticket_board.tickets[index].seat == guest.seat_index:
+				click = night.ticket_board.global_position + night.ticket_board._origin(index) + Vector2(75, 18)
+	await _go(actor, click)
+	if not _check(guest.phase == Guest.Phase.ORDERED, "accept by ticket or diner click " + guest.order.customer_id):
+		return false
 	var id := guest.order.recipe_id
 	var tool = night.stations[GameState.catalog.recipes[id].station]
 	await _go(actor, tool.position)
 	var panel := night.recipe_panel
 	if not _check(panel.visible and panel._recipe_ids.has(id), "click station opens cookbook"):
-		return
+		return false
 	var index: int = panel._recipe_ids.find(id)
 	var rect: Rect2 = panel.recipe_list.get_item_rect(index)
 	_click(panel.recipe_list.global_position + rect.get_center())
@@ -108,17 +153,16 @@ func _run() -> void:
 	_click(panel.start_button.get_global_rect().get_center())
 	await _frames(4)
 	if not _check(not panel.visible and tool.job.get("recipe_id") == id, "click recipe and start"):
-		return
+		return false
 	if not await _until(func() -> bool: return tool.can_time_heat(), "heat window"):
-		return
+		return false
 	await _go(actor, tool.position)
 	if not await _until(func() -> bool: return not tool.ready_meal.is_empty(), "meal ready"):
-		return
+		return false
 	await _go(actor, tool.position)
 	if not _check(night.held_meals.size() == 1 and tool.is_idle(), "pick up from stove"):
-		return
+		return false
 	await _go(actor, guest.position + Vector2(0, 47))
 	if not _check(guest.order.outcome == "completed" and night.held_meals.is_empty(), "serve by table click"):
-		return
-	print("POINTER_SHIFT_PASS ", _assertions)
-	_exit(0)
+		return false
+	return true

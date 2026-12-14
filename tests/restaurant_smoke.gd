@@ -78,8 +78,6 @@ func _run() -> void:
 		return
 	# Fixed FPS advances gameplay faster than the audio device. Drain the last cue
 	# before the test destroys the audio player.
-	if GameState._audio.playing:
-		await GameState._audio.finished
 	print("CANTEEN_SMOKE_PASS: %d assertions; 3 complete shifts." % _assertions)
 	_exit(0)
 
@@ -160,7 +158,11 @@ func _play_day(number: int) -> bool:
 				and day.stamina == 7 and GameState.daily_cost == 4, "shop pays once and never spends stamina"):
 			return false
 		if not _check(not GameState.buy_ingredient("fish", 99) and GameState.money == old_money - 4,
-				"unaffordable bulk purchase leaves wallet untouched"):
+				"bulk purchase over stock leaves wallet untouched"):
+			return false
+		GameState.market_stock.chili = 0
+		if not _check(not GameState.buy_ingredient("chili") and GameState.money == old_money - 4
+				and GameState.inventory.chili == chili_before + 1, "sold out item never charges"):
 			return false
 		_key(KEY_ESCAPE)
 		_key(KEY_ESCAPE)
@@ -249,6 +251,20 @@ func _play_day(number: int) -> bool:
 		await _capture("03-service")
 		_key(KEY_ESCAPE)
 		await _frames(2)
+		await _capture("volume")
+		var effects: HSlider = night.pause_panel.resume_button.get_parent().get_node("Volume/effects")
+		var music: HSlider = effects.get_node("../music")
+		var old_gain := GameState.sound.effects
+		music.value = 0
+		if not _check(GameState.sound.tracks.night.volume_db <= -90 and GameState.sound.effects == old_gain,
+				"music slider mutes just the score"):
+			return false
+		music.value = 55
+		effects.value = 0
+		if not _check(GameState.sound.effects == 0 and GameState.sound.tracks.night.volume_db > -90,
+				"effects slider independent while paused"):
+			return false
+		effects.value = 80
 		var clock_before_pause: float = night.get("_service_left")
 		await _frames(15)
 		if not _check(night.pause_panel.visible and get_tree().paused
@@ -376,6 +392,10 @@ func _play_day(number: int) -> bool:
 			night.pickup_meal("wok")
 		_key(KEY_E)
 		await _frames(2)
+		print("SPECIAL ", special.profile_id, " rating ", special.satisfaction, " affinity ", GameState.relationships, " pending ", GameState.pending_gifts)
+		if not _check(GameState.pending_gifts.has(special.profile_id) and GameState.claim_morning_gifts().is_empty(),
+				"special order queues a gift without a night interruption"):
+			return false
 		if not _check(GameState.completed_order_count == 2 and not GameState.relationships.is_empty(),
 				"special guest can be served; positive rating earns a relationship increase"):
 			return false
@@ -442,8 +462,24 @@ func _play_day(number: int) -> bool:
 		return false
 	if number == 1:
 		await _capture("05-settlement")
+	var before_gift: int = GameState.inventory.seasoning
 	summary.restart_button.pressed.emit()
 	await get_tree().scene_changed
+	var morning := get_tree().current_scene as Day
+	if number == 1:
+		if not _check(morning.letter.visible and not morning.player.controls_enabled
+				and GameState.has_seen_story_event("thanks_light") and GameState.inventory.seasoning == before_gift + 1,
+				"morning letter grants the special guest's gift once"):
+			return false
+		await _frames(70)
+		await _capture("morning")
+		morning.letter.next_button.pressed.emit()
+		if not _check(morning.player.controls_enabled and GameState.load_checkpoint() == "daytime"
+				and GameState.claim_morning_gifts().is_empty() and GameState.inventory.seasoning == before_gift + 1,
+				"reloading after morning mail cannot duplicate a reward"):
+			return false
+	elif not _check(not morning.letter.visible, "no repeated gift popup"):
+		return false
 	print("DAY %d COMPLETE" % number)
 	return true
 
@@ -552,6 +588,13 @@ func _check(condition: bool, message: String) -> bool:
 	return true
 
 func _exit(code: int) -> void:
+	GameState.sound.stop_all()
+	if DisplayServer.get_name() != "headless":
+		# Let the real audio thread retire streams after accelerated frame replays.
+		get_tree().paused = true
+		var until := Time.get_ticks_msec() + 170
+		while Time.get_ticks_msec() < until:
+			await get_tree().process_frame
 	if not _checkpoint_path.is_empty():
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(_checkpoint_path))
 	get_tree().quit(code)

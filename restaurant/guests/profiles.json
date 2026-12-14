@@ -12,7 +12,11 @@
     "color": "#78a28a",
     "patience": 1.2,
     "speed": 162,
-    "budget": 21
+    "budget": 21,
+    "gift": {
+      "points": 2,
+      "item": "seasoning"
+    }
   },
   {
     "id": "savory",
@@ -27,7 +31,11 @@
     "color": "#668da8",
     "patience": 1,
     "speed": 195,
-    "budget": 29
+    "budget": 29,
+    "gift": {
+      "points": 2,
+      "item": "fish"
+    }
   },
   {
     "id": "spicy",
@@ -42,7 +50,11 @@
     "color": "#b57770",
     "patience": 0.82,
     "speed": 234,
-    "budget": 25
+    "budget": 25,
+    "gift": {
+      "points": 2,
+      "item": "chili"
+    }
   },
   {
     "id": "hearty",
@@ -55,7 +67,11 @@
     "color": "#b18d5e",
     "patience": 1.15,
     "speed": 174,
-    "budget": 18
+    "budget": 18,
+    "gift": {
+      "points": 2,
+      "item": "rice"
+    }
   },
   {
     "id": "vegetarian",
@@ -70,6 +86,10 @@
     "color": "#72986e",
     "patience": 1.05,
     "speed": 185,
-    "budget": 23
+    "budget": 23,
+    "gift": {
+      "points": 2,
+      "item": "greens"
+    }
   }
 ]
