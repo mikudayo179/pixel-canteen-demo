@@ -127,6 +127,15 @@ func _play_day(number: int) -> bool:
 		await _frames(2)
 		if not _check(day.prep_panel.visible and not day.player.controls_enabled, "bag keyboard entry locks movement"):
 			return false
+		var slots := day.prep_panel._bag_slots
+		if not _check(slots.size() == 9 and slots.rice.get_parent().get_child_count() == 15, "pantry has 9 stacks and 6 empty slots"):
+			return false
+		slots.fish.mouse_entered.emit()
+		await _frames(2)
+		await _capture("pantry")
+		if not _check(day.prep_panel._detail_title.text == "Fish" and day.prep_panel._detail_source.text.contains("Pond"),
+				"hover reads item and source from catalog"):
+			return false
 		_key(KEY_ESCAPE)
 		await _frames(2)
 		if not _check(not day.prep_panel.visible and day.player.controls_enabled, "Escape closes bag and restores movement"):
@@ -224,7 +233,7 @@ func _play_day(number: int) -> bool:
 	_key(KEY_E)
 	await _frames(2)
 	if not _check(regular.phase == Guest.Phase.ORDERED and regular.order.requested_tag.is_empty()
-			and not manager.order_lines().is_empty(), "nearby E takes ordinary order and lists it"):
+			and not night.ticket_board.tickets.is_empty(), "nearby E takes ordinary order and lists it"):
 		return false
 
 	if number == 1:
@@ -310,12 +319,17 @@ func _play_day(number: int) -> bool:
 				and not night.stations["pot"].ready_meal.is_empty())
 		if not await _until(all_ready, "all three timers yield ready dishes"):
 			return false
+		await _capture("ready")
+		if not _check(night.ticket_board.tickets[0].stage == "Ready", "matching completed job shown on board"):
+			return false
 		if not _check(night.held_meals.is_empty(), "cooking never automatically transfers food"):
 			return false
 		_key(KEY_E)
 		await _frames(2)
 		if not _check(night.held_meals.size() == 1 and night.get_held_meal()["tags"].has("辛辣")
 				and night.get_held_meal()["quality"] == 95, "pickup retains actual added tag and timed quality"):
+			return false
+		if not _check(night.ticket_board.tickets[0].stage == "Tray", "pickup updates card"):
 			return false
 		night.pickup_meal("grill")
 		night.player.global_position = regular.global_position - Vector2(56, 0)

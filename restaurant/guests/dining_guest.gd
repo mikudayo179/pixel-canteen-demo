@@ -28,12 +28,12 @@ func start_arrival(origin: Vector2, route: Array[Vector2], color: Color) -> void
 	_body_color = color
 	phase = Phase.ARRIVING
 	_set_route(route)
-	show_status(tr("入店"))
+	show_status("")
 
 func start_departure(route: Array[Vector2]) -> void:
 	phase = Phase.LEAVING
 	_set_route(route)
-	show_status(tr("离店"))
+	show_status("")
 
 func start_reaction(text: String, color: Color) -> void:
 	phase = Phase.REACTING
@@ -97,6 +97,9 @@ func _draw() -> void:
 	if phase == Phase.REACTING and served_icon != null:
 		draw_texture_rect(served_icon, Rect2(-12, 14, 24, 24), false)
 	if phase == Phase.WAITING or phase == Phase.ORDERED:
+		if phase == Phase.ORDERED and order.requested_tag == "":
+			draw_rect(Rect2(-15, -55, 30, 29), Color("#392432"))
+			draw_texture_rect(GameState.catalog.icon(order.recipe_id), Rect2(-12, -53, 24, 24), false)
 		var ratio := patience_ratio()
 		draw_rect(Rect2(-21, -24, 42, 4), Color("#291e29"))
 		var bar_color := Color("#edb966") if ratio > 0.35 else Color("#e88178")

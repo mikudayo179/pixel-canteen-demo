@@ -12,7 +12,9 @@
         "清淡",
         "饱腹",
         "经济"
-      ]
+      ],
+      "source": "市场",
+      "market_stock": 12
     },
     {
       "id": "egg",
@@ -24,7 +26,9 @@
       "tags": [
         "素食",
         "清淡"
-      ]
+      ],
+      "source": "鸡舍",
+      "market_stock": 8
     },
     {
       "id": "pork",
@@ -36,7 +40,9 @@
       "tags": [
         "荤食",
         "饱腹"
-      ]
+      ],
+      "source": "牧场货箱",
+      "market_stock": 8
     },
     {
       "id": "fish",
@@ -48,7 +54,9 @@
       "tags": [
         "荤食",
         "鲜美"
-      ]
+      ],
+      "source": "鱼塘",
+      "market_stock": 8
     },
     {
       "id": "greens",
@@ -61,7 +69,9 @@
         "素食",
         "清淡",
         "经济"
-      ]
+      ],
+      "source": "菜园",
+      "market_stock": 8
     },
     {
       "id": "mushroom",
@@ -73,7 +83,9 @@
       "tags": [
         "素食",
         "鲜美"
-      ]
+      ],
+      "source": "菌木",
+      "market_stock": 8
     },
     {
       "id": "tofu",
@@ -86,7 +98,9 @@
         "素食",
         "清淡",
         "饱腹"
-      ]
+      ],
+      "source": "市场",
+      "market_stock": 8
     },
     {
       "id": "chili",
@@ -98,7 +112,9 @@
       "tags": [
         "素食",
         "辛辣"
-      ]
+      ],
+      "source": "菜园",
+      "market_stock": 8
     },
     {
       "id": "seasoning",
@@ -110,7 +126,9 @@
       "tags": [
         "素食",
         "鲜美"
-      ]
+      ],
+      "source": "市场",
+      "market_stock": 12
     }
   ],
   "recipes": [

@@ -26,7 +26,7 @@ enum ServicePhase { OPEN, DRAINING, FINISHED }
 @onready var clock_label: Label = $HUD/ClockLabel
 @onready var money_label: Label = $HUD/MoneyLabel
 @onready var status_label: Label = $HUD/StatusLabel
-@onready var orders_label: Label = $HUD/OrdersPanel/Padding/Content/Lines
+@onready var ticket_board: Control = $HUD/OrdersPanel/Cards
 @onready var held_title: Label = $HUD/HeldTitle
 @onready var held_select: OptionButton = $HUD/HeldSelect
 @onready var finish_button: Button = $HUD/FinishButton
@@ -211,6 +211,7 @@ func pickup_meal(station_id: String) -> bool:
 	var meal := station.take_meal()
 	GameState.chime("pick")
 	held_meals.append(meal)
+	_update_orders()
 	selected_meal_index = held_meals.size() - 1
 	_refresh_held_meals()
 	_show_notice(tr("已取餐：%s。靠近顾客按 E 上菜。") % str(meal.get("name", tr("餐品"))))
@@ -387,12 +388,17 @@ func _update_clock() -> void:
 		clock_label.text = tr("%02d:%02d　营业中") % [hour, minute % 60]
 
 func _update_orders() -> void:
-	var lines: Array[String] = guest_manager.order_lines()
-	var text := "\n".join(lines)
-	if text.is_empty():
-		text = tr("等待顾客入座") if phase == ServicePhase.OPEN else tr("没有待处理订单")
-	if orders_label.text != text:
-		orders_label.text = text
+	var dishes := []
+	for dish in held_meals:
+		dishes.append({"meal": dish, "stage": tr("托盘")})
+	for tool in stations.values():
+		if not tool.ready_meal.is_empty():
+			dishes.append({"meal": tool.ready_meal, "stage": tr("待取")})
+	for tool in stations.values():
+		if not tool.job.is_empty():
+			var meal := GameState.catalog.meal(tool.job.recipe_id, tool.job.extra_id, 0)
+			dishes.append({"meal": meal, "stage": tr("制作中")})
+	ticket_board.refresh(guest_manager.active_guests, dishes)
 
 func _on_meal_ready(station: Node) -> void:
 	if phase == ServicePhase.FINISHED:
@@ -400,6 +406,7 @@ func _on_meal_ready(station: Node) -> void:
 	var cooker := station as Station
 	if cooker != null:
 		GameState.chime("ready")
+		_update_orders()
 		_show_notice(tr("%s的%s已出锅，靠近按 E 取餐。") % [
 			tr(cooker.display_name), str(cooker.ready_meal.get("name", tr("餐品")))
 		])

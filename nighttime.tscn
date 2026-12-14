@@ -10,6 +10,8 @@
 
 [ext_resource type="Script" path="res://restaurant/scenery.gd" id="decor"]
 
+[ext_resource type="Script" path="res://restaurant/guests/ticket_board.gd" id="tickets"]
+
 [sub_resource type="RectangleShape2D" id="rail"]
 size = Vector2(526, 116)
 
@@ -198,35 +200,10 @@ offset_bottom = 196.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_order_board")
 
-[node name="Padding" type="MarginContainer" parent="HUD/OrdersPanel"]
+[node name="Cards" type="Control" parent="HUD/OrdersPanel"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 4
-theme_override_constants/margin_right = 12
-theme_override_constants/margin_bottom = 4
-
-[node name="Content" type="VBoxContainer" parent="HUD/OrdersPanel/Padding"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_constants/separation = 1
-
-[node name="Heading" type="Label" parent="HUD/OrdersPanel/Padding/Content"]
-layout_mode = 2
-mouse_filter = 2
-theme_override_colors/font_color = Color(1, 0.85, 0.62, 1)
-theme_override_font_sizes/font_size = 16
-text = "订单板"
-
-[node name="Lines" type="Label" parent="HUD/OrdersPanel/Padding/Content"]
-layout_mode = 2
-mouse_filter = 2
-size_flags_vertical = 3
-theme_override_colors/font_color = Color(0.99, 0.94, 0.83, 1)
-theme_override_font_sizes/font_size = 15
-theme_override_constants/line_spacing = 0
-text = "等待顾客入座"
-autowrap_mode = 3
+script = ExtResource("tickets")
 
 [node name="StatusLabel" type="Label" parent="HUD" unique_id=591650221]
 offset_left = 80.0

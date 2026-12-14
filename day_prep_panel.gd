@@ -14,6 +14,12 @@ var _rows: VBoxContainer
 var _stock_labels: Dictionary = {}
 var _action_buttons: Dictionary = {}
 var _confirm_exit := false
+var _bag_slots: Dictionary = {}
+var _detail_icon: TextureRect
+var _detail_title: Label
+var _detail_tags: Label
+var _detail_source: Label
+var _detail_stock: Label
 
 func _ready() -> void:
 	_build_layout()
@@ -27,14 +33,15 @@ func open_panel(kind: String) -> void:
 		child.queue_free()
 	_stock_labels.clear()
 	_action_buttons.clear()
+	_bag_slots.clear()
 
 	match kind:
 		"shop":
 			_heading.text = tr("食材商店")
-			_populate_ingredients(true)
+			_populate_shop()
 		"bag":
 			_heading.text = tr("食材背包")
-			_populate_ingredients(false)
+			_build_bag()
 		"recipes":
 			_heading.text = tr("菜谱")
 			_populate_recipes(false)
@@ -119,7 +126,91 @@ func _build_layout() -> void:
 	_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(_note)
 
-func _populate_ingredients(for_shop: bool) -> void:
+func _build_bag() -> void:
+	var body := HBoxContainer.new()
+	body.add_theme_constant_override("separation", 28)
+	_rows.add_child(body)
+	var grid := GridContainer.new()
+	grid.columns = 5
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
+	body.add_child(grid)
+	var ids := GameState.catalog.ingredients.keys()
+	var capacity := maxi(15, ceili(ids.size() / 5.0) * 5)
+	for index in capacity:
+		var slot := Button.new()
+		slot.custom_minimum_size = Vector2(88, 88)
+		grid.add_child(slot)
+		var id: String = ids[index] if index < ids.size() else ""
+		var empty := id.is_empty()
+		slot.focus_mode = Control.FOCUS_NONE if empty else Control.FOCUS_ALL
+		slot.disabled = empty
+		slot.add_theme_stylebox_override("disabled", _card_style(Color("#262e29"), Color("#424c3b")))
+		slot.add_theme_stylebox_override("hover", _card_style(Color("#576141"), Color("#e1bd75")))
+		slot.add_theme_stylebox_override("pressed", _card_style(Color("#65563d"), Color("#ffcc78")))
+		if empty:
+			continue
+		slot.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		_bag_slots[id] = slot
+		var quantity := int(GameState.inventory.get(id, 0))
+		var icon := TextureRect.new()
+		icon.texture = GameState.catalog.icon(id)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+		icon.position = Vector2(20, 12)
+		icon.size = Vector2(48, 48)
+		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if quantity == 0:
+			icon.modulate.a = 0.32
+		slot.add_child(icon)
+		var count := _label("×%d" % quantity, 16, Color("#ffe5a2"))
+		count.position = Vector2(4, 58)
+		count.size = Vector2(76, 24)
+		count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		slot.add_child(count)
+		slot.mouse_entered.connect(_inspect_slot.bind(id))
+		slot.focus_entered.connect(_inspect_slot.bind(id))
+		slot.pressed.connect(_inspect_slot.bind(id))
+
+	var info := VBoxContainer.new()
+	info.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	info.add_theme_constant_override("separation", 8)
+	body.add_child(info)
+	_detail_icon = TextureRect.new()
+	_detail_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_detail_icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_detail_icon.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_detail_icon.custom_minimum_size = Vector2(64, 64)
+	info.add_child(_detail_icon)
+	_detail_title = _label("", 25, Color("#ffe5a2"))
+	_detail_stock = _label("", 16, Color("#e1d7bc"))
+	_detail_tags = _label("", 17, Color("#d8eec8"))
+	_detail_source = _label("", 17, Color("#d8eec8"))
+	for field in [_detail_title, _detail_stock, _detail_tags, _detail_source]:
+		field.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		info.add_child(field)
+	_note.text = tr("选择一格查看来源与口味")
+	if not ids.is_empty():
+		_inspect_slot(ids[0])
+
+func _inspect_slot(id: String) -> void:
+	if panel_kind != "bag" or not _bag_slots.has(id):
+		return
+	var item: Dictionary = GameState.catalog.ingredients[id]
+	_detail_icon.texture = GameState.catalog.icon(id)
+	_detail_title.text = tr(item.name)
+	_detail_stock.text = tr("库存 %d  ·  市价 $%d") % [GameState.inventory.get(id, 0), item.buy_price]
+	_detail_tags.text = tr("属性") + "\n" + GameState.catalog.tag_names(item.tags)
+	var source: String = item.get("source", "市场")
+	var location := tr(source) if source == "市场" else tr("%s  /  市场") % tr(source)
+	_detail_source.text = tr("获取地点") + "\n" + location
+	for key in _bag_slots:
+		var selected: bool = key == id
+		_bag_slots[key].add_theme_stylebox_override("normal", _card_style(
+				Color("#515839") if selected else Color("#3b473a"),
+				Color("#ffce79") if selected else Color("#667052")))
+
+func _populate_shop() -> void:
 	for key in GameState.catalog.ingredients.keys():
 		var id: String = str(key)
 		var ingredient: Dictionary = GameState.catalog.ingredients[id]
@@ -128,12 +219,11 @@ func _populate_ingredients(for_shop: bool) -> void:
 		stock.custom_minimum_size.x = 92.0
 		row.add_child(stock)
 		_stock_labels[id] = stock
-		if for_shop:
-			var buy_button := _button("")
-			buy_button.custom_minimum_size.x = 150.0
-			buy_button.pressed.connect(_buy_ingredient.bind(id))
-			row.add_child(buy_button)
-			_action_buttons[id] = buy_button
+		var buy_button := _button("")
+		buy_button.custom_minimum_size.x = 150.0
+		buy_button.pressed.connect(_buy_ingredient.bind(id))
+		row.add_child(buy_button)
+		_action_buttons[id] = buy_button
 
 func _populate_recipes(for_menu: bool) -> void:
 	for key in GameState.catalog.recipes.keys():

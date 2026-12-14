@@ -89,7 +89,7 @@ func interact_at(at_position: Vector2, held_meal: Dictionary, interaction_range:
 		return {}
 	if guest.phase == Guest.Phase.WAITING:
 		guest.phase = Guest.Phase.ORDERED
-		guest.show_status(guest.order.request_label())
+		guest.show_status(tr(guest.order.requested_tag) if guest.order.requested_tag != "" else "")
 		changed.emit()
 		return _result("ordered", tr("%d 桌想要%s%s。") % [
 			guest.seat_index + 1, guest.order.request_label(), "  " + guest.order.preference_hint()
@@ -104,28 +104,6 @@ func interact_at(at_position: Vector2, held_meal: Dictionary, interaction_range:
 			guest.seat_index + 1, guest.order.request_label()
 		])
 	return _serve(guest, held_meal)
-
-func order_lines() -> Array[String]:
-	var lines: Array[String] = []
-	for seat in range(_seat_count):
-		var guest: Guest = seat_assignments.get(seat)
-		if guest == null:
-			continue
-		var table := "#%d   " % (seat + 1)
-		var time := "  %ds" % ceili(guest.patience_left)
-		match guest.phase:
-			Guest.Phase.ARRIVING:
-				lines.append(table + tr(guest.guest_name) + tr(" · 入店中"))
-			Guest.Phase.WAITING:
-				lines.append(table + tr(guest.guest_name) + tr(" · 待接单") + time)
-			Guest.Phase.ORDERED:
-				var order := guest.order
-				var action := order.request_label()
-				if order.requested_tag.is_empty():
-					var station: String = GameState.catalog.recipes[order.recipe_id]["station"]
-					action += " / " + tr(GameState.Catalog.STATION_NAMES[station])
-				lines.append(table + action + "  " + order.preference_hint() + "   $%d" % order.budget + time)
-	return lines
 
 func _process(delta: float) -> void:
 	if not _started:
