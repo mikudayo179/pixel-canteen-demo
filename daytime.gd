@@ -3,7 +3,7 @@ extends Node2D
 const PlayerScript = preload("res://player.gd")
 const PrepPanel = preload("res://day_prep_panel.gd")
 const MERCHANT_DISTANCE: float = 80.0
-const PLOT_COLUMNS: int = 3
+const MARKET_REACH := 96.0
 
 ## 每天白天开始时的体力。
 @export_range(1, 30, 1) var max_stamina: int = 8
@@ -18,14 +18,21 @@ const PLOT_COLUMNS: int = 3
 @onready var status_label: Label = $HUD/StatusLabel
 @onready var prep_panel: PrepPanel = $HUD/PrepPanel
 
+@onready var market: Node2D = $Market
+@onready var vendor: Node2D = $Market/Seller
+@onready var exit_gate: Node2D = $Market/Exit
+
 var stamina: int = 0
 var _transitioning: bool = false
 
 func _ready() -> void:
 	stamina = max_stamina
+	player.configure_room($Map)
+	player.reached.connect(_on_arrival)
+	player.unreachable.connect(_on_panel_changed.bind(tr("无法到达这里")))
 	_populate_collection_spots()
 	_refresh_hud()
-	status_label.text = tr("靠近食材按 E 采集，按 M 换菜单。备好后向下走，到食堂按 E 开店。")
+	status_label.text = tr("点击食材采集，向北进市场，按 M 换菜单。向南进食堂开店。")
 	if GameState.last_save_error != OK:
 		status_label.text = tr("无法写入存档，本次进度可能丢失。")
 
@@ -53,6 +60,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				get_viewport().set_input_as_handled()
 				if prep_panel.visible:
 					prep_panel.close_panel()
+				elif market.visible:
+					_switch_market(false)
 				else:
 					_open_panel("pause")
 				return
@@ -65,22 +74,69 @@ func _unhandled_input(event: InputEvent) -> void:
 	# 打开的界面暂时接管操作，防止购买时移动、采集或切换场景。
 	if prep_panel.visible:
 		return
-	if not event.is_action_pressed("interact"):
-		return
+	if event.is_action_pressed("point_move") and event is InputEventMouseButton:
+		_route_click(event.position)
+	elif event.is_action_pressed("interact"):
+		player.cancel_walk()
+		if market.visible:
+			if _is_near(vendor, MARKET_REACH):
+				_open_panel("shop")
+			elif _is_near(exit_gate, 56):
+				_switch_market(false)
+		elif _is_near(merchant, MERCHANT_DISTANCE):
+			_switch_market(true)
+		elif _is_near(canteen_entrance, return_distance):
+			_enter_canteen()
+		else:
+			var spot := _find_nearest_spot()
+			if spot != null:
+				_collect(spot)
 
-	if _is_near(merchant, MERCHANT_DISTANCE):
-		get_viewport().set_input_as_handled()
-		_open_panel("shop")
+func _route_click(point: Vector2) -> void:
+	if market.visible:
+		if Rect2(436,130,280,124).has_point(point):
+			player.walk_to(vendor.position, vendor, MARKET_REACH)
+		elif Rect2(486,458,180,44).has_point(point):
+			player.walk_to(exit_gate.position, exit_gate, 56)
+		elif Rect2(208,112,736,424).has_point(point):
+			player.walk_to(point)
 		return
-	if _is_near(canteen_entrance, return_distance):
-		get_viewport().set_input_as_handled()
+	if Rect2(505,108,142,123).has_point(point):
+		player.walk_to(merchant.position, merchant, MERCHANT_DISTANCE)
+	elif Rect2(504,504,144,62).has_point(point):
+		player.walk_to(canteen_entrance.position, canteen_entrance, return_distance)
+	elif Rect2(90,80,972,488).has_point(point):
+		for spot: Node2D in collection_spots.get_children():
+			if not spot.is_queued_for_deletion() and Rect2(spot.position - Vector2(40,28), Vector2(80,74)).has_point(point):
+				player.walk_to(spot.position, spot, collect_distance)
+				return
+		player.walk_to(point)
+
+func _on_arrival(target: Node2D) -> void:
+	if _transitioning or prep_panel.visible:
+		return
+	if market.visible:
+		if target == vendor and _is_near(vendor, MARKET_REACH):
+			_open_panel("shop")
+		elif target == exit_gate and _is_near(exit_gate, 56):
+			_switch_market(false)
+	elif target == merchant and _is_near(merchant, MERCHANT_DISTANCE):
+		_switch_market(true)
+	elif target == canteen_entrance and _is_near(target, return_distance):
 		_enter_canteen()
-		return
+	elif target.get_parent() == collection_spots and _is_near(target, collect_distance):
+		_collect(target)
 
-	var spot := _find_nearest_spot()
-	if spot != null:
-		get_viewport().set_input_as_handled()
-		_collect(spot)
+func _switch_market(entering: bool) -> void:
+	market.visible = entering
+	$Map.visible = not entering
+	player.collision_mask = 2 if entering else 1
+	player.global_position = Vector2(576, 326 if entering else 274)
+	player.configure_room(market if entering else $Map)
+	player.set_interaction_hint("")
+	status_label.text = tr("点击上方摊主购物。点击下方出口或按 Esc 返回花园。") if entering else tr("向南走到食堂开始营业。")
+	GameState.chime("open")
+	_refresh_hud()
 
 func _handle_panel_shortcut(key: Key) -> void:
 	var kind: String = "bag"
@@ -117,8 +173,14 @@ func _is_near(target: Node2D, distance: float) -> bool:
 	return player.global_position.distance_squared_to(target.global_position) <= distance * distance
 
 func _get_interaction_hint() -> String:
+	if market.visible:
+		if _is_near(vendor, MARKET_REACH):
+			return tr("[E] 打开商店")
+		if _is_near(exit_gate, 56):
+			return tr("返回花园")
+		return ""
 	if _is_near(merchant, MERCHANT_DISTANCE):
-		return tr("[E] 打开商店")
+		return tr("进入市场")
 	if _is_near(canteen_entrance, return_distance):
 		return tr("[E] 开始夜间营业")
 	var spot := _find_nearest_spot()
@@ -164,18 +226,24 @@ func _collect(spot: Node2D) -> void:
 		status_label.text = tr("已采集 1 份%s，消耗 %d 点体力。") % [tr(ingredient["name"]), cost]
 
 func _populate_collection_spots() -> void:
-	# 左右两块地各有一份相同的材料；新的一天从新场景重建采集点。
-	var index: int = 0
-	for key in GameState.catalog.ingredients.keys():
-		var id: String = str(key)
-		var ingredient: Dictionary = GameState.catalog.ingredients[id]
-		var row: int = floori(float(index) / PLOT_COLUMNS)
-		var column: int = index % PLOT_COLUMNS
-		var y: float = 220.0 if row == 0 else 382.0 + 78.0 * (row - 1)
-		var x: float = 206.0 + 112.0 * column
-		_add_collection_spot(id, ingredient, Vector2(x, y))
-		_add_collection_spot(id, ingredient, Vector2(x + 514.0, y))
-		index += 1
+	# Natural produce, pond catches and farm pickups only. Processed food is traded.
+	var plots := [
+		[Vector2(206, 228), ["greens", "chili", "greens"]],
+		[Vector2(206, 430), ["mushroom", "mushroom", "mushroom"]],
+		[Vector2(718, 228), ["fish", "fish", "fish"]],
+		[Vector2(718, 430), ["egg", "egg", "pork"]]
+	]
+	for plot in plots:
+		for column in 3:
+			var id: String = plot[1][column]
+			_add_collection_spot(id, GameState.catalog.ingredients[id], plot[0] + Vector2(column * 112, 0))
+	for spec in [[Vector2(160,364), "菌木"], [Vector2(672,364), "鸡舍与牧场货箱"]]:
+		var label := Label.new()
+		label.position = spec[0]
+		label.text = tr(spec[1])
+		label.add_theme_font_size_override("font_size", 18)
+		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		$Map.add_child(label)
 
 func _add_collection_spot(id: String, ingredient: Dictionary, location: Vector2) -> void:
 	var spot := Node2D.new()

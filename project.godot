@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Pixel Canteen"
-config/version="2.0"
+config/version="3.0"
 run/main_scene="res://main_menu.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Godot/app_userdata/食堂经营 Demo"
@@ -36,6 +36,18 @@ theme/custom="res://restaurant/restaurant_theme.tres"
 
 [input]
 
+point_move={
+"deadzone": 0.2,
+"events": [Object(InputEventMouseButton,"device":-1,"button_index":1)]
+}
+swap_plate={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":81)]
+}
+time_heat={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"device":-1,"physical_keycode":32)]
+}
 interact={
 "deadzone": 0.2,
 "events": [Object(InputEventKey,
@@ -62,7 +74,7 @@ move_left={
 "events": [Object(InputEventKey,
 "resource_local_to_scene": false,
 "resource_name": "",
-"device": 16,
+"device": -1,
 "window_id": 0,
 "alt_pressed": false,
 "shift_pressed": false,
@@ -83,7 +95,7 @@ move_right={
 "events": [Object(InputEventKey,
 "resource_local_to_scene": false,
 "resource_name": "",
-"device": 16,
+"device": -1,
 "window_id": 0,
 "alt_pressed": false,
 "shift_pressed": false,
@@ -104,7 +116,7 @@ move_up={
 "events": [Object(InputEventKey,
 "resource_local_to_scene": false,
 "resource_name": "",
-"device": 16,
+"device": -1,
 "window_id": 0,
 "alt_pressed": false,
 "shift_pressed": false,
@@ -125,7 +137,7 @@ move_down={
 "events": [Object(InputEventKey,
 "resource_local_to_scene": false,
 "resource_name": "",
-"device": 16,
+"device": -1,
 "window_id": 0,
 "alt_pressed": false,
 "shift_pressed": false,

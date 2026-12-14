@@ -244,5 +244,15 @@
   "等候接单": "Take order",
   "尚无订单": "No open tickets",
   "一桌一单  ·  点击餐桌接单": "Click a table or approach and press E",
-  "按桌上菜": "DINNER SERVICE"
+  "按桌上菜": "DINNER SERVICE",
+  "鸡舍与牧场货箱": "Henhouse & farm crate",
+  "点击食材采集，向北进市场，按 M 换菜单。向南进食堂开店。": "Click to gather. Market north, canteen south. Press M to change your menu.",
+  "进入市场": "E   Enter",
+  "返回花园": "E   Garden",
+  "采购食材": "E   Browse market",
+  "无法到达这里": "No clear path. Choose another spot.",
+  "点击上方摊主购物。点击下方出口或按 Esc 返回花园。": "Click the seller to shop. Click the south exit or press Esc to return.",
+  "向南走到食堂开始营业。": "Head south to open the canteen.",
+  "持有 %d  /  余货 %d": "Bag %d   /   Left %d",
+  "售罄": "Sold out"
 }

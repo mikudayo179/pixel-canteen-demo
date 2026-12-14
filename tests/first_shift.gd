@@ -30,17 +30,23 @@ func _run() -> void:
 	await get_tree().scene_changed
 	var day := get_tree().current_scene as Day
 	await _walk(day.player, Vector2(430, 324))
-	await _walk(day.player, Vector2(430, 460))
+	await _walk(day.player, Vector2(430, 430))
 	_key(KEY_E)
 	await _walk(day.player, Vector2(430, 324))
 	await _walk(day.player, Vector2(576, 324))
 	await _walk(day.player, Vector2(576, 254))
 	_key(KEY_E)
 	await _frames(2)
+	if not _check(day.market.visible, "enter the market"):
+		return
+	await _walk(day.player, Vector2(576, 282))
+	_key(KEY_E)
+	await _frames(2)
 	if not _check(day.prep_panel.panel_kind == "shop", "walk to shop"):
 		return
-	for id in ["seasoning", "rice", "egg"]:
+	for id in ["seasoning", "seasoning", "rice", "egg"]:
 		day.prep_panel._action_buttons[id].pressed.emit()
+	_key(KEY_ESCAPE)
 	_key(KEY_ESCAPE)
 	_key(KEY_M)
 	await _frames(3)

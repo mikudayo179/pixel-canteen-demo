@@ -91,7 +91,7 @@ func _play_day(number: int) -> bool:
 			and GameState.daily_failed_orders == 0 and GameState.daily_income == 0,
 			"day %d resets daily counters" % number):
 		return false
-	if not _check(day.collection_spots.get_child_count() == 18 and GameState.catalog.recipes.size() >= 8,
+	if not _check(day.collection_spots.get_child_count() == 12 and GameState.catalog.recipes.size() >= 8,
 			"day %d has renewable collectables and full catalog" % number):
 		return false
 	if number == 1:
@@ -116,12 +116,12 @@ func _play_day(number: int) -> bool:
 		Input.action_release("move_left")
 		if not _check(day.player.position.x >= 105.0, "collision stops movement at outer wall"):
 			return false
-		var rice: Node2D = day.collection_spots.get_child(0)
-		day.player.global_position = rice.global_position + Vector2(0, -26)
-		var rice_before: int = GameState.inventory["rice"]
+		var greens: Node2D = day.collection_spots.get_child(0)
+		day.player.global_position = greens.global_position + Vector2(0, -26)
+		var greens_before: int = GameState.inventory["greens"]
 		_key(KEY_E)
 		await _frames(2)
-		if not _check(GameState.inventory["rice"] == rice_before + 1 and day.stamina == 7, "E collects an ingredient and spends stamina"):
+		if not _check(GameState.inventory["greens"] == greens_before + 1 and day.stamina == 7, "E collects an ingredient and spends stamina"):
 			return false
 		_key(KEY_B)
 		await _frames(2)
@@ -143,6 +143,12 @@ func _play_day(number: int) -> bool:
 		day.player.global_position = day.merchant.global_position + Vector2(0, 58)
 		_key(KEY_E)
 		await _frames(2)
+		if not _check(day.market.visible, "market room entered through garden gate"):
+			return false
+		await _capture("market")
+		day.player.global_position = day.vendor.global_position + Vector2(0, 76)
+		_key(KEY_E)
+		await _frames(2)
 		if not _check(day.prep_panel.panel_kind == "shop", "merchant opens actual shop"):
 			return false
 		await _capture("02-shop")
@@ -157,6 +163,9 @@ func _play_day(number: int) -> bool:
 				"unaffordable bulk purchase leaves wallet untouched"):
 			return false
 		_key(KEY_ESCAPE)
+		_key(KEY_ESCAPE)
+		if not _check(not day.market.visible and day.stamina == 7 and day.collection_spots.get_child_count() == 11, "market trip preserves garden and energy"):
+			return false
 		_key(KEY_M)
 		await _frames(3)
 		await _capture("02-menu")

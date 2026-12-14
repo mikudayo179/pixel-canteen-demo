@@ -1,0 +1,55 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://restaurant/market.gd" id="market"]
+
+[sub_resource type="RectangleShape2D" id="stall"]
+size = Vector2(256, 104)
+
+[sub_resource type="RectangleShape2D" id="rack"]
+size = Vector2(100, 250)
+
+[sub_resource type="RectangleShape2D" id="wall_h"]
+size = Vector2(768, 16)
+
+[sub_resource type="RectangleShape2D" id="wall_v"]
+size = Vector2(16, 456)
+
+[node name="Market" type="Node2D"]
+script = ExtResource("market")
+
+[node name="Seller" type="StaticBody2D" parent="."]
+position = Vector2(576, 200)
+collision_layer = 2
+
+[node name="Counter" type="CollisionShape2D" parent="Seller"]
+shape = SubResource("stall")
+
+[node name="Exit" type="Marker2D" parent="."]
+position = Vector2(576, 480)
+
+[node name="Fixtures" type="StaticBody2D" parent="."]
+collision_layer = 2
+
+[node name="Top" type="CollisionShape2D" parent="Fixtures"]
+position = Vector2(576, 104)
+shape = SubResource("wall_h")
+
+[node name="Bottom" type="CollisionShape2D" parent="Fixtures"]
+position = Vector2(576, 544)
+shape = SubResource("wall_h")
+
+[node name="Left" type="CollisionShape2D" parent="Fixtures"]
+position = Vector2(200, 324)
+shape = SubResource("wall_v")
+
+[node name="Right" type="CollisionShape2D" parent="Fixtures"]
+position = Vector2(952, 324)
+shape = SubResource("wall_v")
+
+[node name="Produce" type="CollisionShape2D" parent="Fixtures"]
+position = Vector2(294, 310)
+shape = SubResource("rack")
+
+[node name="Catch" type="CollisionShape2D" parent="Fixtures"]
+position = Vector2(858, 310)
+shape = SubResource("rack")

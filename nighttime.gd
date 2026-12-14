@@ -74,6 +74,9 @@ func _ready() -> void:
 	guest_manager.kitchen_stock = _kitchen_stock
 	guest_manager.sold_out.connect(_sold_out)
 	guest_manager.start_service(GameState.day_number)
+	player.configure_room($Room)
+	player.reached.connect(_click_arrived)
+	player.unreachable.connect(_show_notice.bind(tr("无法到达这里")))
 
 	_refresh_held_meals()
 	_refresh_hud()
@@ -122,29 +125,64 @@ func _unhandled_input(event: InputEvent) -> void:
 			finish_service()
 		return
 
-	if event is InputEventKey and event.pressed and not event.echo:
-		if event.physical_keycode == KEY_Q or event.keycode == KEY_Q:
-			get_viewport().set_input_as_handled()
-			choose_held_meal(selected_meal_index + 1)
+	if event.is_action_pressed("point_move") and event is InputEventMouseButton:
+		_route_click(event.position)
+	elif event.is_action_pressed("swap_plate"):
+		choose_held_meal(selected_meal_index + 1)
+	elif event.is_action_pressed("time_heat"):
+		var station := _nearest_station()
+		if station != null and not station.job.is_empty():
+			_time_heat(station)
+	elif event.is_action_pressed("interact"):
+		player.cancel_walk()
+		_handle_interaction(_nearest_station())
+
+func _route_click(point: Vector2) -> void:
+	if not Rect2(80, 64, 992, 520).has_point(point):
+		return
+	var seat: int = ticket_board.seat_at(point)
+	if seat >= 0:
+		var diner: Guest = guest_manager.seat_assignments.get(seat)
+		if diner:
+			player.walk_to(diner.position, diner, 64)
+		return
+	for tool in stations.values():
+		if Rect2(tool.position - Vector2(60, 34), Vector2(120, 102)).has_point(point):
+			player.walk_to(tool.position, tool, STATION_RANGE)
 			return
-		if event.physical_keycode == KEY_SPACE or event.keycode == KEY_SPACE:
-			var station := _nearest_station()
-			if station != null and not station.job.is_empty():
-				get_viewport().set_input_as_handled()
-				if station.try_heat_timing():
-					_show_notice(tr("火候恰好，成品品质提高。"))
-				else:
-					_show_notice(tr("等待厨具提示火候正好，再按空格。"))
-				return
+	for diner in guest_manager.active_guests:
+		if diner.phase not in [Guest.Phase.WAITING, Guest.Phase.ORDERED]:
+			continue
+		if Rect2(diner.position - Vector2(45, 54), Vector2(90, 120)).has_point(point):
+			var at := diner.position
+			if point.y >= at.y + 26:
+				at.y += 47
+			player.walk_to(at, diner, 64)
+			return
+	if not $HUD/OrdersPanel.get_global_rect().has_point(point):
+		player.walk_to(point)
 
-	if event.is_action_pressed("interact"):
-		_handle_interaction()
+func _click_arrived(target: Node2D) -> void:
+	if phase == ServicePhase.FINISHED or _leaving or get_tree().paused:
+		return
+	if target is Station and player.position.distance_to(target.position) <= STATION_RANGE:
+		if target.can_time_heat():
+			_time_heat(target)
+		else:
+			_handle_interaction(target)
+	elif target is Guest and target.phase in [Guest.Phase.WAITING, Guest.Phase.ORDERED]:
+		# Never hand the plate to the next guest at the same table.
+		if guest_manager._nearest_guest(player.position, 66.0) == target:
+			_handle_interaction(null)
 
-func _handle_interaction() -> void:
-	# E 优先处理身边厨具，其次才处理顾客。
-	var station := _nearest_station()
+func _time_heat(station: Station) -> void:
+	if station.try_heat_timing():
+		_show_notice(tr("火候恰好，成品品质提高。"))
+	else:
+		_show_notice(tr("等待厨具提示火候正好，再按空格。"))
+
+func _handle_interaction(station: Station) -> void:
 	if station != null:
-		get_viewport().set_input_as_handled()
 		if not station.ready_meal.is_empty():
 			pickup_meal(station.station_id)
 		elif station.is_idle():
@@ -160,7 +198,6 @@ func _handle_interaction() -> void:
 	if result.is_empty():
 		return
 
-	get_viewport().set_input_as_handled()
 	if bool(result.get("meal_consumed", false)) and not held_meals.is_empty():
 		held_meals.remove_at(selected_meal_index)
 		selected_meal_index = mini(selected_meal_index, maxi(held_meals.size() - 1, 0))

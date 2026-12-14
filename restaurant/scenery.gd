@@ -42,6 +42,27 @@ func _garden() -> void:
 		_box(x+12, 176, 324, 2, "94a362")
 		for i in 3:
 			_sprout(x+265+i*28, 163)
+	# The pond has a wooden pier. Farm containers are pickup points rather than wild food.
+	_box(664, 180, 336, 114, "375d68")
+	for row in range(7):
+		_box(668, 184+row*15, 328, 14, "538d90" if row%2 else "49838b")
+		for k in 4:
+			_box(672+(row*33+k*70)%298, 186+15*row, 17, 3, "8ec8b1")
+	for x in [718, 830, 942]:
+		for y in range(216, 295, 10):
+			_box(x-30,y,60,8,"c18556")
+	for x in [144,656]:
+		_box(x+8,358,336,35,"344336")
+	for x in [206,318,430]:
+		_box(x-46,412,92,48,"492b2c")
+		_box(x-42,416,84,38,"845334")
+		_box(x-42,418,84,5,"b07d48")
+		_box(x-37,432,74,5,"5c3d2e")
+	for x in [718,830,942]:
+		_box(x-38,404,76,60,"523432")
+		_box(x-34,408,68,52,"a45a3c")
+		for h in [418,436,452]:
+			_box(x-34,h,68,6,"db9554")
 	for x in range(96, 1056, 32):
 		_box(x, 304, 30, 46, "b28b56")
 		_box(x, 305, 30, 3, "ddae6c")

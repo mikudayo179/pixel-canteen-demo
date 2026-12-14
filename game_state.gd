@@ -12,6 +12,7 @@ var _audio: AudioStreamPlayer
 var _sounds := {}
 
 var inventory: Dictionary[String, int] = {}
+var market_stock: Dictionary[String, int] = {}
 var active_menu: Array[String] = []
 var relationships: Dictionary[String, int] = {}
 var day_number: int = 1
@@ -112,6 +113,9 @@ func start_new_game() -> void:
 
 func reset_day() -> void:
 	stage = "daytime"
+	market_stock.clear()
+	for id: String in catalog.ingredients:
+		market_stock[id] = int(catalog.ingredients[id].get("market_stock", 8))
 	daily_income = 0
 	daily_tips = 0
 	daily_cost = 0
@@ -146,12 +150,13 @@ func add_ingredient(id: String, quantity: int) -> void:
 		inventory[id] = int(inventory.get(id, 0)) + quantity
 
 func buy_ingredient(id: String, quantity: int = 1) -> bool:
-	if not catalog.ingredients.has(id) or quantity < 1 or quantity > 99:
+	if not catalog.ingredients.has(id) or quantity < 1 or quantity > 99 or quantity > int(market_stock.get(id, 0)):
 		return false
 	var cost: int = int(catalog.ingredients[id]["buy_price"]) * quantity
 	if not try_spend(cost):
 		return false
 	add_ingredient(id, quantity)
+	market_stock[id] -= quantity
 	daily_cost += cost
 	return true
 

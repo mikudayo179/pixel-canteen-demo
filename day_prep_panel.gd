@@ -216,7 +216,7 @@ func _populate_shop() -> void:
 		var ingredient: Dictionary = GameState.catalog.ingredients[id]
 		var row := _add_row(id, tr(ingredient["name"]), _tag_caption(ingredient))
 		var stock := _label("", 16, Color("#d4dab9"))
-		stock.custom_minimum_size.x = 92.0
+		stock.custom_minimum_size.x = 162.0
 		row.add_child(stock)
 		_stock_labels[id] = stock
 		var buy_button := _button("")
@@ -326,16 +326,17 @@ func _refresh_rows() -> void:
 
 	for key in _stock_labels:
 		var stock: Label = _stock_labels[key]
-		stock.text = tr("库存 %d") % int(GameState.inventory.get(key, 0))
+		stock.text = tr("持有 %d  /  余货 %d") % [GameState.inventory.get(key, 0), GameState.market_stock.get(key, 0)]
 
 	for key in _action_buttons:
 		var button: Button = _action_buttons[key]
 		if panel_kind == "shop":
 			var ingredient: Dictionary = GameState.catalog.ingredients[key]
 			var price: int = int(ingredient["buy_price"])
-			button.disabled = GameState.money < price
+			var sold_out := int(GameState.market_stock.get(key, 0)) <= 0
+			button.disabled = sold_out or GameState.money < price
 			var action: String = tr("余额不足") if button.disabled else tr("购买")
-			button.text = "%s · %d" % [action, price]
+			button.text = "%s · $%d" % [tr("售罄") if sold_out else action, price]
 		else:
 			var recipe: Dictionary = GameState.catalog.recipes[key]
 			var selected: bool = key in GameState.active_menu
