@@ -12,3 +12,20 @@ export_credentials.cfg
 .env.*
 !.env.example
 *.log
+
+# Local exports and editor or OS state
+*.pck
+*.exe
+*.wasm
+*.tmp
+*.bak
+*.zip
+*.bundle
+*.pfx
+*.p12
+*.pem
+*.key
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

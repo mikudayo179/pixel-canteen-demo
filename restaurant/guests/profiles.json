@@ -9,7 +9,10 @@
     "avoids": [
       "辛辣"
     ],
-    "color": "#78a28a"
+    "color": "#78a28a",
+    "patience": 1.2,
+    "speed": 162,
+    "budget": 21
   },
   {
     "id": "savory",
@@ -21,7 +24,10 @@
     "avoids": [
       "辛辣"
     ],
-    "color": "#668da8"
+    "color": "#668da8",
+    "patience": 1,
+    "speed": 195,
+    "budget": 29
   },
   {
     "id": "spicy",
@@ -33,7 +39,10 @@
     "avoids": [
       "清淡"
     ],
-    "color": "#b57770"
+    "color": "#b57770",
+    "patience": 0.82,
+    "speed": 234,
+    "budget": 25
   },
   {
     "id": "hearty",
@@ -43,7 +52,10 @@
       "经济"
     ],
     "avoids": [],
-    "color": "#b18d5e"
+    "color": "#b18d5e",
+    "patience": 1.15,
+    "speed": 174,
+    "budget": 18
   },
   {
     "id": "vegetarian",
@@ -55,6 +67,9 @@
     "avoids": [
       "荤食"
     ],
-    "color": "#72986e"
+    "color": "#72986e",
+    "patience": 1.05,
+    "speed": 185,
+    "budget": 23
   }
 ]

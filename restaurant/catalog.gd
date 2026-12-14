@@ -1,7 +1,7 @@
 extends RefCounted
 
 const DATA_PATH := "res://restaurant/catalog.json"
-const STATION_NAMES := {"wok": "炒锅", "grill": "烤炉 / 冷盘台", "pot": "汤锅", "prep": "冷拌台"}
+const STATION_NAMES := {"wok": "炒锅", "grill": "烤架", "pot": "汤锅", "prep": "冷拌台"}
 
 var ingredients: Dictionary = {}
 var recipes: Dictionary = {}
@@ -25,6 +25,36 @@ func cost(id: String, extra: String = "") -> Dictionary:
 		required[extra] = int(required.get(extra, 0)) + 1
 	return required
 
+# Replacement value is a planning aid. Only the market actually charges money.
+func market_value(required: Dictionary) -> int:
+	var total := 0
+	for id: String in required:
+		total += int(ingredients[id]["buy_price"]) * int(required[id])
+	return total
+
+func portions(id: String) -> int:
+	var count := 2147483647
+	var required := cost(id)
+	if required.is_empty():
+		return 0
+	for key: String in required:
+		count = mini(count, floori(float(GameState.inventory.get(key, 0)) / int(required[key])))
+	return count
+
+func quality_for(id: String, extra: String, timed: bool) -> int:
+	# A house pairing alone can earn a quality star. Other additions still change taste.
+	var bonus := 0
+	if not extra.is_empty():
+		bonus = 20 if extra == recipes[id].get("pairing", "") else 5
+	var timing_bonus := 15 if bonus == 20 else 25
+	return 60 + bonus + (timing_bonus if timed else 0)
+
+func tag_names(tags: Array) -> String:
+	var localized := PackedStringArray()
+	for tag: String in tags:
+		localized.append(tr(tag))
+	return " / ".join(localized)
+
 func meal(id: String, extra: String, quality: int) -> Dictionary:
 	if not recipes.has(id) or (not extra.is_empty() and not ingredients.has(extra)):
 		return {}
@@ -39,9 +69,9 @@ func meal(id: String, extra: String, quality: int) -> Dictionary:
 		tags.erase("素食")
 	if tags.has("辛辣"):
 		tags.erase("清淡")
-	var display_name: String = str(recipe["name"])
+	var display_name: String = tr(recipe["name"])
 	if not extra.is_empty():
-		display_name += "＋" + str(ingredients[extra]["name"])
+		display_name += " + " + tr(ingredients[extra]["name"])
 	return {"id": id, "name": display_name, "tags": tags, "price": int(recipe["price"]),
 			"quality": clampi(quality, 0, 100), "extra": extra}
 
@@ -82,6 +112,28 @@ func icon(id: String) -> Texture2D:
 				edge = row[x - 1] != "x" or row[x + 1] != "x" or mask[y - 1][x] != "x" or mask[y + 1][x] != "x"
 			var pixel: Color = ink if edge else (shine if y < 3 else (shade if y > 4 else base))
 			image.fill_rect(Rect2i(x * 2, 8 - mask.size() + y * 2, 2, 2), pixel)
+	# Recognizable garnishes at 1x and 2x. The original silhouettes still define the icons.
+	var cream := Color("#fff1c1")
+	if recipes.has(id):
+		image.fill_rect(Rect2i(2, 10, 12, 2), cream)
+		image.fill_rect(Rect2i(4, 12, 8, 2), Color("#cf7955"))
+		image.fill_rect(Rect2i(6, 8, 2, 2), Color("#8cae52"))
+		image.fill_rect(Rect2i(9, 6, 2, 2), Color("#e56138"))
+		image.fill_rect(Rect2i(4, 6, 2, 2), cream)
+	match id:
+		"fish":
+			image.fill_rect(Rect2i(0, 4, 3, 8), base)
+			image.fill_rect(Rect2i(9, 6, 2, 2), ink)
+		"egg":
+			image.fill_rect(Rect2i(4, 6, 8, 6), cream)
+			image.fill_rect(Rect2i(6, 7, 4, 4), Color("#ea8a38"))
+		"chili", "greens":
+			image.fill_rect(Rect2i(10, 2, 5, 3), Color("#7fb55b"))
+		"pork":
+			image.fill_rect(Rect2i(4, 8, 7, 2), cream)
+		"rice":
+			for x in [4, 7, 10]:
+				image.fill_rect(Rect2i(x, 6, 1, 3), cream)
 	var texture := ImageTexture.create_from_image(image)
 	_icons[id] = texture
 	return texture

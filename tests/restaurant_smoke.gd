@@ -30,6 +30,14 @@ func _run() -> void:
 	var menu := get_tree().current_scene as Menu
 	if not _check(menu != null and menu.continue_button.disabled, "new isolated run has no prior save"):
 		return
+	await _capture("00-title")
+	menu._switch_language()
+	if not _check(tr("炒锅") == "炒锅" and tr("鸡蛋") == "鸡蛋", "Chinese labels remain available"):
+		return
+	await _capture("00-chinese")
+	menu._switch_language()
+	if not _check(tr("炒锅") == "Wok" and tr("鸡蛋") == "Egg", "English labels restored"):
+		return
 	menu.new_game_button.pressed.emit()
 	await get_tree().scene_changed
 	await _capture("01-preparation")
@@ -66,6 +74,12 @@ func _run() -> void:
 		return
 	if not _check(GameState.relationships.values().any(func(value: int) -> bool: return value > 0), "guest affinity is saved"):
 		return
+	if not await _sold_out_case():
+		return
+	# Fixed FPS advances gameplay faster than the audio device. Drain the last cue
+	# before the test destroys the audio player.
+	if GameState._audio.playing:
+		await GameState._audio.finished
 	print("CANTEEN_SMOKE_PASS: %d assertions; 3 complete shifts." % _assertions)
 	_exit(0)
 
@@ -81,6 +95,14 @@ func _play_day(number: int) -> bool:
 			"day %d has renewable collectables and full catalog" % number):
 		return false
 	if number == 1:
+		var original_stock := GameState.inventory.duplicate()
+		GameState.inventory.clear()
+		day._enter_canteen()
+		if not _check(day.prep_panel.visible and day.prep_panel.panel_kind == "menu" and not day._transitioning,
+				"no producible dish blocks opening and shows the menu"):
+			return false
+		day.prep_panel.close_panel()
+		GameState.inventory.assign(original_stock)
 		var old_position: Vector2 = day.player.position
 		Input.action_press("move_right")
 		await _frames(18)
@@ -128,6 +150,7 @@ func _play_day(number: int) -> bool:
 		_key(KEY_ESCAPE)
 		_key(KEY_M)
 		await _frames(3)
+		await _capture("02-menu")
 		var menu_buttons: Dictionary = day.prep_panel.get("_action_buttons")
 		var remove: Button = menu_buttons["veg_rice"]
 		var add: Button = menu_buttons["mapo_tofu"]
@@ -168,6 +191,19 @@ func _play_day(number: int) -> bool:
 		return false
 	var manager = night.guest_manager
 	manager.start_service(number)
+	if number == 1:
+		var inventory := GameState.inventory.duplicate()
+		GameState.inventory.clear()
+		GameState.add_ingredient("rice", 1)
+		GameState.add_ingredient("egg", 1)
+		var selection: Dictionary = manager._select_order()
+		if not _check(selection.get("id") == "egg_rice" and manager._try_spawn_guest(),
+				"only in-stock food can be ordered"):
+			return false
+		if not _check(manager._select_order().is_empty() and GameState.inventory["egg"] == 1,
+				"one egg cannot be promised to two tables or charged on reservation"):
+			return false
+		GameState.inventory.assign(inventory)
 	manager.spawn_interval_seconds = 0.30
 	if not await _until(func() -> bool:
 		return manager.seat_assignments.size() == GameState.table_capacity()
@@ -222,6 +258,15 @@ func _play_day(number: int) -> bool:
 		night.player.global_position = station.global_position + Vector2(70, 0)
 		_key(KEY_E)
 		await _frames(2)
+		var wait_before := regular.order.wait_elapsed
+		var time_before := night._service_left
+		await _frames(30)
+		if not _check(get_tree().paused and wait_before == regular.order.wait_elapsed and time_before == night._service_left,
+				"recipe comparison holds the guest and service clock together"):
+			return false
+		if not _check(night.recipe_panel.tickets.text.contains("#1") and night.recipe_panel.tickets.text.contains("Spicy"),
+				"cook panel shows table and preference"):
+			return false
 		await _capture("04-cooking")
 		var extras: OptionButton = night.recipe_panel.extra_option
 		if not _check(extras != null, "cooking panel exposes the extra ingredient selector"):
@@ -234,6 +279,9 @@ func _play_day(number: int) -> bool:
 			return false
 		extras.select(chili_index)
 		extras.item_selected.emit(chili_index)
+		if not _check(night.recipe_panel.feedback.text.contains("likes it") and night.recipe_panel.description.text.contains("$11"),
+				"pairing preview reflects taste and replacement value"):
+			return false
 		night.recipe_panel.start_button.pressed.emit()
 		if not _check(not night.recipe_panel.visible and not station.job.is_empty()
 				and station.job["extra_id"] == "chili", "confirm starts actual job with selected extra"):
@@ -245,6 +293,12 @@ func _play_day(number: int) -> bool:
 				and not night.stations["grill"].job.is_empty() and not night.stations["pot"].job.is_empty(),
 				"all three stations cook in parallel"):
 			return false
+		var elapsed_before: float = station.job.elapsed
+		_key(KEY_ESCAPE)
+		await _frames(10)
+		if not _check(station.job.elapsed == elapsed_before and get_tree().paused, "pause freezes active station jobs"):
+			return false
+		_key(KEY_ESCAPE)
 		if not await _until(func() -> bool: return station.can_time_heat(), "wok reaches optional heat window"):
 			return false
 		night.player.global_position = station.global_position + Vector2(70, 0)
@@ -324,6 +378,10 @@ func _play_day(number: int) -> bool:
 		if not await _until(func() -> bool: return not night.stations["prep"].ready_meal.is_empty(), "unlocked prep table produces a dish"):
 			return false
 		await _capture("06-day-three")
+	if number == 3:
+		var fourth = manager.seat_assignments.get(3)
+		if not _check(fourth != null and manager.seat_assignments.size() == 4, "four places occupied on day three"):
+			return false
 	var timeout_guest: Guest = null
 	for guest: Guest in manager.active_guests:
 		if guest.phase == Guest.Phase.WAITING or guest.phase == Guest.Phase.ORDERED:
@@ -356,8 +414,8 @@ func _play_day(number: int) -> bool:
 	night.finish_button.pressed.emit()
 	await get_tree().scene_changed
 	var summary := get_tree().current_scene as Summary
-	if not _check(summary != null and summary.balance_label.text.find("净利润") >= 0
-			and summary.ingredients_label.text.find("平均满意度") >= 0, "real settlement shows profit and ratings"):
+	if not _check(summary != null and summary.balance_label.text.find("Net profit") >= 0
+			and summary.ingredients_label.text.find("Average rating") >= 0, "real settlement shows profit and ratings"):
 		return false
 	if number == 1:
 		await _capture("05-settlement")
@@ -366,7 +424,48 @@ func _play_day(number: int) -> bool:
 	print("DAY %d COMPLETE" % number)
 	return true
 
+func _sold_out_case() -> bool:
+	GameState.saving_enabled = false
+	GameState.inventory.clear()
+	GameState.active_menu.assign(["egg_rice"])
+	get_tree().change_scene_to_file("res://nighttime.tscn")
+	await get_tree().scene_changed
+	var night := get_tree().current_scene as Night
+	night.held_meals.append(GameState.catalog.meal("egg_rice", "chili", 80))
+	var guests := night.guest_manager
+	if not _check(guests._try_spawn_guest() and not guests._try_spawn_guest(),
+			"one leftover can supply one ticket when the pantry is empty"):
+		return false
+	var guest: Guest = guests.seat_assignments[0]
+	if not await _until(func() -> bool: return guest.phase == Guest.Phase.WAITING, "last guest reaches the table"):
+		return false
+	night.player.position = guest.position + Vector2(0, 76)
+	_key(KEY_E)
+	_key(KEY_E)
+	await _frames(2)
+	if not _check(GameState.completed_order_count == 1 and night.held_meals.is_empty(), "front of table accepts order and delivery"):
+		return false
+	guests._spawn_left = 0.1
+	if not await _until(func() -> bool: return night.phase == Night.ServicePhase.FINISHED, "empty pantry and tray end the shift"):
+		return false
+	return _check(not guests._try_spawn_guest() and GameState.daily_failed_orders == 0, "closed shop rejects arrivals without penalties")
+
 func _test_recipe_logic() -> bool:
+	var catalog := GameState.catalog
+	for id: String in catalog.recipes:
+		var recipe: Dictionary = catalog.recipes[id]
+		var signature: String = recipe["pairing"]
+		if not _check(catalog.ingredients.has(signature)
+				and catalog.quality_for(id, signature, false) > catalog.quality_for(id, "", false)
+				and catalog.market_value(catalog.cost(id)) < recipe["price"], "valid pairing and base margin for " + id):
+			return false
+	if not _check(catalog.cost("egg_rice", "egg")["egg"] == 2 and catalog.cost("egg_rice")["egg"] == 1,
+			"double ingredient does not mutate base recipe"):
+		return false
+	var fan := GuestOrder.new("egg_rice", catalog.recipes["egg_rice"], 19, {"likes": ["辛辣"]})
+	if not _check(fan.satisfaction(catalog.meal("egg_rice", "chili", 80), 0.9) >
+			fan.satisfaction(catalog.meal("egg_rice", "", 80), 0.9), "same quality, different taste response"):
+		return false
 	var meat_rice := GameState.catalog.meal("egg_rice", "pork", 90)
 	var spicy_rice := GameState.catalog.meal("egg_rice", "chili", 85)
 	if not _check(meat_rice["tags"].has("荤食") and not meat_rice["tags"].has("素食"),

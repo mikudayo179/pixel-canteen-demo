@@ -14,10 +14,16 @@ const RATING_WORDS: Array[String] = ["很失望", "不太满意", "还可以", "
 signal changed
 signal notice(message: String)
 signal settled
+signal sold_out
+
+# The kitchen supplies actual finished dishes and jobs still on the stove.
+var kitchen_stock: Callable
 
 @export var first_arrival_delay: float = 1.0
-@export var spawn_interval_seconds: float = 10.0
-@export var guest_patience_seconds: float = 60.0
+@export var spawn_interval_seconds: float = 26.0
+## First guests arrive close together. Longer intervals leave time to clear the pass.
+@export var arrival_pattern := PackedFloat32Array([0.48, 0.84, 1.50, 1.18])
+@export var guest_patience_seconds: float = 72.0
 
 var active_guests: Array[Guest] = []
 var seat_assignments: Dictionary[int, Guest] = {}
@@ -64,16 +70,18 @@ func force_resolve() -> void:
 			unresolved_count += 1
 		_remove_guest(guest)
 	if unresolved_count > 0:
-		notice.emit("打烊：%d 桌客人未用餐就离开了。" % unresolved_count)
+		notice.emit(tr("打烊：%d 桌客人未用餐就离开了。") % unresolved_count)
 	changed.emit()
 	_emit_settled_if_needed()
 
-func get_interaction_hint(at_position: Vector2, interaction_range: float = 66.0) -> String:
+func get_interaction_hint(at_position: Vector2, carrying: bool, interaction_range: float = 66.0) -> String:
 	var guest := _nearest_guest(at_position, interaction_range)
 	if guest == null:
 		return ""
-	var action := "接单" if guest.phase == Guest.Phase.WAITING else "上菜"
-	return "E %s · %d 桌" % [action, guest.seat_index + 1]
+	if guest.phase == Guest.Phase.ORDERED and not carrying:
+		return tr("到左侧厨具按 E")
+	var action := tr("接单") if guest.phase == Guest.Phase.WAITING else tr("上菜")
+	return tr("E %s · %d 桌") % [action, guest.seat_index + 1]
 
 func interact_at(at_position: Vector2, held_meal: Dictionary, interaction_range: float = 66.0) -> Dictionary:
 	var guest := _nearest_guest(at_position, interaction_range)
@@ -83,16 +91,16 @@ func interact_at(at_position: Vector2, held_meal: Dictionary, interaction_range:
 		guest.phase = Guest.Phase.ORDERED
 		guest.show_status(guest.order.request_label())
 		changed.emit()
-		return _result("ordered", "%d 桌想要%s%s。" % [
-			guest.seat_index + 1, guest.order.request_label(), _taste_prompt(guest.order)
+		return _result("ordered", tr("%d 桌想要%s%s。") % [
+			guest.seat_index + 1, guest.order.request_label(), "  " + guest.order.preference_hint()
 		])
 	if held_meal.is_empty():
-		return _result("empty_handed", "%d 桌在等%s，请先取餐。" % [
+		return _result("empty_handed", tr("%d 桌在等%s，请先取餐。") % [
 			guest.seat_index + 1, guest.order.request_label()
 		])
 	if not guest.order.matches(held_meal, GameState.active_menu):
 		guest.order.wrong_dish_attempts += 1
-		return _result("wrong_dish", "%d 桌要的是%s，这道菜仍在你手里。" % [
+		return _result("wrong_dish", tr("%d 桌要的是%s，这道菜仍在你手里。") % [
 			guest.seat_index + 1, guest.order.request_label()
 		])
 	return _serve(guest, held_meal)
@@ -103,19 +111,20 @@ func order_lines() -> Array[String]:
 		var guest: Guest = seat_assignments.get(seat)
 		if guest == null:
 			continue
-		var label := "%d 桌 · %s" % [seat + 1, guest.guest_name]
+		var table := "#%d   " % (seat + 1)
+		var time := "  %ds" % ceili(guest.patience_left)
 		match guest.phase:
 			Guest.Phase.ARRIVING:
-				lines.append("%s · 入店中" % label)
+				lines.append(table + tr(guest.guest_name) + tr(" · 入店中"))
 			Guest.Phase.WAITING:
-				lines.append("%s · 待接单 · %d 秒" % [label, ceili(guest.patience_left)])
+				lines.append(table + tr(guest.guest_name) + tr(" · 待接单") + time)
 			Guest.Phase.ORDERED:
-				var request := guest.order.recipe_name
-				if not guest.order.requested_tag.is_empty():
-					request = "%s口味" % guest.order.requested_tag
-				lines.append("%d桌 · %s · 预算%d · %d秒" % [
-					seat + 1, request, guest.order.budget, ceili(guest.patience_left)
-				])
+				var order := guest.order
+				var action := order.request_label()
+				if order.requested_tag.is_empty():
+					var station: String = GameState.catalog.recipes[order.recipe_id]["station"]
+					action += " / " + tr(GameState.Catalog.STATION_NAMES[station])
+				lines.append(table + action + "  " + order.preference_hint() + "   $%d" % order.budget + time)
 	return lines
 
 func _process(delta: float) -> void:
@@ -127,8 +136,11 @@ func _process(delta: float) -> void:
 	if not _closing:
 		_spawn_left -= delta
 		if _spawn_left <= 0.0 and _try_spawn_guest():
-			var growth := 1.0 + 0.12 * float(maxi(_day - 1, 0))
-			_spawn_left = maxf(spawn_interval_seconds / growth, 0.25)
+			var growth := 1.0 + 0.15 * float(clampi(_day - 1, 0, 4))
+			var beat := 1.0
+			if not arrival_pattern.is_empty():
+				beat = arrival_pattern[(_arrival_number - 1) % arrival_pattern.size()]
+			_spawn_left = maxf(beat * spawn_interval_seconds / growth, 0.25)
 
 	# 订单栏的剩余时间每秒更新，角色头顶的耐心条逐帧更新。
 	_refresh_left -= delta
@@ -142,7 +154,7 @@ func _update_guest(guest: Guest, delta: float) -> void:
 		Guest.Phase.ARRIVING:
 			if guest.advance_movement(delta, guest.move_speed):
 				guest.phase = Guest.Phase.WAITING
-				guest.show_status("待接单")
+				guest.show_status(tr("待接单"))
 				changed.emit()
 		Guest.Phase.WAITING, Guest.Phase.ORDERED:
 			# 接单不会重置耐心，订单累计的实等时间也包含等待接单的阶段。
@@ -153,6 +165,7 @@ func _update_guest(guest: Guest, delta: float) -> void:
 				_expire_guest(guest)
 		Guest.Phase.REACTING:
 			guest.reaction_left -= delta
+			guest.queue_redraw()
 			if guest.reaction_left <= 0.0:
 				guest.start_departure(_departure_route(guest.seat_index))
 		Guest.Phase.LEAVING:
@@ -162,12 +175,15 @@ func _update_guest(guest: Guest, delta: float) -> void:
 
 func _try_spawn_guest() -> bool:
 	var seat := _find_free_seat()
-	if seat < 0:
+	if not _started or _closing or seat < 0:
+		_spawn_left = 0.5
 		return false
 
 	var selection := _select_order()
 	if selection.is_empty():
-		# 没有营业菜单时无法点单；主动放慢重试间隔。
+		# A busy table may release a reservation. Only end service if none remain.
+		if active_guests.is_empty():
+			sold_out.emit()
 		_spawn_left = 1.0
 		return false
 
@@ -177,9 +193,9 @@ func _try_spawn_guest() -> bool:
 	var customer_id := "D%d-G%d" % [_day, _arrival_number + 1]
 	guest.order = GuestOrder.new(str(selection["id"]), recipe, int(selection["budget"]), profile, customer_id)
 	guest.seat_index = seat
-	guest.guest_name = str(profile.get("name", "普通食客"))
+	guest.guest_name = str(profile.get("name", tr("普通食客")))
 	guest.profile_id = str(profile.get("id", ""))
-	guest.starting_patience = maxf(guest_patience_seconds, 0.01)
+	guest.starting_patience = maxf(guest_patience_seconds * float(profile.get("patience", 1.0)), 0.01)
 	guest.patience_left = guest.starting_patience
 	guest.move_speed = float(profile.get("speed", guest.move_speed))
 	var color: Color = profile.get("color", GUEST_COLORS[_arrival_number % GUEST_COLORS.size()])
@@ -223,11 +239,16 @@ func _load_profiles() -> void:
 		ids.append(id)
 		var profile: Dictionary = {
 			"id": id, "name": guest_name, "request": request, "likes": likes, "avoids": avoids,
+			"patience": clampf(float(row.get("patience", 1.0)), 0.6, 1.5),
+			"budget": maxi(int(row.get("budget", 25)), 1),
 			"color": Color.from_string(str(color), GUEST_COLORS[0])
 		}
 		# speed 为可选像素/秒；缺少或无效时由顾客使用默认步速。
 		if (speed is float or speed is int) and float(speed) >= 100.0 and float(speed) <= 300.0:
 			profile["speed"] = float(speed)
+		if row.get("dialogue_lines") is Array:
+			profile["dialogue_lines"] = row["dialogue_lines"]
+			profile["story_event_id"] = str(row.get("story_event_id", ""))
 		_profiles.append(profile)
 
 func _is_profile_text(value: Variant) -> bool:
@@ -245,13 +266,10 @@ func _select_order() -> Dictionary:
 	var recipes: Dictionary = GameState.catalog.recipes
 	var menu: Array[String] = []
 	var min_price: int = 2147483647
-	var max_price: int = 0
-	for id in GameState.active_menu:
-		if recipes.has(id):
-			menu.append(id)
-			var price := int(recipes[id].get("price", 0))
-			min_price = mini(min_price, price)
-			max_price = maxi(max_price, price)
+	var stock := _availability()
+	menu.assign(stock["menu"])
+	for id in menu:
+		min_price = mini(min_price, int(recipes[id]["price"]))
 	if menu.is_empty():
 		return {}
 
@@ -259,22 +277,27 @@ func _select_order() -> Dictionary:
 	var budget := min_price + 3 + (_arrival_number % 4) * 4
 	var candidates: Array[String] = _affordable_recipes(menu, recipes, budget)
 	# 每三位来客尝试安排一位有口味偏好的食客。只挑菜单实际能满足的要求。
-	if _arrival_number % 3 == 2 and not _profiles.is_empty():
-		budget = max_price + 3
-		var rich_menu := _affordable_recipes(menu, recipes, budget)
+	if not stock["plates_only"] and _arrival_number % 3 == 2 and not _profiles.is_empty():
 		var profile_offset: int = floori(float(_arrival_number) / 3.0) + maxi(_day - 1, 0)
 		for index in range(_profiles.size()):
 			var option := _profiles[(profile_offset + index) % _profiles.size()]
-			var matching := _recipes_for_profile(rich_menu, recipes, option)
+			var matching := _recipes_for_profile(menu, recipes, option)
 			if not matching.is_empty():
 				profile = option
-				candidates = matching
+				var target := int(profile["budget"])
+				var affordable := _affordable_recipes(matching, recipes, target)
+				candidates = matching if affordable.is_empty() else affordable
+				budget = target
 				break
-		if profile.is_empty():
-			candidates = rich_menu
 
 	var id := candidates[_arrival_number % candidates.size()]
-	return {"id": id, "recipe": recipes[id], "budget": budget, "profile": profile}
+	if profile.is_empty():
+		# Ordinary guests still name a dish. A preference offers a reason to customize it.
+		if _arrival_number % 2 == 0:
+			profile = {"id": "local", "name": tr("邻里食客"), "likes": ["辛辣"], "patience": 1.12}
+		else:
+			profile = {"id": "rush", "name": tr("赶时间的食客"), "likes": ["鲜美"], "patience": 0.82, "speed": 234.0}
+	return {"id": id, "recipe": recipes[id], "budget": maxi(budget, int(recipes[id]["price"])), "profile": profile}
 
 func _affordable_recipes(menu: Array[String], recipes: Dictionary, budget: int) -> Array[String]:
 	var options: Array[String] = []
@@ -309,27 +332,39 @@ func _serve(guest: Guest, meal: Dictionary) -> Dictionary:
 	var dish: Dictionary = GameState.catalog.recipes.get(str(meal.get("id", "")), {})
 	var payment := guest.order.payment_for(int(dish.get("price", 0)), rating)
 	var tip := guest.order.tip_for(rating, payment)
-	var rating_text := RATING_WORDS[rating - 1]
+	var rating_text := tr(RATING_WORDS[rating - 1])
 	var label_color := Color("#bbe0af") if rating >= 4 else Color("#f1bb91")
 	# 先退出可上菜状态，再记账和刷新，确保同一桌只能结算一次。
 	guest.start_reaction("%d/5 · %s" % [rating, rating_text], label_color)
+	guest.served_icon = GameState.catalog.icon(meal["id"])
 	GameState.record_service(payment, tip, rating * 20, guest.profile_id)
 	changed.emit()
-	var message := "%d 桌：%s（%d/5），餐费 %d，另有小费 %d。" % [
+	var message := tr("%d 桌：%s（%d/5），餐费 %d，另有小费 %d。") % [
 		guest.seat_index + 1, rating_text, rating, payment, tip
 	]
+	if _has_tag(meal["tags"], guest.order.avoided_tags):
+		message += tr("  不喜欢这个味道")
+	elif _has_tag(meal["tags"], guest.order.liked_tags):
+		message += tr("  正合我意！")
+	elif guest.patience_ratio() < 0.55:
+		message += tr("  等得有点久")
 	var result := _result("served", message, true)
 	result["satisfaction"] = rating
 	result["payment"] = payment
 	result["tip"] = tip
 	result["profile_id"] = guest.profile_id
+	for profile: Dictionary in _profiles:
+		if profile["id"] == guest.profile_id and profile.has("dialogue_lines"):
+			result["dialogue_lines"] = profile["dialogue_lines"]
+			result["story_event_id"] = profile.get("story_event_id", "")
+			break
 	return result
 
 func _expire_guest(guest: Guest) -> void:
-	guest.start_reaction("等太久了", Color("#f4a991"))
+	guest.start_reaction(tr("等太久了"), Color("#f4a991"))
 	if guest.order.fail():
 		GameState.record_failed_order()
-	notice.emit("%d 桌等得太久，决定离开食堂。" % (guest.seat_index + 1))
+	notice.emit(tr("%d 桌等得太久，决定离开食堂。") % (guest.seat_index + 1))
 	changed.emit()
 
 func _remove_guest(guest: Guest) -> void:
@@ -357,7 +392,9 @@ func _nearest_guest(at_position: Vector2, interaction_range: float) -> Guest:
 	for guest in active_guests:
 		if guest.phase != Guest.Phase.WAITING and guest.phase != Guest.Phase.ORDERED:
 			continue
-		var distance := at_position.distance_to(guest.global_position)
+		# The front of the table is as usable as the guest's side.
+		var distance := minf(at_position.distance_to(guest.global_position),
+				at_position.distance_to(guest.global_position + Vector2(0, 47)))
 		if distance <= best:
 			nearest = guest
 			best = distance
@@ -373,14 +410,44 @@ func _departure_route(seat: int) -> Array[Vector2]:
 func _result(outcome: String, message: String, meal_consumed: bool = false) -> Dictionary:
 	return {"outcome": outcome, "message": message, "meal_consumed": meal_consumed}
 
-func _taste_prompt(order: GuestOrder) -> String:
-	var pieces: Array[String] = []
+func _availability() -> Dictionary:
+	# Soft reservations only. Cover exact orders before flexible ones, using cooked
+	# plates before raw stock. Never deduct real ingredients until cooking starts.
+	var stock := GameState.inventory.duplicate()
+	var plates: Array = kitchen_stock.call() if kitchen_stock.is_valid() else []
+	for flexible in [false, true]:
+		for guest in active_guests:
+			if not _is_unresolved(guest) or flexible != (guest.order.requested_tag != ""):
+				continue
+			var covered := plates.find_custom(func(plate: Dictionary) -> bool:
+				return guest.order.matches(plate, GameState.active_menu))
+			if covered >= 0:
+				plates.remove_at(covered)
+				continue
+			var cost := GameState.catalog.cost(guest.order.recipe_id)
+			for item: String in cost:
+				stock[item] = maxi(0, int(stock.get(item, 0)) - int(cost[item]))
 
-	if not order.liked_tags.is_empty():
-		pieces.append("喜欢%s" % "/".join(order.liked_tags))
-	if not order.avoided_tags.is_empty():
-		pieces.append("避开%s" % "/".join(order.avoided_tags))
-	return "（%s）" % "，".join(pieces) if not pieces.is_empty() else ""
+	var options: Array[String] = []
+	for id in GameState.active_menu:
+		if not GameState.is_recipe_unlocked(id):
+			continue
+		var cost := GameState.catalog.cost(id)
+		var enough := true
+		for item: String in cost:
+			if int(stock.get(item, 0)) < int(cost[item]):
+				enough = false
+				break
+		if enough:
+			options.append(id)
+	# Leftovers are still sellable as exact orders even if raw ingredients run out.
+	var plates_only := options.is_empty()
+	if plates_only:
+		for plate: Dictionary in plates:
+			var id: String = plate["id"]
+			if id in GameState.active_menu and not options.has(id):
+				options.append(id)
+	return {"menu": options, "plates_only": plates_only}
 
 func _create_tables() -> void:
 	# 桌面靠座位南侧，给顾客头顶标记和左右两侧的上菜路线留出空间。
@@ -397,7 +464,7 @@ func _create_tables() -> void:
 		inlay.color = Color("#745260")
 		table.add_child(inlay)
 		var label := Label.new()
-		label.text = "%d 桌" % (seat + 1)
+		label.text = "#%d" % (seat + 1)
 		label.position = Vector2(-24, -12)
 		label.size = Vector2(48, 24)
 		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER

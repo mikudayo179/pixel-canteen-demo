@@ -4,6 +4,7 @@ const PlayerScript = preload("res://player.gd")
 const Station = preload("res://restaurant/kitchen/cooking_station.gd")
 const RecipePanel = preload("res://restaurant/kitchen/recipe_panel.gd")
 const PausePanel = preload("res://restaurant/kitchen/night_pause.gd")
+const Guest = preload("res://restaurant/guests/dining_guest.gd")
 const GuestManager = preload("res://restaurant/guests/guest_manager.gd")
 const DialogueBox = preload("res://dialogue_box.gd")
 
@@ -14,7 +15,7 @@ const CLOSE_MINUTE: int = 22 * 60
 enum ServicePhase { OPEN, DRAINING, FINISHED }
 
 ## 正常营业的实际秒数，画面时钟从 17:00 走到 22:00。
-@export_range(5.0, 600.0, 1.0) var service_seconds: float = 135.0
+@export_range(5.0, 600.0, 1.0) var service_seconds: float = 220.0
 ## 打烊后不再接待新客，给已到店的顾客额外留出准备时间。
 @export_range(5.0, 120.0, 1.0) var closing_seconds: float = 42.0
 
@@ -47,11 +48,8 @@ var _leaving: bool = false
 func _ready() -> void:
 	# 只记一次进入营业阶段，白天买菜的支出会保留下来。
 	GameState.begin_service()
-	title_label.text = "第 %d 天 · 夜间食堂" % GameState.day_number
+	title_label.text = tr("第 %d 天 · 夜间食堂") % GameState.day_number
 	_service_left = service_seconds
-	# 夜间提示放在角色脚下，避免和顾客头顶的订单文字相挡。
-	player.interaction_hint.offset_top = 22.0
-	player.interaction_hint.offset_bottom = 51.0
 
 	for child in kitchen.get_children():
 		var station := child as Station
@@ -73,10 +71,25 @@ func _ready() -> void:
 	guest_manager.changed.connect(_refresh_hud)
 	guest_manager.notice.connect(_show_notice)
 	guest_manager.settled.connect(_on_guests_settled)
+	guest_manager.kitchen_stock = _kitchen_stock
+	guest_manager.sold_out.connect(_sold_out)
 	guest_manager.start_service(GameState.day_number)
 
 	_refresh_held_meals()
 	_refresh_hud()
+
+func _kitchen_stock() -> Array:
+	var plates: Array = held_meals.duplicate()
+	for station in stations.values():
+		if not station.job.is_empty():
+			plates.append(GameState.catalog.meal(station.job["recipe_id"], station.job["extra_id"], 0))
+		elif not station.ready_meal.is_empty():
+			plates.append(station.ready_meal)
+	return plates
+
+func _sold_out() -> void:
+	close_service()
+	_show_notice(tr("菜单已售罄。按 Enter 结算，明天再补货。"))
 
 func _process(delta: float) -> void:
 	if _leaving:
@@ -95,12 +108,12 @@ func _process(delta: float) -> void:
 			_mark_finished()
 
 	_update_clock()
-	# 等候倒计时随顾客管理器更新，订单板只在内容变化时重排。
-	_update_orders()
-	player.set_interaction_hint(_get_interaction_hint())
+	var hint := _get_interaction_hint()
+	$HUD/ActionHint.text = hint
+	player.set_interaction_hint("")
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _leaving or recipe_panel.visible or pause_panel.visible or dialogue_box.visible or held_select.get_popup().visible:
+	if _leaving or get_tree().paused or recipe_panel.visible or pause_panel.visible or dialogue_box.visible or held_select.get_popup().visible:
 		return
 
 	if phase == ServicePhase.FINISHED:
@@ -119,9 +132,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			if station != null and not station.job.is_empty():
 				get_viewport().set_input_as_handled()
 				if station.try_heat_timing():
-					_show_notice("火候恰好，成品品质提高。")
+					_show_notice(tr("火候恰好，成品品质提高。"))
 				else:
-					_show_notice("等待厨具提示火候正好，再按空格。")
+					_show_notice(tr("等待厨具提示火候正好，再按空格。"))
 				return
 
 	if event.is_action_pressed("interact"):
@@ -138,9 +151,9 @@ func _handle_interaction() -> void:
 			if GameState.is_station_unlocked(station.station_id):
 				_open_recipe_panel(station)
 			else:
-				_show_notice("%s：%s。" % [station.display_name, station.locked_hint])
+				_show_notice("%s  /  %s" % [tr(station.display_name), tr(station.locked_hint)])
 		else:
-			_show_notice("这道菜还在制作，进度条结束后可取餐。")
+			_show_notice(tr("这道菜还在制作，进度条结束后可取餐。"))
 		return
 
 	var result: Dictionary = guest_manager.interact_at(player.global_position, get_held_meal())
@@ -153,6 +166,13 @@ func _handle_interaction() -> void:
 		selected_meal_index = mini(selected_meal_index, maxi(held_meals.size() - 1, 0))
 		_refresh_held_meals()
 
+	match result.get("outcome"):
+		"served":
+			GameState.chime("serve")
+		"ordered":
+			GameState.chime("pick")
+		_:
+			GameState.chime("miss")
 	_show_notice(str(result.get("message", "")))
 	_refresh_hud()
 	_try_guest_dialogue(result)
@@ -177,8 +197,9 @@ func start_cooking(station_id: String, recipe_id: String, extra_id: String = "")
 	if not GameState.consume_ingredients(cost):
 		return false
 
+	GameState.chime("cook")
 	station.start_job(recipe_id, extra_id, float(recipe.get("seconds", 1.0)))
-	_show_notice("%s开始制作%s。" % [station.display_name, str(recipe.get("name", recipe_id))])
+	_show_notice(tr("%s开始制作%s。") % [tr(station.display_name), tr(recipe.get("name", recipe_id))])
 	_refresh_hud()
 	return true
 
@@ -188,10 +209,11 @@ func pickup_meal(station_id: String) -> bool:
 		return false
 
 	var meal := station.take_meal()
+	GameState.chime("pick")
 	held_meals.append(meal)
 	selected_meal_index = held_meals.size() - 1
 	_refresh_held_meals()
-	_show_notice("已取餐：%s。靠近顾客按 E 上菜。" % str(meal.get("name", "餐品")))
+	_show_notice(tr("已取餐：%s。靠近顾客按 E 上菜。") % str(meal.get("name", tr("餐品"))))
 	return true
 
 func choose_held_meal(index: int) -> void:
@@ -210,13 +232,13 @@ func _refresh_held_meals() -> void:
 	held_select.clear()
 	held_select.disabled = held_meals.is_empty() or phase == ServicePhase.FINISHED
 	if held_meals.is_empty():
-		held_select.add_item("手中没有餐品")
+		held_select.add_item(tr("手中没有餐品"))
 		held_select.select(0)
 		return
 
 	for i in held_meals.size():
 		var meal := held_meals[i]
-		var meal_name := "%s · 品质 %d/100" % [str(meal.get("name", "餐品")), int(meal.get("quality", 0))]
+		var meal_name := tr("%s · 品质 %d/100") % [str(meal.get("name", tr("餐品"))), int(meal.get("quality", 0))]
 		var icon: Texture2D = GameState.catalog.icon(str(meal.get("id", "")))
 		if icon == null:
 			held_select.add_item(meal_name)
@@ -230,16 +252,23 @@ func _on_held_popup_opened() -> void:
 	player.set_interaction_hint("")
 
 func _on_held_popup_closed() -> void:
-	if not _leaving and not recipe_panel.visible and not pause_panel.visible and not dialogue_box.visible:
+	if phase != ServicePhase.FINISHED and not _leaving and not recipe_panel.visible and not pause_panel.visible and not dialogue_box.visible:
 		player.controls_enabled = true
 
 func _open_recipe_panel(station: Station) -> void:
 	_active_station = station
 	player.controls_enabled = false
 	player.set_interaction_hint("")
-	recipe_panel.open_for(station.station_id, station.display_name)
+	var orders: Dictionary = {}
+	for guest in guest_manager.active_guests:
+		if guest.phase == Guest.Phase.ORDERED:
+			orders[guest.seat_index + 1] = guest.order
+	recipe_panel.open_for(station.station_id, tr(station.display_name), orders)
+	# Let players compare combinations without losing patience or the heat window.
+	get_tree().paused = true
 
 func _close_recipe_panel() -> void:
+	get_tree().paused = false
 	recipe_panel.close_panel()
 	_active_station = null
 	player.controls_enabled = true
@@ -250,7 +279,7 @@ func _on_recipe_confirmed(recipe_id: String, extra_id: String) -> void:
 	if start_cooking(_active_station.station_id, recipe_id, extra_id):
 		_close_recipe_panel()
 	else:
-		recipe_panel.set_feedback("无法开始。请确认食材、厨具与当前菜单。")
+		recipe_panel.set_feedback(tr("无法开始。请确认食材、厨具与当前菜单。"))
 
 func _nearest_station() -> Station:
 	var closest: Station
@@ -269,16 +298,29 @@ func _get_interaction_hint() -> String:
 	var station := _nearest_station()
 	if station != null:
 		if not station.ready_meal.is_empty():
-			return "[E] 取餐"
+			return tr("[E] 取餐")
 		if station.can_time_heat():
-			return "[空格] 把握火候"
+			return tr("[空格] 把握火候")
 		if not station.job.is_empty():
-			return "烹饪中"
+			return tr("烹饪中")
 		if not GameState.is_station_unlocked(station.station_id):
-			return station.locked_hint
-		return "[E] 查看菜谱"
+			return tr(station.locked_hint)
+		return tr("[E] 查看菜谱") + "  /  " + tr(station.display_name)
 
-	return guest_manager.get_interaction_hint(player.global_position)
+	var hint := guest_manager.get_interaction_hint(player.global_position, not held_meals.is_empty())
+	if hint != "":
+		return hint
+	if phase == ServicePhase.DRAINING:
+		return tr("完成剩余订单")
+	if not held_meals.is_empty():
+		return tr("到餐桌按 E 上菜")
+	for tool in stations.values():
+		if not tool.ready_meal.is_empty():
+			return tr("到%s按 E 取餐") % tr(tool.display_name)
+	for guest in guest_manager.active_guests:
+		if guest.phase == Guest.Phase.ORDERED:
+			return tr("到左侧厨具按 E")
+	return tr("靠近餐桌按 E 接单")
 
 func close_service() -> void:
 	if phase != ServicePhase.OPEN:
@@ -287,7 +329,7 @@ func close_service() -> void:
 	# 关门后，最后一批顾客仍然能点单或取餐。
 	phase = ServicePhase.DRAINING
 	_closing_left = closing_seconds
-	_show_notice("食堂打烊，不再接待新客。请完成店内剩余订单。")
+	_show_notice(tr("食堂打烊，不再接待新客。请完成店内剩余订单。"))
 	guest_manager.close_service()
 	if guest_manager.is_settled():
 		_mark_finished()
@@ -301,14 +343,17 @@ func _mark_finished() -> void:
 		return
 
 	phase = ServicePhase.FINISHED
+	for tool in stations.values():
+		tool.set_process(false)
 	if recipe_panel.visible:
 		_close_recipe_panel()
 	held_select.get_popup().hide()
 	held_select.disabled = true
 	held_select.hide()
+	player.controls_enabled = false
 	held_title.hide()
 	finish_button.show()
-	_show_notice("今晚营业结束。按 Enter 或点击结算。")
+	_show_notice(tr("今晚营业结束。按 Enter 或点击结算。"))
 	_refresh_hud()
 
 func finish_service() -> void:
@@ -321,31 +366,31 @@ func finish_service() -> void:
 	if result != OK:
 		_leaving = false
 		player.controls_enabled = true
-		_show_notice("无法打开结算：%s" % error_string(result))
+		_show_notice(tr("无法打开结算：%s") % error_string(result))
 
 func _refresh_hud() -> void:
 	_update_clock()
 	_update_orders()
-	money_label.text = "余额 %d　今晚收入 %d　小费 %d" % [
+	money_label.text = tr("余额 %d　今晚收入 %d　小费 %d") % [
 		GameState.money, GameState.daily_income, GameState.daily_tips
 	]
 
 func _update_clock() -> void:
 	if phase == ServicePhase.FINISHED:
-		clock_label.text = "22:00　营业结束"
+		clock_label.text = tr("营业结束")
 	elif phase == ServicePhase.DRAINING:
-		clock_label.text = "22:00　打烊 · 剩余 %d 秒" % ceili(_closing_left)
+		clock_label.text = tr("22:00　打烊 · 剩余 %d 秒") % ceili(_closing_left)
 	else:
 		var ratio := 1.0 - _service_left / maxf(service_seconds, 1.0)
 		var minute := OPEN_MINUTE + floori((CLOSE_MINUTE - OPEN_MINUTE) * ratio)
 		var hour := floori(float(minute) / 60.0)
-		clock_label.text = "%02d:%02d　营业中" % [hour, minute % 60]
+		clock_label.text = tr("%02d:%02d　营业中") % [hour, minute % 60]
 
 func _update_orders() -> void:
 	var lines: Array[String] = guest_manager.order_lines()
-	var text := "\n".join(PackedStringArray(lines))
+	var text := "\n".join(lines)
 	if text.is_empty():
-		text = "等待顾客入座" if phase == ServicePhase.OPEN else "没有待处理订单"
+		text = tr("等待顾客入座") if phase == ServicePhase.OPEN else tr("没有待处理订单")
 	if orders_label.text != text:
 		orders_label.text = text
 
@@ -354,8 +399,9 @@ func _on_meal_ready(station: Node) -> void:
 		return
 	var cooker := station as Station
 	if cooker != null:
-		_show_notice("%s的%s已出锅，靠近按 E 取餐。" % [
-			cooker.display_name, str(cooker.ready_meal.get("name", "餐品"))
+		GameState.chime("ready")
+		_show_notice(tr("%s的%s已出锅，靠近按 E 取餐。") % [
+			tr(cooker.display_name), str(cooker.ready_meal.get("name", tr("餐品")))
 		])
 
 func _show_notice(message: String) -> void:
@@ -363,9 +409,11 @@ func _show_notice(message: String) -> void:
 		status_label.text = message
 
 func _on_escape_pressed() -> void:
-	if _leaving:
+	if _leaving or phase == ServicePhase.FINISHED:
 		return
-	if held_select.get_popup().visible:
+	if recipe_panel.extra_option.get_popup().visible:
+		recipe_panel.extra_option.get_popup().hide()
+	elif held_select.get_popup().visible:
 		held_select.get_popup().hide()
 	elif recipe_panel.visible:
 		_close_recipe_panel()
@@ -393,7 +441,7 @@ func _return_to_title() -> void:
 	if result != OK:
 		_leaving = false
 		get_tree().paused = true
-		pause_panel.show_error("无法返回标题：%s" % error_string(result))
+		pause_panel.show_error(tr("无法返回标题：%s") % error_string(result))
 
 func _try_guest_dialogue(result: Dictionary) -> void:
 	# 顾客管理器可选地返回对话数据，普通顾客没有这个字段。

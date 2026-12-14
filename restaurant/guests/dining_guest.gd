@@ -10,6 +10,7 @@ var phase: Phase = Phase.ARRIVING
 var move_speed: float = 195.0
 # 未上菜时为 0，完成订单后记录 1～5 分的评价。
 var satisfaction: int = 0
+var served_icon: Texture2D
 var order: GuestOrder
 var profile_id: String
 var guest_name: String
@@ -27,16 +28,16 @@ func start_arrival(origin: Vector2, route: Array[Vector2], color: Color) -> void
 	_body_color = color
 	phase = Phase.ARRIVING
 	_set_route(route)
-	show_status("入店")
+	show_status(tr("入店"))
 
 func start_departure(route: Array[Vector2]) -> void:
 	phase = Phase.LEAVING
 	_set_route(route)
-	show_status("离店")
+	show_status(tr("离店"))
 
 func start_reaction(text: String, color: Color) -> void:
 	phase = Phase.REACTING
-	reaction_left = 1.55
+	reaction_left = 2.4
 	show_status(text, color)
 
 func advance_movement(delta: float, speed: float) -> bool:
@@ -73,14 +74,28 @@ func _draw() -> void:
 	var bob := 0.0
 	if phase == Phase.ARRIVING or phase == Phase.LEAVING:
 		bob = roundf(sin(_walk_elapsed * 24.0) * 1.5)
-	# 方块形的临时像素外观。状态文字和耐心条悬在角色头顶。
+	if phase == Phase.REACTING and served_icon != null:
+		bob = roundf(sin(reaction_left * 11.0) * 2.0)
 	draw_rect(Rect2(-12, 8, 24, 8), Color(0.12, 0.08, 0.07, 0.30))
 	draw_rect(Rect2(-10, -1 + bob, 20, 15), Color("#252532"))
 	draw_rect(Rect2(-8, 0 + bob, 16, 10), _body_color)
 	draw_rect(Rect2(-8, -16 + bob, 16, 15), Color("#382934"))
 	draw_rect(Rect2(-6, -12 + bob, 12, 10), Color("#e7af87"))
+	draw_rect(Rect2(-10, -18 + bob, 18, 6), Color("#402934"))
+	draw_rect(Rect2(-6, -20 + bob, 12, 4), Color("#402934"))
+	draw_rect(Rect2(-6, -16 + bob, 6, 2), Color("#704843"))
+	draw_rect(Rect2(-10, 1 + bob, 3, 7), _body_color.lightened(0.2))
+	draw_rect(Rect2(7, 1 + bob, 3, 7), _body_color.darkened(0.2))
+	draw_rect(Rect2(-3, 0 + bob, 6, 3), Color("#ffd49b"))
+	if profile_id == "rush":
+		draw_rect(Rect2(-10, -16 + bob, 23, 4), Color("#c27673"))
+	elif profile_id != "local":
+		draw_rect(Rect2(4, -17 + bob, 6, 6), Color("#ffd36c"))
+		draw_rect(Rect2(6, -15 + bob, 2, 2), Color("#ce593e"))
 	draw_rect(Rect2(-4, -8 + bob, 2, 2), Color("#3a2a33"))
 	draw_rect(Rect2(2, -8 + bob, 2, 2), Color("#3a2a33"))
+	if phase == Phase.REACTING and served_icon != null:
+		draw_texture_rect(served_icon, Rect2(-12, 14, 24, 24), false)
 	if phase == Phase.WAITING or phase == Phase.ORDERED:
 		var ratio := patience_ratio()
 		draw_rect(Rect2(-21, -24, 42, 4), Color("#291e29"))

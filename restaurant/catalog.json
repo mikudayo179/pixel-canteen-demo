@@ -132,7 +132,8 @@
         "经济"
       ],
       "description": "米饭和鸡蛋一起快炒，出锅前可以拌入额外食材。",
-      "unlock_day": 1
+      "unlock_day": 1,
+      "pairing": "chili"
     },
     {
       "id": "veg_rice",
@@ -153,7 +154,8 @@
         "经济"
       ],
       "description": "清爽的蔬菜炒饭，适合想吃得清淡又饱的客人。",
-      "unlock_day": 1
+      "unlock_day": 1,
+      "pairing": "egg"
     },
     {
       "id": "pork_rice",
@@ -172,7 +174,8 @@
         "饱腹"
       ],
       "description": "肉丝焦香，米饭饱满。",
-      "unlock_day": 1
+      "unlock_day": 1,
+      "pairing": "greens"
     },
     {
       "id": "grilled_fish",
@@ -192,7 +195,8 @@
         "高级"
       ],
       "description": "用少量调味料慢烤，突出鱼肉的鲜味。",
-      "unlock_day": 1
+      "unlock_day": 1,
+      "pairing": "chili"
     },
     {
       "id": "mushroom_soup",
@@ -212,7 +216,8 @@
         "鲜美"
       ],
       "description": "用蘑菇熬出清鲜的汤，可以按口味加料。",
-      "unlock_day": 1
+      "unlock_day": 1,
+      "pairing": "tofu"
     },
     {
       "id": "mapo_tofu",
@@ -233,7 +238,8 @@
         "饱腹"
       ],
       "description": "用辣椒和调味料炒豆腐，适合嗜辣的顾客。",
-      "unlock_day": 1
+      "unlock_day": 1,
+      "pairing": "pork"
     },
     {
       "id": "salad",
@@ -252,7 +258,8 @@
         "经济"
       ],
       "description": "烤炉台的冷盘工位出品，蔬菜清脆爽口。",
-      "unlock_day": 1
+      "unlock_day": 1,
+      "pairing": "egg"
     },
     {
       "id": "fish_soup",
@@ -272,7 +279,8 @@
         "清淡"
       ],
       "description": "鲜鱼和豆腐煮成的汤。",
-      "unlock_day": 1
+      "unlock_day": 1,
+      "pairing": "mushroom"
     },
     {
       "id": "pepper_pork",
@@ -293,7 +301,8 @@
         "高级"
       ],
       "description": "辣椒与肉同烤，适合预算充裕又爱吃辣的客人。",
-      "unlock_day": 2
+      "unlock_day": 2,
+      "pairing": "rice"
     },
     {
       "id": "tofu_soup",
@@ -315,7 +324,8 @@
         "高级"
       ],
       "description": "豆腐吸足菌菇汤汁，口味清淡。",
-      "unlock_day": 3
+      "unlock_day": 3,
+      "pairing": "greens"
     },
     {
       "id": "chilled_tofu",
@@ -325,10 +335,19 @@
       "price": 20,
       "color": "F0D9A8",
       "shape": "plate",
-      "ingredients": { "tofu": 1, "greens": 1, "seasoning": 1 },
-      "tags": ["素食", "清淡", "鲜美"],
+      "ingredients": {
+        "tofu": 1,
+        "greens": 1,
+        "seasoning": 1
+      },
+      "tags": [
+        "素食",
+        "清淡",
+        "鲜美"
+      ],
       "description": "第三天开放的冷拌台出品，豆腐搭配鲜蔬。",
-      "unlock_day": 3
+      "unlock_day": 3,
+      "pairing": "chili"
     }
   ]
 }

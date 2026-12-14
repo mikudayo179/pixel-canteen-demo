@@ -4,7 +4,7 @@ signal close_requested
 signal cook_requested(recipe_id: String, extra_id: String)
 
 @onready var title_label: Label = $Center/Panel/Padding/Content/Heading/Title
-@onready var recipe_list: ItemList = $Center/Panel/Padding/Content/Selection/Recipes
+@onready var recipe_list: ItemList = $Center/Panel/Padding/Content/Selection/Side/Recipes
 @onready var dish_icon: TextureRect = $Center/Panel/Padding/Content/Selection/Details/RecipeHeader/Icon
 @onready var dish_name: Label = $Center/Panel/Padding/Content/Selection/Details/RecipeHeader/Name
 @onready var description: Label = $Center/Panel/Padding/Content/Selection/Details/Description
@@ -16,6 +16,8 @@ signal cook_requested(recipe_id: String, extra_id: String)
 
 var _recipe_ids: Array[String] = []
 var _selected_index: int = -1
+var _orders: Dictionary = {}
+@onready var tickets: Label = $Center/Panel/Padding/Content/Selection/Side/Tickets
 
 func _ready() -> void:
 	recipe_list.item_selected.connect(_select_recipe)
@@ -23,9 +25,15 @@ func _ready() -> void:
 	start_button.pressed.connect(_confirm)
 	close_button.pressed.connect(func() -> void: close_requested.emit())
 
-func open_for(station_id: String, station_name: String) -> void:
+func open_for(station_id: String, station_name: String, orders: Dictionary) -> void:
+	_orders = orders
+	var tickets_text := PackedStringArray()
+	for table: int in _orders:
+		var order = _orders[table]
+		tickets_text.append("#%d   %s\n       %s" % [table, order.request_label(), order.preference_hint()])
+	tickets.text = "\n".join(tickets_text)
 	# 菜单是正式营业前选择好的菜谱，这里只显示该厨具能做的菜。
-	title_label.text = "%s · 选择菜谱" % station_name
+	title_label.text = tr("%s · 选择菜谱") % station_name
 	_recipe_ids.clear()
 	recipe_list.clear()
 	_selected_index = -1
@@ -37,18 +45,24 @@ func open_for(station_id: String, station_name: String) -> void:
 		if int(recipe.get("unlock_day", 1)) > GameState.day_number:
 			continue
 		_recipe_ids.append(recipe_id)
-		recipe_list.add_item(str(recipe.get("name", recipe_id)), GameState.catalog.icon(recipe_id))
+		recipe_list.add_item(tr(recipe.get("name", recipe_id)), GameState.catalog.icon(recipe_id))
 
 	_fill_extras()
 	show()
 	if not _recipe_ids.is_empty():
-		recipe_list.select(0)
-		_select_recipe(0)
+		var first := 0
+		for order in _orders.values():
+			if order.requested_tag == "" and _recipe_ids.has(order.recipe_id):
+				first = _recipe_ids.find(order.recipe_id)
+				break
+		recipe_list.select(first)
+		_select_recipe(first)
 	else:
 		_refresh_details()
 
 func close_panel() -> void:
 	extra_option.get_popup().hide()
+	_orders.clear()
 	hide()
 
 func set_feedback(message: String) -> void:
@@ -56,7 +70,7 @@ func set_feedback(message: String) -> void:
 
 func _fill_extras() -> void:
 	extra_option.clear()
-	extra_option.add_item("不加配料")
+	extra_option.add_item(tr("不加配料"))
 	extra_option.set_item_metadata(0, "")
 	for ingredient_id in GameState.catalog.ingredients:
 		var id := str(ingredient_id)
@@ -64,7 +78,8 @@ func _fill_extras() -> void:
 		if available <= 0:
 			continue
 		var details: Dictionary = GameState.catalog.ingredients[id]
-		var title := "%s ×%d" % [str(details.get("name", id)), available]
+		var title := "%s ×%d   /   %s" % [tr(details.get("name", id)), available,
+				GameState.catalog.tag_names(details["tags"])]
 		var icon: Texture2D = GameState.catalog.icon(id)
 		if icon == null:
 			extra_option.add_item(title)
@@ -95,11 +110,11 @@ func _refresh_details() -> void:
 
 	if _selected_index < 0 or _selected_index >= _recipe_ids.size():
 		dish_icon.texture = null
-		dish_name.text = "暂无可做的菜"
-		description.text = "本次营业菜单没有使用这件厨具的菜谱。"
+		dish_name.text = tr("暂无可做的菜")
+		description.text = tr("本次营业菜单没有使用这件厨具的菜谱。")
 		extra_option.disabled = true
 		start_button.disabled = true
-		feedback.text = "可去其他厨具查看菜谱。"
+		feedback.text = tr("可去其他厨具查看菜谱。")
 		return
 
 	var recipe_id := _recipe_ids[_selected_index]
@@ -107,15 +122,15 @@ func _refresh_details() -> void:
 	var recipe: Dictionary = GameState.catalog.recipes[recipe_id]
 	# 预览使用成品的同一套口味规则，选择辛辣或荤食配料时也会显示标签被替换。
 	var preview: Dictionary = GameState.catalog.meal(recipe_id, extra_id, 0)
-	var tags: String = "、".join(PackedStringArray(preview.get("tags", [])))
+	var tags: String = GameState.catalog.tag_names(preview["tags"])
 	dish_icon.texture = GameState.catalog.icon(recipe_id)
 	dish_name.text = str(preview.get("name", recipe.get("name", recipe_id)))
-	description.text = "%s\n烹饪 %.1f 秒 · 基础售价 %d\n口味 · %s" % [
-		str(recipe.get("description", "")),
-		float(recipe.get("seconds", 0)),
-		int(recipe.get("price", 0)),
-		tags if not tags.is_empty() else "无"
-	]
+	var value := GameState.catalog.market_value(GameState.catalog.cost(recipe_id, extra_id))
+	var pair: String = recipe.get("pairing", "")
+	var pairing := tr(GameState.catalog.ingredients[pair]["name"]) if GameState.catalog.ingredients.has(pair) else "-"
+	description.text = tr("%d 秒   ·   售价 $%d   ·   原料市价 $%d") % [int(recipe["seconds"]), int(recipe["price"]), value]
+	description.text += "\n" + tags + "\n" + tr("招牌搭配：%s   ·   基础品质 %d") % [
+			pairing, GameState.catalog.quality_for(recipe_id, extra_id, false)]
 	extra_option.disabled = false
 
 	# 预览应扣数量与玩家当前库存，确认时食堂脚本会再检查一次库存。
@@ -123,16 +138,29 @@ func _refresh_details() -> void:
 	for ingredient_id in costs:
 		var id := str(ingredient_id)
 		var details: Dictionary = GameState.catalog.ingredients.get(id, {})
-		_add_ingredient(id, str(details.get("name", id)), int(costs[id]))
+		_add_ingredient(id, tr(details.get("name", id)), int(costs[id]))
 
 	var can_start: bool = GameState.can_consume(costs)
 	start_button.disabled = not can_start
 	if not can_start:
-		feedback.text = "食材不足"
-	elif extra_id.is_empty():
-		feedback.text = "配料可选，最多添加一种。"
+		feedback.text = tr("食材不足")
 	else:
-		feedback.text = "加料提升品质，也可能补充口味标签。"
+		var matches := PackedStringArray()
+		for table: int in _orders:
+			var order = _orders[table]
+			if order.matches(preview, GameState.active_menu):
+				var marker := ""
+				for tag: String in order.liked_tags:
+					if tag in preview.tags:
+						marker = tr(" 喜欢")
+				for tag: String in order.avoided_tags:
+					if tag in preview.tags:
+						marker = tr(" 忌口")
+				matches.append("#%d" % table + marker)
+		feedback.text = tr("可上桌：") + "   ".join(matches)
+		if matches.is_empty():
+			feedback.text = tr("暂无匹配的已接订单。可提前制作。")
+	feedback.modulate = Color.WHITE if can_start else Color("#ff9189")
 
 func _add_ingredient(id: String, title: String, needed: int) -> void:
 	var line := HBoxContainer.new()
@@ -148,11 +176,11 @@ func _add_ingredient(id: String, title: String, needed: int) -> void:
 
 	var amount: int = int(GameState.inventory.get(id, 0))
 	var label := Label.new()
-	label.text = "%s  ×%d（库存 %d）" % [title, needed, amount]
+	label.text = tr("%s  ×%d（库存 %d）") % [title, needed, amount]
 	if amount < needed:
 		label.add_theme_color_override("font_color", Color(1.0, 0.56, 0.52))
 	line.add_child(label)
 
 func _confirm() -> void:
-	if _selected_index >= 0 and _selected_index < _recipe_ids.size():
+	if visible and not start_button.disabled and _selected_index >= 0 and _selected_index < _recipe_ids.size():
 		cook_requested.emit(_recipe_ids[_selected_index], _chosen_extra())

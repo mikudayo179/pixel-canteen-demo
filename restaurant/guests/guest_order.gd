@@ -16,7 +16,7 @@ var wrong_dish_attempts: int = 0
 func _init(id: String, dish: Dictionary, spending_limit: int, profile: Dictionary = {}, unique_customer_id: String = "") -> void:
 	customer_id = unique_customer_id
 	recipe_id = id
-	recipe_name = str(dish.get("name", id))
+	recipe_name = tr(dish.get("name", id))
 	budget = spending_limit
 	requested_tag = str(profile.get("request", ""))
 	liked_tags.assign(profile.get("likes", []))
@@ -41,7 +41,7 @@ func fail() -> bool:
 	return true
 
 func request_label() -> String:
-	return recipe_name if requested_tag.is_empty() else "%s口味的菜" % requested_tag
+	return recipe_name if requested_tag.is_empty() else tr("%s口味的菜") % tr(requested_tag)
 
 func matches(meal: Dictionary, active_menu: Array[String]) -> bool:
 	var id := str(meal.get("id", ""))
@@ -52,10 +52,19 @@ func matches(meal: Dictionary, active_menu: Array[String]) -> bool:
 	var tags: Array = meal.get("tags", [])
 	return active_menu.has(id) and tags.has(requested_tag)
 
+func preference_hint() -> String:
+	var hints := PackedStringArray()
+	for tag: String in liked_tags:
+		hints.append("+" + tr(tag))
+	for tag: String in avoided_tags:
+		hints.append("-" + tr(tag))
+	return "  ".join(hints)
+
 func satisfaction(meal: Dictionary, patience_ratio: float) -> int:
 	# 先完成订单的硬性要求，再按喜忌、品质、耐心和上错菜次数评为 1～5 分。
 	var tags: Array = meal.get("tags", [])
-	var score := 4
+	# A guest with a specific preference saves the top grade for a good match.
+	var score := 4 if liked_tags.is_empty() else 3
 	if _has_any(tags, liked_tags):
 		score += 1
 	if _has_any(tags, avoided_tags):

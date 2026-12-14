@@ -4,7 +4,6 @@ signal closed
 signal changed(message: String)
 signal title_requested
 
-const STATION_LABELS: Dictionary = {"wok": "炒锅", "grill": "烤架", "pot": "汤锅", "prep": "冷拌台"}
 
 var panel_kind: String = ""
 var _heading: Label
@@ -14,6 +13,7 @@ var _scroll: ScrollContainer
 var _rows: VBoxContainer
 var _stock_labels: Dictionary = {}
 var _action_buttons: Dictionary = {}
+var _confirm_exit := false
 
 func _ready() -> void:
 	_build_layout()
@@ -30,19 +30,19 @@ func open_panel(kind: String) -> void:
 
 	match kind:
 		"shop":
-			_heading.text = "食材商店"
+			_heading.text = tr("食材商店")
 			_populate_ingredients(true)
 		"bag":
-			_heading.text = "食材背包"
+			_heading.text = tr("食材背包")
 			_populate_ingredients(false)
 		"recipes":
-			_heading.text = "菜谱"
+			_heading.text = tr("菜谱")
 			_populate_recipes(false)
 		"menu":
-			_heading.text = "今晚菜单"
+			_heading.text = tr("今晚菜单")
 			_populate_recipes(true)
 		"pause":
-			_heading.text = "暂停"
+			_heading.text = tr("暂停")
 			_populate_pause()
 
 	_refresh_rows()
@@ -95,7 +95,7 @@ func _build_layout() -> void:
 	_heading = _label("", 28, Color("#ffe2a4"))
 	_heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	header.add_child(_heading)
-	var close_button := _button("关闭 · Esc")
+	var close_button := _button(tr("关闭 · Esc"))
 	header.add_child(close_button)
 	close_button.pressed.connect(close_panel)
 
@@ -123,7 +123,7 @@ func _populate_ingredients(for_shop: bool) -> void:
 	for key in GameState.catalog.ingredients.keys():
 		var id: String = str(key)
 		var ingredient: Dictionary = GameState.catalog.ingredients[id]
-		var row := _add_row(id, str(ingredient["name"]), _tag_caption(ingredient))
+		var row := _add_row(id, tr(ingredient["name"]), _tag_caption(ingredient))
 		var stock := _label("", 16, Color("#d4dab9"))
 		stock.custom_minimum_size.x = 92.0
 		row.add_child(stock)
@@ -144,18 +144,19 @@ func _populate_recipes(for_menu: bool) -> void:
 		for ingredient_key in ingredients.keys():
 			var ingredient_id: String = str(ingredient_key)
 			var ingredient: Dictionary = GameState.catalog.ingredients.get(ingredient_id, {})
-			needs.append("%s×%d" % [ingredient.get("name", ingredient_id), ingredients[ingredient_key]])
-		var station: String = str(STATION_LABELS.get(recipe["station"], recipe["station"]))
-		var detail: String = "%s  ·  %s  ·  %.1f 秒  ·  售价 %d" % [
-			"、".join(needs), station, float(recipe["seconds"]), int(recipe["price"])
+			needs.append("%s×%d" % [tr(ingredient.get("name", ingredient_id)), ingredients[ingredient_key]])
+		var station: String = str(GameState.Catalog.STATION_NAMES.get(recipe["station"], recipe["station"]))
+		var detail: String = tr("%s  ·  %s  ·  %.1f 秒  ·  售价 %d") % [
+			" + ".join(needs), tr(station), float(recipe["seconds"]), int(recipe["price"])
 		]
+		detail += tr("  ·  可做 %d 份") % GameState.catalog.portions(id)
 		var tags: String = _tag_caption(recipe)
 		if not tags.is_empty():
 			detail += "\n" + tags
-		var description: String = str(recipe.get("description", ""))
+		var description: String = tr(recipe.get("description", ""))
 		if not description.is_empty() and not for_menu:
 			detail += "\n" + description
-		var row := _add_row(id, str(recipe["name"]), detail)
+		var row := _add_row(id, tr(recipe["name"]), detail)
 		if for_menu:
 			var menu_button := _button("")
 			menu_button.custom_minimum_size.x = 150.0
@@ -163,25 +164,32 @@ func _populate_recipes(for_menu: bool) -> void:
 			row.add_child(menu_button)
 			_action_buttons[id] = menu_button
 		elif not GameState.is_recipe_unlocked(id):
-			row.add_child(_label("第 %d 天解锁" % int(recipe["unlock_day"]), 16, Color("#d4dab9")))
+			row.add_child(_label(tr("第 %d 天解锁") % int(recipe["unlock_day"]), 16, Color("#d4dab9")))
 
 func _tag_caption(entry: Dictionary) -> String:
 	var tags: PackedStringArray = []
 	for tag in entry.get("tags", []):
-		tags.append(str(tag))
+		tags.append(tr(tag))
 	if tags.is_empty():
 		return ""
-	return "标签：%s" % "、".join(tags)
+	return " / ".join(tags)
 
 func _populate_pause() -> void:
-	var controls := _label("WASD / 方向键移动  ·  E 互动\nB 背包  ·  R 菜谱  ·  M 今晚菜单", 22, Color("#fff3d6"))
+	var controls := _label(tr("WASD / 方向键移动  ·  E 互动\nB 背包  ·  R 菜谱  ·  M 今晚菜单"), 22, Color("#fff3d6"))
 	controls.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_rows.add_child(controls)
-	var resume := _button("继续准备")
+	var resume := _button(tr("继续准备"))
 	resume.pressed.connect(close_panel)
 	_rows.add_child(resume)
-	var title_button := _button("返回标题")
-	title_button.pressed.connect(func() -> void: title_requested.emit())
+	_confirm_exit = false
+	var title_button := _button(tr("返回标题"))
+	title_button.pressed.connect(func() -> void:
+		if _confirm_exit:
+			title_requested.emit()
+		else:
+			_confirm_exit = true
+			title_button.text = tr("确认返回标题")
+	)
 	_rows.add_child(title_button)
 
 func _add_row(id: String, row_title: String, detail: String) -> HBoxContainer:
@@ -198,7 +206,7 @@ func _add_row(id: String, row_title: String, detail: String) -> HBoxContainer:
 	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	icon.custom_minimum_size = Vector2(40.0, 40.0)
+	icon.custom_minimum_size = Vector2(32.0, 32.0)
 	row.add_child(icon)
 
 	var details := VBoxContainer.new()
@@ -216,19 +224,19 @@ func _add_row(id: String, row_title: String, detail: String) -> HBoxContainer:
 func _refresh_rows() -> void:
 	match panel_kind:
 		"shop":
-			_subtitle.text = "余额 %d  ·  点击购买，每次购入 1 份" % GameState.money
+			_subtitle.text = tr("余额 %d  ·  点击购买，每次购入 1 份") % GameState.money
 		"bag":
-			_subtitle.text = "备货库存  ·  铜币 %d" % GameState.money
+			_subtitle.text = tr("备货库存  ·  铜币 %d") % GameState.money
 		"recipes":
-			_subtitle.text = "查看食材、厨具、制作时间和售价"
+			_subtitle.text = tr("查看食材、厨具、制作时间和售价")
 		"menu":
-			_subtitle.text = "已选 %d / %d  ·  至少保留 1 道菜" % [GameState.active_menu.size(), GameState.MENU_LIMIT]
+			_subtitle.text = tr("已选 %d / %d  ·  至少保留 1 道菜") % [GameState.active_menu.size(), GameState.MENU_LIMIT]
 		"pause":
-			_subtitle.text = "返回标题后，本日未结算的准备进度会丢失。"
+			_subtitle.text = tr("返回标题后，本日未结算的准备进度会丢失。")
 
 	for key in _stock_labels:
 		var stock: Label = _stock_labels[key]
-		stock.text = "库存 %d" % int(GameState.inventory.get(key, 0))
+		stock.text = tr("库存 %d") % int(GameState.inventory.get(key, 0))
 
 	for key in _action_buttons:
 		var button: Button = _action_buttons[key]
@@ -236,24 +244,26 @@ func _refresh_rows() -> void:
 			var ingredient: Dictionary = GameState.catalog.ingredients[key]
 			var price: int = int(ingredient["buy_price"])
 			button.disabled = GameState.money < price
-			var action: String = "余额不足" if button.disabled else "购买"
+			var action: String = tr("余额不足") if button.disabled else tr("购买")
 			button.text = "%s · %d" % [action, price]
 		else:
 			var recipe: Dictionary = GameState.catalog.recipes[key]
 			var selected: bool = key in GameState.active_menu
 			button.disabled = not GameState.is_recipe_unlocked(str(key))
 			if button.disabled:
-				button.text = "第 %d 天解锁" % int(recipe["unlock_day"])
+				button.text = tr("第 %d 天解锁") % int(recipe["unlock_day"])
 			else:
-				button.text = "移出菜单" if selected else "加入菜单"
+				button.text = tr("移出菜单") if selected else tr("加入菜单")
+				button.modulate = Color("#b6ffbe") if selected else Color.WHITE
 
 func _buy_ingredient(id: String) -> void:
 	var ingredient: Dictionary = GameState.catalog.ingredients[id]
 	if not GameState.buy_ingredient(id):
-		show_notice("余额不足。")
+		show_notice(tr("余额不足。"))
 		_refresh_rows()
 		return
-	var message: String = "已购买 1 份%s，花费 %d 铜币。" % [ingredient["name"], int(ingredient["buy_price"])]
+	var message: String = tr("已购买 1 份%s，花费 %d 铜币。") % [tr(ingredient["name"]), int(ingredient["buy_price"])]
+	GameState.chime("pick")
 	show_notice(message)
 	_refresh_rows()
 	changed.emit(message)
@@ -265,17 +275,18 @@ func _toggle_recipe(id: String) -> void:
 	var verb: String
 	if id in GameState.active_menu:
 		if GameState.active_menu.size() <= 1:
-			show_notice("菜单至少需要保留 1 道菜。")
+			show_notice(tr("菜单至少需要保留 1 道菜。"))
 			return
 		GameState.active_menu.erase(id)
-		verb = "已移出"
+		verb = tr("已移出")
 	else:
 		if GameState.active_menu.size() >= GameState.MENU_LIMIT:
-			show_notice("菜单最多可以放入 %d 道菜。" % GameState.MENU_LIMIT)
+			show_notice(tr("菜单最多可以放入 %d 道菜。") % GameState.MENU_LIMIT)
 			return
 		GameState.active_menu.append(id)
-		verb = "已加入"
-	var message: String = "%s「%s」。" % [verb, recipe["name"]]
+		verb = tr("已加入")
+	var message: String = "%s  /  %s" % [verb, tr(recipe["name"])]
+	GameState.chime("pick")
 	show_notice(message)
 	_refresh_rows()
 	changed.emit(message)
@@ -309,7 +320,7 @@ func _card_style(fill: Color, border: Color) -> StyleBoxFlat:
 	style.bg_color = fill
 	style.border_color = border
 	style.set_border_width_all(1)
-	style.set_corner_radius_all(6)
+	style.set_corner_radius_all(0)
 	style.content_margin_left = 10.0
 	style.content_margin_right = 10.0
 	style.content_margin_top = 4.0

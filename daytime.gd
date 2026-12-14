@@ -25,7 +25,9 @@ func _ready() -> void:
 	stamina = max_stamina
 	_populate_collection_spots()
 	_refresh_hud()
-	status_label.text = "采集或向商人买食材。备货完成后，到食堂入口按 E 开始营业。"
+	status_label.text = tr("靠近食材按 E 采集，按 M 换菜单。备好后向下走，到食堂按 E 开店。")
+	if GameState.last_save_error != OK:
+		status_label.text = tr("无法写入存档，本次进度可能丢失。")
 
 	prep_panel.closed.connect(_on_panel_closed)
 	prep_panel.changed.connect(_on_panel_changed)
@@ -106,7 +108,7 @@ func _on_panel_changed(message: String) -> void:
 	status_label.text = message
 
 func _refresh_hud() -> void:
-	inventory_label.text = "第 %d 天   /   白天备货      体力 %d/%d      铜币 %d      菜单 %d/%d" % [
+	inventory_label.text = tr("第 %d 天   /   白天备货      体力 %d/%d      铜币 %d      菜单 %d/%d") % [
 		GameState.day_number, stamina, max_stamina, GameState.money,
 		GameState.active_menu.size(), GameState.MENU_LIMIT
 	]
@@ -116,17 +118,17 @@ func _is_near(target: Node2D, distance: float) -> bool:
 
 func _get_interaction_hint() -> String:
 	if _is_near(merchant, MERCHANT_DISTANCE):
-		return "[E] 打开商店"
+		return tr("[E] 打开商店")
 	if _is_near(canteen_entrance, return_distance):
-		return "[E] 开始夜间营业"
+		return tr("[E] 开始夜间营业")
 	var spot := _find_nearest_spot()
 	if spot == null:
 		return ""
 	var ingredient := _ingredient_at(spot)
 	var cost: int = int(ingredient["stamina"])
 	if stamina < cost:
-		return "需要 %d 点体力" % cost
-	return "[E] 采集%s · 体力 %d" % [ingredient["name"], cost]
+		return tr("需要 %d 点体力") % cost
+	return tr("[E] 采集%s · 体力 %d") % [tr(ingredient["name"]), cost]
 
 func _find_nearest_spot() -> Node2D:
 	var nearest: Node2D = null
@@ -149,16 +151,17 @@ func _collect(spot: Node2D) -> void:
 	var ingredient := _ingredient_at(spot)
 	var cost: int = int(ingredient["stamina"])
 	if stamina < cost:
-		status_label.text = "体力不足：采集%s需要 %d 点，当前只有 %d 点。" % [ingredient["name"], cost, stamina]
+		status_label.text = tr("体力不足：采集%s需要 %d 点，当前只有 %d 点。") % [tr(ingredient["name"]), cost, stamina]
 		return
+	GameState.chime("pick")
 	stamina -= cost
 	GameState.add_ingredient(ingredient_id, 1)
 	spot.queue_free()
 	_refresh_hud()
 	if stamina == 0:
-		status_label.text = "已采集 1 份%s。体力用完了，可以购物或开始营业。" % ingredient["name"]
+		status_label.text = tr("已采集 1 份%s。体力用完了，可以购物或开始营业。") % tr(ingredient["name"])
 	else:
-		status_label.text = "已采集 1 份%s，消耗 %d 点体力。" % [ingredient["name"], cost]
+		status_label.text = tr("已采集 1 份%s，消耗 %d 点体力。") % [tr(ingredient["name"]), cost]
 
 func _populate_collection_spots() -> void:
 	# 左右两块地各有一份相同的材料；新的一天从新场景重建采集点。
@@ -203,7 +206,7 @@ func _add_collection_spot(id: String, ingredient: Dictionary, location: Vector2)
 	if icon.texture != null:
 		var longest: float = maxf(icon.texture.get_width(), icon.texture.get_height())
 		if longest > 0.0:
-			icon.scale = Vector2.ONE * (28.0 / longest)
+			icon.scale = Vector2.ONE * (32.0 / longest)
 	spot.add_child(icon)
 
 	var caption := Label.new()
@@ -211,7 +214,7 @@ func _add_collection_spot(id: String, ingredient: Dictionary, location: Vector2)
 	caption.size = Vector2(100.0, 24.0)
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	caption.text = str(ingredient["name"])
+	caption.text = tr(ingredient["name"])
 	caption.add_theme_font_size_override("font_size", 14)
 	caption.add_theme_color_override("font_color", Color("#fff3d6"))
 	caption.add_theme_color_override("font_outline_color", Color("#253025"))
@@ -220,11 +223,12 @@ func _add_collection_spot(id: String, ingredient: Dictionary, location: Vector2)
 
 func _enter_canteen() -> void:
 	for id in GameState.active_menu:
-		if GameState.is_recipe_unlocked(id):
+		if GameState.is_recipe_unlocked(id) and GameState.catalog.portions(id) > 0:
+			GameState.chime("open")
 			_change_scene("res://nighttime.tscn")
 			return
-	status_label.text = "菜单还没有可售菜品。按 M 选择至少 1 道解锁的菜。"
 	_open_panel("menu")
+	prep_panel.show_notice(tr("库存不足，选择有余料的菜或先补货。"))
 
 func _return_to_title() -> void:
 	_change_scene("res://main_menu.tscn")
@@ -236,7 +240,7 @@ func _change_scene(path: String) -> void:
 	if error != OK:
 		_transitioning = false
 		player.controls_enabled = not prep_panel.visible
-		var message: String = "无法切换场景：%s" % error_string(error)
+		var message: String = tr("无法切换场景：%s") % error_string(error)
 		status_label.text = message
 		if prep_panel.visible:
 			prep_panel.show_notice(message)

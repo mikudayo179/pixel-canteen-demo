@@ -5,7 +5,12 @@ const Checkpoint = preload("res://restaurant/checkpoint.gd")
 const MENU_LIMIT := 4
 const DEFAULT_MENU := ["egg_rice", "grilled_fish", "mushroom_soup", "veg_rice"]
 
+var language := "en"
 var catalog := Catalog.new()
+var last_save_error := OK
+var _audio: AudioStreamPlayer
+var _sounds := {}
+
 var inventory: Dictionary[String, int] = {}
 var active_menu: Array[String] = []
 var relationships: Dictionary[String, int] = {}
@@ -37,7 +42,55 @@ var recorded_days: int = 0
 var last_recorded_day: int = 0
 
 func _ready() -> void:
+	_load_english()
+	_prepare_audio()
 	start_new_game()
+
+# Keep the original labels as the Chinese source. No font files are taken from the OS.
+func set_language(code: String) -> void:
+	language = code
+	TranslationServer.set_locale(code)
+
+func _load_english() -> void:
+	var map: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/english.json"))
+	var translation := Translation.new()
+	translation.locale = "en"
+	for key: String in map:
+		translation.add_message(key, map[key])
+	TranslationServer.add_translation(translation)
+	set_language("en")
+
+# Short two-note cues generated in memory. Playback begins after player input.
+func chime(event: String) -> void:
+	if DisplayServer.get_name() == "headless" or _audio == null or not _sounds.has(event):
+		return
+	_audio.stream = _sounds[event]
+	_audio.play()
+
+func _exit_tree() -> void:
+	if is_instance_valid(_audio):
+		_audio.stop()
+		_audio.stream = null
+
+func _prepare_audio() -> void:
+	_audio = AudioStreamPlayer.new()
+	_audio.volume_db = -12
+	add_child(_audio)
+	var notes := {"pick": [659, 880], "cook": [392, 523], "ready": [880, 1175],
+			"serve": [784, 1047], "miss": [330, 247], "open": [523, 784]}
+	for event: String in notes:
+		var stream := AudioStreamWAV.new()
+		stream.format = AudioStreamWAV.FORMAT_8_BITS
+		stream.mix_rate = 22050
+		var samples := PackedByteArray()
+		for hz: int in notes[event]:
+			for i in 2646:
+				var t := i / 22050.0
+				var envelope := minf(1.0, t * 250.0) * pow(1.0 - t / 0.12, 2)
+				samples.append(int(84.0 * envelope * sin(TAU * hz * t)) & 255)
+		stream.data = samples
+		_sounds[event] = stream
+
 
 func start_new_game() -> void:
 	day_number = 1
@@ -167,9 +220,6 @@ func mark_story_event_seen(event_id: String) -> void:
 	if not event_id.is_empty() and not seen_story_events.has(event_id):
 		seen_story_events.append(event_id)
 
-func is_demo_last_day() -> bool:
-	return false
-
 func has_checkpoint() -> bool:
 	return not get_checkpoint_phase().is_empty()
 
@@ -180,13 +230,14 @@ func save_checkpoint(phase: String) -> Error:
 	# 独立测试场景和非白天检查点都不写入正式进度。
 	if not saving_enabled or phase != "daytime":
 		return OK
-	return Checkpoint.write({
+	last_save_error = Checkpoint.write({
 		"day": day_number, "money": money, "inventory": inventory, "menu": active_menu,
 		"relationships": relationships, "seen": seen_story_events,
 		"run_completed_orders": run_completed_orders, "run_total_orders": run_total_orders,
 		"run_total_income": run_total_income, "recorded_days": recorded_days,
 		"last_recorded_day": last_recorded_day
 	}, checkpoint_path)
+	return last_save_error
 
 func load_checkpoint() -> String:
 	var data: Dictionary = Checkpoint.read(checkpoint_path)
@@ -221,4 +272,5 @@ func load_checkpoint() -> String:
 	recorded_days = int(data.get("recorded_days", 0))
 	last_recorded_day = int(data.get("last_recorded_day", 0))
 	saving_enabled = true
+	last_save_error = OK
 	return "daytime"

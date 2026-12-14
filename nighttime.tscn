@@ -8,6 +8,11 @@
 [ext_resource type="PackedScene" path="res://restaurant/kitchen/night_pause.tscn" id="6_pause"]
 [ext_resource type="PackedScene" path="res://dialogue_box.tscn" id="7_dialogue"]
 
+[ext_resource type="Script" path="res://restaurant/scenery.gd" id="decor"]
+
+[sub_resource type="RectangleShape2D" id="rail"]
+size = Vector2(526, 116)
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_horizontal"]
 size = Vector2(992, 16)
 
@@ -47,9 +52,13 @@ polygon = PackedVector2Array(132, 98, 460, 98, 460, 548, 132, 548)
 color = Color(0.59, 0.39, 0.28, 1)
 polygon = PackedVector2Array(455, 98, 460, 98, 460, 548, 455, 548)
 
+[node name="Scenery" type="Node2D" parent="Room"]
+script = ExtResource("decor")
+indoor = true
+
 [node name="KitchenTitle" type="Label" parent="Room"]
 offset_left = 150.0
-offset_top = 102.0
+offset_top = 96.0
 offset_right = 420.0
 offset_bottom = 130.0
 mouse_filter = 2
@@ -60,6 +69,10 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Boundary" type="StaticBody2D" parent="Room" unique_id=843733737]
+
+[node name="BackCounter" type="CollisionShape2D" parent="Room/Boundary"]
+position = Vector2(793, 138)
+shape = SubResource("rail")
 
 [node name="TopWall" type="Polygon2D" parent="Room/Boundary" unique_id=1513372216]
 color = Color(0.25, 0.15, 0.13, 1)
@@ -114,7 +127,7 @@ display_name = "汤锅"
 accent_color = Color(0.57, 0.70, 0.56, 1)
 
 [node name="Prep" parent="Room/Kitchen" instance=ExtResource("3_cooker")]
-position = Vector2(480, 470)
+position = Vector2(480, 479)
 station_id = "prep"
 display_name = "冷拌台"
 accent_color = Color(0.52, 0.73, 0.68, 1)
@@ -139,17 +152,17 @@ text = "第 1 天 · 夜间食堂"
 [node name="MoneyLabel" type="Label" parent="HUD"]
 offset_left = 80.0
 offset_top = 37.0
-offset_right = 555.0
+offset_right = 387.0
 offset_bottom = 61.0
 theme_override_colors/font_color = Color(0.97, 0.84, 0.64, 1)
-theme_override_font_sizes/font_size = 16
+theme_override_font_sizes/font_size = 15
 text = "余额 0　今晚收入 0　小费 0"
 
 [node name="ControlsLabel" type="Label" parent="HUD"]
-offset_left = 395.0
-offset_top = 12.0
+offset_left = 385.0
+offset_top = 1.0
 offset_right = 743.0
-offset_bottom = 43.0
+offset_bottom = 30.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.89, 0.76, 0.62, 1)
 theme_override_font_sizes/font_size = 15
@@ -157,22 +170,31 @@ text = "WASD / 方向键 · E 交互 · Esc 暂停"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="ActionHint" type="Label" parent="HUD"]
+offset_left = 378.0
+offset_right = 758.0
+offset_top = 31.0
+offset_bottom = 59.0
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(0.69, 0.92, 0.7, 1)
+
 [node name="ClockLabel" type="Label" parent="HUD"]
 offset_left = 630.0
 offset_top = 13.0
 offset_right = 1068.0
 offset_bottom = 53.0
 theme_override_colors/font_color = Color(0.97, 0.88, 0.71, 1)
-theme_override_font_sizes/font_size = 26
+theme_override_font_sizes/font_size = 22
 text = "17:00　营业中"
 horizontal_alignment = 2
 vertical_alignment = 1
 
 [node name="OrdersPanel" type="PanelContainer" parent="HUD"]
-offset_left = 555.0
-offset_top = 76.0
-offset_right = 1044.0
-offset_bottom = 157.0
+offset_left = 530.0
+offset_top = 80.0
+offset_right = 1056.0
+offset_bottom = 196.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_order_board")
 
@@ -180,14 +202,14 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_order_board")
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 7
+theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 12
-theme_override_constants/margin_bottom = 7
+theme_override_constants/margin_bottom = 4
 
 [node name="Content" type="VBoxContainer" parent="HUD/OrdersPanel/Padding"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 4
+theme_override_constants/separation = 1
 
 [node name="Heading" type="Label" parent="HUD/OrdersPanel/Padding/Content"]
 layout_mode = 2
@@ -202,13 +224,14 @@ mouse_filter = 2
 size_flags_vertical = 3
 theme_override_colors/font_color = Color(0.99, 0.94, 0.83, 1)
 theme_override_font_sizes/font_size = 15
+theme_override_constants/line_spacing = 0
 text = "等待顾客入座"
 autowrap_mode = 3
 
 [node name="StatusLabel" type="Label" parent="HUD" unique_id=591650221]
 offset_left = 80.0
-offset_top = 588.0
-offset_right = 730.0
+offset_top = 586.0
+offset_right = 706.0
 offset_bottom = 644.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.97, 0.91, 0.8, 1)
@@ -218,7 +241,7 @@ vertical_alignment = 1
 autowrap_mode = 3
 
 [node name="HeldTitle" type="Label" parent="HUD"]
-offset_left = 746.0
+offset_left = 712.0
 offset_top = 586.0
 offset_right = 1069.0
 offset_bottom = 608.0
@@ -228,7 +251,7 @@ theme_override_font_sizes/font_size = 14
 text = "手中餐品 · [Q] 切换"
 
 [node name="HeldSelect" type="OptionButton" parent="HUD"]
-offset_left = 746.0
+offset_left = 712.0
 offset_top = 609.0
 offset_right = 1069.0
 offset_bottom = 644.0
@@ -239,7 +262,7 @@ theme_override_constants/icon_max_width = 23
 
 [node name="FinishButton" type="Button" parent="HUD"]
 visible = false
-offset_left = 746.0
+offset_left = 712.0
 offset_top = 599.0
 offset_right = 1069.0
 offset_bottom = 640.0
