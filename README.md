@@ -1,6 +1,6 @@
 # Pixel Canteen
 
-![An evening shift with two diners](docs/screenshots/service.png)
+![Three active dinner tickets and a dish ready for pickup](docs/screenshots/v3-ready.png)
 
 ## Project Overview
 
@@ -8,11 +8,12 @@ Pixel Canteen is a small top-down restaurant game built with Godot 4.8 and GDScr
 
 ## Gameplay
 
-- Start with a stocked pantry. Gather from either garden or visit the market at the north end. Choose one to four dishes. Walk south and interact at the canteen door.
+- Start with a stocked pantry. Pick vegetables, chili or mushrooms, visit the pond and farm crates, or enter the north market to buy supplies. Rice, tofu and seasoning come from the shop. Choose one to four dishes. Walk south and interact at the canteen door.
 - Take an order at a table. A named dish must match exactly. A taste ticket accepts any listed dish with the requested final tag. The plus and minus signs show preferences.
 - At a station, choose a dish and optionally add one ingredient. The preview shows compatible tables, market cost and quality. Comparing recipes pauses the shift. After confirming, you can work at another station.
 - Pick up the finished plate and hand it to the diner. A wrong delivery stays on your tray. Service stops admitting new diners at 22:00. Finish outstanding tickets before last call expires.
 - Check the closing receipt. Unused ingredients and cash carry over. Day two adds a recipe. Day three adds two more, the prep counter and a fourth table.
+- A special diner who likes the meal can leave a small gift the next morning. Each taste profile can send one gift per run.
 
 ## Controls
 
@@ -21,15 +22,15 @@ Pixel Canteen is a small top-down restaurant game built with Godot 4.8 and GDScr
 | WASD or arrows | Move |
 | E | Gather, shop, enter, take an order, use a station, pick up or serve |
 | B / R / M | Pantry, recipe book, dinner menu during prep |
-| Mouse | Select dishes, ingredients and buttons |
+| Left click | Walk to a point, gather, visit the seller or interact with a diner, order card or station. Select ingredients and dishes in panels. |
 | Space | Optional timing bonus near a working station, between the two marks |
 | Q | Cycle plates on your tray |
-| Esc | Close a panel or pause |
+| Esc | Close a panel, leave the market or pause. Adjust music and effects in the pause menu. |
 | Enter | View the receipt after service |
 
 ## Technical Features
 
-Ingredient and recipe data live in [catalog.json](restaurant/catalog.json). Each station runs its own job and holds one finished dish. Ticket generation checks remaining stock after accounting for existing orders, jobs and plates. Guest state, order matching and payments have separate implementations. [Technical notes and test results](docs/Review.md) describe the trade-offs.
+Ingredient and recipe data live in [catalog.json](restaurant/catalog.json). Each station runs its own job and holds one finished dish. Ticket generation checks remaining stock after accounting for existing orders, jobs and plates. Click routes use an eight-pixel A* grid built from room colliders. Keyboard movement cancels a route. Gifts are queued at service and claimed on the following morning. See the [V3 playtest report](docs/Review-V3.md) and [V2 review](docs/Review.md).
 
 ## How to Run
 
@@ -42,19 +43,21 @@ After importing, run the regression and paced first-shift tests from the project
 ```sh
 godot --headless --fixed-fps 30 res://tests/restaurant_smoke.tscn
 godot --headless --fixed-fps 30 res://tests/first_shift.tscn
+godot --headless --fixed-fps 30 res://tests/pointer_shift.tscn
+godot res://tests/audio_check.tscn
 ```
 
 ## Development Status
 
-Playable prototype with 9 ingredients and 11 recipes. Desktop keyboard and mouse are required. The story, final art, dynamic navigation and long-term economy remain open. The original learning scenes are retained in source and excluded from release builds. No public launch is implied by the export presets.
+Playable prototype with 9 ingredients and 11 recipes. Designed for desktop play with a mouse and optional keyboard movement. Navigation handles fixed rectangular obstacles. The story, final art, music, controller support and long-term economy remain open. The original learning scenes are retained in source and excluded from release builds. No public launch is implied by the export presets.
 
 ## Contributions
 
-The project author chose the day/night structure, gathering and trade, stamina, physical pickup and the focus on guest interactions. The author also tested earlier prototypes and reported design issues. OpenAI Codex assisted with substantial implementation, refactoring, visual work, localization, tests, packaging and documentation. The [author exercises](docs/Author-lab.md) are future work. They are not claimed as completed contributions.
+The project author chose the day/night structure, gathering and trade, stamina, physical pickup and the focus on guest interactions. The author tested earlier prototypes and requested grid storage, point-and-click movement, clearer tickets, distinct food sources, audio controls and next-day rewards. OpenAI Codex assisted with substantial implementation, refactoring, visual work, localization, tests, packaging and documentation. The [author exercises](docs/Author-lab.md) are future work. They are not claimed as completed contributions.
 
 ## Credits
 
 - [Godot Engine](https://godotengine.org/license/) and its contributors, MIT. Local release archives include the matching engine license and bundled dependency notices.
 - [Godot logo](https://github.com/godotengine/godot/blob/master/LOGO_LICENSE.md) by Andrea Calabró, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The default icon is retained for early study scenes only. The game uses a project-specific bowl icon.
-- Project art includes the existing player placeholder, geometric sprites and scripted scenery. Short cues are synthesized in GDScript. No external music, sample packs, font files or plugins were added. UI text uses available system fonts or Godot's fallback.
+- Project art includes the existing player placeholder, geometric sprites and scripted scenery. Temporary day and dinner loops, dialogue sounds and short cues are synthesized in GDScript. No external music, sample packs, font files or plugins were added. UI text uses available system fonts or Godot's fallback.
 - Restaurant management games including *Touhou Mystia's Izakaya* informed the design brief. No assets, characters, dialogue or code from that game are included.

@@ -12,7 +12,7 @@ The two presets in [export_presets.cfg](../export_presets.cfg) include the three
 
 The Web preset uses Compatibility rendering, GDScript, WebGL 2 and a single-threaded template. Serve the Web directory over HTTP. Opening the file directly can block resource loading. For a local check, run `python -m http.server 8000 --bind 127.0.0.1 --directory build/web` and visit [localhost](http://127.0.0.1:8000). Click inside the player before using keys. Save persistence depends on browser storage and origin.
 
-Before sharing either build, include the matching engine's LICENSE.txt and COPYRIGHT.txt as Godot-LICENSE.txt and Godot-COPYRIGHT.txt in each directory. The V2 local packages include those notices. Zip the files inside each directory at the root of its archive. The Web archive must have index.html and all its companion files at the top level. For an itch.io draft, choose HTML, mark the Web ZIP as playable in the browser, use 1152 × 648 or a 16:9 frame and enable fullscreen. Check the private preview before deciding whether to publish.
+Before sharing either build, include the matching engine's LICENSE.txt and COPYRIGHT.txt as Godot-LICENSE.txt and Godot-COPYRIGHT.txt in each directory. The V2 and V3 local packages include those notices. Zip the files inside each directory at the root of its archive. The Web archive must have index.html and all its companion files at the top level. For an itch.io draft, choose HTML, mark the Web ZIP as playable in the browser, use 1152 × 648 or a 16:9 frame and enable fullscreen. Check the private preview before deciding whether to publish.
 
 - [Godot Web export guide](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html)
 - [itch.io HTML5 upload guide](https://itch.io/docs/creators/html5)
