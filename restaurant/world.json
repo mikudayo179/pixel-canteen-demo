@@ -1,0 +1,28 @@
+{
+  "maps": {
+    "street": {"name":"街区","node":"Map","entry":[576,274],"layer":1,"exits":["underground"]},
+    "underground": {"name":"地下市场","node":"Market","entry":[576,326],"layer":2,"exits":["street"]}
+  },
+  "npcs": {
+    "neighbor": {"name":"街坊","scene":"street","state":"idle","dialogue":"errand","interactable":true},
+    "seller": {"name":"摊主","scene":"underground","state":"trading","dialogue":"stock","interactable":true}
+  },
+  "dialogue": {
+    "errand": {
+      "unaccepted":"去地下市场时，能帮我带一份大米吗？",
+      "accepted":"从北边下到市场就能找到摊主。",
+      "in_progress":"带来大米了吗？交给我一份就好。",
+      "completed":"收到了，谢谢你。",
+      "refused":"没关系，我晚点自己去。"
+    },
+    "stock":"今天的货都在柜台上。点我看看吧。"
+  },
+  "requests": {
+    "rice_run":{
+      "name":"顺路带米","description":"去地下市场，再交给街坊一份大米。",
+      "issuer":"neighbor","condition":{"visit":"underground","items":{"rice":1}},
+      "reward":{"money":5},"story":false
+    }
+  },
+  "inbox": [{"title":"营业回执","body":"收店记录已同步。明早市场会补货。"}]
+}

@@ -35,11 +35,12 @@ var _hover := ""
 var _closing := false
 
 func _ready() -> void:
-	GameState.saving_enabled = false
 	GameState.begin_service()
 	GameState.sound.change_theme("night")
 	data = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/counter.json"))
 	for key: String in Bar.TOOLS:
+		if not GameState.is_station_unlocked(key):
+			continue
 		var station := StationScene.instantiate()
 		station.station_id = key
 		station.display_name = GameState.Catalog.STATION_NAMES[key]
@@ -68,12 +69,21 @@ func _ready() -> void:
 	pantry.closed.connect(_unlock)
 	pause.escape_pressed.connect(_escape)
 	pause.resume_requested.connect(_resume)
-	pause.title_requested.connect(_title)
-	pause.title_button.pressed.connect(_confirm_text)
+	pause.title_button.pressed.disconnect(pause._request_title)
+	pause.title_button.pressed.connect(_go_home)
+	var leave := Button.new()
+	leave.name = "SaveAndExit"
+	leave.custom_minimum_size.y = 38
+	leave.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	leave.text = tr("保存并返回主菜单")
+	leave.pressed.connect(_title)
+	pause.title_button.get_parent().add_child(leave)
 	recipes.process_mode = Node.PROCESS_MODE_ALWAYS
 	pantry.process_mode = Node.PROCESS_MODE_ALWAYS
 	hud.hint.text = tr("请稍等，客人正在入座。")
 	hud.show_actions(false)
+	if not GameState.sitting.is_empty():
+		_restore_seats()
 	create_tween().tween_property(dim,"color:a",0.0,0.55)
 
 func _add_person(key: String, at: Vector2, guest := false) -> void:
@@ -96,17 +106,16 @@ func _process(delta: float) -> void:
 		cast[key].move_to(Bar.SEATS[_spawned])
 		GameState.chime("open")
 		_spawned += 1
-		if key == "violet":
+		if key == "violet" and not GameState.has_seen_story_event("bar_cups"):
 			cast.owner.alert = true
 			cast.owner.look = -1
 			cast.mint.look = -1
 			cast.amber.look = -1
 			bar.spare_cup = true
 			cast.owner.move_to(73)
-	var minute := 18*60 + mini(239,int(_seconds*1.4))
-	hud.clock_label.text = "%02d:%02d     /     %s       $%d" % [minute / 60,minute % 60,tr("营业中") if opened else tr("入席"),GameState.money]
+	hud.clock_label.text = tr("第 %d 天") % GameState.day_number + "    /    %s     /     %s       $%d" % [GameState.time_text(),tr("营业中") if opened else tr("入席"),GameState.money]
 	hud.tray_label.text = "" if shift.tray.is_empty() else tr("托盘") + "   " + shift.tray.name
-	for key in Bar.TOOLS:
+	for key in bar.jobs:
 		var tool = bar.jobs[key]
 		var label := tr(GameState.Catalog.STATION_NAMES[key])
 		if not tool.ready_meal.is_empty():
@@ -127,14 +136,20 @@ func _owner_arrived() -> void:
 func _seated() -> void:
 	seated += 1
 	if seated == 3:
-		_play("cups")
+		if not GameState.has_seen_story_event("bar_cups"):
+			_play("cups")
+		else:
+			bar.spare_cup = true
+			opened = true
+			hud.show_actions(true)
+			_save()
 
 func _hint() -> String:
-	if shift.payments.size() == Service.PEOPLE.size():
+	if shift.payments.size() == shift.orders.size():
 		return tr("招待完了，随时可以收店。")
 	if not shift.tray.is_empty():
 		return tr("点客人上菜") + "    /    " + _name_of(shift.carrying)
-	for key in Bar.TOOLS:
+	for key in bar.jobs:
 		if not bar.jobs[key].ready_meal.is_empty():
 			return tr("点厨具取餐，再点顾客上菜。")
 	if not shift.tickets().is_empty():
@@ -158,8 +173,10 @@ func _hit(point: Vector2) -> String:
 		var top := 79 if not bar.jobs[tool].is_idle() else 89
 		if Rect2(Bar.CENTERS[i]-15,top,31,121-top).has_point(p):
 			return tool
+	if bar.jobs.has("prep") and Rect2(267,82,20,36).has_point(p):
+		return "prep"
 	for key: String in Service.PEOPLE + ["owner","cook"]:
-		if not cast.has(key):
+		if not cast.has(key) or not cast[key].profile.interactable:
 			continue
 		var at := cast[key].position
 		if Rect2(at - Vector2(21,3),Vector2(42,84 if cast[key].guest else 53)).has_point(p):
@@ -188,9 +205,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		match event.physical_keycode:
 			KEY_B: _inventory()
 			KEY_O: _tickets()
-			KEY_1, KEY_2, KEY_3: _use_tool(Bar.TOOLS[event.physical_keycode-KEY_1])
+			KEY_1, KEY_2, KEY_3, KEY_4: _use_tool(Bar.TOOLS[event.physical_keycode-KEY_1])
 			KEY_SPACE:
-				for key in Bar.TOOLS:
+				for key in bar.jobs:
 					if bar.jobs[key].can_time_heat():
 						_use_tool(key)
 						break
@@ -209,12 +226,12 @@ func _clear() -> void:
 	_highlight()
 
 func _focus(key: String) -> void:
-	if not opened or captions.visible or not cast.has(key):
+	if not opened or captions.visible or not cast.has(key) or not cast[key].profile.interactable:
 		return
 	_pending = ""
 	selected = key
 	var title := _name_of(key)
-	var greeting: Array = data.greetings[key]
+	var greeting: Array = data.greetings[cast[key].profile.dialogue]
 	var words: String = greeting[1 if GameState.language == "en" else 0]
 	var action := ""
 	if data.after.has(key):
@@ -262,6 +279,8 @@ func _act() -> void:
 		return
 	if not shift.accepted.has(key):
 		shift.take(key)
+		GameState.spend_minutes(10)
+		_save()
 		_focus(key)
 		return
 	if shift.tray.is_empty():
@@ -279,6 +298,7 @@ func _arrived() -> void:
 		_at_tool(key)
 	elif key in Service.PEOPLE:
 		if not shift.serve(key):
+			_save()
 			GameState.chime("miss")
 			_notice(tr("口味不符，菜还在手里。"))
 			return
@@ -287,11 +307,13 @@ func _arrived() -> void:
 		cast[key].moment = 0
 		cast.cook.look = -1
 		_notice("%s    •    %d/5     +$%d" % [_name_of(key),shift.ratings[key],shift.payments[key]])
-		if key == "violet":
+		GameState.spend_minutes(40)
+		if key == "violet" and not GameState.has_seen_story_event("bar_toast"):
 			_play("toast")
+		_save()
 
 func _use_tool(key: String) -> void:
-	if not opened or captions.visible or get_tree().paused:
+	if not bar.jobs.has(key) or not opened or captions.visible or get_tree().paused:
 		return
 	_clear()
 	_pending = key
@@ -313,12 +335,15 @@ func _at_tool(key: String) -> void:
 		_active_tool = key
 		get_tree().paused = true
 		recipes.open_for(key,tr(GameState.Catalog.STATION_NAMES[key]),shift.tickets())
+	_save()
 
 func _start(id: String, extra: String) -> void:
 	var problem := shift.start(_active_tool,id,extra)
 	if problem != "":
 		recipes.set_feedback(problem)
 		return
+	GameState.spend_minutes(15)
+	_save()
 	_close_recipes()
 	_notice(tr("点亮的刻度之间点击，可提高品质。"))
 
@@ -327,6 +352,7 @@ func _close_recipes() -> void:
 	_unlock()
 
 func _ready_dish(tool: Node) -> void:
+	_save()
 	GameState.chime("ready")
 	_notice(tr(GameState.Catalog.STATION_NAMES[tool.station_id]) + "    /    " + tr("点厨具取餐，再点顾客上菜。"))
 	if shift.pending(selected) and selected in shift.assigned.values():
@@ -338,7 +364,7 @@ func _ready_dish(tool: Node) -> void:
 
 func _talk() -> void:
 	if selected != "":
-		_play(selected)
+		_play(cast[selected].profile.dialogue)
 
 func _play(key: String) -> void:
 	_scene = key
@@ -382,7 +408,9 @@ func _conversation_ended() -> void:
 		person.speaking = false
 		person.look = 0
 	heard[_scene] = true
+	GameState.mark_story_event_seen("bar_" + _scene)
 	opened = true
+	_save()
 	hud.show_actions(true)
 	hud.hint.show()
 	if _scene in cast:
@@ -449,20 +477,73 @@ func _close_prompt() -> void:
 	pause.message_label.custom_minimum_size.x = 523
 	pause.message_label.text = tr("已上菜 %d / 3    ·    餐费 $%d    ·    小费 $%d    ·    采购 $%d") % [
 			GameState.completed_order_count, GameState.daily_income-GameState.daily_tips, GameState.daily_tips, GameState.daily_cost]
+	if shift.payments.size() < shift.orders.size():
+		pause.message_label.text += "\n" + tr("回家后，未上桌的餐点不会保留。")
 	pause.resume_button.text = tr("继续留在店里")
-	pause.title_button.text = tr("返回主菜单")
-
-func _confirm_text() -> void:
-	if not _closing:
-		pause.message_label.text = tr("仅本次试玩，正式存档保持原样。")
+	pause.title_button.text = tr("收店回家")
+	_save()
 
 func _resume() -> void:
+	GameState.save_options()
 	pause.close_menu()
 	_unlock()
 
+func _go_home() -> void:
+	_leave(true)
+
 func _title() -> void:
-	if _closing:
+	_leave(false)
+
+func _leave(home: bool) -> void:
+	if _closing or not _save():
 		return
 	_closing = true
+	GameState.save_options()
 	_unlock()
-	get_tree().change_scene_to_file("res://main_menu.tscn")
+	var result := GameState.go_home() if home else get_tree().change_scene_to_file("res://main_menu.tscn")
+	if result != OK:
+		_closing = false
+		GameState.load_checkpoint()
+		get_tree().paused = true
+		pause.message_label.text = error_string(result)
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and is_node_ready() and not _closing:
+		_save()
+
+func _save() -> bool:
+	# Before seating finishes the safe restart point is the entrance.
+	if not opened or _closing:
+		return false
+	var state := shift.snapshot()
+	state.heard = heard.duplicate()
+	state.owner_x = cast.owner.destination
+	state.cook_x = cast.cook.position.x
+	state.conversation = _scene if captions.visible else ""
+	GameState.sitting = state
+	if GameState.save_checkpoint("night") != OK:
+		_notice(tr("暂时无法存档，请检查磁盘。"))
+		pause.message_label.text = hud.hint.text
+		return false
+	return true
+
+func _restore_seats() -> void:
+	var state := GameState.sitting
+	heard = state.heard.duplicate()
+	opened = true
+	_spawned = 3
+	seated = 3
+	bar.spare_cup = true
+	cast.owner.position.x = state.owner_x
+	cast.owner.destination = state.owner_x
+	cast.cook.position.x = state.cook_x
+	_owner_arrived()
+	for i in 3:
+		var key: String = Service.PEOPLE[i]
+		_add_person(key,Vector2(Bar.SEATS[i],90 if key=="amber" else 88),true)
+		if shift.payments.has(key):
+			cast[key].dish = shift.orders[key].delivered_recipe_id
+			cast[key].pose = Person.Pose.EAT
+	hud.show_actions(true)
+	if not state.conversation.is_empty():
+		_play(state.conversation)

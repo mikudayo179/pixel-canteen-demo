@@ -1,39 +1,77 @@
 extends Control
 
-@onready var new_game_button: Button = $Center/MenuPanel/Padding/Content/NewGameButton
-@onready var continue_button: Button = $Center/MenuPanel/Padding/Content/ContinueButton
-@onready var status_label: Label = $Center/MenuPanel/Padding/Content/StatusLabel
+@onready var content: VBoxContainer = $Center/MenuPanel/Padding/Content
+@onready var new_game_button: Button = content.get_node("NewGameButton")
+@onready var continue_button: Button = content.get_node("ContinueButton")
+@onready var status_label: Label = content.get_node("StatusLabel")
 @onready var new_game_confirm: ConfirmationDialog = $NewGameConfirm
+var settings := VBoxContainer.new()
+var fullscreen := CheckButton.new()
 
 func _ready() -> void:
 	GameState.sound.change_theme("")
-	_refresh_save_state()
-	$Language.visible = not OS.has_feature("web") and OS.get_name() == "Windows"
+	GameState.saving_enabled = false
 	$Language.pressed.connect(_switch_language)
 	new_game_button.pressed.connect(_on_new_game_pressed)
 	continue_button.pressed.connect(_on_continue_pressed)
-	$Center/MenuPanel/Padding/Content/CounterButton.pressed.connect(_try_counter)
 	new_game_confirm.confirmed.connect(_start_new_game)
-	if continue_button.disabled:
-		new_game_button.grab_focus()
-	else:
-		continue_button.grab_focus()
+	content.get_node("SettingsButton").pressed.connect(_show_settings.bind(true))
+	var quit_button := content.get_node("QuitButton") as Button
+	# Browsers own their tab. A web build cannot close it.
+	quit_button.visible = not OS.has_feature("web")
+	quit_button.pressed.connect(func(): get_tree().quit())
+	settings.name = "Settings"
+	settings.alignment = BoxContainer.ALIGNMENT_CENTER
+	settings.add_theme_constant_override("separation", 20)
+	settings.hide()
+	content.get_parent().add_child(settings)
+	settings.add_child(preload("res://restaurant/audio_controls.gd").new())
+	fullscreen.text = "全屏显示"
+	fullscreen.toggled.connect(_toggle_display)
+	settings.add_child(fullscreen)
+	var done := Button.new()
+	done.name = "Done"
+	done.text = "完成"
+	done.custom_minimum_size.y = 46
+	done.pressed.connect(_show_settings.bind(false))
+	settings.add_child(done)
+	_show_settings(false)
 
-func _try_counter() -> void:
-	var result := get_tree().change_scene_to_file("res://counter/street.tscn")
-	if result != OK:
-		_show_error(error_string(result))
+func _toggle_display(enabled: bool) -> void:
+	get_window().mode = Window.MODE_FULLSCREEN if enabled else Window.MODE_WINDOWED
+
+func _show_settings(showing: bool) -> void:
+	if settings.visible and not showing:
+		GameState.save_options()
+	content.visible = not showing
+	settings.visible = showing
+	$Language.visible = not showing and OS.get_name() == "Windows"
+	if showing:
+		fullscreen.set_pressed_no_signal(get_window().mode == Window.MODE_FULLSCREEN)
+		settings.get_node("Done").grab_focus()
+	else:
+		_refresh_save_state()
+		if continue_button.disabled:
+			new_game_button.grab_focus()
+		else:
+			continue_button.grab_focus()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if settings.visible and event.is_action_pressed("ui_cancel"):
+		_show_settings(false)
 
 func _switch_language() -> void:
 	GameState.set_language("zh" if GameState.language == "en" else "en")
 	_refresh_save_state()
 
 func _refresh_save_state() -> void:
-	var has_save: bool = GameState.has_checkpoint()
-	continue_button.disabled = not has_save
-	continue_button.visible = has_save
+	var progress := GameState.read_progress()
+	continue_button.disabled = progress.is_empty()
 	$Language.text = "中文" if GameState.language == "en" else "English"
-	status_label.text = tr("从上一个白天开始，继续经营。") if has_save else tr("白天备货，夜晚开店。先从第一天开始。")
+	status_label.text = tr("从街区出发，入夜后点亮吧台。")
+	if not progress.is_empty():
+		var place := GameState.place_name(progress.get("stage","daytime"), progress.get("map","street"))
+		status_label.text = tr("第 %d 天") % progress.day + "    /    " + place
 
 func _on_new_game_pressed() -> void:
 	if GameState.has_checkpoint():
@@ -42,32 +80,17 @@ func _on_new_game_pressed() -> void:
 		_start_new_game()
 
 func _start_new_game() -> void:
-	_set_buttons_disabled(true)
-	var result := get_tree().change_scene_to_file("res://daytime.tscn")
-	if result != OK:
-		_show_error(tr("无法打开白天场景：") + error_string(result))
-		return
 	GameState.start_new_game()
 	GameState.saving_enabled = true
-	var save_result: Error = GameState.save_checkpoint("daytime")
-	if save_result != OK:
-		push_error(tr("初始存档保存失败：") + error_string(save_result))
+	_enter_game()
 
 func _on_continue_pressed() -> void:
-	_set_buttons_disabled(true)
 	if GameState.load_checkpoint().is_empty():
-		_show_error(tr("无法读取经营存档。"))
+		status_label.text = tr("无法读取经营存档。")
 		return
-	var result := get_tree().change_scene_to_file("res://daytime.tscn")
+	_enter_game()
+
+func _enter_game() -> void:
+	var result := GameState.enter_stage()
 	if result != OK:
-		_show_error(tr("无法载入白天场景：") + error_string(result))
-
-func _show_error(message: String) -> void:
-	_set_buttons_disabled(false)
-	_refresh_save_state()
-	status_label.text = message
-	new_game_button.grab_focus()
-
-func _set_buttons_disabled(disabled: bool) -> void:
-	new_game_button.disabled = disabled
-	continue_button.disabled = disabled
+		status_label.text = tr("无法切换场景：%s") % error_string(result)

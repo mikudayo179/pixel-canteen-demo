@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://home/home.gd" id="home"]
+[ext_resource type="Script" path="res://home/interior.gd" id="art"]
+[ext_resource type="PackedScene" path="res://counter/person.tscn" id="person"]
+[ext_resource type="Script" path="res://counter/choice.gd" id="choice"]
+
+[node name="Home" type="Control"]
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+script = ExtResource("home")
+
+[node name="Room" type="Node2D" parent="."]
+scale = Vector2(3,3)
+script = ExtResource("art")
+
+[node name="Cook" parent="Room" instance=ExtResource("person")]
+
+[node name="Choice" type="Control" parent="."]
+script = ExtResource("choice")

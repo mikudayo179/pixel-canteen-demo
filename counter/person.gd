@@ -9,6 +9,7 @@ var role := ""
 var profile := {}
 var pose := Pose.IDLE
 var guest := false
+var standing := false
 var destination := 0.0
 var look := 0
 var speaking := false
@@ -61,7 +62,7 @@ func _draw() -> void:
 		_gaze = -1 if position.x>=190 else 1
 	if speaking or highlight:
 		glow(0,24,29,38,"ffb24b4a")
-	if walking:
+	if walking or standing:
 		_legs()
 	draw_set_transform(Vector2(0,-bob))
 	_coat(gesture)
@@ -134,8 +135,8 @@ func _sitting(sip: bool, gesture: bool) -> void:
 func _legs() -> void:
 	cut(-16,79,32,4,"19132088")
 	for d: int in [-1,1]:
-		var x := d*7 + roundi(sin(_step)*5*d)
-		var y := 75 - maxi(0,roundi(cos(_step)*6*d))
+		var x := d*7 + (roundi(sin(_step)*5*d) if pose == Pose.WALK else 0)
+		var y := 75 - (maxi(0,roundi(cos(_step)*6*d)) if pose == Pose.WALK else 0)
 		box(x-4,48,9,y-46,INK)
 		box(x-3,50,6,y-50,"393544")
 		box(x-3,50,2,y-53,"615062")

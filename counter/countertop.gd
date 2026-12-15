@@ -1,7 +1,7 @@
 extends "res://counter/pixels.gd"
 
-const TOOLS := ["wok", "grill", "pot"]
-const CENTERS := [302, 334, 366]
+const TOOLS := ["wok", "grill", "pot", "prep"]
+const CENTERS := [302, 334, 366, 276]
 # Arrival order runs from the far end to the door. The aisle stays open.
 const SEATS := [250, 192, 134]
 var jobs := {}
@@ -79,6 +79,22 @@ func _draw() -> void:
 		_cup(111,115)
 	for i in 3:
 		_tool(i, CENTERS[i])
+	if GameState.is_station_unlocked("prep"):
+		_board()
+
+func _board() -> void:
+	var prep = jobs.prep
+	cut(267,104,20,7,DARK)
+	box(268,105,18,4,"d9ae73")
+	cut(270,100,14,6,"77bcae")
+	box(268,100,17,2,"fff1bf")
+	if not prep.ready_meal.is_empty():
+		draw_texture_rect(GameState.catalog.icon(prep.ready_meal.id),Rect2(267,82,18,18),false)
+	elif not prep.job.is_empty():
+		box(268,92,18,4,DARK)
+		box(269,93,roundi(16*prep.progress_ratio()),2,"82ffd6" if prep.can_time_heat() else "ffc35d")
+	if highlighted=="prep" or not prep.is_idle():
+		box(268,113,17,1,"a1ffda")
 
 func _cup(x: int, y: int) -> void:
 	box(x-3,y-1,7,1,"6f392a")

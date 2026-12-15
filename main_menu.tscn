@@ -82,45 +82,10 @@ alignment = 1
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.85, 0.57, 1)
 theme_override_font_sizes/font_size = 42
-text = "像素食堂"
+text = "吧台故事"
 horizontal_alignment = 1
 
 [node name="NewGameButton" type="Button" parent="Center/MenuPanel/Padding/Content"]
-custom_minimum_size = Vector2(272, 56)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_colors/font_color = Color(1, 0.94, 0.83, 1)
-theme_override_colors/font_hover_color = Color(1, 0.94, 0.83, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.94, 0.83, 1)
-theme_override_colors/font_focus_color = Color(1, 0.94, 0.83, 1)
-theme_override_colors/font_disabled_color = Color(0.63, 0.55, 0.48, 1)
-theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxFlat_button")
-theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_button_disabled")
-theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
-text = "开始经营"
-
-[node name="ContinueButton" type="Button" parent="Center/MenuPanel/Padding/Content"]
-custom_minimum_size = Vector2(272, 56)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_colors/font_color = Color(1, 0.94, 0.83, 1)
-theme_override_colors/font_hover_color = Color(1, 0.94, 0.83, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.94, 0.83, 1)
-theme_override_colors/font_focus_color = Color(1, 0.94, 0.83, 1)
-theme_override_colors/font_disabled_color = Color(0.63, 0.55, 0.48, 1)
-theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("StyleBoxFlat_button")
-theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_button_disabled")
-theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
-disabled = true
-text = "继续经营"
-
-[node name="CounterButton" type="Button" parent="Center/MenuPanel/Padding/Content"]
 custom_minimum_size = Vector2(272, 48)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -135,7 +100,59 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_button_disabled")
 theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
-text = "吧台故事 · 试玩"
+text = "开始游戏"
+
+[node name="ContinueButton" type="Button" parent="Center/MenuPanel/Padding/Content"]
+custom_minimum_size = Vector2(272, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0.94, 0.83, 1)
+theme_override_colors/font_hover_color = Color(1, 0.94, 0.83, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.94, 0.83, 1)
+theme_override_colors/font_focus_color = Color(1, 0.94, 0.83, 1)
+theme_override_colors/font_disabled_color = Color(0.63, 0.55, 0.48, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_button_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
+disabled = true
+text = "继续游戏"
+
+[node name="SettingsButton" type="Button" parent="Center/MenuPanel/Padding/Content"]
+custom_minimum_size = Vector2(272, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0.94, 0.83, 1)
+theme_override_colors/font_hover_color = Color(1, 0.94, 0.83, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.94, 0.83, 1)
+theme_override_colors/font_focus_color = Color(1, 0.94, 0.83, 1)
+theme_override_colors/font_disabled_color = Color(0.63, 0.55, 0.48, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_button_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
+text = "设置"
+
+[node name="QuitButton" type="Button" parent="Center/MenuPanel/Padding/Content"]
+custom_minimum_size = Vector2(272, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0.94, 0.83, 1)
+theme_override_colors/font_hover_color = Color(1, 0.94, 0.83, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.94, 0.83, 1)
+theme_override_colors/font_focus_color = Color(1, 0.94, 0.83, 1)
+theme_override_colors/font_disabled_color = Color(0.63, 0.55, 0.48, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_button_disabled")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
+text = "退出游戏"
 
 [node name="StatusLabel" type="Label" parent="Center/MenuPanel/Padding/Content"]
 custom_minimum_size = Vector2(0, 42)
@@ -149,9 +166,9 @@ autowrap_mode = 3
 
 [node name="NewGameConfirm" type="ConfirmationDialog" parent="."]
 visible = false
-title = "重新开始经营？"
+title = "重新开始游戏？"
 size = Vector2i(460, 180)
-ok_button_text = "开始经营"
+ok_button_text = "开始游戏"
 dialog_text = "新游戏会替换现有的经营进度。确定重新开始？"
 cancel_button_text = "取消"
 

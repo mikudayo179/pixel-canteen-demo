@@ -1,10 +1,10 @@
 {
   "cast": {
-    "cook":   {"name":"店主", "skin":"f1c18e","shadow":"bb745d","hair":"302533","rim":"624346","coat":"407175","shade":"304754","trim":"ebbd7c","pitch":1.04},
-    "owner":  {"name":"前任老板","skin":"d89a6a","shadow":"a35b4d","hair":"9c8879","rim":"efd2a6","coat":"843f33","shade":"593039","trim":"bea273","pitch":0.72},
-    "mint":   {"name":"戴耳机的客人","skin":"b87a59","shadow":"854b40","hair":"261e2d","rim":"56414a","coat":"388482","shade":"234758","trim":"85d6ba","pitch":0.94,"dish":"egg_rice","likes":["辛辣"]},
-    "amber":  {"name":"橙围巾的客人","skin":"fbc596","shadow":"bf7860","hair":"9b4230","rim":"ed8b45","coat":"9d643d","shade":"59333a","trim":"ffc16d","pitch":1.15,"dish":"grilled_fish","likes":["鲜美"]},
-    "violet": {"name":"门边的客人","skin":"edb49b","shadow":"b26c60","hair":"52415f","rim":"ac85a0","coat":"856178","shade":"41334e","trim":"bfb0ca","pitch":0.83,"dish":"mushroom_soup","likes":["素食"],"request":"清淡"}
+    "cook":   {"scene":"night","interactable":true,"dialogue":"cook","name":"店主", "skin":"f1c18e","shadow":"bb745d","hair":"302533","rim":"624346","coat":"407175","shade":"304754","trim":"ebbd7c","pitch":1.04},
+    "owner":  {"scene":"night","interactable":true,"dialogue":"owner","name":"前任老板","skin":"d89a6a","shadow":"a35b4d","hair":"9c8879","rim":"efd2a6","coat":"843f33","shade":"593039","trim":"bea273","pitch":0.72},
+    "mint":   {"scene":"night","interactable":true,"dialogue":"mint","name":"戴耳机的客人","skin":"b87a59","shadow":"854b40","hair":"261e2d","rim":"56414a","coat":"388482","shade":"234758","trim":"85d6ba","pitch":0.94,"dish":"egg_rice","likes":["辛辣"]},
+    "amber":  {"scene":"night","interactable":true,"dialogue":"amber","name":"橙围巾的客人","skin":"fbc596","shadow":"bf7860","hair":"9b4230","rim":"ed8b45","coat":"9d643d","shade":"59333a","trim":"ffc16d","pitch":1.15,"dish":"grilled_fish","likes":["鲜美"]},
+    "violet": {"scene":"night","interactable":true,"dialogue":"violet","name":"门边的客人","skin":"edb49b","shadow":"b26c60","hair":"52415f","rim":"ac85a0","coat":"856178","shade":"41334e","trim":"bfb0ca","pitch":0.83,"dish":"mushroom_soup","likes":["素食"],"request":"清淡","gift":{"points":2,"item":"seasoning"}}
   },
   "greetings": {
     "mint":["隔壁说雨快停了。你信吗？","They say the rain is letting up. Think so?"],

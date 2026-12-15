@@ -13,9 +13,14 @@ var tray: Dictionary = {}
 var carrying := ""
 var payments := {}
 var ratings := {}
+var guests := {}
 
 func setup(profiles: Dictionary, kitchen: Dictionary) -> void:
 	stations = kitchen
+	guests = profiles
+	if not GameState.sitting.is_empty():
+		_restore(GameState.sitting)
+		return
 	var stock := GameState.inventory.duplicate()
 	for key: String in PEOPLE:
 		var profile: Dictionary = profiles[key]
@@ -128,10 +133,52 @@ func serve(key: String) -> bool:
 	var rating := order.satisfaction(tray,1)
 	var price := order.payment_for(tray.price,rating)
 	var tip := order.tip_for(rating,price)
-	GameState.record_service(price,tip,rating,"counter_" + key)
+	var profile: Dictionary = guests[key].duplicate()
+	profile.id = "counter_" + key
+	# GuestOrder rates from 1 to 5. The shared ledger and affinity use percentages.
+	GameState.record_service(price,tip,rating * 20,profile.id)
+	GameState.queue_gift(profile)
 	ratings[key] = rating
 	payments[key] = price + tip
 	tray = {}
 	carrying = ""
 	GameState.chime("happy" if rating >= 4 else "serve")
 	return true
+
+# Store values only. Orders have to be reconstructed from their original recipe
+# IDs, not re-rolled from inventory that has already paid for meals.
+func snapshot() -> Dictionary:
+	var tickets_by_guest := {}
+	for key: String in orders:
+		var order: Order = orders[key]
+		tickets_by_guest[key] = {"id":order.recipe_id,"tag":order.requested_tag,
+			"served":order.delivered_recipe_id,"mistakes":order.wrong_dish_attempts}
+	var tools := {}
+	for tool: String in assigned:
+		tools[tool] = {"job":stations[tool].job, "plate":stations[tool].ready_meal}
+	return {"orders":tickets_by_guest,"tools":tools,"accepted":accepted,"assigned":assigned,
+		"carrying":carrying,"tray":tray,"payments":payments,"ratings":ratings}.duplicate(true)
+
+func _plate(saved: Dictionary) -> Dictionary:
+	if saved.is_empty():
+		return {}
+	return GameState.catalog.meal(saved.id,saved.extra,saved.quality)
+
+func _restore(saved: Dictionary) -> void:
+	for key: String in saved.orders:
+		var ticket: Dictionary = saved.orders[key]
+		var order := Order.new(ticket.id,GameState.catalog.recipes[ticket.id],35,guests[key],"counter-" + key)
+		order.requested_tag = ticket.tag
+		order.wrong_dish_attempts = ticket.mistakes
+		if not ticket.served.is_empty():
+			order.complete(ticket.served)
+		orders[key] = order
+	for tool: String in saved.tools:
+		stations[tool].job = saved.tools[tool].job.duplicate()
+		stations[tool].ready_meal = _plate(saved.tools[tool].plate)
+	accepted = saved.accepted.duplicate()
+	assigned = saved.assigned.duplicate()
+	carrying = saved.carrying
+	tray = _plate(saved.tray)
+	payments = saved.payments.duplicate()
+	ratings = saved.ratings.duplicate()

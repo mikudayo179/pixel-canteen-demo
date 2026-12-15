@@ -1,67 +1,54 @@
-# Pixel Canteen
+# Bar Story · 吧台故事
 
-![Three active dinner tickets and a dish ready for pickup](docs/screenshots/v3-ready.png)
+![A night at the counter](docs/screenshots/bar-room-en.png)
 
 ## Project Overview
 
-Pixel Canteen is a small top-down restaurant game built with Godot 4.8 and GDScript. Spend the morning gathering or buying ingredients, then run a dinner shift on foot. Some diners name a dish. Others give you a taste to work with.
-
-## Counter story preview
-
-![Three diners sharing the counter](docs/screenshots/counter-en.png)
-
-Choose **Counter story / Preview** on the title screen for a separate, unsaved evening. Walk south from the top-down street. In the side-view room, watch the former owner when the last diner arrives. Click the diners to talk or take orders. A neighbor can respond and remember the conversation. Try serving the guest by the door, then talk to the former owner again.
-
-This small scene uses the existing pantry, menu, cooking timers, flavors, payments and dialogue controls. The author proposed the perspective change and social setting. OpenAI Codex implemented the preview and supplied temporary art and sample lines. The characters’ pasts remain open. See the [prototype walkthrough and tests](docs/Counter-story.md).
+Bar Story is a small narrative restaurant game built in Godot 4.8. Explore a city block from above, spend an evening behind a shared counter, then wind down in a side-view apartment. The game uses one continuous save across all three spaces.
 
 ## Gameplay
 
-- Start with a stocked pantry. Pick vegetables, chili or mushrooms, visit the pond and farm crates, or enter the north market to buy supplies. Rice, tofu and seasoning come from the shop. Choose one to four dishes. Walk south and interact at the canteen door.
-- Take an order at a table. A named dish must match exactly. A taste ticket accepts any listed dish with the requested final tag. The plus and minus signs show preferences.
-- At a station, choose a dish and optionally add one ingredient. The preview shows compatible tables, market cost and quality. Comparing recipes pauses the shift. After confirming, you can work at another station.
-- Pick up the finished plate and hand it to the diner. A wrong delivery stays on your tray. Service stops admitting new diners at 22:00. Finish outstanding tickets before last call expires.
-- Check the closing receipt. Unused ingredients and cash carry over. Day two adds a recipe. Day three adds two more, the prep counter and a fourth table.
-- A special diner who likes the meal can leave a small gift the next morning. Each taste profile can send one gift per run.
+- **Morning** — Gather ingredients, take an optional errand from the neighbor or visit the underground market via the north stairs. Select one to four dishes. The starting pantry lets you open the bar immediately through the south door.
+- **Evening** — Watch the former owner when the last guest arrives. Talk to a diner, take an order, choose a station and cook. An extra ingredient changes the final tags. A finished plate stays on the worktop until you collect it. Click the diner again to serve.
+- **Closing** — Check sales and tips. Choose **Go home** to finish service or **Save & return to title** to keep the shift in progress.
+- **Home** — Read the actual closing receipt, inspect the radio or sleep. Confirming sleep advances the date, restocks the market and refreshes the harvest. Cash, supplies and story flags carry over.
+
+![The apartment after closing](docs/screenshots/bar-home-en.png)
 
 ## Controls
 
-| Input | Action |
+| Place | Controls |
 | --- | --- |
-| WASD or arrows | Move |
-| E | Gather, shop, enter, take an order, use a station, pick up or serve |
-| B / R / M | Pantry, recipe book, dinner menu during prep |
-| Left click | Walk to a point, gather, visit the seller or interact with a diner, order card or station. Select ingredients and dishes in panels. |
-| Space | Optional timing bonus near a working station, between the two marks |
-| Q | Cycle plates on your tray |
-| Esc | Close a panel, leave the market or pause. Adjust music and effects in the pause menu. |
-| Enter | View the receipt after service |
+| City | WASD or arrows to move, E to interact, or click a destination. B for inventory, R for recipes, M for the menu. Esc backs out. |
+| Bar | Click people and tools. E or Enter advances dialogue. B opens the pantry, O shows orders. Keys 1–3 select the wok, grill and pot. Key 4 selects the prep board from day three. Space can time the heat. |
+| Apartment | Click an object or walk with A/D and press E. Close the terminal with Esc or ×. Confirm Sleep to start the next day. |
 
 ## Technical Features
 
-Ingredient and recipe data live in [catalog.json](restaurant/catalog.json). Each station runs its own job and holds one finished dish. Ticket generation checks remaining stock after accounting for existing orders, jobs and plates. Click routes use an eight-pixel A* grid built from room colliders. Keyboard movement cancels a route. Gifts are queued at service and claimed on the following morning. See the [V3 playtest report](docs/Review-V3.md) and [V2 review](docs/Review.md).
+- [GameState](game_state.gd) owns the phase, clock, maps, ledger and save slot. Travel, purchases, gathering and service advance the clock. Reading dialogue never costs a game hour.
+- [World data](restaurant/world.json) defines the two daytime spaces, an optional errand, daytime characters and the first inbox entry. [Counter data](restaurant/counter.json) separates actor profiles from temporary conversations.
+- [Service](counter/service.gd) reserves ingredients against the [recipe catalog](restaurant/catalog.json), runs concurrent station jobs and saves each guest’s order, plate and payment. Reloading does not charge for ingredients twice.
 
 ## How to Run
 
-Import `project.godot` in Godot 4.8, wait for import, then press F5. For a local Windows build, extract the entire ZIP and launch `PixelCanteen.exe` beside its PCK. For Web, serve the extracted files over HTTP in a desktop browser with WebGL 2. See [Build notes](docs/Build.md).
+Import `project.godot` in Godot 4.8 and press F5. For Windows, extract the complete ZIP and launch `BarStory.exe` beside its PCK. For Web, serve the extracted folder over HTTP. See [build notes](docs/Build.md).
 
-The interface starts in English. Windows offers Chinese on the title screen using installed fonts. A checkpoint is written at the start of each morning. Leaving mid-shift loses that day's changes. New game asks before replacing a checkpoint.
+English is the default. Windows offers Chinese in the top-left corner. New game asks before replacing progress. Continue shows the saved day and location. The game can import an earlier V3 morning when the new slot is empty. Old saves remain in their original file.
 
-After importing, run the regression and paced first-shift tests from the project root with Godot on PATH.
+Run the two halves of the replay from separate processes, using the same unused test slot. Test slots are isolated from regular saves.
 
 ```sh
-godot --headless --fixed-fps 30 res://tests/restaurant_smoke.tscn
-godot --headless --fixed-fps 30 res://tests/first_shift.tscn
-godot --headless --fixed-fps 30 res://tests/pointer_shift.tscn
-godot res://tests/audio_check.tscn
+godot --headless --fixed-fps 30 res://tests/counter_story.tscn -- --slot=local_check
+godot --headless --fixed-fps 30 res://tests/counter_story.tscn -- --slot=local_check --resume
 ```
 
 ## Development Status
 
-Playable prototype with 9 ingredients and 11 recipes. Designed for desktop play with a mouse and optional keyboard movement. Navigation handles fixed rectangular obstacles. The story, final art, music, controller support and long-term economy remain open. The original learning scenes are retained in source and excluded from release builds. No public launch is implied by the export presets.
+The playable loop has two daytime maps, three recurring diners, nine ingredients, eleven recipes and a private room. One short errand and sample exchanges exercise the story flags. The narrative, cast designs, music and final art are open. Older top-down dinner scenes remain available for regression tests. See the [implementation and playtest report](docs/Bar-Story.md).
 
 ## Contributions
 
-The project author chose the day/night structure, gathering and trade, stamina, physical pickup and the focus on guest interactions. The author tested earlier prototypes and requested grid storage, point-and-click movement, clearer tickets, distinct food sources, audio controls and next-day rewards. OpenAI Codex assisted with substantial implementation, refactoring, visual work, localization, tests, packaging and documentation. The [author exercises](docs/Author-lab.md) are future work. They are not claimed as completed contributions.
+The author chose the three spaces, visual perspectives, character constraints, day structure and interactions, and tested earlier prototypes. OpenAI Codex assisted with implementation, temporary graphics and text, localization, tests, packaging and documentation. [Author exercises](docs/Author-lab.md) remain proposed work.
 
 ## Credits
 

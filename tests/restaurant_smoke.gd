@@ -38,7 +38,7 @@ func _run() -> void:
 	menu._switch_language()
 	if not _check(tr("炒锅") == "Wok" and tr("鸡蛋") == "Egg", "English labels restored"):
 		return
-	menu.new_game_button.pressed.emit()
+	_legacy_start()
 	await get_tree().scene_changed
 	await _capture("01-preparation")
 
@@ -80,6 +80,13 @@ func _run() -> void:
 	# before the test destroys the audio player.
 	print("CANTEEN_SMOKE_PASS: %d assertions; 3 complete shifts." % _assertions)
 	_exit(0)
+
+# Keep exercising the archived top-down restaurant without adding it to the live menu.
+func _legacy_start() -> void:
+	GameState.start_new_game()
+	GameState.saving_enabled = true
+	GameState.save_checkpoint("daytime")
+	get_tree().change_scene_to_file("res://daytime.tscn")
 
 func _play_day(number: int) -> bool:
 	var day := get_tree().current_scene as Day

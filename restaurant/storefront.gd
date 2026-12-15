@@ -31,17 +31,43 @@ func _draw() -> void:
 		var y := 22 + ((i * i * 11) % 45)
 		_box(x, y, 12 + i % 5, 1, "c07c98")
 		_box(x + 5, y - 1, 3 + i % 6, 1, "c07c98")
-	for layer in 2:
-		for x in range(0, 288, 3):
-			var h := int(67 + 16 * layer + sin(x * .053 + layer * 4) * 9 + cos(x * .123) * 3)
-			_box(x, h, 3, 120 - h, "584364" if layer == 0 else "393452")
-	_box(0, 113, 288, 49, "241e36")
-	for i in 22:
-		var x := (i * 41 + 2) % 288
-		var y := 59 + (i * 17) % 34
-		for k in 7:
-			_box(x-k*2, y+k*7, 2+k*4, 8, "25263f" if i % 2 else "302840")
-		_box(x-2, y+44, 5, 28, "211d33")
+	# Rooftops, a lit tram line and a few reflections behind the old storefront.
+	for i in 21:
+		var x := i*14-1
+		var y := 38+(i*47+13)%35
+		_box(x,y,13,115-y,"554465")
+		_box(x+3,y-6,8,7,"554465")
+		_box(x+5,y-12,1,9,"554465")
+		_box(x+5,y-13,1,1,"fda28c")
+		for row in range(y+4,106,6):
+			for j in 3:
+				_box(x+2+j*4,row,2,2,"b67884" if (i+j+row)%3 else "77afbd")
+	for i in 13:
+		var x := 24*i-3
+		var y := 54+(i*31+4)%34
+		_box(x,y,22,115-y,"292842")
+		_box(x+4,y-3,14,4,"292842")
+		for row in range(y+3,108,7):
+			_box(x+2,row,18,4,"20233b")
+			for j in 4:
+				if (i+row+j)%4:
+					_box(x+3+j*4,row+1,2,2,"ebb48a" if j%2 else "765a75")
+	_box(0,78,288,7,"161e33")
+	_box(0,79,288,1,"5c899e")
+	for j in 5:
+		var x := (tick*3+17*j)%388-96
+		_box(x,70,16,8,"363652")
+		_box(x+1,71,14,1,"afa0a5")
+		for i in 3:
+			_box(x+1+i*5,73,4,3,"96ded4")
+	_box(0,113,288,49,"241e36")
+	_box(263,49,10,48,"211d33")
+	_box(264,50,8,45,"a1436f")
+	for y in [53,63,73,83]:
+		_box(266,y,4,7,"ffac91" if tick%23 else "db6385")
+		_box(265,y+2,6,2,"ffcada")
+	for i in 8:
+		_box(261+i%4,117+4*i,12-i,1,"944663")
 	for i in 6:
 		_box(0, 116 + i*8, 288, 1, "3e2a42")
 		for j in 10:

@@ -26,11 +26,7 @@ func _run() -> void:
 	get_tree().current_scene = null
 	_checkpoint_path = "user://pointer_check_%d.cfg" % Time.get_ticks_usec()
 	GameState.checkpoint_path = _checkpoint_path
-	get_tree().change_scene_to_file("res://main_menu.tscn")
-	await get_tree().scene_changed
-	await _frames(3)
-	var menu := get_tree().current_scene as Menu
-	_click(menu.new_game_button.get_global_rect().get_center())
+	_legacy_start()
 	await get_tree().scene_changed
 	var day := get_tree().current_scene as Day
 	await _frames(4)

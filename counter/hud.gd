@@ -1,4 +1,4 @@
-extends Control
+extends "res://counter/panel_ui.gd"
 
 signal tool_clicked(key: String)
 signal inspect_requested(key: String)
@@ -39,9 +39,13 @@ func _ready() -> void:
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hint.add_theme_color_override("font_outline_color",Color("#100f1afa"))
 	hint.add_theme_constant_override("outline_size",7)
-	for i in 3:
-		var key: String = ["wok","grill","pot"][i]
-		var button := _button(self,Rect2(864+96*i,368,86,35),tr(GameState.Catalog.STATION_NAMES[key]))
+	var tools := ["wok","grill","pot"]
+	if GameState.is_station_unlocked("prep"):
+		tools.push_front("prep")
+	for i in tools.size():
+		var key: String = tools[i]
+		var bounds := Rect2(809+84*i,368,80,35) if tools.size()==4 else Rect2(864+96*i,368,86,35)
+		var button := _button(self,bounds,tr(GameState.Catalog.STATION_NAMES[key]))
 		button.add_theme_font_size_override("font_size",15)
 		button.pressed.connect(tool_clicked.emit.bind(key))
 		kitchen[key] = button
@@ -85,44 +89,3 @@ func clear() -> void:
 	active.hide()
 	orders.hide()
 	hint.show()
-
-func _panel(parent: Control, rect: Rect2, color: String, border := 2) -> Panel:
-	var node := Panel.new()
-	node.position = rect.position
-	node.size = rect.size
-	node.add_theme_stylebox_override("panel", _style(color,"ab7451",border))
-	parent.add_child(node)
-	return node
-
-func _label(parent: Control, rect: Rect2, font_size: int, color: String) -> Label:
-	var field := Label.new()
-	field.position = rect.position
-	field.size = rect.size
-	field.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	field.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	field.add_theme_color_override("font_color",Color(color))
-	field.add_theme_font_size_override("font_size",font_size)
-	parent.add_child(field)
-	return field
-
-func _style(fill: String, edge: String, border: int) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(fill)
-	style.border_color = Color(edge)
-	style.set_border_width_all(border)
-	return style
-
-func _button(parent: Control, rect: Rect2, caption: String) -> Button:
-	var button := Button.new()
-	button.text = caption
-	button.focus_mode = Control.FOCUS_NONE
-	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	button.add_theme_font_size_override("font_size",17)
-	button.add_theme_color_override("font_color",Color("#ffe6b8"))
-	button.add_theme_stylebox_override("normal",_style("342634","935637",1))
-	button.add_theme_stylebox_override("hover",_style("693933","f6ae62",2))
-	button.add_theme_stylebox_override("pressed",_style("734233","f5d186",2))
-	button.position = rect.position
-	button.size = rect.size
-	parent.add_child(button)
-	return button

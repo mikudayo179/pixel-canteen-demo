@@ -1,0 +1,468 @@
+--- enfinal ---
+Godot Engine v4.8.stable.steam.6b1d9928d - https://godotengine.org
+PASS · Bar Story title, no prior save
+PASS · V3 defaults, unreadable shift guard, refused task and reset
+PASS · settings change audio
+PASS · new game day one
+PASS · keyboard motion and stable clock
+PASS · neighbor offers a request
+PASS · accept request
+PASS · collect from grow bed
+PASS · market keeps inventory, task and stamina
+PASS · enter existing market
+PASS · continue restores underground, picked plots, purchase, errand
+PASS · handover once, cash and rice reconcile
+PASS · south entrance transitions to counter
+PASS · wallet and supplies persist across perspective change
+PASS · third arrival triggers cups
+PASS · three seats, two staff, extra cup, owner turns away
+PASS · dialogue below faces and inside viewport
+PASS · arrivals finish
+PASS · bag pauses the room
+PASS · neighbor listens
+PASS · neighbor responds
+PASS · overhearing changes the next greeting
+PASS · last train flickers through the lamps
+PASS · take order mint
+PASS · take order amber
+PASS · take order violet
+PASS · walk to wok
+PASS · real station job wok
+PASS · heat cue
+PASS · heat control and stock debit
+PASS · reload cooking job, timing and pending orders
+PASS · walk to grill
+PASS · real station job grill
+PASS · walk to pot
+PASS · real station job pot
+PASS · all stations finish
+PASS · finished dish in front of cook accepts clicks
+PASS · pickup required
+PASS · pickup mint
+PASS · tray and ready pots restored
+PASS · wrong table retains tray and cash
+PASS · pay mint
+PASS · pickup amber
+PASS · pay amber
+PASS · pickup violet
+PASS · pay violet
+PASS · special guest thanks the former owner
+PASS · owner returns and three payments reconcile
+PASS · a different conversation after the special delivery
+PASS · former owner can talk independently
+PASS · close up goes home
+PASS · day one ends only on sleep
+PASS · computer opens
+PASS · computer has the real ledger
+PASS · inspect personal radio
+PASS · home restore with object flag and ledger
+PASS · bed offers sleep
+PASS · cancel sleep keeps the date
+PASS · use E near the bed
+PASS · wake on street
+PASS · morning renews harvest, keeps wallet and totals
+PASS · saved day two in market
+COUNTER_PASS 62   day=2 wallet=86 sales=59 map=underground
+
+--- enfinal2 ---
+Godot Engine v4.8.stable.steam.6b1d9928d - https://godotengine.org
+PASS · second process finds save on disk
+PASS · continue finds day 2 market, inventory, task, energy
+PASS · earnings and story flags survived process restart
+PASS · enter second shift
+PASS · already seen arrival doesn't block
+PASS · idle clock, seats, fresh tickets
+PASS · early close, second sleep
+PASS · scroll menu to select only chilled tofu
+PASS · enter third shift
+PASS · day three seating
+PASS · prep counter unlocks with new recipe
+PASS · walk to unlocked prep board
+PASS · chilled tofu finished
+PASS · cold dish pickup
+PASS · day three meal paid
+BAR_RESTART_PASS 15
+
+--- cnfinal ---
+Godot Engine v4.8.stable.steam.6b1d9928d - https://godotengine.org
+PASS · Bar Story title, no prior save
+PASS · V3 defaults, unreadable shift guard, refused task and reset
+PASS · settings change audio
+PASS · new game day one
+PASS · keyboard motion and stable clock
+PASS · neighbor offers a request
+PASS · accept request
+PASS · collect from grow bed
+PASS · market keeps inventory, task and stamina
+PASS · enter existing market
+PASS · continue restores underground, picked plots, purchase, errand
+PASS · handover once, cash and rice reconcile
+PASS · south entrance transitions to counter
+PASS · wallet and supplies persist across perspective change
+PASS · third arrival triggers cups
+PASS · three seats, two staff, extra cup, owner turns away
+PASS · dialogue below faces and inside viewport
+PASS · arrivals finish
+PASS · bag pauses the room
+PASS · neighbor listens
+PASS · neighbor responds
+PASS · overhearing changes the next greeting
+PASS · last train flickers through the lamps
+PASS · take order mint
+PASS · take order amber
+PASS · take order violet
+PASS · walk to wok
+PASS · real station job wok
+PASS · heat cue
+PASS · heat control and stock debit
+PASS · reload cooking job, timing and pending orders
+PASS · walk to grill
+PASS · real station job grill
+PASS · walk to pot
+PASS · real station job pot
+PASS · all stations finish
+PASS · finished dish in front of cook accepts clicks
+PASS · pickup required
+PASS · pickup mint
+PASS · tray and ready pots restored
+PASS · wrong table retains tray and cash
+PASS · pay mint
+PASS · pickup amber
+PASS · pay amber
+PASS · pickup violet
+PASS · pay violet
+PASS · special guest thanks the former owner
+PASS · owner returns and three payments reconcile
+PASS · a different conversation after the special delivery
+PASS · former owner can talk independently
+PASS · close up goes home
+PASS · day one ends only on sleep
+PASS · computer opens
+PASS · computer has the real ledger
+PASS · inspect personal radio
+PASS · home restore with object flag and ledger
+PASS · bed offers sleep
+PASS · cancel sleep keeps the date
+PASS · use E near the bed
+PASS · wake on street
+PASS · morning renews harvest, keeps wallet and totals
+PASS · saved day two in market
+COUNTER_PASS 62   day=2 wallet=86 sales=59 map=underground
+
+--- cnfinal2 ---
+Godot Engine v4.8.stable.steam.6b1d9928d - https://godotengine.org
+PASS · second process finds save on disk
+PASS · continue finds day 2 market, inventory, task, energy
+PASS · earnings and story flags survived process restart
+PASS · enter second shift
+PASS · already seen arrival doesn't block
+PASS · idle clock, seats, fresh tickets
+PASS · early close, second sleep
+PASS · scroll menu to select only chilled tofu
+PASS · enter third shift
+PASS · day three seating
+PASS · prep counter unlocks with new recipe
+PASS · walk to unlocked prep board
+PASS · chilled tofu finished
+PASS · cold dish pickup
+PASS · day three meal paid
+BAR_RESTART_PASS 15
+
+--- first_shift ---
+Godot Engine v4.8.stable.steam.6b1d9928d - https://godotengine.org
+PASS · enter the market
+PASS · walk to shop
+PASS · harvest and purchases
+PASS · accept D1-G1
+PASS · walk to wok
+PASS · start dish
+PASS · timing cue
+PASS · ready
+PASS · deliver egg_rice
+PASS · accept D1-G2
+PASS · walk to pot
+PASS · start dish
+PASS · timing cue
+PASS · ready
+PASS · deliver mushroom_soup
+PASS · accept D1-G3
+PASS · walk to pot
+PASS · start dish
+PASS · timing cue
+PASS · ready
+PASS · deliver mushroom_soup
+PASS · accept D1-G4
+PASS · walk to wok
+PASS · start dish
+PASS · timing cue
+PASS · ready
+PASS · deliver mapo_tofu
+PASS · accept D1-G5
+PASS · walk to pot
+PASS · start dish
+PASS · timing cue
+PASS · ready
+PASS · deliver mushroom_soup
+PASS · accept D1-G6
+PASS · walk to grill
+PASS · start dish
+PASS · timing cue
+PASS · ready
+PASS · deliver grilled_fish
+PASS · accept D1-G7
+PASS · walk to pot
+PASS · start dish
+PASS · timing cue
+PASS · ready
+PASS · deliver mushroom_soup
+PASS · accept D1-G8
+PASS · walk to wok
+PASS · start dish
+PASS · timing cue
+PASS · ready
+PASS · deliver egg_rice
+PASS · accept D1-G9
+PASS · walk to wok
+PASS · start dish
+PASS · timing cue
+PASS · ready
+PASS · deliver egg_rice
+PASS · no missed tickets at default pace
+PASS · all payments reconcile
+SHIFT_METRICS seconds=226.2 guests=9 peak=2 food=159 tips=18 purchases=13 wallet=189 average=91.1
+PASS · next morning
+FIRST_SHIFT_PASS
+
+--- pointer_shift ---
+Godot Engine v4.8.stable.steam.6b1d9928d - https://godotengine.org
+PASS · day music fades in
+PASS · ground click starts walking
+PASS · keyboard overrides route
+PASS · new route detours around the gate without gathering
+PASS · click harvests once
+PASS · bag button opens
+PASS · fish source on grid selection
+PASS · panel consumes ground clicks
+PASS · market from garden
+PASS · vendor opens shop
+PASS · rice purchase updates both stocks
+PASS · market return retains picked plot
+PASS · enter night by click
+PASS · first ticket
+PASS · crossfade completes on night entry
+PASS · accept by ticket or diner click D1-G1
+PASS · click station opens cookbook
+PASS · click recipe and start
+PASS · heat window
+PASS · meal ready
+PASS · pick up from stove
+PASS · serve by table click
+PASS · accept by ticket or diner click D1-G2
+PASS · click station opens cookbook
+PASS · click recipe and start
+PASS · heat window
+PASS · meal ready
+PASS · pick up from stove
+PASS · serve by table click
+PASS · accept by ticket or diner click D1-G3
+PASS · click station opens cookbook
+PASS · click recipe and start
+PASS · heat window
+PASS · meal ready
+PASS · pick up from stove
+PASS · serve by table click
+PASS · accept by ticket or diner click D1-G4
+PASS · click station opens cookbook
+PASS · click recipe and start
+PASS · heat window
+PASS · meal ready
+PASS · pick up from stove
+PASS · serve by table click
+PASS · accept by ticket or diner click D1-G5
+PASS · click station opens cookbook
+PASS · click recipe and start
+PASS · heat window
+PASS · meal ready
+PASS · pick up from stove
+PASS · serve by table click
+PASS · accept by ticket or diner click D1-G6
+PASS · click station opens cookbook
+PASS · click recipe and start
+PASS · heat window
+PASS · meal ready
+PASS · pick up from stove
+PASS · serve by table click
+PASS · accept by ticket or diner click D1-G7
+PASS · click station opens cookbook
+PASS · click recipe and start
+PASS · heat window
+PASS · meal ready
+PASS · pick up from stove
+PASS · serve by table click
+PASS · accept by ticket or diner click D1-G8
+PASS · click station opens cookbook
+PASS · click recipe and start
+PASS · heat window
+PASS · meal ready
+PASS · pick up from stove
+PASS · serve by table click
+PASS · accept by ticket or diner click D1-G9
+PASS · click station opens cookbook
+PASS · click recipe and start
+PASS · heat window
+PASS · meal ready
+PASS · pick up from stove
+PASS · serve by table click
+PASS · all nine diners served by pointer at normal pace
+PASS · next morning mail arrives and market restocks
+PASS · dismissed mail without click-through
+POINTER_SHIFT_PASS 81
+
+--- restaurant_smoke ---
+Godot Engine v4.8.stable.steam.6b1d9928d - https://godotengine.org
+PASS · valid pairing and base margin for egg_rice
+PASS · valid pairing and base margin for veg_rice
+PASS · valid pairing and base margin for pork_rice
+PASS · valid pairing and base margin for grilled_fish
+PASS · valid pairing and base margin for mushroom_soup
+PASS · valid pairing and base margin for mapo_tofu
+PASS · valid pairing and base margin for salad
+PASS · valid pairing and base margin for fish_soup
+PASS · valid pairing and base margin for pepper_pork
+PASS · valid pairing and base margin for tofu_soup
+PASS · valid pairing and base margin for chilled_tofu
+PASS · double ingredient does not mutate base recipe
+PASS · same quality, different taste response
+PASS · extra meat changes the dietary tag
+PASS · taste order accepts matching tags without exact dish ID
+PASS · all 5 satisfaction grades are reachable; worst rating halves payment
+PASS · main menu loads
+PASS · new isolated run has no prior save
+PASS · Chinese labels remain available
+PASS · English labels restored
+PASS · day 1 enters prep and restores stamina
+PASS · day 1 resets daily counters
+PASS · day 1 has renewable collectables and full catalog
+PASS · no producible dish blocks opening and shows the menu
+PASS · movement and facing work using gameplay input
+PASS · collision stops movement at outer wall
+PASS · E collects an ingredient and spends stamina
+PASS · bag keyboard entry locks movement
+PASS · pantry has 9 stacks and 6 empty slots
+PASS · hover reads item and source from catalog
+PASS · Escape closes bag and restores movement
+PASS · market room entered through garden gate
+PASS · merchant opens actual shop
+PASS · shop pays once and never spends stamina
+PASS · bulk purchase over stock leaves wallet untouched
+PASS · sold out item never charges
+PASS · market trip preserves garden and energy
+PASS · actual menu buttons update the night menu
+PASS · night 1 instantiates the 3 base stations and the unlockable cold table
+PASS · cold table and recipe remain locked before day 3
+PASS · only in-stock food can be ordered
+PASS · one egg cannot be promised to two tables or charged on reservation
+PASS · night 1 seats fill through real arrivals
+PASS · night 1 full house refuses extra arrivals
+PASS · guest walks to first table and waits for order
+PASS · guest id and independent order state reset correctly
+PASS · nearby E takes ordinary order and lists it
+PASS · music slider mutes just the score
+PASS · effects slider independent while paused
+PASS · pause holds gameplay clock
+PASS · Escape resumes night controls
+PASS · cook panel opens through E and stops movement
+PASS · missing ingredient aborts whole cook
+PASS · recipe comparison holds the guest and service clock together
+PASS · cook panel shows table and preference
+PASS · cooking panel exposes the extra ingredient selector
+PASS · chili appears as a real selectable add-in
+PASS · pairing preview reflects taste and replacement value
+PASS · confirm starts actual job with selected extra
+PASS · busy wok cannot start duplicate job
+PASS · all three stations cook in parallel
+PASS · pause freezes active station jobs
+PASS · wok reaches optional heat window
+PASS · Space hits heat window
+PASS · all three timers yield ready dishes
+PASS · matching completed job shown on board
+PASS · cooking never automatically transfers food
+PASS · pickup retains actual added tag and timed quality
+PASS · pickup updates card
+PASS · wrong dish retains plate and does not charge
+PASS · correct high-quality delivery credits income and tip
+PASS · special guest reaches seat
+PASS · special guest orders by taste
+PASS · special order queues a gift without a night interruption
+PASS · special guest can be served; positive rating earns a relationship increase
+PASS · completed order retains actual wait, dish and rating
+PASS · a waiting guest remains to test timeout
+PASS · patience expires once and guest begins departure
+PASS · at least one unfilled order when clock expires
+PASS · business clock stops new arrivals while remaining orders drain
+PASS · grace period expires every outstanding order exactly once
+PASS · real settlement shows profit and ratings
+PASS · morning letter grants the special guest's gift once
+PASS · reloading after morning mail cannot duplicate a reward
+PASS · day 2 enters prep and restores stamina
+PASS · day 2 resets daily counters
+PASS · day 2 has renewable collectables and full catalog
+PASS · day 2 unlocks extra dish
+PASS · night 2 instantiates the 3 base stations and the unlockable cold table
+PASS · cold table and recipe remain locked before day 3
+PASS · night 2 seats fill through real arrivals
+PASS · night 2 full house refuses extra arrivals
+PASS · guest walks to first table and waits for order
+PASS · guest id and independent order state reset correctly
+PASS · nearby E takes ordinary order and lists it
+PASS · day 2 normal order can be cooked
+PASS · day 2 cook completes
+PASS · day 2 new guest service counts exactly once
+PASS · completed order retains actual wait, dish and rating
+PASS · a waiting guest remains to test timeout
+PASS · patience expires once and guest begins departure
+PASS · at least one unfilled order when clock expires
+PASS · business clock stops new arrivals while remaining orders drain
+PASS · grace period expires every outstanding order exactly once
+PASS · real settlement shows profit and ratings
+PASS · no repeated gift popup
+PASS · day 3 enters prep and restores stamina
+PASS · day 3 resets daily counters
+PASS · day 3 has renewable collectables and full catalog
+PASS · day 3 increases seats and unlocks a station and dishes
+PASS · unlocked cold-table dish can be sold
+PASS · night 3 instantiates the 3 base stations and the unlockable cold table
+PASS · night 3 seats fill through real arrivals
+PASS · night 3 full house refuses extra arrivals
+PASS · guest walks to first table and waits for order
+PASS · guest id and independent order state reset correctly
+PASS · nearby E takes ordinary order and lists it
+PASS · day 3 normal order can be cooked
+PASS · day 3 cook completes
+PASS · day 3 new guest service counts exactly once
+PASS · completed order retains actual wait, dish and rating
+PASS · unlocked prep table actually starts a job
+PASS · unlocked prep table produces a dish
+PASS · four places occupied on day three
+PASS · a waiting guest remains to test timeout
+PASS · patience expires once and guest begins departure
+PASS · at least one unfilled order when clock expires
+PASS · business clock stops new arrivals while remaining orders drain
+PASS · grace period expires every outstanding order exactly once
+PASS · real settlement shows profit and ratings
+PASS · no repeated gift popup
+PASS · three full days finished; day four is playable
+PASS · cumulative statistics cover all three days
+PASS · main menu reopens
+PASS · continue reads isolated checkpoint
+PASS · checkpoint restores day, inventory, menu, gold and totals
+PASS · guest affinity is saved
+PASS · one leftover can supply one ticket when the pantry is empty
+PASS · last guest reaches the table
+PASS · front of table accepts order and delivery
+PASS · empty pantry and tray end the shift
+PASS · closed shop rejects arrivals without penalties
+CANTEEN_SMOKE_PASS: 142 assertions; 3 complete shifts.
+
+--- windows-smoke ---
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org

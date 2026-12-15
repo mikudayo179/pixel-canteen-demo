@@ -23,10 +23,7 @@ func _run() -> void:
 			deliberate = true
 		if argument.begins_with("--capture="):
 			_capture_dir = argument.trim_prefix("--capture=")
-	get_tree().change_scene_to_file("res://main_menu.tscn")
-	await get_tree().scene_changed
-	var menu := get_tree().current_scene as Menu
-	menu.new_game_button.pressed.emit()
+	_legacy_start()
 	await get_tree().scene_changed
 	var day := get_tree().current_scene as Day
 	await _walk(day.player, Vector2(430, 324))

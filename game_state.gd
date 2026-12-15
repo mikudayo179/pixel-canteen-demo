@@ -5,6 +5,26 @@ const Checkpoint = preload("res://restaurant/checkpoint.gd")
 const MENU_LIMIT := 4
 const DEFAULT_MENU := ["egg_rice", "grilled_fish", "mushroom_soup", "veg_rice"]
 
+# The three stages have one playable route. Older scene files remain available for regression tests.
+const SCENES := {"daytime":"res://counter/street.tscn", "night":"res://counter/room.tscn", "home":"res://home/home.tscn"}
+const PHASES := {"daytime":"DAY", "night":"NIGHT", "home":"HOME"}
+const REQUEST_STATES := ["unaccepted","accepted","in_progress","completed","refused"]
+const DAILY := ["daily_income","daily_tips","daily_cost","daily_arrivals","daily_failed_orders",
+	"daily_satisfaction_total","completed_order_count","total_order_count"]
+var world: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/world.json"))
+var phase: String:
+	get: return PHASES.get(stage, "")
+var current_scene: String:
+	get: return SCENES.get(stage, "")
+var current_map := "street"
+var unlocked_maps: Array[String] = ["street","underground"]
+var stamina := -1
+var player_position := Vector2.ZERO
+var harvested: Array[Vector2] = []
+var requests := {}
+var sitting := {}
+var home_x := 203.0
+var minute := 480
 var language := "en"
 var catalog := Catalog.new()
 var last_save_error := OK
@@ -45,12 +65,28 @@ var last_recorded_day: int = 0
 func _ready() -> void:
 	_load_english()
 	add_child(sound)
+	var config := ConfigFile.new()
+	if config.load("user://bar_story_settings.cfg") == OK:
+		for key in ["music","effects"]:
+			sound.set_volume(key,clampf(config.get_value("options",key,sound.get(key)),0,1))
+		if OS.get_name() == "Windows" and config.get_value("options","fullscreen",false):
+			get_window().mode = Window.MODE_FULLSCREEN
 	start_new_game()
+
+func save_options() -> void:
+	if checkpoint_path != Checkpoint.PATH:
+		return
+	var config := ConfigFile.new()
+	config.set_value("options","fullscreen",get_window().mode == Window.MODE_FULLSCREEN)
+	for key in ["music","effects"]:
+		config.set_value("options",key,sound.get(key))
+	config.save("user://bar_story_settings.cfg")
 
 # Keep the original labels as the Chinese source. No font files are taken from the OS.
 func set_language(code: String) -> void:
 	language = code
 	TranslationServer.set_locale(code)
+	get_window().title = "吧台故事 · Bar Story" if code == "zh" else "Bar Story"
 
 func _load_english() -> void:
 	var map: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/english.json"))
@@ -65,6 +101,11 @@ func chime(event: String) -> void:
 	sound.play(event)
 
 func start_new_game() -> void:
+	last_save_error = OK
+	requests.clear()
+	for id: String in world.requests:
+		requests[id] = "unaccepted"
+	unlocked_maps.assign(["street","underground"])
 	day_number = 1
 	money = 25
 	inventory.clear()
@@ -85,6 +126,13 @@ func start_new_game() -> void:
 
 func reset_day() -> void:
 	stage = "daytime"
+	minute = 480
+	current_map = "street"
+	stamina = -1
+	player_position = Vector2.ZERO
+	home_x = 203.0
+	harvested.clear()
+	sitting.clear()
 	market_stock.clear()
 	for id: String in catalog.ingredients:
 		market_stock[id] = int(catalog.ingredients[id].get("market_stock", 8))
@@ -106,7 +154,65 @@ func advance_day() -> void:
 	reset_day()
 
 func begin_service() -> void:
-	stage = "night"
+	if stage != "night":
+		stage = "night"
+		minute = 1080
+		sitting.clear()
+
+func time_text() -> String:
+	return "%02d:%02d" % [minute / 60,minute % 60]
+
+func place_name(at: String, map_id: String) -> String:
+	if at == "daytime":
+		return tr(world.maps[map_id].name)
+	return tr("夜间餐馆") if at == "night" else tr("深夜住所")
+
+# Only explicit actions advance the clock. Cooking and movement run on real frame time.
+func spend_minutes(amount: int) -> void:
+	minute = mini(minute + amount, 1079 if stage == "daytime" else 1379)
+
+func enter_stage() -> Error:
+	var result := get_tree().change_scene_to_file(current_scene)
+	if result == OK:
+		save_checkpoint(stage)
+	return result
+
+func go_home() -> Error:
+	if stage != "night":
+		return ERR_INVALID_PARAMETER
+	daily_failed_orders = maxi(0, total_order_count - completed_order_count)
+	record_current_day()
+	stage = "home"
+	minute = 1380
+	sitting.clear()
+	return enter_stage()
+
+func sleep_until_morning() -> Error:
+	if stage != "home":
+		return ERR_INVALID_PARAMETER
+	advance_day()
+	return enter_stage()
+
+func visit(map_id: String) -> void:
+	current_map = map_id
+	for id: String in requests:
+		if requests[id] == "accepted" and world.requests[id].condition.visit == map_id:
+			requests[id] = "in_progress"
+
+func respond(id: String, choice: String) -> bool:
+	if requests.get(id) == "unaccepted" and choice in ["accepted","refused"]:
+		requests[id] = choice
+	elif requests.get(id) == "in_progress" and choice == "completed":
+		var request: Dictionary = world.requests[id]
+		if not consume_ingredients(request.condition.items):
+			return false
+		requests[id] = choice
+		money += int(request.reward.money)
+		if request.story:
+			mark_story_event_seen(id)
+	else:
+		return false
+	return true
 
 func record_current_day() -> void:
 	if day_number <= last_recorded_day:
@@ -235,13 +341,31 @@ func has_checkpoint() -> bool:
 	return not get_checkpoint_phase().is_empty()
 
 func get_checkpoint_phase() -> String:
-	return "" if Checkpoint.read(checkpoint_path).is_empty() else "daytime"
+	var progress := read_progress()
+	return "" if progress.is_empty() else str(progress.get("stage","daytime"))
 
-func save_checkpoint(phase: String) -> Error:
-	# 独立测试场景和非白天检查点都不写入正式进度。
-	if not saving_enabled or phase != "daytime":
+func read_progress() -> Dictionary:
+	# Load the last V3 morning only until the new slot exists. Never overwrite that file.
+	var path := checkpoint_path
+	if path == Checkpoint.PATH and not FileAccess.file_exists(path):
+		path = Checkpoint.LEGACY
+	var data := Checkpoint.read(path)
+	if data.is_empty() or not world.maps.has(data.get("map","street")):
+		return {}
+	if not data.get("sitting",{}).is_empty() and not Checkpoint.valid_sitting(data.sitting,catalog.recipes):
+		return {}
+	return data
+
+func save_checkpoint(at: String) -> Error:
+	if not saving_enabled or at != stage or not SCENES.has(at):
 		return OK
+	var ledger := {}
+	for key: String in DAILY:
+		ledger[key] = get(key)
 	last_save_error = Checkpoint.write({
+		"stage":stage, "map":current_map, "maps":unlocked_maps, "minute":minute,
+		"stamina":stamina, "position":player_position, "harvested":harvested, "stock":market_stock,
+		"home_x":home_x, "requests":requests, "sitting":sitting, "ledger":ledger, "consumed":daily_consumed,
 		"day": day_number, "money": money, "inventory": inventory, "menu": active_menu,
 		"relationships": relationships, "seen": seen_story_events, "gifts": pending_gifts,
 		"run_completed_orders": run_completed_orders, "run_total_orders": run_total_orders,
@@ -251,10 +375,30 @@ func save_checkpoint(phase: String) -> Error:
 	return last_save_error
 
 func load_checkpoint() -> String:
-	var data: Dictionary = Checkpoint.read(checkpoint_path)
+	var data := read_progress()
 	if data.is_empty():
 		return ""
-	reset_day()
+	start_new_game()
+	stage = data.get("stage","daytime")
+	current_map = data.get("map","street")
+	for id: String in data.get("maps",[]):
+		if world.maps.has(id) and id not in unlocked_maps:
+			unlocked_maps.append(id)
+	minute = data.get("minute",480)
+	stamina = data.get("stamina",-1)
+	player_position = data.get("position",Vector2.ZERO)
+	harvested.assign(data.get("harvested",[]))
+	home_x = data.get("home_x",203.0)
+	for key: String in DAILY:
+		set(key, data.get("ledger",{}).get(key,0))
+	for item: String in catalog.ingredients:
+		market_stock[item] = data.get("stock",{}).get(item,market_stock[item])
+	daily_consumed.assign(data.get("consumed",{}))
+	for id: String in requests:
+		var status: String = data.get("requests",{}).get(id,"unaccepted")
+		if status in REQUEST_STATES:
+			requests[id] = status
+	sitting = data.get("sitting",{})
 	day_number = int(data["day"])
 	money = int(data["money"])
 	inventory.clear()
@@ -285,4 +429,4 @@ func load_checkpoint() -> String:
 	last_recorded_day = int(data.get("last_recorded_day", 0))
 	saving_enabled = true
 	last_save_error = OK
-	return "daytime"
+	return stage

@@ -3,11 +3,27 @@ extends Node2D
 # The market is a second small room in the daytime scene. The day owns stock,
 # energy and harvested nodes, so returning through the gate never resets them.
 func _draw() -> void:
-	_box(0,64,1152,520,"202732")
-	_box(192,96,768,456,"573436")
+	_box(0,64,1152,520,"181c2d")
+	for x in [56,976]:
+		for i in 3:
+			var tube: int = x + i * 40
+			_box(tube,64,26,520,"303649")
+			_box(tube+4,64,5,520,"555169")
+			for y in range(86+i*15,562,91):
+				_box(tube-3,y,32,17,"100f1f")
+				_box(tube-3,y,32,3,"716077")
+				_box(tube+4,y+7,7,4,"e39051")
+		_box(x,240,112,150,"322d44")
+		for y in range(250,386,14):
+			_box(x+8,y,96,9,"111825")
+			_box(x+8,y,96,2,"4e596a")
+		_box(x+18,222,76,6,"68e5d6")
+	_box(192,86,768,10,"61adbc")
+	_box(192,552,768,7,"61adbc")
+	_box(192,96,768,456,"322534")
 	for j in 17:
 		for i in 23:
-			_box(208+i*32, 112+j*25, 31, 24, "be9360" if (i+j)%2 else "c89867")
+			_box(208+i*32, 112+j*25, 31, 24, "705464" if (i+j)%2 else "765869")
 	_box(408, 279, 336, 136, "77433b")
 	_box(414, 285, 324, 124, "db9659")
 	_box(419, 290, 314, 114, "8b493a")
@@ -38,8 +54,8 @@ func _draw() -> void:
 	_box(486,458,180,44,"472b30")
 	_box(490,462,172,36,"985133")
 	_caption(tr("采购食材"), 240, 18)
-	_caption(tr("返回花园"), 486, 17)
-	_caption(tr("市场"), 122, 18)
+	_caption(tr("返回街区"), 486, 17)
+	_caption(tr("地下市场"), 122, 18)
 
 func _caption(label: String, y: float, font_size: int) -> void:
 	var font := ThemeDB.fallback_font

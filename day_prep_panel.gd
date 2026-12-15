@@ -5,6 +5,7 @@ signal changed(message: String)
 signal title_requested
 
 
+var autosave := false
 var panel_kind: String = ""
 var _heading: Label
 var _subtitle: Label
@@ -13,7 +14,6 @@ var _scroll: ScrollContainer
 var _rows: VBoxContainer
 var _stock_labels: Dictionary = {}
 var _action_buttons: Dictionary = {}
-var _confirm_exit := false
 var _bag_slots: Dictionary = {}
 var _detail_icon: TextureRect
 var _detail_title: Label
@@ -272,14 +272,12 @@ func _populate_pause() -> void:
 	var resume := _button(tr("继续准备"))
 	resume.pressed.connect(close_panel)
 	_rows.add_child(resume)
-	_confirm_exit = false
-	var title_button := _button(tr("返回标题"))
-	title_button.pressed.connect(func() -> void:
-		if _confirm_exit:
-			title_requested.emit()
-		else:
-			_confirm_exit = true
+	var title_button := _button(tr("保存并返回主菜单") if autosave else tr("返回标题"))
+	title_button.pressed.connect(func():
+		if not autosave and title_button.text != tr("确认返回标题"):
 			title_button.text = tr("确认返回标题")
+			return
+		title_requested.emit()
 	)
 	_rows.add_child(title_button)
 
@@ -323,7 +321,10 @@ func _refresh_rows() -> void:
 		"menu":
 			_subtitle.text = tr("已选 %d / %d  ·  至少保留 1 道菜") % [GameState.active_menu.size(), GameState.MENU_LIMIT]
 		"pause":
-			_subtitle.text = tr("返回标题后，本日未结算的准备进度会丢失。")
+			if autosave:
+				_subtitle.text = tr("已自动保存") if GameState.last_save_error == OK else tr("暂时无法存档，请检查磁盘。")
+			else:
+				_subtitle.text = tr("返回标题后，本日未结算的准备进度会丢失。")
 
 	for key in _stock_labels:
 		var stock: Label = _stock_labels[key]
