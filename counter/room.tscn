@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://counter/room.gd" id="room"]
+[ext_resource type="Script" path="res://counter/interior.gd" id="back"]
+[ext_resource type="Script" path="res://counter/countertop.gd" id="bar"]
+[ext_resource type="Script" path="res://counter/hud.gd" id="hud"]
+[ext_resource type="PackedScene" path="res://dialogue_box.tscn" id="dialogue"]
+[ext_resource type="Script" path="res://counter/captions.gd" id="captions"]
+[ext_resource type="PackedScene" path="res://restaurant/kitchen/recipe_panel.tscn" id="recipes"]
+[ext_resource type="PackedScene" path="res://restaurant/kitchen/night_pause.tscn" id="pause"]
+[ext_resource type="Script" path="res://day_prep_panel.gd" id="bag"]
+
+[node name="CounterRoom" type="Node2D"]
+script = ExtResource("room")
+
+[node name="Stage" type="Node2D" parent="."]
+scale = Vector2(3, 3)
+
+[node name="Interior" type="Node2D" parent="Stage"]
+script = ExtResource("back")
+
+[node name="Staff" type="Node2D" parent="Stage"]
+
+[node name="Counter" type="Node2D" parent="Stage"]
+script = ExtResource("bar")
+
+[node name="Diners" type="Node2D" parent="Stage"]
+
+[node name="Kitchens" type="Node2D" parent="."]
+visible = false
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Edge" type="Control" parent="UI"]
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+script = ExtResource("hud")
+
+[node name="Dialogue" parent="UI" instance=ExtResource("dialogue")]
+script = ExtResource("captions")
+
+[node name="Pantry" type="Control" parent="UI"]
+visible = false
+offset_right = 1152.0
+offset_bottom = 648.0
+script = ExtResource("bag")
+
+[node name="Recipes" parent="UI" instance=ExtResource("recipes")]
+
+[node name="Pause" parent="UI" instance=ExtResource("pause")]
+
+[node name="Dim" type="ColorRect" parent="UI"]
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+color = Color(0.065, 0.07, 0.13, 1)

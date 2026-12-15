@@ -12,11 +12,17 @@ func _ready() -> void:
 	$Language.pressed.connect(_switch_language)
 	new_game_button.pressed.connect(_on_new_game_pressed)
 	continue_button.pressed.connect(_on_continue_pressed)
+	$Center/MenuPanel/Padding/Content/CounterButton.pressed.connect(_try_counter)
 	new_game_confirm.confirmed.connect(_start_new_game)
 	if continue_button.disabled:
 		new_game_button.grab_focus()
 	else:
 		continue_button.grab_focus()
+
+func _try_counter() -> void:
+	var result := get_tree().change_scene_to_file("res://counter/street.tscn")
+	if result != OK:
+		_show_error(error_string(result))
 
 func _switch_language() -> void:
 	GameState.set_language("zh" if GameState.language == "en" else "en")

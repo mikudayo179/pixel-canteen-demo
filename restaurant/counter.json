@@ -1,0 +1,66 @@
+{
+  "cast": {
+    "cook":   {"name":"店主", "skin":"f1c18e","shadow":"bb745d","hair":"302533","rim":"624346","coat":"407175","shade":"304754","trim":"ebbd7c","pitch":1.04},
+    "owner":  {"name":"前任老板","skin":"d89a6a","shadow":"a35b4d","hair":"9c8879","rim":"efd2a6","coat":"843f33","shade":"593039","trim":"bea273","pitch":0.72},
+    "mint":   {"name":"戴耳机的客人","skin":"b87a59","shadow":"854b40","hair":"261e2d","rim":"56414a","coat":"388482","shade":"234758","trim":"85d6ba","pitch":0.94,"dish":"egg_rice","likes":["辛辣"]},
+    "amber":  {"name":"橙围巾的客人","skin":"fbc596","shadow":"bf7860","hair":"9b4230","rim":"ed8b45","coat":"9d643d","shade":"59333a","trim":"ffc16d","pitch":1.15,"dish":"grilled_fish","likes":["鲜美"]},
+    "violet": {"name":"门边的客人","skin":"edb49b","shadow":"b26c60","hair":"52415f","rim":"ac85a0","coat":"856178","shade":"41334e","trim":"bfb0ca","pitch":0.83,"dish":"mushroom_soup","likes":["素食"],"request":"清淡"}
+  },
+  "greetings": {
+    "mint":["隔壁说雨快停了。你信吗？","They say the rain is letting up. Think so?"],
+    "amber":["靠门那把凳子，今晚有人坐了啊。","Someone’s finally sitting by the door tonight."],
+    "violet":["那只杯子……先别收。","That cup… leave it there for a bit."],
+    "owner":["火候到了就点一下锅。别光顾着听人说话。","Tap the pan when the heat is right. Keep an eye on it while you talk."],
+    "cook":["三把凳子，两只旧杯子。今晚先听听他们怎么说。","Three stools, two old cups. Let’s see what the regulars have to say."]
+  },
+  "after": {
+    "mint":["amber","末班车过了。雨停前，能让我再坐一会儿吗？","Last train’s gone. Mind if I stay till the rain lets up?"],
+    "amber":["mint","螺丝响了吧？等末班车过来，连灯都会跟着闪。","Hear it now? Wait for the last train. Even the lights flicker."],
+    "violet":["toast","茶还是热的。谢谢你。","The tea’s still warm. Thank you."],
+    "owner":["toast","我去收碗。杯子先留着吧。","I’ll clear the bowls. Let’s leave the cups out."]
+  },
+  "scenes": {
+    "cups":[
+      ["amber","咦，刚才他还在擦杯子。","He was just here, drying the cups."],
+      ["mint","门铃一响，他就转过身去了。","He turned away the second that bell rang."],
+      ["violet","……他还记得要摆两只。","…He still puts out two."]
+    ],
+    "mint":[
+      ["mint","楼上的雨敲在玻璃上，听起来也这么响吗？","Does rain sound like this on the glass up above?"],
+      ["amber","你把耳机摘下来。响的是雨棚上的螺丝。","Take those headphones off. That’s a screw rattling on the awning."],
+      ["mint","怪不得。每回坐你边上，都听得特别清楚。","That explains why it’s always louder next to you."]
+    ],
+    "amber":[
+      ["amber","每次末班车从头顶经过，这排灯都要暗一下。","The lamps dip every time the last train goes overhead."],
+      ["mint","嘘……快到了。","Shh… here it comes.","train"],
+      ["amber","看吧。","See?"]
+    ],
+    "violet":[
+      ["violet","我坐这儿，他是不是就不过来了？","If I sit here, will he stay over there?"],
+      ["cook","要我叫他吗？","Want me to call him over?"],
+      ["violet","不用。让茶热着就好。","No. Just keep the tea warm."]
+    ],
+    "owner":[
+      ["cook","门口那位，在等你吗？","Is the guest by the door waiting for you?"],
+      ["owner","先把那边的茶续上。","Top up that tea first."],
+      ["owner","……两杯都续上。","…Both cups.","return"]
+    ],
+    "cook":[
+      ["cook","雨一大，谁都得在这儿挤一挤。","When it pours, everyone makes room at this counter."],
+      ["amber","那就把汤煮热一点吧。","Better keep the soup hot, then."]
+    ],
+    "after_owner":[
+      ["owner","你看，门边那把凳子总算有人坐了。","Someone’s sitting on that stool again."],
+      ["cook","那两只杯子呢？","And those two cups?"],
+      ["owner","明天还摆那儿。","Same place tomorrow."]
+    ],
+    "after_violet":[
+      ["violet","这碗我吃完了。","I finished my bowl."],
+      ["owner","那我坐一会儿。","Then I’ll stay a while."]
+    ],
+    "toast":[
+      ["violet","谢谢。你也坐一会儿吧。","Thanks. Why don’t you sit down for a moment?"],
+      ["owner","……等你吃完这碗。","…When you finish that bowl.","return"]
+    ]
+  }
+}

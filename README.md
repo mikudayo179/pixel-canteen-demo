@@ -6,6 +6,14 @@
 
 Pixel Canteen is a small top-down restaurant game built with Godot 4.8 and GDScript. Spend the morning gathering or buying ingredients, then run a dinner shift on foot. Some diners name a dish. Others give you a taste to work with.
 
+## Counter story preview
+
+![Three diners sharing the counter](docs/screenshots/counter-en.png)
+
+Choose **Counter story / Preview** on the title screen for a separate, unsaved evening. Walk south from the top-down street. In the side-view room, watch the former owner when the last diner arrives. Click the diners to talk or take orders. A neighbor can respond and remember the conversation. Try serving the guest by the door, then talk to the former owner again.
+
+This small scene uses the existing pantry, menu, cooking timers, flavors, payments and dialogue controls. The author proposed the perspective change and social setting. OpenAI Codex implemented the preview and supplied temporary art and sample lines. The characters’ pasts remain open. See the [prototype walkthrough and tests](docs/Counter-story.md).
+
 ## Gameplay
 
 - Start with a stocked pantry. Pick vegetables, chili or mushrooms, visit the pond and farm crates, or enter the north market to buy supplies. Rice, tofu and seasoning come from the shop. Choose one to four dishes. Walk south and interact at the canteen door.

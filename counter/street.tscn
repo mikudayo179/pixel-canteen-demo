@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://daytime.tscn" id="day"]
+[ext_resource type="Script" path="res://counter/street.gd" id="script"]
+[ext_resource type="Script" path="res://counter/street_art.gd" id="art"]
+
+[node name="Street" instance=ExtResource("day")]
+script = ExtResource("script")
+
+[node name="Block" type="Node2D" parent="Map" index="5"]
+scale = Vector2(3, 3)
+script = ExtResource("art")

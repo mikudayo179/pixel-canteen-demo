@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://counter/person.gd" id="actor"]
+
+[node name="Person" type="Node2D"]
+script = ExtResource("actor")

@@ -1,0 +1,137 @@
+extends RefCounted
+
+const Order = preload("res://restaurant/guests/guest_order.gd")
+const PEOPLE := ["mint", "amber", "violet"]
+
+# One sitting. The real recipe, tag, quality, cost and cash rules stay in V3.
+# The story has no patience deadline. Listening cannot hurt a guest's score.
+var orders := {}
+var accepted := {}
+var stations := {}
+var assigned := {}
+var tray: Dictionary = {}
+var carrying := ""
+var payments := {}
+var ratings := {}
+
+func setup(profiles: Dictionary, kitchen: Dictionary) -> void:
+	stations = kitchen
+	var stock := GameState.inventory.duplicate()
+	for key: String in PEOPLE:
+		var profile: Dictionary = profiles[key]
+		var options := GameState.active_menu.duplicate()
+		if profile.dish in options:
+			options.erase(profile.dish)
+			options.push_front(profile.dish)
+		for id: String in options:
+			var recipe: Dictionary = GameState.catalog.recipes[id]
+			if not stations.has(recipe.station) or not _reserve(stock, GameState.catalog.cost(id)):
+				continue
+			var taste := str(profile.get("request", ""))
+			if not taste.is_empty() and not recipe.tags.has(taste):
+				profile = profile.duplicate()
+				profile.erase("request")
+			orders[key] = Order.new(id, recipe, 35, profile, "counter-" + key)
+			break
+
+func _reserve(stock: Dictionary, cost: Dictionary) -> bool:
+	for item: String in cost:
+		if stock.get(item, 0) < cost[item]:
+			return false
+	for item: String in cost:
+		stock[item] -= int(cost[item])
+	return true
+
+func take(key: String) -> void:
+	if orders.has(key) and not accepted.has(key):
+		accepted[key] = true
+		GameState.chime("pick")
+
+func pending(key: String) -> bool:
+	return accepted.has(key) and not payments.has(key)
+
+func tickets() -> Dictionary:
+	var result := {}
+	for key: String in PEOPLE:
+		if pending(key):
+			result[PEOPLE.find(key)+1] = orders[key]
+	return result
+
+func tool_for(key: String) -> String:
+	return GameState.catalog.recipes[orders[key].recipe_id].station
+
+func start(tool: String, id: String, extra: String) -> String:
+	var recipe: Dictionary = GameState.catalog.recipes.get(id, {})
+	if id not in GameState.active_menu or recipe.get("station") != tool or not stations[tool].is_idle():
+		return tr("无法开始。请确认食材、厨具与当前菜单。")
+	var dish := GameState.catalog.meal(id, extra, 60)
+	var target := ""
+	# Reserve a real diner for each job. A flexible taste ticket may also match
+	# another table's plate, so named orders get first choice.
+	for key: String in PEOPLE:
+		if not pending(key) or key in assigned.values() or key == carrying:
+			continue
+		var order: Order = orders[key]
+		if order.matches(dish, GameState.active_menu):
+			target = key
+			if order.requested_tag.is_empty():
+				break
+	if target == "":
+		return tr("这道菜暂时没有客人点。")
+	var stock := GameState.inventory.duplicate()
+	var cost := GameState.catalog.cost(id,extra)
+	if not _reserve(stock, cost):
+		return tr("剩余食材不足。")
+	for key: String in orders:
+		if key == target or key in assigned.values() or key == carrying or payments.has(key):
+			continue
+		if not _reserve(stock, GameState.catalog.cost(orders[key].recipe_id)):
+			return tr("这份菜会占用另一桌预留的食材。")
+	if not GameState.consume_ingredients(cost):
+		return tr("剩余食材不足。")
+	assigned[tool] = target
+	stations[tool].start_job(id,extra,recipe.seconds)
+	GameState.chime("cook")
+	return ""
+
+func collect(tool: String) -> bool:
+	if not tray.is_empty() or stations[tool].ready_meal.is_empty():
+		return false
+	tray = stations[tool].take_meal()
+	carrying = assigned[tool]
+	assigned.erase(tool)
+	GameState.chime("pick")
+	return true
+
+func serve(key: String) -> bool:
+	if not pending(key) or tray.is_empty():
+		return false
+	var order: Order = orders[key]
+	if not order.matches(tray, GameState.active_menu):
+		order.wrong_dish_attempts += 1
+		return false
+	# When two identical orders exchange places, keep the other job assigned.
+	if key != carrying:
+		var replacement = assigned.find_key(key)
+		if replacement != null:
+			var job = stations[replacement]
+			var other: Dictionary = job.ready_meal
+			if other.is_empty():
+				other = GameState.catalog.meal(job.job.recipe_id, job.job.extra_id, 60)
+			if not orders[carrying].matches(other, GameState.active_menu):
+				return false
+			assigned[replacement] = carrying
+		elif not GameState.can_consume(GameState.catalog.cost(orders[carrying].recipe_id)):
+			return false
+	if not order.complete(tray.id):
+		return false
+	var rating := order.satisfaction(tray,1)
+	var price := order.payment_for(tray.price,rating)
+	var tip := order.tip_for(rating,price)
+	GameState.record_service(price,tip,rating,"counter_" + key)
+	ratings[key] = rating
+	payments[key] = price + tip
+	tray = {}
+	carrying = ""
+	GameState.chime("happy" if rating >= 4 else "serve")
+	return true
