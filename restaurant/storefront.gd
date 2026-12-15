@@ -2,6 +2,7 @@ extends Control
 
 # The title and the closing receipt share a little shop at dusk.
 # Work on a 288 x 162 grid. Every rectangle covers whole source pixels.
+@export var lower_block := false
 var tick := 0
 var _elapsed := 0.0
 
@@ -78,6 +79,39 @@ func _draw() -> void:
 	_shop()
 	for x in [121, 260, 270, 8, 27, 47, 87]:
 		_bush(x, 119 + (x * 7) % 22)
+
+	if lower_block:
+		_utility_line()
+
+func _utility_line() -> void:
+	# Old utility mains and a flickering arrow frame the approach to the shop.
+	for x in [4,12,278]:
+		_box(x,3,7,148,"151628")
+		_box(x+1,4,4,145,"383649")
+		_box(x+4,4,1,145,"64536a")
+		for y in range(14,144,24):
+			_box(x-1,y,9,5,"171a2c")
+			_box(x,y,7,1,"8d625e")
+			_box(x+1,y+2,5,1,"494257")
+	for y in [98,107]:
+		_box(8,y,71,8,"171628")
+		_box(10,y+1,66,4,"49384b")
+		_box(11,y+1,66,1,"997165")
+		for x in [22,52,66]:
+			_box(x,y-1,3,10,"252338")
+	_box(33,76,3,59,"191728")
+	_box(63,76,3,59,"191728")
+	_box(27,75,45,20,"191828")
+	_box(28,76,43,18,"734455")
+	_box(29,77,41,16,"2b2238")
+	var ink := "f29a71" if tick%19 else "864858"
+	for x in [34,45,56]:
+		for i in 6:
+			_box(x+i,79+i,4,2,ink)
+			_box(x+i,89-i,4,2,ink)
+	_box(48,78,2,9,"2b2238")
+	for i in 50:
+		_box(2*i,10+roundi(sin(i*0.063)*12),2,1,"211a30")
 
 func _shop() -> void:
 	_box(151, 38, 12, 22, "322237")

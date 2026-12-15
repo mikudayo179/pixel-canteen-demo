@@ -1,5 +1,7 @@
 # 《吧台故事》第一阶段开发与验收记录
 
+> 历史版本记录。当前新游戏从餐馆门口开始，见[第一章验收说明](Chapter-One.md)。
+
 2026-12-15 · Bar Story 4.0 · Godot 4.8.stable.steam.6b1d9928d · GDScript · Compatibility
 
 ![正式标题页](screenshots/bar-menu.png)

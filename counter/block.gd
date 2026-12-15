@@ -1,0 +1,131 @@
+extends "res://counter/street.gd"
+
+const SITES := {
+	"repair":[Rect2(135,350,360,160), Vector2(315,494), "废弃维修站"],
+	"clinic":[Rect2(648,350,360,160), Vector2(828,494), "地下诊所"],
+	"home":[Rect2(161,84,225,48), Vector2(274,122), "住所"],
+	"transit":[Rect2(766,84,225,48), Vector2(878,122), "中层换乘站"]
+}
+var markers := {}
+var story := GameState.story
+
+func _ready() -> void:
+	# Build physical walls before the existing walk grid reads the collision shapes.
+	for key in ["repair","clinic"]:
+		var area: Rect2 = SITES[key][0]
+		var wall := StaticBody2D.new()
+		wall.position = area.get_center() - Vector2(0,16)
+		var collider := CollisionShape2D.new()
+		var bounds := RectangleShape2D.new()
+		bounds.size = area.size - Vector2(10,40)
+		collider.shape = bounds
+		wall.add_child(collider)
+		$Map.add_child(wall)
+	super()
+	$Map/CollectionPlots/PlotBLabel.text = tr("生鲜货箱")
+	$Map/Block.add_child(preload("res://counter/sites.gd").new())
+	for key: String in SITES:
+		var marker := Marker2D.new()
+		marker.position = SITES[key][1]
+		$Map.add_child(marker)
+		markers[key] = marker
+		var area: Rect2 = SITES[key][0]
+		var sign := Label.new()
+		sign.position = area.position + Vector2(0,6)
+		sign.size = Vector2(area.size.x,30)
+		sign.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sign.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		sign.add_theme_font_size_override("font_size",18)
+		sign.add_theme_constant_override("outline_size",5)
+		sign.add_theme_color_override("font_outline_color",Color("171829"))
+		sign.add_theme_color_override("font_color",Color("85ffe5" if key=="clinic" else "ffda9b"))
+		sign.text = tr(SITES[key][2])
+		$Map.add_child(sign)
+
+func _show_map(id: String, restoring := false) -> void:
+	super(id,restoring)
+	if id=="street":
+		status_label.text = story.objective() + "    /    " + tr("北边采购，南边开店。")
+
+func _populate_collection_spots() -> void:
+	var produce := ["greens","chili","mushroom","fish","egg","pork"]
+	for i in produce.size():
+		var key: String = produce[i]
+		var x := (206 if i<3 else 718) + 112*(i%3)
+		_add_collection_spot(key,GameState.catalog.ingredients[key],Vector2(x,228))
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not (_transitioning or market.visible or choice.visible or letter.visible or prep_panel.visible) and event.is_action_pressed("interact"):
+		for key: String in markers:
+			if _is_near(markers[key],52):
+				_visit(key)
+				return
+	super(event)
+
+func _route_click(point: Vector2) -> void:
+	if not market.visible:
+		for key: String in SITES:
+			if SITES[key][0].has_point(point):
+				player.walk_to(markers[key].position,markers[key],44)
+				return
+	super(point)
+
+func _on_arrival(target: Node2D) -> void:
+	if target in markers.values() and _is_near(target,52):
+		_visit(markers.find_key(target))
+	else:
+		super(target)
+
+func _get_interaction_hint() -> String:
+	if not market.visible:
+		for key: String in markers:
+			if _is_near(markers[key],52):
+				return "[E] " + tr(SITES[key][2])
+	return super()
+
+func _visit(key: String) -> void:
+	if _transitioning or prep_panel.visible or choice.visible or market.visible:
+		return
+	player.cancel_walk()
+	player.controls_enabled = false
+	player.set_interaction_hint("")
+	var title := tr(SITES[key][2])
+	match key:
+		"home":
+			choice.present(title,tr("回去看看电脑？白天仍然可以出门。"),{"home":tr("回住所")})
+		"transit":
+			choice.present(title,tr("检修中。换乘闸机暂时关闭。"))
+		"repair":
+			if story.quest=="in_progress":
+				choice.present(title,tr("有台旧设备的供电仓还完好。搜索需要 30 分钟。"),{"search":tr("搜索设备")})
+			else:
+				choice.present(title,tr("卷帘门下堆着拆过的旧机箱。") + "  " + story.objective())
+		"clinic":
+			if story.quest=="carrying":
+				choice.present(title,tr("值班台可以代收这个备用供电模块。"),{"deliver":tr("交付零件")})
+			else:
+				choice.present(title,tr("手术灯亮着。请在门外等候。") + "  " + story.objective())
+
+func _answer(id: String) -> void:
+	if id not in ["search","deliver","home"]:
+		super(id)
+		return
+	player.controls_enabled = true
+	if id=="home":
+		if _save():
+			_transitioning = GameState.visit_apartment(true)==OK
+		return
+	if id=="search" and story.search():
+		GameState.spend_minutes(30)
+		GameState.chime("pick")
+	elif id=="deliver" and story.deliver():
+		GameState.spend_minutes(10)
+		GameState.chime("happy")
+	status_label.text = story.objective()
+	_refresh_hud()
+	_save()
+
+# Running out of ingredients should not lock the conversation at closing time.
+func _enter_canteen() -> void:
+	GameState.chime("open")
+	_change_scene("res://nighttime.tscn")

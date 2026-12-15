@@ -49,9 +49,12 @@ func _draw() -> void:
 
 func _skyline() -> void:
 	cut(119,29,148,103,"171526",3)
+	var dawn := GameState.story.active and GameState.stage=="daytime"
+	var upper := Color("526682") if dawn else Color("192345")
+	var horizon := Color("ffc790") if dawn else Color("996583")
 	box(123,33,140,95,"62527e")
 	for i in 15:
-		box(123,33+i*5,140,5,Color("192345").lerp(Color("996583"),i/14.0).to_html())
+		box(123,33+i*5,140,5,upper.lerp(horizon,i/14.0).to_html())
 	for i in 21:
 		var x := 124+i*6
 		var y := 45+(i*73+35)%47
@@ -74,7 +77,9 @@ func _skyline() -> void:
 	for y in [58,65,72,81,88]:
 		box(236,y,3,4,"ffd0aa")
 	glow(238,74,19,53,"ff668944")
-	for i in 76:
+	if dawn:
+		glow(192,81,98,72,"ffcf994b")
+	for i in (12 if dawn else 76):
 		var y := 33+(i*47+int(ticks*(39+i%5*13)))%88
 		box(124+(i*51)%138,y,1,3+i%4,"b7e9ff44")
 	for x in [124,160,224,260]:
@@ -102,6 +107,21 @@ func _bed() -> void:
 		box(49+i,66+i%3,39-i,18-i%3,"3a394d")
 		box(49,76-i,4+i,8+i,"2b293e")
 	box(56,79,18,1,"d69368")
+	if GameState.story.active:
+		box(49,48,39,36,"dbad7d")
+		box(51,50,35,32,"946052")
+		for i in 7:
+			box(51+5*i,54+i%4,4,17,"76494b")
+		for x: int in [68,57,79]:
+			var y := 54 if x==68 else 63
+			cut(x-4,y,9,10,"f7c492",2)
+			cut(x-5,y-1,11,5,"64474c" if x==68 else "402d39",2)
+			box(x-2,y+5,1,1,"402d39")
+			box(x+2,y+5,1,1,"402d39")
+			cut(x-6,y+10,13,72-y,"463442" if x==68 else "a77159" if x==57 else "573d46",2)
+			box(x-3,y+10,7,2,"edc392")
+		if focus=="photo":
+			glow(68,67,31,30,"ffc26568")
 	box(28,24,2,55,"211d2e")
 	for i in 10:
 		box(24-i,73+i,10+i*2,1,"8a4436")

@@ -57,7 +57,10 @@ func _run() -> void:
 	if not _check(menu.settings.visible and is_equal_approx(GameState.sound.music,0.33),"settings change audio"):
 		return
 	await _press(menu.settings.get_node("Done"))
-	_click(menu.new_game_button.get_global_rect().get_center())
+	# Retain the previous unstructured run for compatibility checks. New game is covered in chapter.gd.
+	GameState.start_new_game()
+	GameState.saving_enabled = true
+	GameState.enter_stage()
 	await get_tree().scene_changed
 	var day := get_tree().current_scene as Street
 	await _frames(6)

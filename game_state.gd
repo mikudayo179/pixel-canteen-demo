@@ -1,5 +1,7 @@
 extends Node
 
+const Chapter = preload("res://restaurant/chapter.gd")
+var story := Chapter.new()
 const Catalog = preload("res://restaurant/catalog.gd")
 const Checkpoint = preload("res://restaurant/checkpoint.gd")
 const MENU_LIMIT := 4
@@ -15,7 +17,16 @@ var world: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://r
 var phase: String:
 	get: return PHASES.get(stage, "")
 var current_scene: String:
-	get: return SCENES.get(stage, "")
+	get:
+		if story.active:
+			if stage == "home" or story.morning_home:
+				return "res://home/apartment.tscn"
+			if stage == "night":
+				return "res://counter/chapter_room.tscn"
+			if day_number == 1:
+				return "res://counter/door.tscn"
+			return "res://counter/block.tscn"
+		return SCENES.get(stage,"")
 var current_map := "street"
 var unlocked_maps: Array[String] = ["street","underground"]
 var stamina := -1
@@ -100,14 +111,20 @@ func _load_english() -> void:
 func chime(event: String) -> void:
 	sound.play(event)
 
+func start_chapter() -> void:
+	start_new_game()
+	story.active = true
+	minute = 1050
+
 func start_new_game() -> void:
+	story = Chapter.new()
 	last_save_error = OK
 	requests.clear()
 	for id: String in world.requests:
 		requests[id] = "unaccepted"
 	unlocked_maps.assign(["street","underground"])
 	day_number = 1
-	money = 25
+	money = int(story.book.opening.cash)
 	inventory.clear()
 	active_menu.assign(DEFAULT_MENU)
 	relationships.clear()
@@ -122,7 +139,7 @@ func start_new_game() -> void:
 
 	# 第一晚即使还没掌握采集或购物，也有足够的基础材料开张。
 	for id: String in catalog.ingredients:
-		add_ingredient(id, 4 if id in ["rice", "egg", "fish", "mushroom", "seasoning"] else 3)
+		add_ingredient(id, int(story.book.opening.stock.get(id,0)))
 
 func reset_day() -> void:
 	stage = "daytime"
@@ -183,6 +200,8 @@ func go_home() -> Error:
 	daily_failed_orders = maxi(0, total_order_count - completed_order_count)
 	record_current_day()
 	stage = "home"
+	if story.active:
+		story.on_return()
 	minute = 1380
 	sitting.clear()
 	return enter_stage()
@@ -191,6 +210,13 @@ func sleep_until_morning() -> Error:
 	if stage != "home":
 		return ERR_INVALID_PARAMETER
 	advance_day()
+	story.morning_home = story.active
+	return enter_stage()
+
+func visit_apartment(inside: bool) -> Error:
+	if not story.active or stage != "daytime" or day_number==1:
+		return ERR_INVALID_PARAMETER
+	story.morning_home = inside
 	return enter_stage()
 
 func visit(map_id: String) -> void:
@@ -348,12 +374,24 @@ func read_progress() -> Dictionary:
 	# Load the last V3 morning only until the new slot exists. Never overwrite that file.
 	var path := checkpoint_path
 	if path == Checkpoint.PATH and not FileAccess.file_exists(path):
-		path = Checkpoint.LEGACY
+		path = Checkpoint.PREVIOUS if FileAccess.file_exists(Checkpoint.PREVIOUS) else Checkpoint.LEGACY
 	var data := Checkpoint.read(path)
 	if data.is_empty() or not world.maps.has(data.get("map","street")):
 		return {}
-	if not data.get("sitting",{}).is_empty() and not Checkpoint.valid_sitting(data.sitting,catalog.recipes):
+	if not Chapter.valid(data.get("chapter",{}),data.get("stage","daytime"),data.day):
 		return {}
+	if not data.get("sitting",{}).is_empty():
+		if not Checkpoint.valid_sitting(data.sitting,catalog.recipes):
+			return {}
+		if not data.get("chapter",{}).is_empty():
+			var dialogue: String = data.sitting.conversation
+			if dialogue!="" and not story.book.scenes.has(dialogue):
+				return {}
+			for key in data.sitting.orders:
+				if key not in ["mint","amber","violet"] and not (key=="colleague" and data.day==2):
+					return {}
+			if data.day!=2 and dialogue in ["access","visit","colleague"]:
+				return {}
 	return data
 
 func save_checkpoint(at: String) -> Error:
@@ -363,7 +401,7 @@ func save_checkpoint(at: String) -> Error:
 	for key: String in DAILY:
 		ledger[key] = get(key)
 	last_save_error = Checkpoint.write({
-		"stage":stage, "map":current_map, "maps":unlocked_maps, "minute":minute,
+		"chapter":story.save(), "stage":stage, "map":current_map, "maps":unlocked_maps, "minute":minute,
 		"stamina":stamina, "position":player_position, "harvested":harvested, "stock":market_stock,
 		"home_x":home_x, "requests":requests, "sitting":sitting, "ledger":ledger, "consumed":daily_consumed,
 		"day": day_number, "money": money, "inventory": inventory, "menu": active_menu,
@@ -379,6 +417,7 @@ func load_checkpoint() -> String:
 	if data.is_empty():
 		return ""
 	start_new_game()
+	story.restore(data.get("chapter",{}))
 	stage = data.get("stage","daytime")
 	current_map = data.get("map","street")
 	for id: String in data.get("maps",[]):

@@ -10,6 +10,7 @@ var profile := {}
 var pose := Pose.IDLE
 var guest := false
 var standing := false
+var leaving := false
 var destination := 0.0
 var look := 0
 var speaking := false
@@ -43,7 +44,7 @@ func _process(delta: float) -> void:
 		if position.x == destination:
 			pose = Pose.IDLE
 			look = 0
-			if guest:
+			if guest and not leaving:
 				position.y = 88 if role != "amber" else 90
 				seated.emit()
 			else:
@@ -66,17 +67,18 @@ func _draw() -> void:
 		_legs()
 	draw_set_transform(Vector2(0,-bob))
 	_coat(gesture)
-	if guest and not walking:
+	if guest and not walking and not leaving:
 		draw_set_transform(Vector2.ZERO)
 		_sitting(sip,gesture)
 	draw_set_transform(Vector2(_gaze*2,-bob+int(sip)))
 	_head()
 	draw_set_transform(Vector2.ZERO)
 	if guest and dish != "":
-		draw_texture_rect(GameState.catalog.icon(dish),Rect2(-27,102-roundi(position.y),14,14),false)
+		var dish_x := 14 if role=="colleague" else -27
+		draw_texture_rect(GameState.catalog.icon(dish),Rect2(dish_x,102-roundi(position.y),14,14),false)
 		for n in 2:
 			var rise := (int(moment*12)+n*6)%12
-			draw_rect(Rect2(-24+n*5,15-rise,2,2),Color(1,0.89,0.74,0.5-rise*0.04))
+			draw_rect(Rect2(dish_x+3+n*5,15-rise,2,2),Color(1,0.89,0.74,0.5-rise*0.04))
 		if sip:
 			box(-17,23,14,1,"ffce8b")
 			box(-17,25,14,1,"cf9255")
@@ -260,6 +262,10 @@ func _head() -> void:
 			box(8,10,3,14,hair)
 			box(-13,8,2,14,"ef967c")
 			box(-13,14,2,4,"f6e3b2")
+		"colleague":
+			box(-12,9,20,3,rim)
+			box(-11,3,4,14,hair)
+			box(10,17,4,5,"7fe1dd")
 		"amber":
 			box(2,13,3,4,hair)
 			box(-12,19,2,4,"ffca5f")

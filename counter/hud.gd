@@ -61,10 +61,14 @@ func _ready() -> void:
 	action.pressed.connect(func(): action_requested.emit())
 	active.hide()
 	orders = _panel(self,Rect2(95,521,962,115),"151f2afa")
-	for i in 3:
-		var ticket := _button(orders,Rect2(14+i*312,14,305,87),"")
-		ticket.add_theme_font_size_override("font_size",16)
-		ticket.pressed.connect(inspect_requested.emit.bind(["mint","amber","violet"][i]))
+	var guests := ["mint","amber","violet"]
+	if GameState.story.active and GameState.day_number==2:
+		guests.append("colleague")
+	var width := 936.0 / guests.size()
+	for i in guests.size():
+		var ticket := _button(orders,Rect2(14+i*width,14,width-7,87),"")
+		ticket.add_theme_font_size_override("font_size",14 if guests.size()==4 else 16)
+		ticket.pressed.connect(inspect_requested.emit.bind(guests[i]))
 		order_rows.append(ticket)
 	orders.hide()
 

@@ -2,6 +2,7 @@ extends "res://counter/panel_ui.gd"
 
 # Shared bottom strip. It catches clicks while open without covering the actors.
 signal answered(id: String)
+var required := false
 var title: Label
 var text: Label
 var buttons := {}
@@ -21,6 +22,7 @@ func present(heading: String, body: String, options: Dictionary = {}) -> void:
 		button.hide()
 		button.queue_free()
 	buttons.clear()
+	get_child(0).get_child(2).visible = not required
 	title.text = heading
 	text.text = body
 	text.size.x = 936 if options.is_empty() else 647
@@ -33,6 +35,8 @@ func present(heading: String, body: String, options: Dictionary = {}) -> void:
 	GameState.chime("open")
 
 func finish(id := "") -> void:
+	if required and id.is_empty():
+		return
 	hide()
 	answered.emit(id)
 

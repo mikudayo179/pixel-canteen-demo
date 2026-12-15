@@ -1,0 +1,337 @@
+{
+  "opening": {
+    "cash": 25,
+    "stock": {
+      "rice": 4,
+      "egg": 4,
+      "fish": 4,
+      "mushroom": 4,
+      "seasoning": 4,
+      "greens": 3,
+      "pork": 3,
+      "chili": 3,
+      "tofu": 3
+    }
+  },
+  "quest": {
+    "id": "quest_old_power_module",
+    "name": "已经停产的零件",
+    "issuer": "npc_doctor",
+    "item": "item_old_power_module",
+    "cash": 12,
+    "trust": 1,
+    "hints": {
+      "unaccepted": "暂无委托。",
+      "in_progress": "到街区西南的废弃维修站，搜索旧设备。",
+      "carrying": "已取得备用供电模块。交到东南的地下诊所。",
+      "delivered": "诊所已签收。今晚到吧台见医生。",
+      "completed": "已完成。医生已在吧台致谢。",
+      "refused": "未介入。医生会自行安排。"
+    }
+  },
+  "cast": {
+    "mint": {
+      "id": "npc_scavenger",
+      "name": "拾荒者"
+    },
+    "amber": {
+      "id": "npc_executive",
+      "name": "企业高管"
+    },
+    "violet": {
+      "id": "npc_doctor",
+      "name": "义体医生"
+    },
+    "owner": {
+      "id": "npc_owner",
+      "name": "老店主"
+    },
+    "cook": {
+      "id": "player",
+      "name": "店主"
+    },
+    "colleague": {
+      "id": "npc_former_colleague",
+      "scene": "night",
+      "dialogue": "colleague",
+      "name": "旧同事",
+      "interactable": true,
+      "skin": "d79d7b",
+      "shadow": "9c5957",
+      "hair": "343043",
+      "rim": "8396a4",
+      "coat": "385369",
+      "shade": "223249",
+      "trim": "7ce2d5",
+      "pitch": 0.96,
+      "dish": "egg_rice",
+      "likes": [
+        "饱腹"
+      ]
+    }
+  },
+  "greetings": {
+    "mint": [
+      "来碗蛋炒饭，边上煎脆点。",
+      "Fried rice, please. Crispy round the edges."
+    ],
+    "amber": [
+      "今晚让我自己选。",
+      "I’ll choose for myself tonight."
+    ],
+    "violet": [
+      "清淡点就好。",
+      "Something light, please."
+    ],
+    "owner": [
+      "先听客人怎么说。",
+      "Listen to what they want first."
+    ],
+    "cook": [
+      "今晚的火候还得再熟悉熟悉。",
+      "Still getting used to this stove."
+    ],
+    "colleague": [
+      "老位置，还给我留着呢。",
+      "You kept my seat."
+    ]
+  },
+  "table_event": {
+    "id": "shared",
+    "day": 1,
+    "required": [
+      "mint",
+      "amber"
+    ],
+    "after_payment": "mint"
+  },
+  "scenes": {
+    "handover": [
+      [
+        "owner",
+        "回来了啊。",
+        "You're back."
+      ],
+      [
+        "cook",
+        "嗯。",
+        "Yeah."
+      ],
+      [
+        "owner",
+        "钥匙在桌上。冰箱里还有些东西，够今晚用了。",
+        "Keys are on the counter. There’s enough in the fridge for tonight."
+      ],
+      [
+        "cook",
+        "就这样交给我？",
+        "You’re just handing me the keys?"
+      ],
+      [
+        "owner",
+        "又不是第一次进这个厨房。",
+        "Wouldn’t be your first time in this kitchen."
+      ]
+    ],
+    "first_order": [
+      [
+        "mint",
+        "旧东西越来越不值钱。忙一整天，还不如我这顶帽子值钱。",
+        "Scrap pays less every day. My hat earned more than I did today."
+      ],
+      [
+        "mint",
+        "还是老样子，来一碗蛋炒饭。",
+        "The usual, please. Egg fried rice."
+      ],
+      [
+        "owner",
+        "右边戴帽子那位是老客。点他接单，炒锅在你右手边。",
+        "Click the regular in the cap on the right to take his order. The wok’s beside him."
+      ]
+    ],
+    "shared": [
+      [
+        "amber",
+        "这里没有推荐菜单？",
+        "No recommended menu here?"
+      ],
+      [
+        "cook",
+        "有菜单。推荐的话，得看你想吃什么。",
+        "There’s a menu. What I’d recommend depends on what you feel like."
+      ],
+      [
+        "amber",
+        "上面那家店，进门前就把晚餐选好了。",
+        "The place upstairs picks dinner for you before you walk in."
+      ],
+      [
+        "mint",
+        "那我推荐这个。你看，这一圈米粒都煎脆了。",
+        "I vote for this. See the crispy rice around the edges?"
+      ],
+      [
+        "amber",
+        "……脆的那一圈，能多留一点吗？",
+        "Could I have a little more of that crispy bit?"
+      ]
+    ],
+    "problem": [
+      [
+        "violet",
+        "诊所那台旧设备又断电了。备用供电模块，早就停产了。",
+        "The old unit at the clinic lost power again. They stopped making its backup module."
+      ],
+      [
+        "mint",
+        "西南边那间废弃维修站，也许还有一块。",
+        "Might be one left at the abandoned repair station. Southwest corner."
+      ],
+      [
+        "cook",
+        "我明天……",
+        "Tomorrow I could…"
+      ],
+      [
+        "owner",
+        "先问问人家愿不愿意让你帮忙。",
+        "Ask if they want your help first."
+      ]
+    ],
+    "consent": [
+      [
+        "cook",
+        "需要我去维修站看看吗？",
+        "Would you like me to check the station?"
+      ],
+      [
+        "violet",
+        "好啊。如果找到，就放在东南边的诊所前台。不用赶。",
+        "Yes, please. If you find one, leave it at the clinic in the southeast. No rush."
+      ]
+    ],
+    "thanks": [
+      [
+        "violet",
+        "模块装上了。今晚总算能把设备开到交班。谢谢。",
+        "The module fits. The unit will last the whole shift tonight. Thank you."
+      ],
+      [
+        "mint",
+        "我就知道那儿还有好东西。",
+        "Knew that place still had something worth keeping."
+      ],
+      [
+        "owner",
+        "别把以前那套工作习惯全带到这里来。",
+        "Don’t bring all your old work habits in here."
+      ]
+    ],
+    "waiting": [
+      [
+        "violet",
+        "诊所的事先搁一搁。今晚我就想吃点热的。",
+        "The clinic can wait. Tonight I just want a hot meal."
+      ]
+    ],
+    "independent": [
+      [
+        "violet",
+        "那台旧设备的事，我会另想办法。今晚先吃饭。",
+        "I’ll work something out for the old unit. Dinner first, though."
+      ]
+    ],
+    "visit": [
+      [
+        "colleague",
+        "还是靠门这个位置。好久没坐这儿了。",
+        "My old seat by the door. It’s been a while."
+      ],
+      [
+        "colleague",
+        "照旧，按你今天的菜单来。",
+        "Same as always. I’ll have something from tonight’s menu."
+      ]
+    ],
+    "access": [
+      [
+        "colleague",
+        "走之前，提醒你一件事。",
+        "One thing before I go."
+      ],
+      [
+        "colleague",
+        "你那边的权限还没完全注销。",
+        "Your access hasn’t been fully revoked."
+      ],
+      [
+        "colleague",
+        "有些东西，你最好自己看看。",
+        "There are things you should see for yourself."
+      ]
+    ],
+    "mint": [
+      [
+        "mint",
+        "下层的旧货摊都改招牌了。老板，别连你也换了炒锅。",
+        "Every salvage stall downstairs has a new sign. Tell me you kept the wok."
+      ],
+      [
+        "owner",
+        "锅还在。人也还在。",
+        "Same wok. Same regulars."
+      ]
+    ],
+    "amber": [
+      [
+        "amber",
+        "这里点菜，不用先扫身份码吗？",
+        "You don’t need my ID to take an order?"
+      ],
+      [
+        "cook",
+        "告诉我想吃什么就行。",
+        "Just tell me what you’d like."
+      ]
+    ],
+    "violet": [
+      [
+        "violet",
+        "今天站了一整班。我想安静坐一会儿。",
+        "Been on my feet all shift. Mind if I sit quietly?"
+      ],
+      [
+        "cook",
+        "茶在手边，慢慢来。",
+        "Tea’s within reach. Take your time."
+      ]
+    ],
+    "owner": [
+      [
+        "owner",
+        "到这儿的人，想说就说。没开口，也照样给人添茶。",
+        "People talk if they feel like it. Top up their tea either way."
+      ]
+    ],
+    "cook": [
+      [
+        "cook",
+        "客人都坐下了。先看看谁想点菜。",
+        "Everyone’s settled. Let’s see who’s ready to order."
+      ]
+    ],
+    "colleague": [
+      [
+        "colleague",
+        "还是这个味道。",
+        "Smells just like I remember."
+      ],
+      [
+        "cook",
+        "慢慢吃。",
+        "Take your time."
+      ]
+    ]
+  }
+}

@@ -17,6 +17,7 @@ signal cook_requested(recipe_id: String, extra_id: String)
 var _recipe_ids: Array[String] = []
 var _selected_index: int = -1
 var _orders: Dictionary = {}
+var picks := {}
 @onready var tickets: Label = $Center/Panel/Padding/Content/Selection/Side/Tickets
 
 func _ready() -> void:
@@ -26,6 +27,7 @@ func _ready() -> void:
 	close_button.pressed.connect(func() -> void: close_requested.emit())
 
 func open_for(station_id: String, station_name: String, orders: Dictionary) -> void:
+	picks.clear()
 	_orders = orders
 	var tickets_text := PackedStringArray()
 	for table: int in _orders:
@@ -159,13 +161,37 @@ func _refresh_details() -> void:
 				matches.append("#%d" % table + marker)
 		feedback.text = tr("可上桌：") + "   ".join(matches)
 		if matches.is_empty():
-			feedback.text = tr("暂无匹配的已接订单。可提前制作。")
+			if GameState.story.active:
+				start_button.disabled = true
+				feedback.text = tr("这道菜暂时没有客人点。")
+			else:
+				feedback.text = tr("暂无匹配的已接订单。可提前制作。")
+	if _first_bowl():
+		if recipe_id!="egg_rice" or not can_start:
+			start_button.disabled = true
+			feedback.text = tr("先做拾荒者的蛋炒饭。") if can_start else tr("食材不足")
+		elif not (picks.get("rice",false) and picks.get("egg",false)):
+			start_button.disabled = true
+			feedback.text = tr("勾选大米和鸡蛋后开火。")
 	feedback.modulate = Color.WHITE if can_start else Color("#ff9189")
+
+func _first_bowl() -> bool:
+	return GameState.story.active and GameState.day_number==1 and GameState.completed_order_count==0
+
+func _pick_ingredient(checked: bool,id: String) -> void:
+	picks[id] = checked
+	_refresh_details()
 
 func _add_ingredient(id: String, title: String, needed: int) -> void:
 	var line := HBoxContainer.new()
 	line.add_theme_constant_override("separation", 8)
 	ingredients.add_child(line)
+	if _first_bowl() and id in ["rice","egg"]:
+		var pick := CheckBox.new()
+		pick.name = id
+		pick.button_pressed = picks.get(id,false)
+		pick.toggled.connect(_pick_ingredient.bind(id))
+		line.add_child(pick)
 
 	var icon := TextureRect.new()
 	icon.custom_minimum_size = Vector2(24, 24)

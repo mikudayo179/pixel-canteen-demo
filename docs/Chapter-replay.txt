@@ -1,0 +1,114 @@
+[branch_accept]
+Godot Engine v4.8.stable.steam.6b1d9928d - https://godotengine.org
+PASS · new game starts outside
+PASS · handover before opening
+PASS · inspect fridge
+PASS · inspect tools
+PASS · inspect menu
+PASS · inspect seats
+PASS · four checks enable opening
+PASS · first order
+PASS · three diners plus staff
+PASS · scavenger orders egg rice
+PASS · wrong station
+PASS · wrong station blocked without debit
+PASS · walk to wok
+PASS · require rice
+PASS · require egg
+PASS · single debit
+PASS · finish cooking
+PASS · requires pickup
+PASS · pick up
+PASS · shared event
+PASS · one payment starts shared scene
+PASS · table talk and doctor offer
+PASS · consent before commitment
+PASS · decision accept
+PASS · resume paid check without repeated story
+PASS · closing returns home
+PASS · home at 23:00
+PASS · photo
+PASS · radio
+PASS · open terminal
+PASS · no early archive
+PASS · reload home, radio and inventory
+PASS · bed
+PASS · next morning at home
+PASS · apartment to street
+PASS · street return path
+PASS · daytime visit does not advance date
+PASS · locked transit node
+PASS · gathering
+PASS · visit market
+PASS · purchase carries back to street
+PASS · inspect workshop
+PASS · reload unique part and funds
+PASS · clinic accepts module
+PASS · one delivery
+PASS · back at bar
+PASS · doctor feedback
+PASS · four seats and correct response
+PASS · correct reward and trust, no double credit
+PASS · colleague order independent of help
+PASS · night reload keeps visit and cash
+PASS · click the fourth diner
+PASS · colleague cooking panel
+PASS · second night wok ready
+PASS · fourth ticket pickup
+PASS · fourth diner pays
+PASS · meal and reward recorded separately
+PASS · farewell precedes unlock
+PASS · closing returns home
+PASS · home at 23:00
+PASS · home message
+PASS · new link before reading record
+PASS · title-only ending
+PASS · ending saved once
+CHAPTER_PASS accept 64 checks, day 2
+[branch_refuse]
+CHAPTER_PASS refuse 61 checks, day 2
+[branch_decline]
+CHAPTER_PASS decline 62 checks, day 2
+[branch_later]
+CHAPTER_PASS later 63 checks, day 2
+[branch_defer]
+CHAPTER_PASS defer 71 checks, day 3
+[fresh]
+CHAPTER_SAVE_PASS 43
+[resume]
+PASS · fresh process restores module on day two
+PASS · clinic accepts module
+PASS · one delivery
+PASS · back at bar
+PASS · doctor feedback
+PASS · four seats and correct response
+PASS · correct reward and trust, no double credit
+PASS · colleague order independent of help
+PASS · night reload keeps visit and cash
+PASS · click the fourth diner
+PASS · colleague cooking panel
+PASS · second night wok ready
+PASS · fourth ticket pickup
+PASS · fourth diner pays
+PASS · meal and reward recorded separately
+PASS · farewell precedes unlock
+PASS · closing returns home
+PASS · home at 23:00
+PASS · home message
+PASS · new link before reading record
+PASS · title-only ending
+PASS · ending saved once
+CHAPTER_PASS accept 22 checks, day 2
+[restaurant_smoke]
+CANTEEN_SMOKE_PASS: 142 assertions; 3 complete shifts.
+[first_shift]
+SHIFT_METRICS seconds=226.2 guests=9 peak=2 food=159 tips=18 purchases=13 wallet=189 average=91.1
+FIRST_SHIFT_PASS
+[pointer_shift]
+POINTER_SHIFT_PASS 81
+[counter_story]
+COUNTER_PASS 62   day=2 wallet=86 sales=59 map=underground
+[finalcn]
+CHAPTER_PASS accept 64 checks, day 2
+[finalen]
+CHAPTER_PASS defer 71 checks, day 3

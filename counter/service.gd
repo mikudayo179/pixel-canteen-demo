@@ -5,6 +5,7 @@ const PEOPLE := ["mint", "amber", "violet"]
 
 # One sitting. The real recipe, tag, quality, cost and cash rules stay in V3.
 # The story has no patience deadline. Listening cannot hurt a guest's score.
+var people := PEOPLE.duplicate()
 var orders := {}
 var accepted := {}
 var stations := {}
@@ -18,11 +19,13 @@ var guests := {}
 func setup(profiles: Dictionary, kitchen: Dictionary) -> void:
 	stations = kitchen
 	guests = profiles
+	if profiles.has("colleague"):
+		people.append("colleague")
 	if not GameState.sitting.is_empty():
 		_restore(GameState.sitting)
 		return
 	var stock := GameState.inventory.duplicate()
-	for key: String in PEOPLE:
+	for key: String in people:
 		var profile: Dictionary = profiles[key]
 		var options := GameState.active_menu.duplicate()
 		if profile.dish in options:
@@ -36,7 +39,7 @@ func setup(profiles: Dictionary, kitchen: Dictionary) -> void:
 			if not taste.is_empty() and not recipe.tags.has(taste):
 				profile = profile.duplicate()
 				profile.erase("request")
-			orders[key] = Order.new(id, recipe, 35, profile, "counter-" + key)
+			orders[key] = Order.new(id, recipe, 35, profile, profile.get("id","counter-" + key))
 			break
 
 func _reserve(stock: Dictionary, cost: Dictionary) -> bool:
@@ -57,9 +60,9 @@ func pending(key: String) -> bool:
 
 func tickets() -> Dictionary:
 	var result := {}
-	for key: String in PEOPLE:
+	for key: String in people:
 		if pending(key):
-			result[PEOPLE.find(key)+1] = orders[key]
+			result[people.find(key)+1] = orders[key]
 	return result
 
 func tool_for(key: String) -> String:
@@ -73,7 +76,7 @@ func start(tool: String, id: String, extra: String) -> String:
 	var target := ""
 	# Reserve a real diner for each job. A flexible taste ticket may also match
 	# another table's plate, so named orders get first choice.
-	for key: String in PEOPLE:
+	for key: String in people:
 		if not pending(key) or key in assigned.values() or key == carrying:
 			continue
 		var order: Order = orders[key]
@@ -134,7 +137,7 @@ func serve(key: String) -> bool:
 	var price := order.payment_for(tray.price,rating)
 	var tip := order.tip_for(rating,price)
 	var profile: Dictionary = guests[key].duplicate()
-	profile.id = "counter_" + key
+	profile.id = profile.get("id","counter_" + key)
 	# GuestOrder rates from 1 to 5. The shared ledger and affinity use percentages.
 	GameState.record_service(price,tip,rating * 20,profile.id)
 	GameState.queue_gift(profile)
@@ -167,7 +170,7 @@ func _plate(saved: Dictionary) -> Dictionary:
 func _restore(saved: Dictionary) -> void:
 	for key: String in saved.orders:
 		var ticket: Dictionary = saved.orders[key]
-		var order := Order.new(ticket.id,GameState.catalog.recipes[ticket.id],35,guests[key],"counter-" + key)
+		var order := Order.new(ticket.id,GameState.catalog.recipes[ticket.id],35,guests[key],guests[key].get("id","counter-" + key))
 		order.requested_tag = ticket.tag
 		order.wrong_dish_attempts = ticket.mistakes
 		if not ticket.served.is_empty():

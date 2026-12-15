@@ -4,6 +4,7 @@ const TOOLS := ["wok", "grill", "pot", "prep"]
 const CENTERS := [302, 334, 366, 276]
 # Arrival order runs from the far end to the door. The aisle stays open.
 const SEATS := [250, 192, 134]
+var seats := SEATS.duplicate()
 var jobs := {}
 var highlighted := ""
 var spare_cup := false
@@ -54,7 +55,7 @@ func _draw() -> void:
 		box(69+i*8,111+i%6,5+i%9,1,"ffd38652")
 	for x: int in [94,163,223,276]:
 		glow(x,114,28,11,"ffd96e56")
-	for x: int in SEATS:
+	for x: int in seats:
 		cut(x-18,171,36,5,"160f2088",2)
 		cut(x-13,168,26,5,"18141f",2)
 		box(x-10,168,20,1,"855653")
@@ -68,13 +69,22 @@ func _draw() -> void:
 		box(x-13,139,26,2,"f18649")
 		box(x-14,144,28,1,"642030")
 		_cup(x+19,116)
-		box(x-24,114,9,1,"fff1b4")
-		box(x-23,116,8,1,"743c2b")
+		if x>85:
+			box(x-24,114,9,1,"fff1b4")
+			box(x-23,116,8,1,"743c2b")
 	for x in [76,81,86,163,222]:
 		box(x-2,103,5,8,"4b2a2a")
 		box(x-1,105,3,5,"e9b068")
 		box(x-1,102,3,2,"cf4e32")
 	_cup(103,115)
+	if GameState.story.active and not GameState.has_seen_story_event("first_open"):
+		box(174,115,18,2,"954838")
+		cut(174,109,8,7,"ffdf89")
+		box(176,111,4,3,"835038")
+		box(181,111,11,2,"fff1ae")
+		box(187,113,2,2,"ffda6d")
+		box(190,113,2,2,"ffda6d")
+		glow(181,112,17,11,"ffce626f")
 	if spare_cup:
 		_cup(111,115)
 	for i in 3:

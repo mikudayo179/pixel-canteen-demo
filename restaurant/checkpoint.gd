@@ -1,10 +1,11 @@
 extends RefCounted
 
 # 新经营模式使用单独的文件，保留旧版三日原型的存档。
-const PATH := "user://bar_story.cfg"
+const PATH := "user://bar_story_ch1.cfg"
+const PREVIOUS := "user://bar_story.cfg"
 const LEGACY := "user://restaurant_progress.cfg"
 const SECTION := "restaurant"
-const VERSION := 2
+const VERSION := 3
 
 static func write(progress: Dictionary, path: String = PATH) -> Error:
 	var temporary_path := path + ".tmp"
@@ -18,7 +19,7 @@ static func write(progress: Dictionary, path: String = PATH) -> Error:
 
 static func read(path: String = PATH) -> Dictionary:
 	var file := ConfigFile.new()
-	if file.load(path) != OK or file.get_value(SECTION, "version", 0) not in [1,VERSION]:
+	if file.load(path) != OK or file.get_value(SECTION, "version", 0) not in [1,2,VERSION]:
 		return {}
 	var data: Variant = file.get_value(SECTION, "progress", {})
 	if not data is Dictionary:
@@ -84,6 +85,9 @@ static func valid_sitting(state: Dictionary, recipes: Dictionary) -> bool:
 		if not ticket is Dictionary or not recipes.has(ticket.get("id")):
 			return false
 		if not ticket.get("tag") is String or not ticket.get("served") is String or not ticket.get("mistakes") is int:
+			return false
+	for id in state.accepted:
+		if not state.orders.has(id):
 			return false
 	for id in state.payments:
 		if not state.orders.has(id) or not state.ratings.has(id) or not recipes.has(state.orders[id].served):

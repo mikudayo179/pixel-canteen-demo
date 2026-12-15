@@ -1,8 +1,8 @@
 extends "res://daytime.gd"
 
 const ERRAND := "rice_run"
-var choice := preload("res://counter/choice.gd").new()
-var neighbor := preload("res://counter/neighbor.gd").new()
+@onready var choice := preload("res://counter/choice.gd").new()
+@onready var neighbor := preload("res://counter/neighbor.gd").new()
 var _moved := false
 
 func _ready() -> void:
@@ -177,7 +177,7 @@ func _on_panel_closed() -> void:
 func _refresh_hud() -> void:
 	inventory_label.text = tr("第 %d 天") % GameState.day_number + "    /    " + GameState.time_text()
 	inventory_label.text += "    /    " + GameState.place_name("daytime",GameState.current_map)
-	inventory_label.text += "          " + tr("体力 %d/%d     铜币 %d     菜单 %d/%d") % [
+	inventory_label.text += "          " + tr("体力 %d/%d     $%d     菜单 %d/%d") % [
 		stamina,max_stamina,GameState.money,GameState.active_menu.size(),GameState.MENU_LIMIT]
 
 func _change_scene(path: String) -> void:

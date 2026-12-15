@@ -37,7 +37,7 @@ var _closing := false
 func _ready() -> void:
 	GameState.begin_service()
 	GameState.sound.change_theme("night")
-	data = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/counter.json"))
+	data = _profiles()
 	for key: String in Bar.TOOLS:
 		if not GameState.is_station_unlocked(key):
 			continue
@@ -84,7 +84,12 @@ func _ready() -> void:
 	hud.show_actions(false)
 	if not GameState.sitting.is_empty():
 		_restore_seats()
-	create_tween().tween_property(dim,"color:a",0.0,0.55)
+		dim.color.a = 0
+	else:
+		create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).tween_property(dim,"color:a",0.0,0.55)
+
+func _profiles() -> Dictionary:
+	return JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/counter.json"))
 
 func _add_person(key: String, at: Vector2, guest := false) -> void:
 	var person := ActorScene.instantiate() as Person
@@ -99,20 +104,26 @@ func _add_person(key: String, at: Vector2, guest := false) -> void:
 
 func _process(delta: float) -> void:
 	_seconds += delta
-	if _spawned < 3 and _seconds >= [0.4,1.8,3.25][_spawned]:
-		var key: String = Service.PEOPLE[_spawned]
+	if _spawned < shift.people.size() and _seconds >= [0.4,1.8,3.25,4.65][_spawned]:
+		var key: String = shift.people[_spawned]
 		_add_person(key,Vector2(28,86),true)
 		GameState.record_arrival()
-		cast[key].move_to(Bar.SEATS[_spawned])
+		cast[key].move_to(bar.seats[_spawned])
 		GameState.chime("open")
 		_spawned += 1
-		if key == "violet" and not GameState.has_seen_story_event("bar_cups"):
-			cast.owner.alert = true
-			cast.owner.look = -1
-			cast.mint.look = -1
-			cast.amber.look = -1
-			bar.spare_cup = true
-			cast.owner.move_to(73)
+		_entrance(key)
+	_update_edge()
+
+func _entrance(key: String) -> void:
+	if key == "violet" and not GameState.has_seen_story_event("bar_cups"):
+		cast.owner.alert = true
+		cast.owner.look = -1
+		cast.mint.look = -1
+		cast.amber.look = -1
+		bar.spare_cup = true
+		cast.owner.move_to(73)
+
+func _update_edge() -> void:
 	hud.clock_label.text = tr("第 %d 天") % GameState.day_number + "    /    %s     /     %s       $%d" % [GameState.time_text(),tr("营业中") if opened else tr("入席"),GameState.money]
 	hud.tray_label.text = "" if shift.tray.is_empty() else tr("托盘") + "   " + shift.tray.name
 	for key in bar.jobs:
@@ -135,7 +146,7 @@ func _owner_arrived() -> void:
 
 func _seated() -> void:
 	seated += 1
-	if seated == 3:
+	if seated == shift.people.size():
 		if not GameState.has_seen_story_event("bar_cups"):
 			_play("cups")
 		else:
@@ -175,7 +186,7 @@ func _hit(point: Vector2) -> String:
 			return tool
 	if bar.jobs.has("prep") and Rect2(267,82,20,36).has_point(p):
 		return "prep"
-	for key: String in Service.PEOPLE + ["owner","cook"]:
+	for key: String in shift.people + ["owner","cook"]:
 		if not cast.has(key) or not cast[key].profile.interactable:
 			continue
 		var at := cast[key].position
@@ -239,7 +250,7 @@ func _focus(key: String) -> void:
 		if heard.has(follow[0]):
 			words = follow[2 if GameState.language=="en" else 1]
 	if cast[key].guest:
-		title = "#%d   %s" % [Service.PEOPLE.find(key)+1,title]
+		title = "#%d   %s" % [shift.people.find(key)+1,title]
 		if shift.payments.has(key):
 			title += "    /    %s    %d/5    +$%d" % [tr("已付款"),shift.ratings[key],shift.payments[key]]
 		elif not shift.orders.has(key):
@@ -289,14 +300,14 @@ func _act() -> void:
 		return
 	_clear()
 	_pending = key
-	cast.cook.move_to(cast[key].position.x+18)
+	cast.cook.move_to(maxf(cast.owner.position.x+34,cast[key].position.x+18))
 
 func _arrived() -> void:
 	var key := _pending
 	_pending = ""
 	if key in Bar.TOOLS:
 		_at_tool(key)
-	elif key in Service.PEOPLE:
+	elif key in shift.people:
 		if not shift.serve(key):
 			_save()
 			GameState.chime("miss")
@@ -308,9 +319,12 @@ func _arrived() -> void:
 		cast.cook.look = -1
 		_notice("%s    •    %d/5     +$%d" % [_name_of(key),shift.ratings[key],shift.payments[key]])
 		GameState.spend_minutes(40)
-		if key == "violet" and not GameState.has_seen_story_event("bar_toast"):
-			_play("toast")
+		_after_plate(key)
 		_save()
+
+func _after_plate(key: String) -> void:
+	if key == "violet" and not GameState.has_seen_story_event("bar_toast"):
+		_play("toast")
 
 func _use_tool(key: String) -> void:
 	if not bar.jobs.has(key) or not opened or captions.visible or get_tree().paused:
@@ -429,8 +443,8 @@ func _tickets() -> void:
 	_refresh_tickets()
 
 func _refresh_tickets() -> void:
-	for i in 3:
-		var id: String = Service.PEOPLE[i]
+	for i in shift.people.size():
+		var id: String = shift.people[i]
 		var status := tr("已付款") if shift.payments.has(id) else tr("等候点单")
 		if not shift.orders.has(id):
 			status = tr("尚无订单")
@@ -475,8 +489,8 @@ func _close_prompt() -> void:
 	pause.open_menu()
 	pause.get_node("Center/Panel/Padding/Content/Heading").text = tr("今晚收店")
 	pause.message_label.custom_minimum_size.x = 523
-	pause.message_label.text = tr("已上菜 %d / 3    ·    餐费 $%d    ·    小费 $%d    ·    采购 $%d") % [
-			GameState.completed_order_count, GameState.daily_income-GameState.daily_tips, GameState.daily_tips, GameState.daily_cost]
+	pause.message_label.text = tr("已上菜 %d / %d    ·    餐费 $%d    ·    小费 $%d    ·    采购 $%d") % [
+			GameState.completed_order_count, shift.orders.size(), GameState.daily_income-GameState.daily_tips, GameState.daily_tips, GameState.daily_cost]
 	if shift.payments.size() < shift.orders.size():
 		pause.message_label.text += "\n" + tr("回家后，未上桌的餐点不会保留。")
 	pause.resume_button.text = tr("继续留在店里")
@@ -531,16 +545,16 @@ func _restore_seats() -> void:
 	var state := GameState.sitting
 	heard = state.heard.duplicate()
 	opened = true
-	_spawned = 3
-	seated = 3
+	_spawned = shift.people.size()
+	seated = _spawned
 	bar.spare_cup = true
 	cast.owner.position.x = state.owner_x
 	cast.owner.destination = state.owner_x
 	cast.cook.position.x = state.cook_x
 	_owner_arrived()
-	for i in 3:
-		var key: String = Service.PEOPLE[i]
-		_add_person(key,Vector2(Bar.SEATS[i],90 if key=="amber" else 88),true)
+	for i in shift.people.size():
+		var key: String = shift.people[i]
+		_add_person(key,Vector2(bar.seats[i],90 if key=="amber" else 88),true)
 		if shift.payments.has(key):
 			cast[key].dish = shift.orders[key].delivered_recipe_id
 			cast[key].pose = Person.Pose.EAT

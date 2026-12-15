@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://home/home.tscn" id="base"]
+[ext_resource type="Script" path="res://home/apartment.gd" id="script"]
+
+[node name="Apartment" instance=ExtResource("base")]
+script = ExtResource("script")

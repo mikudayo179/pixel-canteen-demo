@@ -68,9 +68,14 @@ func _refresh_save_state() -> void:
 	var progress := GameState.read_progress()
 	continue_button.disabled = progress.is_empty()
 	$Language.text = "中文" if GameState.language == "en" else "English"
-	status_label.text = tr("从街区出发，入夜后点亮吧台。")
+	status_label.text = tr("第一章   /   接过钥匙")
 	if not progress.is_empty():
 		var place := GameState.place_name(progress.get("stage","daytime"), progress.get("map","street"))
+		var chapter: Dictionary = progress.get("chapter",{})
+		if chapter.get("morning_home",false):
+			place = tr("清晨住所")
+		elif not chapter.is_empty() and progress.day==1 and progress.stage=="daytime":
+			place = tr("餐馆门口")
 		status_label.text = tr("第 %d 天") % progress.day + "    /    " + place
 
 func _on_new_game_pressed() -> void:
@@ -80,7 +85,7 @@ func _on_new_game_pressed() -> void:
 		_start_new_game()
 
 func _start_new_game() -> void:
-	GameState.start_new_game()
+	GameState.start_chapter()
 	GameState.saving_enabled = true
 	_enter_game()
 
