@@ -47,6 +47,10 @@ godot --headless --fixed-fps 30 res://tests/chapter.tscn -- --slot=local_check -
 
 The first chapter spans two evenings with an optional delayed delivery on the third day. Three regulars share the counter and a fourth guest visits on night two. This is a vertical slice with draft dialogue, temporary art and synthesized sound. See the [Chapter One report and tests](docs/Chapter-One.md) or the [previous prototype notes](docs/Bar-Story.md). The older top-down kitchen and original counter remain available for regression tests.
 
+### Development workspace
+
+On 2026-12-16, development moved to the Orca worktree on branch `stonefish`, starting from `main` at `b1b82e1`. Run `git worktree list` to locate both checkouts before opening `project.godot`.
+
 ## Contributions
 
 The author chose the three spaces, visual perspectives, character constraints, day structure and interactions, and tested earlier prototypes. OpenAI Codex assisted with implementation, temporary graphics and text, localization, tests, packaging and documentation. [Author exercises](docs/Author-lab.md) remain proposed work.
