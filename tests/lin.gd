@@ -25,10 +25,12 @@ func _identity_and_stride() -> bool:
 	separate = separate and actor.lin_art!=null
 	actor.free()
 	if not _check(separate,"stable ID beats old doctor, seat, name and outfit"):return false
-	for event: String in ["loaded","leave","walk"]:
+	for event: String in ["loaded","leave","walk_right","walk_left"]:
 		for fps: int in [30,60,120]:
-			var art := Lin.new("visit" if event=="walk" else "side")
-			var dx := (-85.0 if event=="leave" else 85.0)/fps
+			var art := Lin.new("side")
+			if event=="loaded":art.enter_with_case()
+			if event=="leave":art.caption(408,false)
+			var dx := (-85.0 if event in ["leave","walk_left"] else 85.0)/fps
 			var distance := 0.0
 			var cells := {}
 			var aligned := true
@@ -43,8 +45,35 @@ func _identity_and_stride() -> bool:
 				var drift := fposmod(distance*size/float(track.clip.stride)-offset,size)
 				aligned = aligned and (drift<=1.00001 or drift>size-0.00001)
 				cells[track.cell] = true
-			if not _check(aligned and cells.size()==16,"%s at %d fps, no restart on repeated target" % [event,fps]):return false
+			if not _check(aligned and cells.size()==16 and art.track.name==Lin.atlas.side.events[event],
+					"%s at %d fps, no restart on repeated target" % [event,fps]):return false
+	for fps: int in [30,60,120]:
+		if not _sit_at(fps):return false
+	for number in [334,341,345,406,408,409]:
+		var props := Lin.new("side")
+		props.restoring = true
+		props.caption(number,false)
+		var guest = {"standing":number in [334,341,408,409],"speaking":false,"leaving":false}
+		props.update(guest,1.0/30,0.0,false,false)
+		var expected := {334:"carry_right",341:"idle_right",345:"wait_right",406:"idle_left",408:"carry_left",409:"carry_left"}
+		if not _check(props.track.name==expected[number],"restore case at %d" % number):return false
 	return true
+
+func _sit_at(fps: int) -> bool:
+	var actor := preload("res://counter/person.tscn").instantiate()
+	actor.setup("violet",{"id":"lin"},Vector2(56,88),true)
+	actor.lin_art.caption(344,true)
+	actor.move_to(192)
+	var track: Lin.Track = actor.lin_art.track
+	var path := []
+	var frames := {}
+	for tick in fps*3:
+		actor._process(1.0/fps)
+		if path.is_empty() or path.back()!=track.name:path.append(track.name)
+		if track.name=="sit_right":frames[track.cell]=true
+	actor.free()
+	return _check(path==["walk_right","sit_right","wait_right"] and
+			frames.size()==Lin.atlas.side.clips.sit_right.cells.size(),"all sitting frames at %d fps" % fps)
 
 func _process(_delta: float) -> void:
 	if not is_instance_valid(first):return
@@ -52,9 +81,10 @@ func _process(_delta: float) -> void:
 	if actor and actor.lin_art:
 		var tag: String = actor.lin_art.track.name
 		_seen[tag] = true
-		if tag=="loaded_right" and not actor.standing:_sequence = "seat"
-		if tag=="speak_right" and _sequence=="seat":_sequence = ""
-		if tag=="leave_left":_sequence = "exit"
+		if tag=="loaded_right":_sequence = "enter"
+		if tag=="walk_right" and not actor.standing:_sequence = "seat"
+		if tag=="greet_right" and _sequence=="seat":_sequence = ""
+		if tag=="walk_left" or tag=="leave_left":_sequence = "exit"
 	elif _sequence=="exit":
 		_sequence = ""
 
@@ -72,7 +102,7 @@ func _lin_line(number: int) -> bool:
 				and not first.has_node("Stage/Diners/violet") and first.runtime.has("chip"),"only the chip stays"):return false
 		await _capture("exit")
 		for tag: String in Lin.atlas.side.clips:
-			if tag not in ["visit_right","walk_right"] and not _check(_seen.has(tag),"played "+tag):return false
+			if tag!="visit_right" and not _check(_seen.has(tag),"played "+tag):return false
 		print("LIN_PASS ",_seen.size()," Tuesday tags, captured ",_counts)
 		return true
 	if not first.cast.has("violet"):return true
@@ -80,19 +110,40 @@ func _lin_line(number: int) -> bool:
 	var art := lin.lin_art
 	if number==334:
 		if not _check(lin.profile.id=="lin" and art!=null and first.props.lin_art==art and lin.standing
-				and art.track.name=="idle_right","one cooler, door posture"):return false
+				and art.track.name=="carry_right","one cooler, door posture"):return false
 		await _capture("arrival")
+	elif number==341:
+		if not _check(art.track.name=="stow_right","stow at the door"):return false
+		await _frames(11)
+		await _capture("stow")
+		await _frames(20)
+		if not _check(art.track.name=="idle_right","empty hands before ordering"):return false
+		_sequence = ""
+	elif number==342:
+		if not _check(art.track.name=="talk_right","order without the case"):return false
+		await _capture("ask")
 	elif number==345:
 		if not _check(art.track.name=="sit_right" and first.states.violet=="waiting"
-				and lin.position==Vector2(192,88),"seat reached before lowering case"):return false
+				and lin.position==Vector2(192,88),"seat reached before lowering weight"):return false
 		await _frames(9)
 		await _capture("lower")
 		await _frames(20)
 		if not _check(art.track.name=="wait_right" and not art.on_floor(),"resting on stool"):return false
 		await _capture("seated")
-	elif number==351:
-		if not _check(art.track.name=="speak_right" and lin.speaking,"addresses Tao"):return false
-		await _capture("talk")
+	elif number==368:
+		if not _check(art.track.name=="speak_right" and lin.speaking,"asks about the terminal"):return false
+	elif Lin.REACTIONS.has(number):
+		var event: String = Lin.REACTIONS[number]
+		if not _check(art.track.name==event+"_right" and lin.speaking,"reaction at %d" % number):return false
+		var beats := {351:12,353:4,361:7,363:28,381:9,392:15}
+		if beats.has(number):
+			_sequence = event
+			await _frames(beats[number])
+			await _capture("talk" if number==351 else event)
+			await _frames(56)
+			_sequence = ""
+			if not _check(art.track.name==event+"_right" and art.track.index==art.track.clip.cells.size()-1,
+					"hold final expression at %d" % number):return false
 	elif number==359:
 		if not await _until(func():return art.track.name=="eat_right","handoff ends before chopsticks"):return false
 		if not _check(not lin.dish.is_empty() and not lin.delivery.transferring(lin.get_instance_id()),"one meal, no tray"):return false
@@ -109,7 +160,7 @@ func _lin_line(number: int) -> bool:
 		if not _check(frozen==art.track.cell and clock==lin.moment,"pause freezes bowl and hands"):return false
 		await _frames(2)
 		if not _check(clock<lin.moment,"resumed meal clock"):return false
-	elif number in [361,366,373,375,391,400,406]:
+	elif number in [366,373,375,391,400,406]:
 		var event: String = Lin.GESTURES[number]
 		if not _check(art.track.name==event+"_right","caption "+event):return false
 		if number==375 and not _check(art.chip_x(210)<0,"no duplicate chip before release"):return false
@@ -121,13 +172,21 @@ func _lin_line(number: int) -> bool:
 		if number==375 or number==400:
 			if not await _resume_lin(number):return false
 	elif number==385:
+		if not _check(art.track.name=="watch_right","follows the tapping hand"):return false
+		await _frames(10)
 		await _capture("watch")
 	elif number==407:
-		if not _check(art.track.name=="farewell_left","recovered case before leaving"):return false
+		if not _check(art.track.name=="farewell_left","turns empty-handed before leaving"):return false
 		await _capture("farewell")
 	elif number==408:
-		if not _check(art.track.name=="idle_left" and lin.position.x==55,"door faces left after stopping"):return false
+		if not _check(art.track.name=="fetch_left" and lin.position.x==55,"retrieve only at the door"):return false
+		await _frames(9)
+		await _capture("fetch")
+		await _frames(19)
+		if not _check(art.track.name=="carry_left","door faces left after stopping"):return false
 		await _capture("doorway")
+	elif number==409:
+		if not _check(art.track.name=="carry_left","keep the handle through the bell"):return false
 	return true
 
 func _resume_lin(number: int) -> bool:

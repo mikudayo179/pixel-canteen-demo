@@ -151,4 +151,39 @@ for _,tag in ipairs(data.meta.frameTags) do
   if spec.gait then check_walk(s,cfg,tag,clip,spec.gait) end
 end
 assert(not next(expected) and #visited==#data.frames,"Missing tag")
+local tags,layers={},{}
+for _,tag in ipairs(s.tags) do tags[tag.name]=tag end
+for _,layer in ipairs(s.layers) do layers[layer.name]=layer end
+if cfg.stool then dofile("check_stool.lua")(s,cfg,tags) end
+-- Compare only selected acting beats. A different hand pose or a one-pixel
+-- shift of the whole head must not disguise the same eyes and mouth.
+local seen={}
+for name,step in pairs(cfg.distinct_expressions or {}) do
+  local tag=assert(tags[name],"Unknown expression tag "..name)
+  local i=tag.fromFrame.frameNumber+step-1
+  assert(step>=1 and step%1==0 and i<=tag.toFrame.frameNumber,"Expression index "..name)
+  local layer=assert(layers.Expression,"Missing Expression layer")
+  local im=assert(layer:cel(i),"No expression in "..name).image
+  assert(not im:isEmpty(),"Blank expression in "..name)
+  local face=Image(im,im:shrinkBounds())
+  local key=face.width.."x"..face.height.."/"..face.bytes
+  assert(not seen[key],"Repeated expression in "..name.." and "..tostring(seen[key]))
+  seen[key]=name
+end
+-- A temporary story prop can enter and leave within its own clip. No
+-- non-empty cel may leak into another scene, portrait or idle cycle.
+for name,names in pairs(cfg.prop_tags or {}) do
+  local layer,allowed=assert(layers[name],"Missing prop layer "..name),{}
+  for _,tag in ipairs(names) do allowed[tag]=true end
+  for _,tag in ipairs(data.meta.frameTags) do
+    local present=false
+    for i=tag.from+1,tag.to+1 do
+      local c=layer:cel(i)
+      if c and not c.image:isEmpty() then present=true break end
+    end
+    assert(present==(allowed[tag.name]==true),name.." visibility in "..tag.name)
+    allowed[tag.name]=nil
+  end
+  assert(not next(allowed),"Unknown tag for "..name)
+end
 print("MAP "..json.encode(result))

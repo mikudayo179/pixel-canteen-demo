@@ -47,6 +47,38 @@
 
 提箱朝右用 `loaded_right`，朝左用 `leave_left`，分别给出 `hold`。校验脚本会从原生图层读出掌心和提手在该点是否都不透明。固定于台面的菜品、蒸汽和交接后的芯片留给场景绘制。顾客层次与道具交接见[案例](../../docs/character-art/cases.md)。
 
+## 落座与起身复用
+
+同一张吧凳可先试用 [stool.lua](stool.lua)。它返回关节坐标和承重阶段，不读姓名、对话、外套或道具。参考[林澄绘制模块](lin/side.lua)里的 `transition`，以原点为基准，正 x 指向角色身后，y 向下。近、远侧按镜头分开。每次取样返回独立表，改动当前角色的取样不会改变共享的原始点。
+
+```lua
+local stool_pose = dofile("stool.lua")
+local pose = stool_pose(action, n) -- sit 1..22, rise 1..15
+local front, back = pose.near, pose.far
+-- ankle / sole = shoe x / ground y, knee / bend = knee x / y
+-- hand / height = wrist x / y, elbow = elbow x
+```
+
+1. **量位置。** 参照人物站立发顶 y=1、地面 79、椅面 51、脚踏 70。先对齐场景的实际停步、支撑侧、腿长和座高。没有脚踏的座椅应重画下肢落点。手、衣摆、视线、转身和重心由人物绘制模块处理。
+2. **排节奏。** 从[林澄配置](lin/config.json)取 `sit`、`rise` 的 `ms` 和 `support` 作起点。此例为 910 和 640 毫秒。每帧 `support` 取两只鞋最低点的较大 y，包含鞋尖滚动的高度。不要将放道具、坐下和收脚压成一次整身上下移动。
+3. **独立检查。** 需要双脚先后收上脚踏的角色，在同一视角配置下启用 `stool`。下例要求图层 `Hair`、`Near leg`、`Far leg`。限值为相邻帧允许的竖直移动像素数，按体型和采样间隔设定。
+
+```json
+{
+  "stool": {"sit":"sit_right","rise":"rise_right","rest":"wait_right","rail":70,"head_step":1,"foot_step":2}
+}
+```
+
+[check_stool.lua](check_stool.lua) 在普通重导时读取重开的分层源稿，检查头部和单脚位移、支撑交接、双脚落点以及坐下末帧和起身首帧与待机首帧的像素匹配。还需在 Godot 看走路最后一步、手与椅面的距离、衣摆遮挡和恢复待机。见[实机对照](../../docs/lin/scenes/seat-review.gif)。
+
+临时物件可按视角配置 `prop_tags`。键为图层名，值为允许且预期出现该道具的标签数组。每个列出的动作至少有一帧该层非空，其他动作全程应为空。这使道具能在收取过程中逐渐遮住或显露。参考林澄的 `Cooler`。使用 [verify.lua](verify.lua) 的旧角色没有这些配置时沿用原检查。
+
+## 比较对白表情
+
+把眉眼、鼻影和嘴角画到独立的 `Expression` 层。可在视角配置中用 `distinct_expressions` 选出需要区分的表情。键是标签名，值是从 1 开始的标签内帧号。林澄使用六个片段的代表帧，其中“咸”选 `taste_right` 第 3 帧，“正好”选 `ease_right` 第 7 帧。
+
+普通重导时，校验读取这些帧的表情图层，去掉透明留白后逐像素比较。整头平移或改变衣袖不会让相同表情通过。留白处理只用于比较，导出格子仍保持原始尺寸。不同人物可以重复自己的习惯表情，只把需要区分的反应放进这一组。校验只能发现完全相同的像素，仍需对照[游戏中的眼神、语气和手势](../../docs/lin/scenes/expressions.gif)。
+
 ## 从绘制代码重建
 
 **以下开关会重写该角色的全部同名源稿。** 只在首次生成或确认手修已经另存后使用。

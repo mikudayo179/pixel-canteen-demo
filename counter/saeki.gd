@@ -333,6 +333,8 @@ func _stage(action: PackedStringArray) -> float:
 			if key=="violet":
 				runtime.cooler = true
 			_enter_guest(key,false)
+			if cast[key].lin_art:
+				cast[key].lin_art.enter_with_case()
 			cast[key].move_to(56)
 			return 0.38
 		"seat":
