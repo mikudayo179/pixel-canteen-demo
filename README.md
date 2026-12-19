@@ -44,6 +44,10 @@ godot --headless --fixed-fps 30 res://tests/saeki.tscn -- --route=A
 
 The supplied V1.0 script covers Tuesday night. The handover and four checks are a provisional substitute for SC-1-02. Later days offer free service. The prior [chapter build](docs/Chapter-One.md) and its power module quest remain available for compatibility testing. See the [V3.2 test notes](docs/V3.2.md).
 
+### Development workspace
+
+As of 2026-12-19 all code changes, tests and local commits use `main` in `E:\Game_1205\食堂经营-demo`. The 1216 conversation tracks planning and acceptance. Keep its local checkout and the previous `stonefish` checkout for reference. The switch to `stonefish` on 2026-12-16 is recorded in `9540399` (based on `b1b82e1`).
+
 ## Contributions
 
 The author supplied the Chinese Tuesday script and chose the three spaces, visual perspectives, character constraints, day structure and interactions, and tested earlier prototypes. OpenAI Codex assisted with implementation, temporary graphics and text, localization, tests, packaging and documentation. [Author exercises](docs/Author-lab.md) remain proposed work.
