@@ -1,4 +1,29 @@
-# Local builds
+# 本地版本归档
+
+## V3.2.1 起
+
+1. 在 `project.godot` 的同一配置段维护 `application/config/version` 和 `application/config/build_date`。日期按实际构建日固定为 `YYYY.MM.DD`，启动不改。Windows 预设启用 `author_playtest`，使试玩版存档和设置独立。保留 [V3.2 历史记录](V3.2.md)与旧构建目录。
+2. 完成[隔离回归](TESTING.md)，检查工作树与差异，提交准备构建的源文件。安装匹配的 Windows x64 / Web 模板，确认 Godot 目录中有 LICENSE.txt 和 COPYRIGHT.txt。
+3. 在项目根目录使用 Python 3.11 或更高版本和 Git。下例导出两种平台，省略 `--web` 时只导出 Windows。
+
+```powershell
+python tools/archive_release.py --godot 'D:\steam\steamapps\common\Godot Engine\godot.windows.opt.tools.64.exe' --web
+```
+
+工具导出当前 HEAD 到独立临时目录，检查构建日期、Git bundle 和导入日志。默认输出为工程同级 `Releases/V<版本号>/`。重复构建时传入新的外部 `--output` 父目录，已有包或同名记录会保留。
+
+|位置|用途|
+|---|---|
+|Source|源码 ZIP 和提交历史 bundle。直接解压 ZIP 即可导入项目。恢复历史时在新的空目录执行 `git init`、`git fetch <bundle 文件路径> HEAD`、`git switch -c recovered FETCH_HEAD`。|
+|Windows、Web|附授权说明的压缩包和解压比对目录。Windows 需 EXE、PCK 同目录，Web 用本地 HTTP 打开。|
+|Verification|构建日志。另存回归输出、截图、实际 EXE 运行记录和可选 Web 结果。|
+|ReleaseNotes.md、SHA256SUMS.txt|构建提交、日期和文件指纹。补记验收结果及已知问题。可在归档目录执行 `Get-FileHash` 核对。|
+
+包生成后再从解压目录运行，检查版本、入口和隔离路径，按 [TESTING](TESTING.md) 签收。文档晚于构建提交时可附加最终文档快照，保留实际构建来源。工程内不提交归档、运行日志、测试截屏或玩家文件。
+
+## 历史构建方法 · Chapter One
+
+下方原始命令和路径仅作历史记录。请勿用它们覆盖既有版本。
 
 Use the Godot 4.8 release templates matching your editor. Run these from the project root with Godot on your PATH. Create `build/ChapterOne/windows` and `build/ChapterOne/web` first, with an empty `build/.gdignore` so the editor does not import output files.
 
