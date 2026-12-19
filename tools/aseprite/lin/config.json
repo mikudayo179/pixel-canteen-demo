@@ -1,0 +1,48 @@
+{
+  "side": {
+    "width": 80,
+    "height": 88,
+    "origin": [40,4],
+    "foot": [40,83],
+    "seat": [40,55],
+    "space": "origin",
+    "dirs": [
+      "right",
+      "left"
+    ],
+    "order": "rows",
+    "span": 12,
+    "preview": [
+      "loaded_right",
+      "leave_left",
+      "walk_right",
+      "sit_right",
+      "eat_right",
+      "push_right",
+      "rise_right",
+      "taste_right"
+    ],
+    "clips": {
+      "idle": {"when":"idle", "ms":[1650,520,110]},
+      "loaded": {"when":"loaded", "dir":"right", "ms":[40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40], "stride":56, "entry":4, "gait":"luggage", "hold":[13,48]},
+      "leave": {"when":"leave", "dir":"left", "ms":[40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40], "stride":56, "entry":4, "gait":"luggage", "hold":[-9,48]},
+      "walk": {"when":"walk", "dir":"right", "ms":[40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40], "stride":56, "entry":4, "gait":"walk"},
+      "visit": {"when":"visit", "dir":"right", "ms":[1520,570,120]},
+      "talk": {"when":"talk", "dir":"right", "ms":[120,140,110]},
+      "farewell": {"when":"farewell", "dir":"left", "ms":[120,140,110]},
+      "sit": {"when":"sit", "dir":"right", "ms":[75,80,90,95,115,90,80,75,90], "once":true, "support":[79,79,79,79,79,79,75,72,70], "contact":[-22,79]},
+      "rise": {"when":"rise", "dir":"right", "ms":[80,85,95,90,100,95,80,70,70], "once":true, "support":[70,72,75,79,79,79,79,79,79], "contact":[-22,79]},
+      "wait": {"when":"wait", "dir":"right", "ms":[1800,520,140], "support":70},
+      "speak": {"when":"speak", "dir":"right", "ms":[125,115,130], "support":70},
+      "listen": {"when":"listen", "dir":"right", "ms":[700,240,820], "support":70},
+      "eat": {"when":"eat", "dir":"right", "ms":[110,130,160,200,180,150,120,100,1250,1300], "support":70, "contact":[-20,21]},
+      "taste": {"when":"taste", "dir":"right", "ms":[110,120,125,140,170], "support":70, "once":true},
+      "bowl": {"when":"bowl", "dir":"right", "ms":[100,100,140,150,160], "support":70, "once":true, "contact":[-20,21]},
+      "pocket": {"when":"pocket", "dir":"right", "ms":[90,80,110,120,185], "support":70, "once":true},
+      "place": {"when":"place", "dir":"right", "ms":[80,100,110,120,110,120], "support":70, "once":true, "contact":[18,22]},
+      "push": {"when":"push", "dir":"right", "ms":[80,100,110,130,120,110,100], "support":70, "once":true, "contact":[30,22]},
+      "pay": {"when":"pay", "dir":"right", "ms":[90,115,100,115,110,120], "support":70, "once":true, "contact":[21,22]},
+      "glance": {"when":"glance", "dir":"right", "ms":[300,750,130], "support":70}
+    }
+  }
+}

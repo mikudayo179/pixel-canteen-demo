@@ -20,9 +20,13 @@ func _profiles() -> Dictionary:
 	for key in identities:
 		var values: Array = identities[key]
 		profiles.cast[key].merge({"id":values[0],"name":values[1],"kind":"story","likes":[values[2]],"dish":"noodle_soup"},true)
-	profiles.cast.violet.coat = "e6dcce"
-	profiles.cast.violet.shade = "898397"
 	return profiles
+
+func _add_person(key: String, at: Vector2, guest := false) -> void:
+	super(key,at,guest)
+	if cast[key].lin_art:
+		props.lin_art = cast[key].lin_art
+		props.lin_art.restoring = states.has(key)
 
 func _ready() -> void:
 	script_rows = story.tuesday.events
@@ -175,6 +179,8 @@ func _line_started(row: Dictionary) -> void:
 		return
 	for person in cast.values():
 		person.speaking = row.id==person.role
+		if person.lin_art:
+			person.lin_art.caption(int(script_rows[story.run.cursor].n),row.id!="")
 		if cast.has(row.id) and not person.speaking:
 			person.look = signi(int(cast[row.id].position.x-person.position.x))
 	if cast.has(row.id):
@@ -193,6 +199,8 @@ func _conversation_ended() -> void:
 		return
 	for person in cast.values():
 		person.speaking = false
+		if person.lin_art:
+			person.lin_art.end_caption()
 	story.run.cursor += 1
 	_run_script()
 

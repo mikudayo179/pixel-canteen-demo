@@ -88,6 +88,7 @@ func _run() -> void:
 			await _capture(first.decision)
 			await _press(first.prompt.buttons[route])
 		elif room.captions.visible:
+			if n>=334 and n<=410 and not await _lin_line(n):return
 			if n in [42,383,385]:
 				var art := room.cast.cook.visual
 				if n==42:
@@ -165,6 +166,10 @@ func _run() -> void:
 	print("TUESDAY_PASS ",route," ",_assertions," ",run.flags)
 	await _later()
 
+# The animation fixture can linger on particular cues. Ordinary runs skip quickly.
+func _lin_line(_number: int) -> bool:
+	return true
+
 func _resume_first(n: int) -> bool:
 	var before := GameState.inventory.duplicate()
 	var flags: Dictionary = GameState.story.run.flags.duplicate()
@@ -193,6 +198,8 @@ func _later() -> void:
 			if not await _until(func():return home.terminal.visible,"open device"):return
 			await _frames(6)
 			if not _check(home.cook.visual.track.name=="use_pc_right","typing behind device"):return
+			var portraits: Array = home.device.contacts.lin.find_children("*","Node2D",true,false)
+			if not _check(portraits.size()==1 and portraits[0].lin_art and portraits[0].lin_art.track.name=="visit_right","Lin contact reuses her face"):return
 			await _capture("device")
 			await _press(home.device.contacts.jiang)
 			if not _check(home.device.current=="jiang" and "jiang" in GameState.story.mail_read,"read transcript"):return
@@ -228,6 +235,7 @@ func _later() -> void:
 		for key in room.shift.people:
 			names.append(room.data.cast[key].name)
 			if not _check(house.states.get(key)=="waiting" and room.data.cast[key].kind!="story","independent seat "+key):return
+		if not _check(room.cast.values().all(func(person):return person.lin_art==null),"regulars never inherit Lin day %d" % day):return
 		if not _check(names!=last_names and GameState.daily_arrivals==3,"rotating guests"):return
 		last_names = names
 		if day==4:
@@ -370,6 +378,7 @@ func _replay_visit() -> bool:
 	if not _check(replay_scene!=null and replay_scene.replay and replay_scene.consulted==(route=="C"),"replay reads original branch"):return false
 	_key(KEY_E)
 	if not await _until(func():return replay_scene.meet.visible,"replay arrival"):return false
+	if not _check(replay_scene.lin.lin_art and replay_scene.lin.lin_art.track.name=="visit_right","correct actor on replay"):return false
 	await _press(replay_scene.meet)
 	await _frames(12)
 	for i in replay_scene.captions.dialogue_lines.size():
@@ -381,8 +390,11 @@ func _replay_visit() -> bool:
 
 func _see_lin(scene: Node) -> bool:
 	await _press(scene.captions.next_button)
+	if not _check(scene.lin.lin_art and scene.lin.lin_art.track.name=="walk_right","visit uses unladen gait"):return false
+	await _capture("lin-walk")
 	if not await _until(func():return scene.meet.visible,"Lin approaches the counter"):return false
 	await _frames(4)
+	if not _check(scene.lin.standing and scene.lin.lin_art.track.name=="visit_right","stays standing on arrival"):return false
 	await _capture("lin-arrival")
 	if route=="A":
 		scene = await _resume_visit()

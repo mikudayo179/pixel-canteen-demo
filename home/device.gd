@@ -15,7 +15,6 @@ var story := GameState.story
 func build() -> Panel:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	profiles = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/counter.json")).cast
-	profiles.violet.coat = "e6dcce"
 	shell = _panel(self,Rect2(76,72,1000,474),"101c2afc")
 	shell.add_theme_stylebox_override("panel",_style("101c2afc","68cdbf",2))
 	_label(shell,Rect2(26,12,420,41),22,"a8f1dc").text = tr("私人终端") + "    /    " + story.run.name
@@ -50,7 +49,7 @@ func show_page(id: String) -> void:
 			var entry: Dictionary = directory[key]
 			var button := _button(feed,Rect2(0,6+81*contacts.size(),219,70),"")
 			contacts[key] = button
-			_face(button,entry.role,9,9)
+			_face(button,entry.role,9,9,key)
 			button.pressed.connect(_open.bind(key))
 			button.text = "       "+tr(entry.name)+("   •" if key not in story.mail_read else "")
 		var next := current if current!="" else "lin"
@@ -100,7 +99,7 @@ func show_page(id: String) -> void:
 			heading.text = tr("城市新闻")
 			details.text = tr("暂无新消息。")
 
-func _face(parent: Control, role: String, x: int, y: int) -> void:
+func _face(parent: Control, role: String, x: int, y: int, contact: String) -> void:
 	var crop := Control.new()
 	crop.position = Vector2(x,y)
 	crop.size = Vector2(52,52)
@@ -108,8 +107,13 @@ func _face(parent: Control, role: String, x: int, y: int) -> void:
 	crop.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(crop)
 	var face := preload("res://counter/person.tscn").instantiate()
-	face.setup(role,profiles[role],Vector2(26,0))
-	face.scale = Vector2(2,2) if role=="cook" else Vector2(1.55,1.55)
+	var profile: Dictionary = profiles[role].duplicate()
+	if story.edition.directory[contact].role==role:
+		profile.id = contact
+	face.setup(role,profile,Vector2(26,0),false,"portrait" if profile.get("id")=="lin" else "side")
+	face.scale = Vector2(2,2) if role=="cook" or face.lin_art else Vector2(1.55,1.55)
+	if face.lin_art:
+		face.position.x += 5 # Allow for the knot behind her head in the 52 px crop.
 	crop.add_child(face)
 
 func _open(id: String) -> void:
@@ -135,7 +139,7 @@ func _conversation(id: String) -> void:
 		var row: Array = lines[i]
 		var mine: bool = row[0]=="cook"
 		var y := 44+i*73
-		_face(feed,row[0],878 if mine else 250,y)
+		_face(feed,row[0],878 if mine else 250,y,id)
 		var bubble := _panel(feed,Rect2(385 if mine else 313,y,482,56),"245459" if mine else "27384a",0)
 		var text := _label(bubble,Rect2(15,2,450,52),16,"e4f1ea")
 		text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

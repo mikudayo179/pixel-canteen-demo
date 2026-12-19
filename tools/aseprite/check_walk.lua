@@ -32,6 +32,14 @@ return function(sprite,cfg,tag,clip,kind)
   local function sample(name,k)
     return edge(require_layer(name),tag.from+k,cfg.origin[1],clip.dir=="right" and -1 or 1)
   end
+  local function touches(name,k,point)
+    local cel=require_layer(name):cel(tag.from+k)
+    if not cel then return false end
+    local x=cfg.origin[1]+point[1]-cel.position.x
+    local y=cfg.origin[2]+point[2]-cel.position.y
+    return x>=0 and y>=0 and x<cel.image.width and y<cel.image.height and
+      app.pixelColor.rgbaA(cel.image:getPixel(x,y))==255
+  end
   if kind=="street" then
     -- The face and hair move together on the tiny grid.
     if clip.dir=="up" then return end
@@ -42,7 +50,7 @@ return function(sprite,cfg,tag,clip,kind)
     return
   end
 
-  check(kind=="walk" or kind=="carry","Unknown gait")
+  check(kind=="walk" or kind=="carry" or kind=="luggage","Unknown gait")
   local floor=cfg.foot[2]
   local height=floor-sample("Hair",1).top+1
   local contacts={}
@@ -84,6 +92,14 @@ return function(sprite,cfg,tag,clip,kind)
       check(tool.x==base.x and tool.y==base.y and clip.grip[k][1]==clip.grip[1][1]
         and clip.grip[k][2]==clip.grip[1][2],"Tray moves",k)
     else
+      if kind=="luggage" then
+        local bag=sample("Cooler",k)
+        local grip=clip.grip[k]
+        local x=grip[1]*(clip.dir=="right" and -1 or 1)
+        check(math.abs(bag.x-x)<=1 and bag.top==cfg.origin[2]+grip[2],"Lost handle",k)
+        check(touches("Cooler",k,grip) and touches("Hands",k,grip),"Palm off handle",k)
+        check(bag.x==sample("Cooler",1).x and bag.y==sample("Cooler",1).y,"Case swings",k)
+      end
       for _,arm in ipairs({"Near arm","Back swing"}) do
         local hand,after=sample(arm,k),sample(arm,next)
         check(math.abs(after.x-hand.x)<=height*0.08 and math.abs(after.y-hand.y)<=height*0.05,
@@ -91,9 +107,13 @@ return function(sprite,cfg,tag,clip,kind)
       end
     end
   end
-  if kind=="walk" then
-    check(sample("Near arm",a).x>sample("Near arm",b).x and
-          sample("Back swing",a).x<sample("Back swing",b).x,"Arms must oppose the legs")
+  if kind=="walk" or kind=="luggage" then
+    if kind=="walk" or clip.dir=="left" then
+      check(sample("Near arm",a).x>sample("Near arm",b).x,"Near arm must oppose the leg")
+    end
+    if kind=="walk" or clip.dir=="right" then
+      check(sample("Back swing",a).x<sample("Back swing",b).x,"Far arm must oppose the leg")
+    end
     check(require_layer("Back swing").stackIndex<require_layer("Near leg").stackIndex,
           "Far arm must pass behind the body")
   end

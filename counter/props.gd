@@ -3,6 +3,8 @@ extends "res://counter/pixels.gd"
 var state := {}
 var elapsed := 0.0
 var water_x := 222.0
+const Lin = preload("res://counter/lin.gd")
+var lin_art: Lin
 
 func slide(fast: bool) -> void:
 	state.water = true
@@ -46,18 +48,16 @@ func _draw() -> void:
 		box(27,146,19,2,"342c39")
 		box(31,151,6,3,"fae5c6")
 		box(40,145,3,5,"feb35e")
-	if state.has("cooler"):
-		cut(208,151,20,17,"202335",2)
-		box(210,153,16,12,"a5b1b4")
-		box(210,157,16,2,"55727e")
-		box(222,154,2,2,"8affba")
 	if state.has("crack"):
 		cut(359,99,12,5,"fff6d8" if state.has("white") else "ffe4c177",2)
 		box(363,99,4,3,"ffab4d")
 	if state.has("chip"):
 		var x := 222 if state.has("return_chip") else 210
-		box(x,109,8,5,"241d38")
-		box(x+1,110,6,3,"629e96")
-		box(x+3,110,1,2,"fffacb")
+		if lin_art:
+			x = lin_art.chip_x(x)
+		if x>=0:
+			box(x,109,8,5,"241d38")
+			box(x+1,110,6,3,"629e96")
+			box(x+3,110,1,2,"fffacb")
 	if state.has("chair"):
 		glow(134,139,48,42,"ffd78591")

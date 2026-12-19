@@ -33,6 +33,28 @@ local function xy(v)
   if v then return {v[1],v[2]} end
 end
 local result={origin=xy(cfg.origin),foot=xy(cfg.foot),cell={w,h},columns=full.width//w,count=#s.frames,clips={},events={}}
+-- A bag on the floor must not hide a floating shoe on a stool's foot rail.
+local legs={}
+if cfg.seat then
+  result.seat=xy(cfg.seat)
+  for _,layer in ipairs(s.layers) do
+    if layer.name=="Near leg" or layer.name=="Far leg" then table.insert(legs,layer) end
+  end
+  assert(#legs==2 and cfg.seat[1]>=0 and cfg.seat[1]<w and cfg.seat[2]>=0 and cfg.seat[2]<h,"Seat or legs")
+end
+local function check_support(i,support,frame)
+  local low=-1
+  for _,layer in ipairs(legs) do
+    local cel=assert(layer:cel(i),"Missing leg at "..i)
+    for px in cel.image:pixels() do
+      if app.pixelColor.rgbaA(px())>0 then low=math.max(low,cel.position.y+px.y) end
+    end
+  end
+  assert(low==support,"Wrong shoe height at "..i..": "..low.." vs "..support)
+  if support<cfg.foot[2] then
+    assert(frame:getPixel(cfg.seat[1],cfg.seat[2])~=0,"Missed seat at "..i)
+  end
+end
 local expected,visited,occupied={},{},{}
 for action,clip in pairs(cfg.clips) do
   for _,dir in ipairs(cfg.dirs) do
@@ -49,6 +71,10 @@ for _,tag in ipairs(data.meta.frameTags) do
   local clip={ms={},cells={},loop=not spec.once,dir=dir,stride=spec.stride,contact=xy(spec.contact),
               release=spec.release,entry=spec.entry}
   if clip.contact then check_offset(clip.contact) end
+  if spec.support then
+    assert(cfg.seat and (type(spec.support)=="number" or #spec.support==#spec.ms),"Bad support list")
+    clip.support={}
+  end
   if clip.stride then assert(clip.stride>0 and clip.loop,tag.name) end
   if spec.entry then assert(spec.stride and spec.entry>=0 and spec.entry<#spec.ms and spec.entry%1==0,tag.name) end
   if spec.hold then
@@ -91,6 +117,14 @@ for _,tag in ipairs(data.meta.frameTags) do
     frame:drawSprite(s,i)
     assert(not frame:isEmpty() and not unique[frame.bytes],"Empty or duplicate in "..tag.name.." at "..i)
     unique[frame.bytes]=true
+    local baseline=cfg.foot[2]
+    if spec.support then
+      local v=type(spec.support)=="number" and spec.support or spec.support[i-tag.from]
+      baseline=cfg.origin[2]+v
+      assert(baseline>=cfg.seat[2] and baseline<=cfg.foot[2],"Rail outside seat and floor")
+      table.insert(clip.support,v)
+    end
+    if cfg.seat then check_support(i,baseline,frame) end
     local foot=false
     for it in frame:pixels() do
       local x,y=it.x,it.y
@@ -104,7 +138,7 @@ for _,tag in ipairs(data.meta.frameTags) do
       if col~=0 then
         assert(x>0 and x<w-1 and y>0 and y<h-1 and app.pixelColor.rgbaA(col)==255,"Edge or alpha "..i)
         assert(y<=cfg.foot[2],"Foot slipped down "..i)
-        if y==cfg.foot[2] then foot=true end
+        if y==baseline then foot=true end
         local connected=false
         for j=-1,1 do for k=-1,1 do
           if (j~=0 or k~=0) and frame:getPixel(x+j,y+k)~=0 then connected=true end

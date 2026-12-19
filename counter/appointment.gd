@@ -30,12 +30,11 @@ func _ready() -> void:
 	GameState.sound.change_theme("day")
 	GameState.sound.set_weather("clear")
 	var cast: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/counter.json")).cast
-	cast.violet.coat = "e6dcce"
-	cast.violet.shade = "898397"
+	cast.violet.id = story.tuesday.quest.contact
 	cook.setup("cook",cast.cook,Vector2(217,56))
 	cook.visual.dialogue = captions
 	cook.look = -1
-	lin.setup("violet",cast.violet,Vector2(30,85),true)
+	lin.setup("violet",cast.violet,Vector2(30,85),true,"visit")
 	lin.standing = true
 	lin.seated.connect(_arrived)
 	var hud := $HUD

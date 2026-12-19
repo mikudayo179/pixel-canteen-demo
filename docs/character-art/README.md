@@ -1,6 +1,6 @@
 # 《层间食堂》角色制作档案
 
-第 1 版 · 2026-12-19 · 工程名 Bar Story /《吧台故事》
+第 1.1 版 · 2026-12-19 · 工程名 Bar Story /《吧台故事》
 
 **接手新角色时，先确认这个人站在吧台后还看得见什么。** 用一句话写出远看能认出的身份，以及走近才会注意到的一处生活痕迹。先看原尺寸，再用放大图核对细节。
 
@@ -25,7 +25,7 @@
 | 场景与服装 | 街区偏冷、餐馆偏暖、住所安静。底色跨场景保持稳定。换装保留人物固定特征 | 光照、气泡、菜品、蒸汽和地影由场景处理。看换装前后能否认出同一个人 |
 | 人物左右 | 按人物自身的左、右记义体、惯用手和配件。翻面时重画受遮挡的细节 | 并排看左右朝向、背面和头像。远侧配件可以被遮住，不能凭空换手 |
 
-陆闻靠黑发、蓝肩、棕围裙和一点青色接口辨认。陶叔的剧本明确写了左手义手，设计时可优先检查它的轮廓与抓握。两人各自的特征只用于对应角色。
+陆闻靠黑发、蓝肩、棕围裙和一点青色接口辨认。林澄的识别点是低发髻、旧白外套和冷运箱绿灯。看[同一场景中的两人](../lin/scenes/seat.gif)，比较成年人的头身比和负重步态。陶叔的剧本明确写了左手义手，设计时可优先检查它的轮廓与抓握。
 
 ## 人物索引
 
@@ -37,9 +37,9 @@
 | 佐伯修一 | `saeki` | `owner` | [首夜人物](../CHARACTERS.md)，另查账本、转身与擦台触发 |
 | 陶叔 | `tao` | `mint` | [首夜事件](../../restaurant/tuesday.json)，拆解箱、旧款左手义手 |
 | 江岚 | `jiang` | `amber` | [首夜人物](../CHARACTERS.md)，发问内容可查，职业和服装留待确认 |
-| 林澄 | `lin` | `violet` | [首夜人物](../CHARACTERS.md)与[赴约场景](../../counter/appointment.gd)。保留与旧原型医生的身份区别 |
+| 林澄 | `lin` | `violet` | [角色卡、提箱和坐姿动作](lin.md) · [周三赴约](../lin/scenes/lin-arrival.png) · [终端头像](../lin/scenes/device.png)。旧原型医生仍单独保留 |
 
-[赴约](../../counter/appointment.gd)和[终端头像](../../home/device.gd)直接读取基础角色表，可能只有场景键。结合出场上下文和[联系人目录](../../restaurant/saeki.json)核对身份。为客人接入后，至少让同一席位在不同营业日换一次人，检查是否串脸。
+[赴约](../../counter/appointment.gd)从任务的 `contact` 补入身份，[终端头像](../../home/device.gd)从[联系人目录](../../restaurant/saeki.json)核对记录的发言人。为客人接入后，至少让同一席位在不同营业日换一次人，检查是否串脸。
 
 ## 从角色卡到游戏
 
@@ -61,7 +61,7 @@
 |---|---|---|
 | Aseprite 分层、画布和标签 | [生成脚本](../../tools/aseprite/generate.lua) · [陆闻配置](../../tools/aseprite/luwen/config.json) · [色板](../../tools/aseprite/luwen/palette.lua) | 新人物单独建目录。按人重画造型和动作，保留手修源稿 |
 | 图集、帧表、动作映射和预览 | [导出脚本](../../tools/aseprite/export.ps1) · [逐帧校验](../../tools/aseprite/verify.lua) · [步态校验](../../tools/aseprite/check_walk.lua) | 普通重导读取已保存的源稿。`-RebuildSource` 会重写同名源稿 |
-| Godot 动作播放 | [帧序列](../../restaurant/pixel_track.gd) · [显示层](../../counter/luwen.gd) · [角色选择](../../counter/person.gd) | 当前帧序列直接读 `restaurant/luwen.json`。新人物要显式接入自己的映射和贴图，单独执行导出不会改变场景 |
+| Godot 动作播放 | [帧序列](../../restaurant/pixel_track.gd) · [陆闻](../../counter/luwen.gd) · [林澄](../../counter/lin.gd) · [角色选择](../../counter/person.gd) | 帧序列默认读陆闻配置。其他角色将自己的映射作为第二个参数传入，再接入贴图和真实事件。单独执行导出不会改变场景 |
 | 验收 | [角色专项](../../tests/luwen.gd) · [首夜路线](../../tests/saeki.gd) · [实机证据](../luwen/scenes) | 陆闻专项可作参考。新角色要验证自己的动作、身份切换和遮挡 |
 
 从工程根目录重导陆闻现有源稿的命令如下。

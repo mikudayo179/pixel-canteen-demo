@@ -6,7 +6,9 @@ signal reached
 enum Pose { WALK, IDLE, EAT, TURN_AWAY }
 const INK := "191624"
 const LuWen = preload("res://counter/luwen.gd")
+const Lin = preload("res://counter/lin.gd")
 var visual: LuWen
+var lin_art: Lin
 var delivery: LuWen
 var role := ""
 var profile := {}
@@ -36,8 +38,13 @@ func setup(key: String, data: Dictionary, at: Vector2, customer := false, outfit
 	destination = at.x
 	_phase = float(key.hash() % 117) * 0.051
 	moment = _phase
+	lin_art = null
+	visual = null
 	if role == "cook" and not guest:
 		visual = LuWen.new(outfit)
+		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	elif data.get("id","") == "lin":
+		lin_art = Lin.new(outfit)
 		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
 func move_to(x: float) -> void:
@@ -61,6 +68,8 @@ func _process(delta: float) -> void:
 				reached.emit()
 	if visual:
 		visual.update(delta,position,position.x-before,pose==Pose.WALK,look,speaking)
+	elif lin_art:
+		lin_art.update(self,delta,position.x-before,pose==Pose.WALK,pose==Pose.EAT)
 	queue_redraw()
 
 func _draw() -> void:
@@ -75,10 +84,17 @@ func _draw() -> void:
 		_gaze = -1 if position.x>=190 else 1
 	if speaking or highlight:
 		glow(0,24,29,38,"ffb24b4a")
+	var show_meal := guest and dish!="" and not (delivery and delivery.transferring(get_instance_id()))
 	if visual:
 		if standing or walking:
 			cut(-16,79,32,4,"19132088")
 		visual.draw_body(self)
+	elif lin_art:
+		if lin_art.on_floor():
+			cut(-16,79,32,4,"19132088")
+		if show_meal:
+			_draw_meal(lin_art.bowl_position(moment))
+		lin_art.draw_body(self)
 	else:
 		if walking or standing:
 			_legs()
@@ -90,13 +106,10 @@ func _draw() -> void:
 		draw_set_transform(Vector2(_gaze*2,-bob+int(sip)))
 		_head()
 		draw_set_transform(Vector2.ZERO)
-	if guest and dish != "" and not (delivery and delivery.transferring(get_instance_id())):
+	if show_meal and not lin_art:
 		var dish_x := 14 if role=="colleague" else -27
 		var lift := roundi(6*sin(fmod(moment,3.7)*PI/1.15)) if sip else 0
-		draw_texture_rect(GameState.catalog.icon(dish),Rect2(dish_x+lift,102-roundi(position.y)-lift,14,14),false)
-		for n in 2:
-			var rise := (int(moment*12)+n*6)%12
-			draw_rect(Rect2(dish_x+3+n*5,15-rise,2,2),Color(1,0.89,0.74,0.5-rise*0.04))
+		_draw_meal(Vector2(dish_x+lift,102-roundi(position.y)-lift),lift)
 		if sip:
 			box(-17,23,14,1,"ffce8b")
 			box(-17,25,14,1,"cf9255")
@@ -115,6 +128,12 @@ func _draw() -> void:
 		else:
 			for i in 3:
 				box(-3+i,y+i,7-i*2,1,mark)
+
+func _draw_meal(at: Vector2, lift := 0) -> void:
+	draw_texture_rect(GameState.catalog.icon(dish),Rect2(at,Vector2(14,14)),false)
+	for n in 2:
+		var rise := (int(moment*12)+n*6)%12
+		draw_rect(Rect2(at.x-lift+3+n*5,15-rise,2,2),Color(1,0.89,0.74,0.5-rise*0.04))
 
 func _sitting(sip: bool, gesture: bool) -> void:
 	var side := -1 if role=="mint" else 1

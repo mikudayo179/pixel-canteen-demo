@@ -11,8 +11,8 @@ var period := 0.0
 var cell: int:
 	get: return int(clip.cells[index])
 
-func _init(which: String) -> void:
-	view = atlas[which]
+func _init(which: String, source: Dictionary = atlas) -> void:
+	view = source[which]
 
 func select(event: String, restart := false) -> void:
 	var next: String = view.events[event]
