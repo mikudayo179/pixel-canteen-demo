@@ -2,7 +2,7 @@
 
 **V3.2.1 · 2026-12-19**　[开发报告](docs/V3.2.1.md) · [作者试玩表](docs/Playtest-V3.2.1.md) · [测试规范](docs/TESTING.md) · [归档方法](docs/Build.md)
 
-[路线图](docs/ROADMAP.md) · [待办](docs/TODO.md) · [版本记录](docs/CHANGELOG.md) · [问题跟踪](docs/BUGS.md) · [玩法](docs/GAME_DESIGN.md) · [剧情](docs/STORY.md) · [人物](docs/CHARACTERS.md)
+[路线图](docs/ROADMAP.md) · [待办](docs/TODO.md) · [版本记录](docs/CHANGELOG.md) · [问题跟踪](docs/BUGS.md) · [玩法](docs/GAME_DESIGN.md) · [剧情](docs/STORY.md) · [人物](docs/CHARACTERS.md) · [角色制作档案](docs/character-art/README.md)
 
 ![A night at the counter](docs/screenshots/saeki-tuesday.png)
 

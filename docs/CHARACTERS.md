@@ -1,6 +1,6 @@
 # 首夜人物
 
-像素角色制作可查阅[陆闻的实机动作](LuWen.md)及[步态制作与检查](../tools/aseprite/README.md#行走动作的制作与检查)。新增角色时，分别核对起步、双脚交替支撑、摆臂、转向与停步。
+制作下一位角色时，先读[角色制作档案](character-art/README.md)，再填写[角色卡](character-art/card-template.md)。[陆闻的实机动作](LuWen.md)与[步态案例](character-art/cases.md)提供已采用和已替换的动作对照。
 
 以[剧情来源说明](STORY.md)和[周二事件](../restaurant/tuesday.json)为准。登场标记供查代码使用。营业日会复用座位键，人物关系应按身份 ID 追踪。除原稿明确写出的表现外，背景与动机均待作者确认。
 
