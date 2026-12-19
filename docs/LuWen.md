@@ -8,6 +8,20 @@
 |---|---|---|
 | ![街区行走](luwen/street-walk_down.gif) | ![切葱](luwen/side-chop_left.gif) | ![看照片](luwen/home-inspect_photo_left.gif) |
 
+## 步态修订
+
+![Godot 住所往返实机录制](luwen/scenes/home-walk.gif)
+
+上图来自隔离工程的 113 张连续画面，按每秒 30 帧采集，截取了房间内的行走区域。用键盘模拟输入向左走、停下、向右折返，再向左停步。下表为独立动作预览，角色原地循环便于观察摆臂和支撑脚。
+
+| 工作装 | 便装 | 持盘 |
+|---|---|---|
+| ![向左走](luwen/side-walk_left.gif) | ![向右走](luwen/home-walk_right.gif) | ![托盘保持水平](luwen/side-carry_walk_left.gif) |
+
+- 横向每个方向从 6 帧改为 16 帧，左右脚相隔 8 帧。脚跟先落，重心移过支撑脚后脚尖离地。肩膀随步伐轻转，远臂置于身体后方，手腕摆幅收小。工作装、居家服与持盘动作共用[步法](../tools/aseprite/luwen/gait.lua)。另有[工作装右行](luwen/side-walk_right.gif)和[便装左行](luwen/home-walk_left.gif)。
+- 角色移动 64 个场景像素走完一周期，每移动 4 像素换一帧。游戏按真实位移播放，在每秒 113 像素时约 0.57 秒一个周期。源稿和原地 GIF 每帧 40 毫秒，便于看清姿势。街区四向小人仍用每方向 4 帧，按场景速度 200 和周期距离 80 播放，头发与脸同起同落。
+- 将旧提交 `72667bb` 的源稿交给新检查，复现了近侧手腕突跳、持盘头部跳动和街区五官错位。新版 10 个行走片段通过校验。其余 71 帧的像素和时长与旧版逐帧一致。详见[后续角色检查方法](../tools/aseprite/README.md#行走动作的制作与检查)。
+
 ## 现有出场与遮挡
 
 | 实例与身份 | 绘制与原点 | 动作来源与退出 |
@@ -20,13 +34,13 @@
 
 ## 源稿与导出
 
-三个视角共 **123 帧、37 个标签**。每个源稿都保留图层、帧标签与毫秒时长。左右方向分别绘制头发与义体细节。只制作陆闻现有的站立及移动动作，坐姿和进食继续由顾客负责。
+三个视角共 **183 帧、37 个标签**。每个源稿都保留图层、帧标签与毫秒时长。左右方向分别绘制头发与义体细节。只制作陆闻现有的站立及移动动作，坐姿和进食继续由顾客负责。
 
 | 可编辑源稿 | 格子与原点 | 图集与帧表 | 预览 |
 |---|---|---|---|
 | [street](../tools/aseprite/luwen/street.aseprite) · 7 层 20 帧 8 标签 | 16×20，(8,10)，脚底 (8,18) | [64×100](../assets/characters/luwen/street.png) 四列下、上、左、右，首行待机、下四行行走。[JSON](../tools/aseprite/luwen/street.json) | [原尺寸](luwen/street-1.png) · [4 倍](luwen/street-4.png) · [右行](luwen/street-walk_right.gif) |
-| [side](../tools/aseprite/luwen/side.aseprite) · 12 层 76 帧 22 标签 | 64×88，(32,4)，脚底 (32,83) | [640×704](../assets/characters/luwen/side.png) 每行 10 格，末尾 4 个透明格不索引。[背层](../assets/characters/luwen/side-back.png) · [前层](../assets/characters/luwen/side-front.png) · [JSON](../tools/aseprite/luwen/side.json) | [原尺寸](luwen/side-1.png) · [4 倍](luwen/side-4.png) · [行走](luwen/side-walk_left.gif) |
-| [home](../tools/aseprite/luwen/home.aseprite) · 9 层 27 帧 7 标签 | 64×88，(32,4)，脚底 (32,83) | [576×264](../assets/characters/luwen/home.png) 每行 9 格。[JSON](../tools/aseprite/luwen/home.json) | [原尺寸](luwen/home-1.png) · [4 倍](luwen/home-4.png) · [行走](luwen/home-walk_right.gif) |
+| [side](../tools/aseprite/luwen/side.aseprite) · 13 层 116 帧 22 标签 | 64×88，(32,4)，脚底 (32,83) | [768×880](../assets/characters/luwen/side.png) 每行 12 格，末尾 4 个透明格不索引。[背层](../assets/characters/luwen/side-back.png) · [前层](../assets/characters/luwen/side-front.png) · [JSON](../tools/aseprite/luwen/side.json) | [原尺寸](luwen/side-1.png) · [4 倍](luwen/side-4.png) · [行走](luwen/side-walk_left.gif) |
+| [home](../tools/aseprite/luwen/home.aseprite) · 10 层 47 帧 7 标签 | 64×88，(32,4)，脚底 (32,83) | [512×528](../assets/characters/luwen/home.png) 每行 8 格，最后 1 个透明格不索引。[JSON](../tools/aseprite/luwen/home.json) | [原尺寸](luwen/home-1.png) · [4 倍](luwen/home-4.png) · [行走](luwen/home-walk_right.gif) |
 
 横向站姿高约 80 像素、头高 19 像素，约 4.21 头身。采用 64 像素格宽给递盘和键盘伸手留边。切葱接触点在舞台 (204,107)，敲台在 (218,109)。持盘相对原点为 (±14,34)，递盘前三帧依次为 (−14,34)、(−18,30)、(−22,33)，第四帧松手。面向与步幅均在[运行时映射](../restaurant/luwen.json)中。手臂和托盘在需要时分层，菜品、对话气泡、高亮和蒸汽仍由场景绘制。
 
@@ -37,15 +51,15 @@
 | 场景 | 实际触发点 | 标签与帧数 | 退出条件 | 证据 |
 |---|---|---|---|---|
 | 街区和旧顶视 | 键盘或点击后的实际位移 | 四向 `idle` 1、`walk` 4 | 停步、禁用或受阻保留方向。右向帧号模 4 为 3 | [街区](luwen/scenes/street.png) · 专项方向与提示检查 |
-| 门外、吧台、赴约、追到门口与折返 | `move_to`、实际横向位移 | 左右 `walk` 6、`idle` 3 | 到达沿用原信号。相同方向连续下达移动不重启 | [门外](luwen/scenes/door.png) · [赴约](luwen/scenes/lin-memory.png) · 主线 B 追出 |
+| 门外、吧台、赴约、追到门口与折返 | `move_to`、实际横向位移 | 左右 `walk` 16、`idle` 3 | 到达沿用原信号。相同方向连续下达移动不重启 | [门外](luwen/scenes/door.png) · [赴约](luwen/scenes/lin-memory.png) · 主线 B 追出 |
 | 对话 | `speaking`，或有字幕且朝向对方 | 左右 `talk` 3、`listen` 2 | 字幕消失、行走或场景动作接管 | [对话](luwen/scenes/talk.png) |
 | 首夜切葱 | `chop` 有效、无 `box` 且站在 217 | `chop_left` 4 | 离开位置或收起案板时停止，原道具层只留葱 | [切葱](luwen/scenes/chop.png) · 节点 42 |
 | 首夜敲台 | `tap` 生效并抵达 210 | `tap_right` 4 | `stop` 或离开即停 | [敲台](luwen/scenes/tap.png) · [GIF](luwen/side-tap_right.gif) · 节点 383、385 |
 | 灶台 | `shift.start` 成功、`try_heat_timing` 成功 | `cook_start_right` 4、`heat_right` 3，单次 | 结束或移动。开面板、无效菜谱均不启动 | [开工](luwen/scenes/start.png) · [火候](luwen/scenes/heat-action.png) |
 | 取餐 | `shift.collect` 成功 | `pickup_left` 3，单次 | 完成后持盘，移动可提前切换。出锅本身不取餐 | [取餐](luwen/scenes/pickup.png) |
-| 持盘和对话 | `shift.tray` 非空，叠加移动和对话 | 左右 `carry_idle` 2、`carry_walk` 6、`carry_talk` 3、`carry_listen` 2 | 交付成功后退出。误送、对话、暂停与续玩保留 | [行走](luwen/scenes/carry.png) · [续玩](luwen/scenes/resumed.png) · [发言](luwen/scenes/tray-talk.png) · [误送](luwen/scenes/wrong.png) |
+| 持盘和对话 | `shift.tray` 非空，叠加移动和对话 | 左右 `carry_idle` 2、`carry_walk` 16、`carry_talk` 3、`carry_listen` 2 | 交付成功后退出。误送、对话、暂停与续玩保留 | [行走](luwen/scenes/carry.png) · [续玩](luwen/scenes/resumed.png) · [发言](luwen/scenes/tray-talk.png) · [误送](luwen/scenes/wrong.png) |
 | 上菜 | `_arrived` 内 `shift.serve` 成功 | `serve_left` 4，单次 | 顾客立即进入 EAT，餐品显示等手松开后交接。移动中断则立即移交 | [递盘](luwen/scenes/serve.png) · [交接后](luwen/scenes/served.png) · [空盘动作](luwen/side-serve_left.gif) |
-| 住所 | 新旧住所创建便装形象，A/D 或点击移动 | 左右 `idle` 3、`walk` 6 | 停步保持朝向，床保留原交互 | [居家](luwen/scenes/home.png) · 连续移动检查 |
+| 住所 | 新旧住所创建便装形象，A/D 或点击移动 | 左右 `idle` 3、`walk` 16 | 停步保持朝向，床保留原交互 | [居家](luwen/scenes/home.png) · 连续移动检查 |
 | 住所物件 | 抵达照片、收音机或电脑后打开相应面板 | `inspect_photo_left`、`inspect_left`、`use_pc_right` 各 3 | 面板关闭恢复待机 | [照片](luwen/scenes/photo.png) · [收音机](luwen/scenes/radio.png) · [旧版电脑](luwen/scenes/pc.png) · [打字](luwen/home-use_pc_right.gif) |
 | 主线终端 | 打开电脑，创建 `cook` 的聊天头像 | 场景打字 3，头像复用工作装待机 3 | 关闭后停止打字 | [终端与头像](luwen/scenes/device.png) · 主线面板遮住场景人物，另有动作进入和退出断言 |
 
@@ -57,13 +71,13 @@
 .\tools\aseprite\export.ps1 -Character luwen
 ```
 
-- [导出脚本](../tools/aseprite/export.ps1) 调用 Aseprite 1.3.18.7 官方 CLI 和 Lua。独立重新打开三份源稿，逐像素核对图集、前后层合成、透明边缘、空帧、同标签重复帧、方向、时长、锚点和落脚线。不同动作的静止起始帧允许相同。重导前后 28 份源稿、配置、帧数据、图集和预览 SHA-256 一致。9 个 GIF 的帧数与标签吻合。
+- [导出脚本](../tools/aseprite/export.ps1) 调用 Aseprite 1.3.18.7 官方 CLI 和 Lua。独立重新打开三份源稿，逐像素核对图集、前后层合成、透明边缘、空帧、同标签重复帧、方向、时长、锚点和落脚线。不同动作的静止起始帧允许相同。重导前后 31 份源稿、配置、帧数据、图集和预览 SHA-256 一致。12 个角色 GIF 的帧数与标签吻合。
 - Godot 4.8 在隔离工程和独立用户目录中重新导入。复制当前工作树时包含新增文件。按 [TESTING](TESTING.md) 运行图形版 A 线及 [luwen 专项](../tests/luwen.gd)，保存 [20 张 1152×648 截图](luwen/scenes)。模拟输入验证了从炒锅到错误交付再到正确交付的完整过程、持盘存读、暂停恢复和重复下达移动。整套回归未发现脚本错误或警告。
 - 结果来自自动化与实机截图抽查。没有进行全程人工游玩、音频测量或发行包构建。
 
 | 测试 | 通过结果 |
 |---|---|
-| `luwen` | 图形及无界面各 49 项，`LUWEN_PASS` |
+| `luwen` | 图形及无界面各 73 项，`LUWEN_PASS` |
 | `saeki` | A 148、B 英文 146、C 147，均到 `SAEKI_PASS`。在原检查上新增了切葱、敲台、收手、打开和关闭终端 5 项 |
 | `chapter` | accept 64、refuse 61、decline 62、later 63、defer 71。跨进程保存 43、恢复 22 |
 | `counter_story` | 62，另跑存档 62、跨进程恢复 15 |
@@ -75,8 +89,10 @@
 ```powershell
 Invoke-BarStoryTest luwen luwen
 New-Item -ItemType Directory -Path "$qa\shots-luwen" -Force | Out-Null
-& $g --path "$qa\project" --resolution 1152x648 --audio-driver Dummy --disable-vsync --fixed-fps 30 --quit-after 30000 res://tests/luwen.tscn -- "--capture=$qa\shots-luwen" 2>&1 | Tee-Object "$qa\gui-luwen.log"
+& $g --path "$qa\project" --resolution 1152x648 --audio-driver Dummy --disable-vsync --fixed-fps 30 --quit-after 30000 res://tests/luwen.tscn -- "--capture=$qa\shots-luwen" "--walk-capture=$qa\shots-luwen" 2>&1 | Tee-Object "$qa\gui-luwen.log"
 ```
+
+`--walk-capture` 指向一个已存在的独立文件夹，产生 `step-000.png` 起的逐帧截图。不需要每帧截图时可以省略该参数。专项测试还以每秒 30、60、120 帧的时间步长模拟六个横向行走片段，核对停止推进、完整步态和过循环点时的帧序号。
 
 ## 接入文件
 

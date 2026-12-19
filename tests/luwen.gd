@@ -2,6 +2,8 @@ extends "res://tests/counter_story.gd"
 
 # This fixture drives actual scenes; Tuesday cue checks also run on the full saeki route.
 var arrivals := 0
+var walk_dir := ""
+var walk_shot := 0
 
 func _run() -> void:
 	get_tree().current_scene = null
@@ -10,14 +12,45 @@ func _run() -> void:
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--capture="):
 			_capture_dir = arg.trim_prefix("--capture=")
+		if arg.begins_with("--walk-capture="):
+			walk_dir = arg.trim_prefix("--walk-capture=")
 	GameState.start_new_game()
 	GameState.set_language("zh")
 	GameState.saving_enabled = true
+	if not _stride_timing(): return
 	if not await _street(): return
 	if not await _kitchen(): return
 	if not await _home(): return
 	print("LUWEN_PASS ",_assertions)
 	_exit(0)
+
+func _stride_timing() -> bool:
+	# Check playback against distance, including short pauses and a loop boundary.
+	for view in ["side","home"]:
+		var track := preload("res://restaurant/pixel_track.gd").new(view)
+		for action: String in track.view.events:
+			if not "move_" in action: continue
+			for fps: int in [30,60,120]:
+				track.select(action,true)
+				var count: int = track.clip.cells.size()
+				var step := float(track.clip.stride)/count
+				var origin := int(track.clip.entry)
+				var distance := 0.0
+				var visited := {}
+				var aligned := true
+				for tick in range(fps*2):
+					var dx := 0.0 if tick%17==0 else 113.0/fps
+					track.select(action)
+					track.advance(1.0/fps,dx)
+					distance += dx
+					var exact := distance/step
+					var offset := (track.index-origin+count)%count
+					var drift := fposmod(exact-offset,count)
+					if drift > 1.00001 and drift < count-0.00001:
+						aligned = false
+					visited[track.cell] = true
+				if not _check(aligned and visited.size()==count,"%s %s stride at %d fps" % [view,action,fps]):return false
+	return true
 
 func _street() -> bool:
 	GameState.enter_stage()
@@ -38,10 +71,14 @@ func _street() -> bool:
 	var origin: Vector2 = player.position
 	Input.action_press("move_right")
 	Input.action_press("move_down")
-	await _frames(4)
+	var directions := {}
+	for frame in 4:
+		await _frames(1)
+		directions[sprite.frame%4] = true
 	Input.action_release("move_right")
 	Input.action_release("move_down")
 	if not _check(player.position.x>origin.x and player.position.y>origin.y and sprite.frame%4 in [0,3],"diagonal movement"): return false
+	if not _check(directions.size()==1,"stable facing on a straight diagonal"):return false
 	await _frames(3)
 	_click(Vector2(680,324))
 	await _frames(6)
@@ -141,20 +178,44 @@ func _kitchen() -> bool:
 	if not _check(art.track.name=="idle_left" and GameState.completed_order_count==1 and arrivals==2,"paid once, empty hands"):return false
 	return true
 
+func _walk_frame() -> void:
+	await get_tree().process_frame
+	if walk_dir.is_empty():return
+	await RenderingServer.frame_post_draw
+	var image := get_viewport().get_texture().get_image()
+	var path := walk_dir.path_join("step-%03d.png" % walk_shot)
+	if image.save_png(path)!=OK:
+		push_error("Could not write "+path)
+	walk_shot += 1
+
+func _walk_home(home: Home) -> bool:
+	var art := home.cook.visual
+	for i in 6:await _walk_frame()
+	for dir in ["left","right","left"]:
+		var start := home.cook.position.x
+		var length := 84.0 if dir=="left" else 150.0
+		var steps := {}
+		var distance := 0.0
+		Input.action_press("move_"+dir)
+		for i in 300:
+			await _walk_frame()
+			distance = absf(home.cook.position.x-start)
+			if art.track.name=="walk_"+dir:
+				steps[art.track.cell] = true
+			if distance>=length:break
+		Input.action_release("move_"+dir)
+		for i in 7:await _walk_frame()
+		if not _check(distance>=length and steps.size()==16,"full stride on repeated move_to "+dir):return false
+		if not _check(art.track.name=="idle_"+dir,"rest after "+dir):return false
+	return true
+
 func _home() -> bool:
 	GameState.go_home()
 	await get_tree().scene_changed
 	await _frames(5)
 	var home := get_tree().current_scene as Home
 	var art := home.cook.visual
-	var steps := {}
-	Input.action_press("move_left")
-	for i in 16:
-		await _frames(1)
-		steps[art.track.cell] = true
-	Input.action_release("move_left")
-	await _frames(3)
-	if not _check(art.track.name=="idle_left" and steps.size()>=5,"repeated move_to advances gait"):return false
+	if not await _walk_home(home):return false
 	for prop in ["radio","pc"]:
 		await _press(home.links[prop])
 		if not await _until(func():return home.terminal.visible or home.choice.visible,"arrived at "+prop):return false

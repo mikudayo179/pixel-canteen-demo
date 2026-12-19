@@ -7,6 +7,7 @@ local function read(name)
   return data
 end
 local cfg=read("config")[view]
+local check_walk=dofile("check_walk.lua")
 local data=read(view)
 local s=assert(app.sprite)
 local w,h=cfg.width,cfg.height
@@ -46,10 +47,18 @@ for _,tag in ipairs(data.meta.frameTags) do
   result.events[key]=tag.name
   expected[tag.name]=nil
   local clip={ms={},cells={},loop=not spec.once,dir=dir,stride=spec.stride,contact=xy(spec.contact),
-              release=spec.release}
+              release=spec.release,entry=spec.entry}
   if clip.contact then check_offset(clip.contact) end
   if clip.stride then assert(clip.stride>0 and clip.loop,tag.name) end
-  if spec.grip then
+  if spec.entry then assert(spec.stride and spec.entry>=0 and spec.entry<#spec.ms and spec.entry%1==0,tag.name) end
+  if spec.hold then
+    assert(not spec.grip and not spec.release,tag.name)
+    clip.grip={}
+    local point=xy(spec.hold)
+    if dir=="right" then point[1]=-point[1] end
+    check_offset(point)
+    for i=1,#spec.ms do clip.grip[i]=point end
+  elseif spec.grip then
     assert(#spec.grip==(spec.release or #spec.ms) and #spec.grip<=#spec.ms,"Check release frame "..tag.name)
     clip.grip={}
     for _,pt in ipairs(spec.grip) do
@@ -105,6 +114,7 @@ for _,tag in ipairs(data.meta.frameTags) do
     end
     assert(foot,"Floating "..i)
   end
+  if spec.gait then check_walk(s,cfg,tag,clip,spec.gait) end
 end
 assert(not next(expected) and #visited==#data.frames,"Missing tag")
 print("MAP "..json.encode(result))

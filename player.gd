@@ -108,7 +108,8 @@ func _follow_route(delta: float) -> void:
 func _update_walk(motion: Vector2) -> void:
 	var moving := not motion.is_zero_approx()
 	if moving:
-		if absf(motion.x) >= absf(motion.y):
+		# Tiny position rounding on a diagonal should not restart a different stride.
+		if absf(motion.x) + 0.0001 >= absf(motion.y):
 			_facing = 2 if motion.x < 0.0 else 3
 		else:
 			_facing = 1 if motion.y < 0.0 else 0

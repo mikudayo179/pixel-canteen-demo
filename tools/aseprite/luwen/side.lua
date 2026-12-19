@@ -1,5 +1,5 @@
 local art={
-  layers={"Far leg","Near leg","Shirt","Apron","Linen and spoon","Face","Hair","Implant","Far arm","Near arm","Terminal","Tools"},
+  layers={"Back swing","Far leg","Near leg","Shirt","Apron","Linen and spoon","Face","Hair","Implant","Far arm","Near arm","Terminal","Tools"},
   order={"idle","walk","talk","listen","carry_idle","carry_walk","carry_talk","carry_listen","chop","tap","cook_start","heat","pickup","serve"}
 }
 
@@ -159,8 +159,8 @@ local function leg(p,near,hip,knee,ankle,lift)
   end
 end
 
-local function arm(p,near,x,y,elbow,hand)
-  p.layer(near and "Near arm" or "Far arm")
+local function arm(p,near,x,y,elbow,hand,behind)
+  p.layer(behind and "Back swing" or near and "Near arm" or "Far arm")
   local ex,ey,hx,hy=elbow[1],elbow[2],hand[1],hand[2]
   local ax,ay=x+(near and 10 or -10),y+25
   local function sleeve(ink,r)
@@ -191,7 +191,7 @@ local function arm(p,near,x,y,elbow,hand)
   end
   p.stamp(hx-3,hy-2,{".ksstqk","kttssrk","ktssrqk","ksrsrqk",".krrqk.","..kkk.."})
   if (near and not p.right) or (not near and p.right) then
-    p.layer("Terminal")
+    if not behind then p.layer("Terminal") end
     local wx,wy=math.floor((ex+hx*2)/3+0.5),math.floor((ey+hy*2)/3+0.5)
     if math.abs(ex-hx)>math.abs(ey-hy) then
       p.stamp(wx-2,wy-3,{"akkkk","kEEbk","kakak","kakkb","kakak","kbbbk",".kkk."})
@@ -201,15 +201,7 @@ local function arm(p,near,x,y,elbow,hand)
   end
 end
 
--- Each leg travels backward 10 pixels per contact, then clears the floor.
-local gait={
-  {-14,0,-10}, {-4,0,-6}, {6,0,1}, {14,2,6}, {7,6,-2}, {-6,4,-11}
-}
-local swing={9,4,-4,-9,-4,4}
-local function stride(p,near,i)
-  local a=gait[i]
-  leg(p,near,near and 3 or -3,a[3],a[1],a[2])
-end
+local gait=dofile(app.params.character.."/gait.lua")
 
 local function sweatshirt(p,x,y,sway)
   p.layer("Knit")
@@ -305,23 +297,21 @@ end
 function art.draw(p,action,dir,n,spec)
   local walking=action=="walk" or action=="carry_walk"
   local lean=action=="chop" or action=="inspect" or action=="use_pc" or action=="cook_start" or action=="heat"
-  local hold=spec.grip and spec.grip[n]
+  local hold=spec.hold or (spec.grip and spec.grip[n])
   local x=lean and -1 or 0
   local y=lean and 1 or 0
   local sway=0
-  local i=(n+2)%6+1
   if walking then
-    stride(p,false,i)
-    stride(p,true,n)
-    y=({1,0,-1,1,0,-1})[n]
-    sway=({-2,0,1,2,1,0})[n]
+    x,y,sway=gait.legs(p,n,hold)
   else
     leg(p,false,-5,-6,-8,0)
     leg(p,true,5,5,6,0)
     if (action=="idle" or action=="carry_idle") and n==2 then y=-1 end
     if action=="serve" then x=({0,-1,-2,-1})[n]; y=({0,0,2,1})[n] end
   end
-  if p.casual then sweatshirt(p,x,y,sway) else uniform(p,x,y,sway) end
+  if walking and not hold then gait.torso(p,x,y,sway)
+  elseif p.casual then sweatshirt(p,x,y,sway)
+  else uniform(p,x,y,sway) end
   local talking=action=="talk" or action=="carry_talk"
   local listening=action=="listen" or action=="carry_listen"
   local mouth=talking and (n-1) or 0
@@ -331,7 +321,7 @@ function art.draw(p,action,dir,n,spec)
     -- The frame hangs above eye level. Hold the chin still while the gaze lifts.
     head(p,-2,n==2 and -2 or -1,0,n==3 and "blink" or "up")
   else
-    head(p,x-1+(listening and -1 or 0),y+(nod and 1 or 0),mouth,eyes)
+    head(p,walking and -2 or x-1+(listening and -1 or 0),y+(nod and 1 or 0),mouth,eyes)
   end
   if hold then
     local a,b=hold[1],hold[2]
@@ -352,8 +342,7 @@ function art.draw(p,action,dir,n,spec)
     arm(p,false,x,y,{-14,35},{-17,45})
     arm(p,true,x,y,{8,36},{-4,43})
   elseif walking then
-    arm(p,false,x,y,{-10+swing[i]//2,34+y},{-9+swing[i],45+y-math.abs(swing[i])//3})
-    arm(p,true,x,y,{9+swing[n]//2,35+y},{4+swing[n]*2,45+y-math.abs(swing[n])//3})
+    gait.arms(p,arm,x,y,n)
   else
     arm(p,false,x,y,{-13,35+y},{-14,47})
     arm(p,true,x,y,{12,35+y},{11,46})

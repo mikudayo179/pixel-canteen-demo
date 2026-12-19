@@ -20,7 +20,8 @@ func select(event: String, restart := false) -> void:
 		return
 	name = next
 	clip = view.clips[name]
-	index = 0
+	# Begin a stride close to the standing silhouette instead of starting at full extension.
+	index = int(clip.get("entry",0))
 	elapsed = 0.0
 	period = 0.0
 	for ms in clip.ms:

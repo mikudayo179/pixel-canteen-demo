@@ -19,9 +19,11 @@
         "when": "stopped"
       },
       "walk": {
-        "ms": [75,75,75,75],
+        "ms": [100,100,100,100],
         "when": "move",
-        "stride": 56
+        "stride": 80,
+        "entry": 1,
+        "gait": "street"
       }
     },
     "preview": [
@@ -36,7 +38,7 @@
     "origin": [32,4],
     "foot": [32,83],
     "order": "rows",
-    "span": 10,
+    "span": 12,
     "dirs": [
       "left",
       "right"
@@ -53,9 +55,11 @@
         "when": "rest"
       },
       "walk": {
-        "ms": [90,80,90,90,80,90],
+        "ms": [40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40],
         "when": "move",
-        "stride": 60
+        "stride": 64,
+        "entry": 4,
+        "gait": "walk"
       },
       "talk": {
         "ms": [95,105,110],
@@ -71,10 +75,12 @@
         "grip": [[-14,34],[-14,34]]
       },
       "carry_walk": {
-        "ms": [90,80,90,90,80,90],
+        "ms": [40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40],
         "when": "tray_move",
-        "stride": 60,
-        "grip": [[-14,34],[-14,34],[-14,34],[-14,34],[-14,34],[-14,34]]
+        "stride": 64,
+        "entry": 4,
+        "gait": "carry",
+        "hold": [-14,34]
       },
       "chop": {
         "ms": [170,100,110,120],
@@ -128,6 +134,8 @@
     },
     "preview": [
       "walk_left",
+      "walk_right",
+      "carry_walk_left",
       "chop_left",
       "tap_right",
       "serve_left"
@@ -140,7 +148,7 @@
     "origin": [32,4],
     "foot": [32,83],
     "order": "rows",
-    "span": 9,
+    "span": 8,
     "dirs": [
       "left",
       "right"
@@ -151,9 +159,11 @@
         "when": "rest"
       },
       "walk": {
-        "ms": [90,80,90,90,80,90],
+        "ms": [40,40,40,40,40,40,40,40,40,40,40,40,40,40,40,40],
         "when": "move",
-        "stride": 60
+        "stride": 64,
+        "entry": 4,
+        "gait": "walk"
       },
       "inspect": {
         "ms": [570,220,420],
@@ -172,6 +182,7 @@
       }
     },
     "preview": [
+      "walk_left",
       "walk_right",
       "inspect_photo_left",
       "use_pc_right"
