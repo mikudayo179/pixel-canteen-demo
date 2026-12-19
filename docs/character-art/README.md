@@ -1,6 +1,6 @@
 # 《层间食堂》角色制作档案
 
-第 1.2 版 · 2026-12-19 · 工程名 Bar Story /《吧台故事》
+第 1.3 版 · 2026-12-20 · 工程名 Bar Story /《吧台故事》
 
 **接手新角色时，先确认这个人站在吧台后还看得见什么。** 用一句话写出远看能认出的身份，以及走近才会注意到的一处生活痕迹。先看原尺寸，再用放大图核对细节。
 
@@ -39,6 +39,8 @@
 | 江岚 | `jiang` | `amber` | [首夜人物](../CHARACTERS.md)，发问内容可查，职业和服装留待确认 |
 | 林澄 | `lin` | `violet` | [角色卡、提箱和坐姿动作](lin.md) · [周三赴约](../lin/scenes/lin-arrival.png) · [终端头像](../lin/scenes/device.png)。旧原型医生仍单独保留 |
 
+**剧本还在写时**，照常写对白和旁白。想指定表情时，可在[林澄试演页](expressions.html)里比较同一句话的不同演法。按[接入说明](expressions.md)把可选提示放在对应事件上。后续角色可以共用提示方式，按各自的习惯和视角制作动作。
+
 [赴约](../../counter/appointment.gd)从任务的 `contact` 补入身份，[终端头像](../../home/device.gd)从[联系人目录](../../restaurant/saeki.json)核对记录的发言人。为客人接入后，至少让同一席位在不同营业日换一次人，检查是否串脸。
 
 ## 从角色卡到游戏
@@ -68,6 +70,7 @@
 | Aseprite 分层、画布和标签 | [生成脚本](../../tools/aseprite/generate.lua) · [陆闻配置](../../tools/aseprite/luwen/config.json) · [色板](../../tools/aseprite/luwen/palette.lua) | 新人物单独建目录。按人重画造型和动作，保留手修源稿 |
 | 图集、帧表、动作映射和预览 | [导出脚本](../../tools/aseprite/export.ps1) · [逐帧校验](../../tools/aseprite/verify.lua) · [步态校验](../../tools/aseprite/check_walk.lua) | 普通重导读取已保存的源稿。`-RebuildSource` 会重写同名源稿 |
 | 吧凳过渡 | [落座与起身关键帧](../../tools/aseprite/stool.lua) · [双脚与接帧检查](../../tools/aseprite/check_stool.lua) | 先看脚踏是否存在。按姿势调整人物的衣摆、手部、鞋型和节奏 |
+| 对白表情 | [写稿与试演](expressions.md) · [角色词表](../../restaurant/expressions.json) · [标记检查](../../tools/check_expressions.py) | 目前接通首夜林澄的坐姿。按稳定身份、发言状态和可用动画选择表情。对照[案例 10](cases.md) |
 | Godot 动作播放 | [帧序列](../../restaurant/pixel_track.gd) · [陆闻](../../counter/luwen.gd) · [林澄](../../counter/lin.gd) · [角色选择](../../counter/person.gd) | 帧序列默认读陆闻配置。其他角色将自己的映射作为第二个参数传入，再接入贴图和真实事件。单独执行导出不会改变场景 |
 | 验收 | [角色专项](../../tests/luwen.gd) · [首夜路线](../../tests/saeki.gd) · [实机证据](../luwen/scenes) | 陆闻专项可作参考。新角色要验证自己的动作、身份切换和遮挡 |
 

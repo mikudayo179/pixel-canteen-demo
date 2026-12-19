@@ -3,12 +3,21 @@ extends "res://tests/saeki.gd"
 # Use the actual route, including the original plate transaction, day changes
 # and terminal. Only this fixture dwells on one-shots instead of skipping text.
 const Lin = preload("res://counter/lin.gd")
+# Regression expectations for the approved cut. The player reads cues from
+# each line, never from these test checkpoints.
+const REACTIONS := {347:"greet",351:"care",353:"dry",361:"taste",363:"ease",365:"dry",
+		371:"probe",381:"probe",392:"warn",396:"dry"}
+const PROPS := {366:"bowl",373:"pocket",375:"place",391:"push",400:"pay",406:"rise"}
 var _seen := {}
 var _sequence := ""
 var _folder := ""
 var _counts := {}
 
 func _run() -> void:
+	if not _expression_checks():return
+	if "--expressions-only" in OS.get_cmdline_user_args():
+		_exit(0)
+		return
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--steps="):
 			_folder = arg.trim_prefix("--steps=")
@@ -16,6 +25,55 @@ func _run() -> void:
 		RenderingServer.frame_post_draw.connect(_record)
 	if not _identity_and_stride():return
 	await super()
+
+func _expression_checks() -> bool:
+	var art := Lin.new("side")
+	var actor := {"standing":false,"speaking":true,"leaving":false,"look":1}
+	var groups: Dictionary = Lin.Expressions.catalog.lin
+	for key in groups:
+		actor.speaking = key=="speaker"
+		for label in groups[key]:
+			# An unrelated scene can use different text, speaker slot and number.
+			var row := {"n":901,"who":"mint" if actor.speaking else "cook","expressions":{"lin":label}}
+			art.caption(row,actor.speaking)
+			art.update(actor,0.01,0.0,false,false)
+			if not _check(art.track.name==groups[key][label]+"_right","select "+label):return false
+			art.end_caption()
+	actor.speaking = true
+	for number in [400,406,900]:
+		art.caption({"n":number,"who":"violet","expressions":{"lin":"关心"}},true)
+		art.update(actor,0.01,0.0,false,false)
+		if not _check(art.track.name=="care_right" and art.track.index==0,"repeat reaction at %d" % number):return false
+		art.update(actor,3.0,0.0,false,false)
+		art.end_caption()
+	for field in [null,{},{"lin":"拼错了"},{"lin":"pay"},{"tao":"关心"},{"lin":"观察"},"关心",{"lin":4}]:
+		art.caption({"who":"violet","expressions":field},true)
+		art.update(actor,0.01,0.0,false,false)
+		if not _check(art.track.name=="speak_right","plain speech for "+str(field)):return false
+		art.end_caption()
+	actor.speaking = false
+	art.caption({"who":"cook","expressions":{"lin":"试探"}},false)
+	art.update(actor,0.01,0.0,false,false)
+	if not _check(art.track.name=="listen_right","no speaking mouth on a listener"):return false
+	art.end_caption()
+	actor.speaking = true
+	actor.standing = true
+	art.caption({"who":"violet","expressions":{"lin":"关心"}},true)
+	art.update(actor,0.01,0.0,false,false)
+	if not _check(art.track.name=="talk_right","standing pose overrides seated acting"):return false
+	art.end_caption()
+	actor.standing = false
+	art.caption({"who":"violet","gestures":{"lin":"bowl"},"expressions":{"lin":"放松"}},true)
+	art.update(actor,0.01,0.0,false,false)
+	if not _check(art.track.name=="bowl_right","gesture plays before expression"):return false
+	for tick in 21:art.update(actor,1.0/30,0.0,false,false)
+	if not _check(art.track.name=="ease_right","resume expression after gesture"):return false
+	art.end_caption()
+	actor.speaking = false
+	art.update(actor,0.01,0.0,false,false)
+	if not _check(art.track.name=="wait_right","no expression left on next line"):return false
+	print("EXPRESSIONS_PASS ",_assertions)
+	return true
 
 func _identity_and_stride() -> bool:
 	var actor := preload("res://counter/person.tscn").instantiate()
@@ -29,7 +87,7 @@ func _identity_and_stride() -> bool:
 		for fps: int in [30,60,120]:
 			var art := Lin.new("side")
 			if event=="loaded":art.enter_with_case()
-			if event=="leave":art.caption(408,false)
+			if event=="leave":art.caption({"gestures":{"lin":"fetch"}},false)
 			var dx := (-85.0 if event in ["leave","walk_left"] else 85.0)/fps
 			var distance := 0.0
 			var cells := {}
@@ -51,8 +109,14 @@ func _identity_and_stride() -> bool:
 		if not _sit_at(fps):return false
 	for number in [334,341,345,406,408,409]:
 		var props := Lin.new("side")
+		props.enter_with_case()
 		props.restoring = true
-		props.caption(number,false)
+		for row in GameState.story.tuesday.events:
+			if not row.has("text"):continue
+			if int(row.n)==number:
+				props.caption(row,false)
+				break
+			props.remember_pose(row)
 		var guest = {"standing":number in [334,341,408,409],"speaking":false,"leaving":false}
 		props.update(guest,1.0/30,0.0,false,false)
 		var expected := {334:"carry_right",341:"idle_right",345:"wait_right",406:"idle_left",408:"carry_left",409:"carry_left"}
@@ -62,7 +126,7 @@ func _identity_and_stride() -> bool:
 func _sit_at(fps: int) -> bool:
 	var actor := preload("res://counter/person.tscn").instantiate()
 	actor.setup("violet",{"id":"lin"},Vector2(56,88),true)
-	actor.lin_art.caption(344,true)
+	actor.lin_art.caption({"who":"violet"},true)
 	actor.move_to(192)
 	var track: Lin.Track = actor.lin_art.track
 	var path := []
@@ -132,8 +196,8 @@ func _lin_line(number: int) -> bool:
 		await _capture("seated")
 	elif number==368:
 		if not _check(art.track.name=="speak_right" and lin.speaking,"asks about the terminal"):return false
-	elif Lin.REACTIONS.has(number):
-		var event: String = Lin.REACTIONS[number]
+	elif REACTIONS.has(number):
+		var event: String = REACTIONS[number]
 		if not _check(art.track.name==event+"_right" and lin.speaking,"reaction at %d" % number):return false
 		var beats := {351:12,353:4,361:7,363:28,381:9,392:15}
 		if beats.has(number):
@@ -161,7 +225,7 @@ func _lin_line(number: int) -> bool:
 		await _frames(2)
 		if not _check(clock<lin.moment,"resumed meal clock"):return false
 	elif number in [366,373,375,391,400,406]:
-		var event: String = Lin.GESTURES[number]
+		var event: String = PROPS[number]
 		if not _check(art.track.name==event+"_right","caption "+event):return false
 		if number==375 and not _check(art.chip_x(210)<0,"no duplicate chip before release"):return false
 		if number==406:_sequence = "rise"

@@ -1,18 +1,17 @@
 extends RefCounted
 
-# No scene or save references. Tuesday supplies line numbers shared by both languages.
+# Rendering only. Script cues use identity and are independent of line numbers.
 const Track = preload("res://restaurant/pixel_track.gd")
+const Expressions = preload("res://restaurant/expressions.gd")
 const SHEET = preload("res://assets/characters/lin/side.png")
-const GESTURES := {341:"stow",366:"bowl",373:"pocket",375:"place",
-		391:"push",400:"pay",406:"rise",408:"fetch"}
-# Play the emphasis once and hold the last expression for the reader.
-const REACTIONS := {347:"greet",351:"care",353:"dry",361:"taste",363:"ease",365:"dry",
-		371:"probe",381:"probe",392:"warn",396:"dry"}
+const ID := "lin"
+const GESTURES := ["stow","bowl","pocket","place","push","pay","rise","fetch"]
 static var atlas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/lin.json"))
 var track := Track.new("side",atlas)
 var restoring := false
 var _visit := false
-var _line := 0
+var _expression := ""
+var _restart_expression := false
 var _conversation := false
 var _once := ""
 var _raised := false
@@ -28,21 +27,30 @@ func enter_with_case() -> void:
 	_carrying = true
 	track.select("carry_right")
 
-func caption(number: int, voiced: bool) -> void:
-	_line = number
-	_conversation = voiced
-	_raised = number>=406
-	# The bar end is beside the door. Keep both traversals and the whole
-	# meal unladen. On Continue derive the prop from the same script cue.
-	_carrying = (number>=334 and number<341) or number in [408,409]
-	_bowl_moved = number>=366
-	# A saved line already includes its transaction. Restore the resulting pose.
-	if not restoring and GESTURES.has(number):
-		_perform(GESTURES[number])
+# Restore only persistent visual consequences. This never animates a past
+# transaction, replays a line or writes to the save.
+func remember_pose(row: Dictionary) -> String:
+	var gesture := Expressions.cue(row,"gestures",ID)
+	if gesture not in GESTURES or not track.view.events.has(gesture):return ""
+	match gesture:
+		"stow":_carrying = false
+		"fetch":_carrying = true
+		"bowl":_bowl_moved = true
+		"rise":_raised = true
+	return gesture
+
+func caption(row: Dictionary, speaking: bool) -> void:
+	_conversation = row.get("who","")!=""
+	_expression = Expressions.resolve(row,ID,speaking,track.view)
+	_restart_expression = speaking and not _expression.is_empty()
+	var gesture := remember_pose(row)
+	if not restoring and not gesture.is_empty():
+		_perform(gesture)
 	restoring = false
 
 func end_caption() -> void:
-	_line = 0
+	_expression = ""
+	_restart_expression = false
 	_conversation = false
 	if _once not in ["sit","rise","stow","fetch"]:
 		_once = ""
@@ -79,12 +87,15 @@ func update(actor, delta: float, dx: float, walking: bool, dining: bool) -> void
 		event = "farewell" if actor.speaking else "idle_left"
 	elif actor.standing:
 		event = "talk" if actor.speaking else "idle_right"
+	elif not _expression.is_empty():
+		# These are seated performances, with hands and shoulders. Do not
+		# replace the walking, standing or prop animation with a seated pose.
+		track.select(_expression,_restart_expression)
+		_restart_expression = false
+		track.advance(delta)
+		return
 	elif actor.speaking:
-		event = REACTIONS.get(_line,"speak")
-	elif _line in [380,383,385]:
-		event = "watch"
-	elif _line in [373,375,388,391]:
-		event = "glance"
+		event = "speak"
 	elif _conversation and actor.look!=0:
 		event = "listen"
 	elif dining and not (actor.delivery and actor.delivery.transferring(actor.get_instance_id())):

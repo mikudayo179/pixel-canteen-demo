@@ -31,6 +31,8 @@ function Invoke-BarStoryTest([string]$Name,[string]$Scene,[string[]]$Options=@()
 Invoke-BarStoryTest mainA saeki @('--route=A')
 Invoke-BarStoryTest mainB saeki @('--route=B','--en')
 Invoke-BarStoryTest mainC saeki @('--route=C')
+Invoke-BarStoryTest linExpressions lin @('--expressions-only')
+Invoke-BarStoryTest linRoute lin
 foreach ($r in 'accept','refuse','decline','later','defer') {
     Invoke-BarStoryTest "ch-$r" chapter @("--route=$r",'--zh')
 }
@@ -49,6 +51,7 @@ Select-String -Path "$qa\*.log" -Pattern 'SCRIPT ERROR|ERROR:|WARNING:|FAIL|_PAS
 |场景|复核内容|成功标记|
 |---|---|---|
 |saeki|三条同字母选择和盐量路线，命名、交接、首夜、电脑、约见、再营业至周五。A 08:00 取消再等，B 11:05，C 10:50。检查回看只读。|`SAEKI_PASS`，仅 `TUESDAY_PASS` 不算通关|
+|lin|[对白标记检查和试演](character-art/expressions.md)。专项检查发言、听者、缺省、重复和动作优先级。完整路线另查当前首夜演出与续玩|专项 `EXPRESSIONS_PASS`，完整路线还要有 `LIN_PASS` 及 `SAEKI_PASS`|
 |chapter|旧章接受、两种拒绝、暂缓、延期，跨进程保存与恢复|`CHAPTER_PASS`，分段先找 `CHAPTER_SAVE_PASS`|
 |counter_story|旧横向吧台、兼容样本、错误存档及续玩|`COUNTER_PASS`、`BAR_RESTART_PASS`|
 |restaurant_smoke|旧顶视营业三天及边界条件|`CANTEEN_SMOKE_PASS`|

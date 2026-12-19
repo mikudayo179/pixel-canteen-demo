@@ -26,7 +26,15 @@ func _add_person(key: String, at: Vector2, guest := false) -> void:
 	super(key,at,guest)
 	if cast[key].lin_art:
 		props.lin_art = cast[key].lin_art
-		props.lin_art.restoring = states.has(key)
+		if states.has(key):
+			# Old saves already contain the cursor and choices. Reconstruct
+			# the case and bowl without running stage actions a second time.
+			props.lin_art.enter_with_case()
+			for i in story.run.cursor:
+				var past: Dictionary = script_rows[i]
+				if past.has("gestures") and _selected(past):
+					props.lin_art.remember_pose(past)
+			props.lin_art.restoring = script_rows[story.run.cursor].has("text")
 
 func _ready() -> void:
 	script_rows = story.tuesday.events
@@ -93,6 +101,11 @@ func _process(delta: float) -> void:
 	_seconds += delta
 	_update_edge()
 
+func _selected(row: Dictionary) -> bool:
+	if not row.has("when"):return true
+	var args: PackedStringArray = row.when.split(":")
+	return story.run.choices.get(args[0])==args[1]
+
 func _run_script() -> void:
 	if ending or not story.can_play():
 		return
@@ -105,11 +118,9 @@ func _run_script() -> void:
 	var run := story.run
 	while run.cursor < script_rows.size():
 		var row: Dictionary = script_rows[run.cursor]
-		if row.has("when"):
-			var args: PackedStringArray = row.when.split(":")
-			if run.choices.get(args[0])!=args[1]:
-				run.cursor += 1
-				continue
+		if not _selected(row):
+			run.cursor += 1
+			continue
 		if row.has("choice"):
 			decision = row.choice
 			prompt.required = true
@@ -180,7 +191,7 @@ func _line_started(row: Dictionary) -> void:
 	for person in cast.values():
 		person.speaking = row.id==person.role
 		if person.lin_art:
-			person.lin_art.caption(int(script_rows[story.run.cursor].n),row.id!="")
+			person.lin_art.caption(script_rows[story.run.cursor],person.speaking)
 		if cast.has(row.id) and not person.speaking:
 			person.look = signi(int(cast[row.id].position.x-person.position.x))
 	if cast.has(row.id):

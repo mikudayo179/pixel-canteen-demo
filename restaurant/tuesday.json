@@ -1542,6 +1542,7 @@
     },
     {
       "n": 341,
+      "gestures": {"lin": "stow"},
       "text": "她用脚把冷运箱轻轻推到桌子下面，动作很小心。",
       "en": "With great care, she nudges the cooler under the table with her foot."
     },
@@ -1575,6 +1576,7 @@
     {
       "n": 347,
       "who": "violet",
+      "expressions": {"lin": "招呼"},
       "text": "老板。",
       "en": "Boss."
     },
@@ -1601,6 +1603,7 @@
     {
       "n": 351,
       "who": "violet",
+      "expressions": {"lin": "关心"},
       "text": "你那只手腕，别再扛重东西。",
       "en": "Stop carrying heavy stuff with that wrist."
     },
@@ -1613,6 +1616,7 @@
     {
       "n": 353,
       "who": "violet",
+      "expressions": {"lin": "挑眉"},
       "text": "你扛了。",
       "en": "You have."
     },
@@ -1660,6 +1664,7 @@
     {
       "n": 361,
       "who": "violet",
+      "expressions": {"lin": "尝味"},
       "text": "咸。",
       "en": "Salty."
     },
@@ -1671,6 +1676,7 @@
     {
       "n": 363,
       "who": "violet",
+      "expressions": {"lin": "放松"},
       "text": "我今天出了很多汗。正好。",
       "en": "I've been sweating all day. Just right."
     },
@@ -1683,11 +1689,13 @@
     {
       "n": 365,
       "who": "violet",
+      "expressions": {"lin": "挑眉"},
       "text": "不是夸你。",
       "en": "That wasn't praise."
     },
     {
       "n": 366,
+      "gestures": {"lin": "bowl"},
       "text": "她继续吃面。吃到一半，她把碗往前推了半寸。",
       "en": "She keeps eating. Halfway through, she pushes her bowl forward half an inch."
     },
@@ -1711,6 +1719,7 @@
     {
       "n": 371,
       "who": "violet",
+      "expressions": {"lin": "试探"},
       "text": "被刮过的，还能读吗？",
       "en": "Even a scratched one?"
     },
@@ -1722,6 +1731,8 @@
     },
     {
       "n": 373,
+      "gestures": {"lin": "pocket"},
+      "expressions": {"lin": "低头"},
       "text": "林澄从口袋里拿出一枚指甲盖大小的芯片。背面原本刻着的序列号已经被刮花，只剩下一点模糊的痕迹。",
       "en": "She takes out a chip the size of a fingernail. The engraved serial on the back is scratched almost beyond recognition."
     },
@@ -1731,6 +1742,8 @@
     },
     {
       "n": 375,
+      "gestures": {"lin": "place"},
+      "expressions": {"lin": "低头"},
       "text": "她把芯片放在台面上。",
       "en": "She sets the chip on the counter."
     },
@@ -1759,12 +1772,14 @@
     },
     {
       "n": 380,
+      "expressions": {"lin": "观察"},
       "text": "她看了陆闻一眼。",
       "en": "She looks at him."
     },
     {
       "n": 381,
       "who": "violet",
+      "expressions": {"lin": "试探"},
       "text": "你以前是不是在上面干过？",
       "en": "Did you work up there once?"
     },
@@ -1779,6 +1794,7 @@
     },
     {
       "n": 383,
+      "expressions": {"lin": "观察"},
       "text": "他的手指正在台面上敲。一串很快、很有节奏的敲击，像是在输入某种命令。",
       "en": "His fingers are tapping the counter. Quick, rhythmic, as if entering a command."
     },
@@ -1788,6 +1804,7 @@
     },
     {
       "n": 385,
+      "expressions": {"lin": "观察"},
       "text": "他意识到了，停了下来。林澄看着他的手。",
       "en": "He notices and stops. Lin watches his hand."
     },
@@ -1799,6 +1816,7 @@
     },
     {
       "n": 388,
+      "expressions": {"lin": "低头"},
       "text": "陆闻把芯片推回她面前。",
       "en": "{name} slides the chip back."
     },
@@ -1820,12 +1838,15 @@
     },
     {
       "n": 391,
+      "gestures": {"lin": "push"},
+      "expressions": {"lin": "低头"},
       "text": "她把芯片重新推给陆闻。",
       "en": "She pushes it toward him again."
     },
     {
       "n": 392,
       "who": "violet",
+      "expressions": {"lin": "警告"},
       "text": "先放你这儿。别联网。",
       "en": "Hold on to it. Keep it offline."
     },
@@ -1850,6 +1871,7 @@
     {
       "n": 396,
       "who": "violet",
+      "expressions": {"lin": "挑眉"},
       "text": "有问题？",
       "en": "Problem?"
     },
@@ -1879,6 +1901,7 @@
     },
     {
       "n": 400,
+      "gestures": {"lin": "pay"},
       "text": "随后从口袋里拿出几张现金，放在台面上。陆闻数了一下。",
       "en": "She sets a few bills on the counter. {name} counts them."
     },
@@ -1908,6 +1931,7 @@
     },
     {
       "n": 406,
+      "gestures": {"lin": "rise"},
       "text": "她提起冷运箱。",
       "en": "She lifts the cooler."
     },
@@ -1923,6 +1947,7 @@
     },
     {
       "n": 408,
+      "gestures": {"lin": "fetch"},
       "text": "陆闻还没来得及回答，她已经走到了门口。",
       "en": "Before {name} can answer, she's at the door."
     },

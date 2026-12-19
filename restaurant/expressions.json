@@ -1,0 +1,18 @@
+{
+  "lin": {
+    "speaker": {
+      "招呼": "greet",
+      "关心": "care",
+      "挑眉": "dry",
+      "尝味": "taste",
+      "放松": "ease",
+      "试探": "probe",
+      "警告": "warn"
+    },
+    "listener": {
+      "观察": "watch",
+      "低头": "glance",
+      "倾听": "listen"
+    }
+  }
+}
