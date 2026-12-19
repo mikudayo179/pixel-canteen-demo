@@ -28,7 +28,8 @@ func _draw() -> void:
 	for i in 118:
 		box(105+i,20+sin(float(i)/117*PI)*11,1,1,"15161e")
 		box(213+i,19+sin(float(i)/117*PI)*7,1,2,"101421")
-	for x: int in [103,165,225,277]:
+	var lamps := [165,225] if not GameState.story.run.is_empty() and GameState.day_number==1 else [103,165,225,277]
+	for x: int in lamps:
 		_lamp(x, 43 if x==165 or x==225 else 51)
 	_plant(53,149)
 	_plant(275,101)

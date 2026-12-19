@@ -228,6 +228,8 @@ func _populate_shop() -> void:
 func _populate_recipes(for_menu: bool) -> void:
 	for key in GameState.catalog.recipes.keys():
 		var id: String = str(key)
+		if not GameState.story.run.is_empty() and GameState.day_number==1 and id not in GameState.active_menu:
+			continue
 		var recipe: Dictionary = GameState.catalog.recipes[id]
 		var needs: PackedStringArray = []
 		var ingredients: Dictionary = recipe["ingredients"]

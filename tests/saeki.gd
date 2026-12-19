@@ -1,0 +1,309 @@
+extends "res://tests/counter_story.gd"
+
+const Visit = preload("res://counter/appointment.gd")
+const First = preload("res://counter/saeki.gd")
+var route := "A"
+var first: First
+var reached := []
+var served := []
+var resumed := false
+
+func _run() -> void:
+	get_tree().current_scene = null
+	_checkpoint_path = "user://saeki_check_%d.cfg" % Time.get_ticks_usec()
+	GameState.checkpoint_path = _checkpoint_path
+	GameState.set_language("zh")
+	for arg in OS.get_cmdline_user_args():
+		if arg=="--en":
+			GameState.set_language("en")
+		if arg.begins_with("--route="):
+			route = arg.trim_prefix("--route=")
+		if arg.begins_with("--capture="):
+			_capture_dir = arg.trim_prefix("--capture=")
+	get_tree().change_scene_to_file("res://main_menu.tscn")
+	await get_tree().scene_changed
+	await _frames(6)
+	var menu := get_tree().current_scene as Menu
+	await _press(menu.new_game_button)
+	if not _check(menu.naming.visible,"name entry"): return
+	menu.field.text = ("Iris" if GameState.language=="en" else "小原") if route!="C" else ""
+	await _capture("name")
+	await _press(menu.accept)
+	await _frames(23)
+	await _capture("prologue")
+	if not _check(not GameState.story.can_play() and not GameState.has_seen_story_event("prologue"),"not eligible during diary"): return
+	for i in 3:
+		await _press(get_tree().current_scene.forward)
+	await _press(get_tree().current_scene.enter)
+	first = get_tree().current_scene
+	room = first
+	await _frames(23)
+	await _read()
+	if not _check(first.preparing and not GameState.story.can_play() and room.cast.size()==2,"handover alone cannot run chapter"): return
+	for id: String in first.inspect_buttons:
+		await _press(first.inspect_buttons[id])
+		if not _check(first.prompt.visible or first.pantry.visible,"inspect "+id):return
+		_key(KEY_ESCAPE)
+		await _frames(4)
+	await _press(first.open_button)
+	if not _check(GameState.story.can_play() and GameState.minute==1180 and GameState.story.weather()=="rain","gated Tuesday rain"):return
+	await _press(first.auto_button)
+	if not _check(first.autoplay,"enable auto reading"):return
+	await _press(first.auto_button)
+	if not _check(not first.autoplay,"manual reading"):return
+	for attempt in 2400:
+		if not is_instance_valid(first):
+			break
+		if first.locked:
+			await _frames(3)
+			continue
+		var row: Dictionary = first.script_rows[GameState.story.run.cursor]
+		var n := int(row.n)
+		if first.prompt.visible:
+			if not _check(first.prompt.buttons.has(route),"choice "+first.decision):return
+			await _capture(first.decision)
+			await _press(first.prompt.buttons[route])
+		elif room.captions.visible:
+			if n==247:
+				if not _check(not room.captions.speaker_label.visible and room.captions.speaker_label.text.is_empty(),"narration without heading"):return
+				await _frames(46)
+				await _capture("narration")
+			if n==250 and not _check(room.captions.speaker_label.visible and room.captions.speaker_label.text==GameState.story.run.name,"name returns for dialogue"):return
+			if n in [42,145,169,222,347,375,428]:
+				await _frames(35)
+				await _capture("n"+str(n))
+			if n==47 and not _check(room.captions.body_label.text==GameState.story.run.name+("." if GameState.language=="en" else "。"),"custom name in script"):return
+			if n==145 and not _check(first.states.mint=="eating" and first.cast.mint.dish!="" and GameState.money==25,"bowl stays on bar until finished"):return
+			if n==347 and not _check(first.states.amber=="gone" and first.states.violet=="waiting" and first.states.mint=="finished" and first.cast.mint.dish.is_empty(),"Jiang leaves before Lin and Tao finishes"):return
+			if n==222 and not resumed:
+				resumed = true
+				if not await _resume_first(n):return
+			reached.append(n)
+			await _press(room.captions.next_button)
+		elif first.target!="":
+			var key := first.target
+			if room.shift.assigned.is_empty():
+				if not _check(first.ticket.visible and not room.hud.hint.visible and not room.hud.orders_button.visible and first.cards.is_empty() and first.markers.is_empty(),"single ticket "+key):return
+				if not _check(first.ticket.get_global_rect().encloses(room.hud.kitchen.pot.get_global_rect()),"pot within ticket"):return
+				await _capture("ticket-"+key)
+				await _press(room.hud.kitchen.pot)
+				if not await _until(func():return room.recipes.visible,"open pot "+key): return
+				await _frames(5)
+				if not _check(not first.ticket.visible and not room.recipes.recipe_list.is_visible_in_tree(),"no duplicate ticket in cooking panel"):return
+				if key=="mint":
+					if not _check(room.recipes.start_button.disabled,"salt decision required"):return
+					await _press(room.recipes.salt_options.get_child("ABC".find(route)))
+					if not _check(room.recipes.salt_level=="ABC".find(route)+1,"choose salt by click"):return
+				await _capture("recipe"+key)
+				if not _check(not room.recipes.start_button.disabled,"ingredients automatic "+key):return
+				await _press(room.recipes.start_button)
+				if key=="amber":continue
+				if key=="mint":
+					if not await _until(func():return room.bar.jobs.pot.can_time_heat() and not room.hud.kitchen.pot.disabled,"timing window"):return
+					await _capture("heat")
+					await _press(room.hud.kitchen.pot)
+					if not _check(room.bar.jobs.pot.job.timed_well,"heat control from ticket"):return
+			if not await _until(func():return not room.bar.jobs.pot.ready_meal.is_empty(),"boil "+key):return
+			await _capture("collect-"+key)
+			if not _check(room.shift.tray.is_empty(),"requires pickup"):return
+			await _press(room.hud.kitchen.pot)
+			if not await _until(func():return room.shift.carrying==key,"pick up "+key):return
+			if key!="mint":
+				await _select(key)
+			if not _check(room.hud.action.is_visible_in_tree() and first.ticket.get_global_rect().encloses(room.hud.action.get_global_rect()),"serve from ticket "+key):return
+			await _capture("serve-"+key)
+			await _press(room.hud.action)
+			if not await _until(func():return room.shift.dining.has(key),"eating "+key):return
+			served.append(key)
+		else:
+			_check(false,"stalled "+str(n))
+			return
+	await _frames(8)
+	var run := GameState.story.run
+	if not _check(GameState.stage=="home" and served==["mint","amber","violet"] and GameState.has_seen_story_event("tuesday_end"),"first night complete"):return
+	if not _check(run.ledger.jiang==("cash_next" if route=="B" else "tab") and not GameState.story.can_play(),"unpaid ledger and no repeat"):return
+	if not _check(run.tasks.has("serial") and run.choices.size()==6 and run.flags.size()==5 and run.choices.values().count(route)==6 and reached.has([85,88,91]["ABC".find(route)]),"branches and unlock"):return
+	if not _check(GameState.inventory.noodles==3 and GameState.inventory.egg==3 and GameState.inventory.tofu==3 and GameState.daily_income==32+GameState.daily_tips and GameState.completed_order_count==3,"inventory, deferred payment and tips"):return
+	print("TUESDAY_PASS ",route," ",_assertions," ",run.flags)
+	await _later()
+
+func _resume_first(n: int) -> bool:
+	var before := GameState.inventory.duplicate()
+	var flags: Dictionary = GameState.story.run.flags.duplicate()
+	var display: String = GameState.story.run.name
+	await _press(first.save_button)
+	var title := get_tree().current_scene as Menu
+	if not _check(title!=null and not title.continue_button.disabled,"real title offers saved night"):return false
+	await _press(title.continue_button)
+	await _frames(18)
+	if not _check(GameState.story.run.name==display and GameState.day_number==1,"name and date after Continue"):return false
+	first = get_tree().current_scene
+	room = first
+	return _check(first.captions.visible and int(first.script_rows[GameState.story.run.cursor].n)==n and before==GameState.inventory and flags==GameState.story.run.flags and room.shift.dining.size()==2,"resume both meals and branch")
+
+func _later() -> void:
+	var last_names := []
+	var last_phrase := ""
+	for day in [2,3,4]:
+		var home = get_tree().current_scene
+		await _frames(10)
+		if day==2:
+			await _press(home.links.pc)
+			if not await _until(func():return home.terminal.visible,"open device"):return
+			await _frames(6)
+			await _capture("device")
+			await _press(home.device.contacts.jiang)
+			if not _check(home.device.current=="jiang" and "jiang" in GameState.story.mail_read,"read transcript"):return
+			await _press(home.tabs.quest)
+			await _capture("quest")
+			await _press(home.tabs.stock)
+			await _capture("ledger")
+			_key(KEY_ESCAPE)
+			await _frames(5)
+		await _press(home.links.bed)
+		if not await _until(func():return home.choice.visible and home.choice.buttons.has("sleep"),"sleep"):return
+		await _press(home.choice.buttons.sleep)
+		home = get_tree().current_scene
+		if not _check(GameState.story.run.tasks.has("serial") and GameState.story.run.choices.chip==route and GameState.has_seen_story_event("tuesday_end"),"quest and choices survive sleep"):return
+		if not _check(home.morning and GameState.day_number==day and GameState.story.weather()!="rain","new morning"):return
+		await _frames(20)
+		await _press(home.outside)
+		var street = get_tree().current_scene
+		await _frames(20)
+		if day==2:
+			if not await _visit(street):return
+			street = get_tree().current_scene
+		await _go(street.player,Vector2(576,536))
+		if not await _until(func():return GameState.stage=="night" and get_tree().current_scene is Room,"day to open service"):return
+		room = get_tree().current_scene
+		await _frames(60)
+		if not _check(room.cast.size()==3 and (GameState.story.weather()=="rain")==(day==4),"staggered and scheduled weather %d / %s / cast %d" % [day,GameState.story.weather(),room.cast.size()]):return
+		await _frames(490)
+		var house = room
+		var names := []
+		for key in room.shift.people:
+			names.append(room.data.cast[key].name)
+			if not _check(house.states.get(key)=="waiting" and room.data.cast[key].kind!="story","independent seat "+key):return
+		if not _check(names!=last_names and GameState.daily_arrivals==3,"rotating guests"):return
+		last_names = names
+		if day==4:
+			await _frames(4200)
+			if not _check(house.states.values().count("gone")>=1 and GameState.daily_failed_orders>=1,"timeout release"):return
+			break
+		var regular := "violet" if day==2 else "amber"
+		await _select(regular)
+		await _press(room.hud.chat)
+		if not _check(room.captions.visible and last_phrase!=room.captions.body_label.text,"regular conversation changes"):return
+		last_phrase = room.captions.body_label.text
+		await _read()
+		for key in room.shift.people:
+			await _select(key)
+			await _press(room.hud.action)
+		if not _check(room.shift.tickets().size()==3 and room.shift.orders.mint.order_id!=room.shift.orders.violet.order_id,"three tickets and unique ids"):return
+		await _frames(10)
+		await _capture("orders"+str(day))
+		if day==3:
+			var cost := GameState.catalog.cost(room.shift.orders.mint.recipe_id)
+			var before := GameState.inventory.duplicate()
+			var missing: String = cost.keys()[0]
+			GameState.inventory[missing] = 0
+			var result := room.shift.start(room.shift.tool_for("mint"),room.shift.orders.mint.recipe_id,"")
+			GameState.inventory[missing] = before[missing]
+			if not _check(result!="" and room.shift.assigned.is_empty() and GameState.inventory==before,"shortage without partial consumption"):return
+			await _close_daily()
+			continue
+		for key in room.shift.people:
+			var tool := room.shift.tool_for(key)
+			await _press(room.hud.kitchen[tool])
+			if not await _until(func():return room.recipes.visible,"use "+tool):return
+			await _frames(4)
+			if key=="mint":
+				var list := room.recipes.extra_option
+				for i in list.item_count:
+					if list.get_item_metadata(i)=="egg":
+						list.select(i)
+						list.item_selected.emit(i)
+			await _press(room.recipes.start_button)
+			if not _check(not room.recipes.visible,"start "+tool):return
+		if not _check(room.shift.start("pot","noodle_soup","")!="" and room.shift.assigned.size()==3,"busy pot cannot start twice"):return
+		if not _check(room.shift.assigned.size()==3 and GameState.inventory.egg==2,"simultaneous production with extra"):return
+		if not _check(GameState.load_checkpoint()=="night","load ongoing jobs"):return
+		GameState.enter_stage()
+		await get_tree().scene_changed
+		await _frames(12)
+		room = get_tree().current_scene
+		house = room
+		if not _check(room.shift.assigned.size()==3 and GameState.daily_arrivals==3,"resume three orders without duplication"):return
+		await _frames(160)
+		for key in room.shift.people:
+			var tool := room.shift.tool_for(key)
+			await _press(room.hud.kitchen[tool])
+			if not await _until(func():return room.shift.carrying==key,"collect "+key):return
+			if key=="mint":
+				if not _check(not room.shift.serve("amber") and room.shift.carrying=="mint","reject wrong guest"):return
+			await _select(key)
+			await _press(room.hud.action)
+			if not await _until(func():return room.shift.dining.has(key),"eating "+key):return
+			if not _check(not room.shift.pending(key) and not room.shift.payments.has(key),"ticket cleared before cash"):return
+		await _capture("meal")
+		await _frames(380)
+		if not _check(room.shift.payments.size()==3 and room.cast.size()==2 and room.seated==0 and GameState.completed_order_count==3,"all paid and seats released"):return
+		await _close_daily()
+	print("SAEKI_PASS ",route," ",_assertions)
+	_exit(0)
+
+func _close_daily() -> void:
+	await _press(room.hud.finish)
+	await _press(room.pause.title_button)
+	await _frames(30)
+
+func _visit(street: Node) -> bool:
+	var arrival: int = {"A":480,"B":665,"C":650}[route]
+	GameState.spend_minutes(arrival-GameState.minute)
+	var stock := GameState.inventory.duplicate()
+	var balance := GameState.money
+	if not _check(GameState.story.visit_pending() and not GameState.story.can_revisit(GameState.read_progress()),"visit locked to street before appointment"):return false
+	await _go(street.player,Vector2(576,536))
+	if route=="A":
+		if not _check(street.choice.visible and street.choice.buttons.has("wait_for_lin"),"early arrival offers wait"):return false
+		await _capture("lin-early")
+		await _press(street.choice.buttons[""])
+		if not _check(street.player.controls_enabled and GameState.minute==480,"cancel without spending time"):return false
+		_key(KEY_E)
+		await _frames(4)
+		await _press(street.choice.buttons.wait_for_lin)
+	if not await _until(func():return get_tree().current_scene is Visit,"visit before service"):return false
+	var scene = get_tree().current_scene
+	await _frames(25)
+	if not _check(GameState.minute==maxi(650,arrival) and GameState.stage=="daytime" and not scene.lin.visible and not scene.replay,"Wednesday in empty shop, no time rewind"):return false
+	if route=="C":
+		_key(KEY_ESCAPE)
+		await _frames(6)
+		await _press(get_tree().current_scene.continue_button)
+		await _frames(20)
+		scene = get_tree().current_scene
+		if not _check(GameState.story.visiting() and scene.captions.visible and not scene.replay,"continue inside visit"):return false
+	if not await _see_lin(scene):return false
+	await _press(scene.leave)
+	await _frames(25)
+	if not _check(get_tree().current_scene is Street and not GameState.story.visit_pending() and GameState.has_seen_story_event("serial_met"),"returns to street once"):return false
+	if not _check(GameState.sitting.is_empty() and GameState.daily_arrivals==0 and GameState.inventory==stock and GameState.money==balance and GameState.minute==maxi(650,arrival),"no opening, guests, or inventory change"):return false
+	if not _check("serial_met" in GameState.read_progress().seen and GameState.story.run.tasks.has("serial"),"meeting saved, serial request remains open"):return false
+	return true
+
+func _see_lin(scene: Node) -> bool:
+	await _press(scene.captions.next_button)
+	if not await _until(func():return scene.meet.visible,"Lin approaches the counter"):return false
+	await _frames(4)
+	await _capture("lin-arrival")
+	if route=="B":
+		_key(KEY_E)
+	else:
+		_click(scene.lin.global_position+Vector2(0,29))
+	if not await _until(func():return scene.captions.visible,"greet Lin before opening"):return false
+	if not _check(scene.captions.dialogue_lines.size()==(2 if scene.consulted else 1),"only recall the warning if heard"):return false
+	await _frames(30)
+	await _capture("lin-memory")
+	for i in scene.captions.dialogue_lines.size():
+		await _press(scene.captions.next_button)
+	return _check(scene.result.visible,"encounter acknowledged")

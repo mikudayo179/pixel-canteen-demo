@@ -1,11 +1,12 @@
 extends RefCounted
 
 # 新经营模式使用单独的文件，保留旧版三日原型的存档。
-const PATH := "user://bar_story_ch1.cfg"
+const PATH := "user://bar_story_v32.cfg"
+const CHAPTER := "user://bar_story_ch1.cfg"
 const PREVIOUS := "user://bar_story.cfg"
 const LEGACY := "user://restaurant_progress.cfg"
 const SECTION := "restaurant"
-const VERSION := 3
+const VERSION := 4
 
 static func write(progress: Dictionary, path: String = PATH) -> Error:
 	var temporary_path := path + ".tmp"
@@ -19,7 +20,7 @@ static func write(progress: Dictionary, path: String = PATH) -> Error:
 
 static func read(path: String = PATH) -> Dictionary:
 	var file := ConfigFile.new()
-	if file.load(path) != OK or file.get_value(SECTION, "version", 0) not in [1,2,VERSION]:
+	if file.load(path) != OK or file.get_value(SECTION, "version", 0) not in [1,2,3,VERSION]:
 		return {}
 	var data: Variant = file.get_value(SECTION, "progress", {})
 	if not data is Dictionary:
@@ -91,6 +92,11 @@ static func valid_sitting(state: Dictionary, recipes: Dictionary) -> bool:
 			return false
 	for id in state.payments:
 		if not state.orders.has(id) or not state.ratings.has(id) or not recipes.has(state.orders[id].served):
+			return false
+	if not state.get("dining",{}) is Dictionary:
+		return false
+	for key in state.get("dining",{}):
+		if not state.orders.has(key) or state.payments.has(key) or not _valid_plate(state.dining[key],recipes):
 			return false
 	if state.carrying.is_empty() != state.tray.is_empty():
 		return false

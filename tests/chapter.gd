@@ -38,7 +38,11 @@ func _run() -> void:
 			return
 		day_scene = get_tree().current_scene
 	else:
-		await _press(menu.new_game_button)
+		GameState.start_chapter()
+		GameState.saving_enabled = true
+		GameState.enter_stage()
+		await get_tree().scene_changed
+		await _frames(4)
 		if not _check(get_tree().current_scene is Door and GameState.minute==1050,"new game starts outside"):
 			return
 		await _capture("door")

@@ -7,6 +7,7 @@ const SEATS := [250, 192, 134]
 var seats := SEATS.duplicate()
 var jobs := {}
 var highlighted := ""
+@export var daytime_visit := false
 var spare_cup := false
 var clock := 0.0
 
@@ -15,7 +16,12 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	for i in 37:
+	var sky := "clear" if daytime_visit else GameState.story.weather()
+	if sky=="clear":
+		box(15,52,33,86,"b6e4f579" if daytime_visit else "94c1ed22")
+	elif sky=="overcast":
+		box(15,52,33,86,"40335766")
+	for i in (37 if sky=="rain" else 0):
 		var x := 16+(i*19)%31
 		var y := 53+(i*23+int(clock*(58+i%4*11)))%88
 		box(x,y,1,2+i%4,"9fe2ff67")
@@ -89,7 +95,7 @@ func _draw() -> void:
 		_cup(111,115)
 	for i in 3:
 		_tool(i, CENTERS[i])
-	if GameState.is_station_unlocked("prep"):
+	if jobs.has("prep"):
 		_board()
 
 func _board() -> void:
@@ -153,7 +159,7 @@ func _tool(i: int, x: int) -> void:
 			box(x-2,88,4,2,DARK)
 	if ready:
 		draw_texture_rect(GameState.catalog.icon(station.ready_meal.id),Rect2(x-9,78,18,18),false)
-	if busy or ready or i==2:
+	if busy or ready or (i==2 and not daytime_visit):
 		for j in 3:
 			var rise := (int(clock*15)+j*7)%21
 			var steam := Color(1,0.9,0.73,(1.0-rise/21.0)*0.56)

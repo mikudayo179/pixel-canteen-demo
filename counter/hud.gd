@@ -62,7 +62,9 @@ func _ready() -> void:
 	active.hide()
 	orders = _panel(self,Rect2(95,521,962,115),"151f2afa")
 	var guests := ["mint","amber","violet"]
-	if GameState.story.active and GameState.day_number==2:
+	if not GameState.story.run.is_empty() and GameState.day_number==1:
+		guests = ["mint","violet","amber"]
+	if GameState.story.run.is_empty() and GameState.story.active and GameState.day_number==2:
 		guests.append("colleague")
 	var width := 936.0 / guests.size()
 	for i in guests.size():

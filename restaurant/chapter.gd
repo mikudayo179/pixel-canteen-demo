@@ -7,6 +7,66 @@ const DOCTOR := "npc_doctor"
 const STATES := ["unaccepted","in_progress","carrying","delivered","completed","refused"]
 const CHECKS := ["fridge","tools","menu","seats"]
 var book: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/chapter.json"))
+var edition: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/saeki.json"))
+var tuesday: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/tuesday.json"))
+# Empty on legacy saves. Keys in flags and memory never depend on a display name.
+var run: Dictionary = {}
+
+func begin(display_name: String) -> void:
+	active = true
+	run = {"name":display_name if display_name!="" else tr("陆闻"), "page":0,
+		"cursor":0,"flags":{},"choices":{},"tasks":{},"memory":{},"ledger":{},"log":{}}
+
+func can_play() -> bool:
+	return not run.is_empty() and GameState.day_number == int(tuesday.day) and GameState.stage=="night" \
+		and GameState.has_seen_story_event(tuesday.requires) and GameState.has_seen_story_event("prologue") \
+		and GameState.has_seen_story_event("bar_handover") and checked.size()==CHECKS.size() \
+		and not GameState.has_seen_story_event("tuesday_end")
+
+# Only the meeting is recorded here. Reading the chip is a separate, unwritten event.
+const VISIT_SCENE := "res://counter/appointment.tscn"
+
+func visit_pending() -> bool:
+	return not run.is_empty() and run.tasks.has("serial") and GameState.stage=="daytime" \
+		and GameState.has_seen_story_event("tuesday_end") and GameState.has_seen_story_event("serial_unlocked") \
+		and GameState.day_number==int(tuesday.quest.day) and not GameState.has_seen_story_event("serial_met")
+
+func visit_minute() -> int:
+	var parts := String(tuesday.quest.time).split(":")
+	return int(parts[0])*60+int(parts[1])
+
+func visiting() -> bool:
+	return visit_pending() and GameState.has_seen_story_event("serial_entered") and GameState.minute>=visit_minute()
+
+# The title can also show this scene for older saves that skipped straight to service.
+func can_revisit(progress: Dictionary) -> bool:
+	var seen: Array = progress.get("seen",[])
+	if "tuesday_end" not in seen or "serial_unlocked" not in seen:
+		return false
+	if not progress.get("chapter",{}).get("run",{}).get("tasks",{}).has("serial"):
+		return false
+	var day := int(tuesday.quest.day)
+	return "serial_met" in seen or progress.day>day or (progress.day==day and progress.stage!="daytime")
+
+func weather() -> String:
+	if run.is_empty():
+		return "rain"
+	var day := GameState.day_number
+	if GameState.stage!="daytime":
+		if day==int(tuesday.day):
+			return tuesday.weather
+		if float((day % 7)+1) in edition.rain_nights:
+			return "rain"
+	return edition.day_sky[(day-1)%edition.day_sky.size()]
+
+func note(id: String) -> Dictionary:
+	if not run.memory.has(id):
+		run.memory[id] = {"met":false,"last":-1,"day":0,"seen":[]}
+	return run.memory[id]
+
+func sleep_event(_day: int) -> String:
+	return ""
+
 var active := false
 var morning_home := false
 var checked: Array[String] = []
@@ -22,7 +82,7 @@ var trust := 0
 func save() -> Dictionary:
 	if not active:
 		return {}
-	return {"quest_id":QUEST,"quest":quest,"accepted_day":accepted_day,"delivered_day":delivered_day,
+	return {"run":run,"quest_id":QUEST,"quest":quest,"accepted_day":accepted_day,"delivered_day":delivered_day,
 		"rewarded":rewarded,"items":items,"trust":trust,"morning_home":morning_home,
 		"checked":checked,"radio":radio,"mail_read":mail_read}
 
@@ -31,6 +91,15 @@ static func valid(data: Variant, stage: String, day: int) -> bool:
 		return false
 	if data.is_empty():
 		return true
+	var state: Variant = data.get("run",{})
+	if not state is Dictionary:
+		return false
+	if not state.is_empty():
+		if not state.get("name") is String or not state.get("cursor") is int or not state.get("page") is int:
+			return false
+		for field in ["flags","choices","tasks","memory","ledger","log"]:
+			if not state.get(field) is Dictionary:
+				return false
 	if data.get("quest_id") != QUEST or data.get("quest") not in STATES:
 		return false
 	for key in ["checked","mail_read"]:
@@ -63,6 +132,7 @@ static func valid(data: Variant, stage: String, day: int) -> bool:
 func restore(data: Dictionary) -> void:
 	active = not data.is_empty()
 	if active:
+		run = data.get("run",{})
 		checked.assign(data.checked)
 		mail_read.assign(data.mail_read)
 		for key in ["quest","accepted_day","delivered_day","items","rewarded","trust","morning_home","radio"]:
@@ -101,6 +171,10 @@ func thank() -> bool:
 	return true
 
 func objective() -> String:
+	if not run.is_empty():
+		if visit_pending():
+			return tr("《序列号》  周三 %s  ·  去南边食堂见林澄。") % tuesday.quest.time
+		return tr("备好食材，回食堂营业。")
 	return tr(book.quest.hints[quest])
 
 func read_mail(id: String) -> void:

@@ -132,6 +132,7 @@ func _show_map(id: String, restoring := false) -> void:
 			return
 		GameState.visit(id)
 		GameState.spend_minutes(10)
+		GameState.transition(GameState.place_name("daytime",id))
 		GameState.chime("open")
 	for key: String in maps:
 		get_node(maps[key].node).visible = key == id

@@ -1,0 +1,2065 @@
+{
+  "source": [
+    "剧本版本：V1.0",
+    "时间： 第一周，周二，19:40",
+    "地点： 下层城区·佐伯食堂",
+    "出场人物： 陆闻（玩家）、佐伯修一、陶叔、江岚、林澄",
+    "前置条件： SC-1-02 完成。"
+  ],
+  "requires": "SC-1-02",
+  "at": 1180,
+  "day": 1,
+  "weather": "rain",
+  "end": [
+    "日期推进：第一周，周二结束。",
+    "场景结束。"
+  ],
+  "quest": {
+    "id": "serial",
+    "name": "序列号",
+    "day": 2,
+    "time": "10:50",
+    "place": "佐伯食堂",
+    "contact": "lin"
+  },
+  "events": [
+    {
+      "n": 20,
+      "text": "下层的雨带着一股铁锈味，顺着外墙的管道往下淌，砸在门口的雨棚上。",
+      "en": "The rain down here smells of rust. It runs down the pipes and drums on the awning."
+    },
+    {
+      "n": 21,
+      "text": "雨幕上投着上层的餐饮广告，淡蓝色的字一遍遍滚过去：「今日最优营养 · 已为你计算」",
+      "en": "A food ad from the upper city scrolls across the rain in pale blue. “Your optimal nutrition, calculated daily.”"
+    },
+    {
+      "n": 23,
+      "text": "招牌上「食」字的下半边不亮，只剩一个「人」字在雨里闪。店里只开了两盏灯。",
+      "en": "The lower half of the sign's 食 has gone dark. Only 人 flickers in the rain. Two lights are on inside."
+    },
+    {
+      "n": 25,
+      "text": "墙壁和门框里埋着一层铜网，隔绝了外部通信。吧台上的旧终端显示着灰色的无服务图标。",
+      "en": "Copper mesh in the walls and doorframe cuts off outside signals. The old register shows a gray No Service icon."
+    },
+    {
+      "n": 26,
+      "text": "吧台尽头靠墙的那个座位，椅面比其他位置磨得亮一些。老板坐在门边的小凳上，面前摊着一本旧账本。",
+      "en": "The stool against the wall at the far end is worn smoother than the others. Saeki sits by the door, his old ledger open."
+    },
+    {
+      "n": 28,
+      "act": "chop"
+    },
+    {
+      "n": 28,
+      "text": "陆闻站在案板前，切第三根葱。刀不快，他还没来得及磨。",
+      "en": "{name} is chopping a third scallion. The blade is dull. No time to sharpen it yet."
+    },
+    {
+      "n": 30,
+      "who": "owner",
+      "text": "太细了。",
+      "en": "Too thin."
+    },
+    {
+      "n": 31,
+      "who": "cook",
+      "text": "细的不行吗？",
+      "en": "What's wrong with thin?"
+    },
+    {
+      "n": 32,
+      "who": "owner",
+      "text": "下锅就没了。",
+      "en": "It'll vanish in the pan."
+    },
+    {
+      "n": 33,
+      "text": "陆闻看了看案板，把剩下的葱切粗了一点。",
+      "en": "{name} cuts the remaining scallion a little thicker."
+    },
+    {
+      "n": 34,
+      "act": "ledger"
+    },
+    {
+      "n": 34,
+      "text": "老板翻了一页账本。那一页是空白的。门是手拉的，门楣上挂着一只机械铃。",
+      "en": "Saeki turns a page in the ledger. Blank. A mechanical bell hangs over the sliding door."
+    },
+    {
+      "n": 37,
+      "act": "bell"
+    },
+    {
+      "n": 37,
+      "text": "铃响了。",
+      "en": "The bell rings."
+    },
+    {
+      "n": 38,
+      "act": "enter mint"
+    },
+    {
+      "n": 38,
+      "text": "陶叔侧身挤进来。他披着一件反光回收膜做的雨披，背着一只贴满回收标签的防静电拆解箱。",
+      "en": "Uncle Tao squeezes in sideways. Reclaimed reflective film for a raincoat, an antistatic toolkit covered in salvage stickers."
+    },
+    {
+      "n": 40,
+      "text": "他的左手是一只旧款义手，颜色和右手对不上，指关节缝隙里还缠着胶带。",
+      "en": "His old prosthetic left hand doesn't match his right. Tape wraps the joints."
+    },
+    {
+      "n": 41,
+      "text": "进门的瞬间，耳后的二手接收器闪了一下，随即熄灭。",
+      "en": "The secondhand receiver behind his ear flashes once and dies."
+    },
+    {
+      "n": 42,
+      "who": "mint",
+      "text": "老佐，你这屏蔽层是不是又厚了？我一进门，耳朵里先「嘟」一声。",
+      "en": "Saeki, did you thicken that shielding again? I get one beep in my ear the second I walk in."
+    },
+    {
+      "n": 43,
+      "who": "owner",
+      "text": "墙是旧的。",
+      "en": "Same old walls."
+    },
+    {
+      "n": 44,
+      "who": "mint",
+      "text": "旧的更灵。",
+      "en": "Old ones work better."
+    },
+    {
+      "n": 45,
+      "text": "他看见陆闻。",
+      "en": "He spots {name}."
+    },
+    {
+      "n": 46,
+      "who": "mint",
+      "text": "新店主？",
+      "en": "New owner?"
+    },
+    {
+      "n": 47,
+      "who": "cook",
+      "text": "陆闻。",
+      "en": "{name}."
+    },
+    {
+      "n": 48,
+      "who": "mint",
+      "text": "陶叔。",
+      "en": "Uncle Tao."
+    },
+    {
+      "n": 49,
+      "who": "owner",
+      "text": "箱子别放那儿。",
+      "en": "Don't put the case there."
+    },
+    {
+      "n": 50,
+      "who": "mint",
+      "text": "放哪？",
+      "en": "Where, then?"
+    },
+    {
+      "n": 51,
+      "text": "老板用下巴指了指门后。",
+      "en": "Saeki nods toward the space behind the door."
+    },
+    {
+      "n": 52,
+      "act": "seat mint"
+    },
+    {
+      "n": 52,
+      "text": "陶叔把拆解箱拖过去，在吧台前坐下。左手往台面上一搁，指关节「咔」地响了一声。",
+      "en": "Tao drags his case over and sits down. His left hand clicks as it hits the counter."
+    },
+    {
+      "n": 54,
+      "who": "mint",
+      "text": "卡了。",
+      "en": "Stuck."
+    },
+    {
+      "n": 55,
+      "who": "cook",
+      "text": "手？",
+      "en": "Your hand?"
+    },
+    {
+      "n": 56,
+      "who": "mint",
+      "text": "嗯。上个月保养费又涨了一成，名目叫「固件服务费」。现在更新还要重新绑定使用者。",
+      "en": "Yeah. Maintenance went up ten percent last month. “Firmware service fee.” Now updates need a new user binding."
+    },
+    {
+      "n": 57,
+      "text": "他活动了一下手指。",
+      "en": "He flexes his fingers."
+    },
+    {
+      "n": 58,
+      "who": "mint",
+      "text": "我跟它磨合八年了，没必要。",
+      "en": "Took us eight years to get used to each other. No need."
+    },
+    {
+      "n": 59,
+      "text": "陶叔看向菜单。",
+      "en": "Tao looks at the menu."
+    },
+    {
+      "n": 60,
+      "who": "mint",
+      "text": "老样子。",
+      "en": "The usual."
+    },
+    {
+      "n": 61,
+      "who": "cook",
+      "text": "……老样子是什么？",
+      "en": "...What's the usual?"
+    },
+    {
+      "n": 62,
+      "who": "mint",
+      "text": "你没教他？",
+      "en": "You didn't teach him?"
+    },
+    {
+      "n": 63,
+      "who": "owner",
+      "text": "他没问。",
+      "en": "He didn't ask."
+    },
+    {
+      "n": 64,
+      "who": "cook",
+      "text": "我现在在问。",
+      "en": "I'm asking now."
+    },
+    {
+      "n": 65,
+      "text": "陶叔笑了一声。",
+      "en": "Tao laughs."
+    },
+    {
+      "n": 66,
+      "who": "mint",
+      "text": "汤面。别太咸，豆腐多给一块。",
+      "en": "Noodle soup. Easy on the salt. An extra piece of tofu."
+    },
+    {
+      "n": 67,
+      "choice": "order",
+      "options": [
+        {
+          "value": "A",
+          "label": "「今天有汤面和葱油拌面，您选一个。」",
+          "flag": "offer",
+          "en": "“Noodle soup or scallion noodles today. Your pick.”"
+        },
+        {
+          "value": "B",
+          "label": "「今天就这几样，您看着点。」",
+          "flag": "list",
+          "en": "“That's all we've got today. Take your pick.”"
+        },
+        {
+          "value": "C",
+          "label": "（看向老板）「……他以前吃什么？」",
+          "flag": "consult",
+          "en": "Look at Saeki. “What did he used to have?”"
+        }
+      ]
+    },
+    {
+      "n": 68,
+      "when": "order:A",
+      "text": "陶叔看了一眼菜单。",
+      "en": "Tao glances at the menu."
+    },
+    {
+      "n": 69,
+      "when": "order:A",
+      "who": "mint",
+      "text": "汤面吧。选择多了反而麻烦。",
+      "en": "Soup, then. Too many choices are a pain."
+    },
+    {
+      "n": 71,
+      "when": "order:B",
+      "who": "mint",
+      "text": "你这人比老佐还会做生意。汤面。",
+      "en": "You're even better at business than Saeki. Soup."
+    },
+    {
+      "n": 73,
+      "when": "order:C",
+      "who": "owner",
+      "text": "汤面。",
+      "en": "Noodle soup."
+    },
+    {
+      "n": 74,
+      "when": "order:C",
+      "who": "mint",
+      "text": "他替我点了。",
+      "en": "He ordered for me."
+    },
+    {
+      "n": 75,
+      "act": "serve mint tofu"
+    },
+    {
+      "n": 84,
+      "when": "salt:A",
+      "text": "陶叔喝了一口汤。",
+      "en": "Tao takes a sip."
+    },
+    {
+      "n": 85,
+      "when": "salt:A",
+      "who": "mint",
+      "text": "淡了点。不过今天想吃清淡的，行。",
+      "en": "A bit bland. But I wanted something light today. Good."
+    },
+    {
+      "n": 87,
+      "when": "salt:B",
+      "text": "陶叔吃了几口。",
+      "en": "Tao takes a few bites."
+    },
+    {
+      "n": 88,
+      "when": "salt:B",
+      "who": "mint",
+      "text": "行，不坏。",
+      "en": "Yeah, pretty good."
+    },
+    {
+      "n": 90,
+      "when": "salt:C",
+      "text": "陶叔喝了一口汤，停了一下。",
+      "en": "Tao takes a sip and pauses."
+    },
+    {
+      "n": 91,
+      "when": "salt:C",
+      "who": "mint",
+      "text": "咸了点……不过下雨天，倒也合适。",
+      "en": "A little salty... Just right for a rainy day, though."
+    },
+    {
+      "n": 92,
+      "act": "water"
+    },
+    {
+      "n": 94,
+      "text": "陶叔继续吃面。",
+      "en": "Tao keeps eating."
+    },
+    {
+      "n": 95,
+      "act": "box"
+    },
+    {
+      "n": 95,
+      "text": "陶叔吃了几口，弯腰从拆解箱侧袋里掏出一只白色密封餐盒，放到台面上。盒面印着一个企业标识。恒膳",
+      "en": "After a few bites, he pulls a sealed white food box from his kit. A corporate logo on the lid reads Hengshan."
+    },
+    {
+      "n": 98,
+      "text": "下面还有一行小字：配送失败",
+      "en": "In fine print underneath, “Delivery failed.”"
+    },
+    {
+      "n": 100,
+      "who": "mint",
+      "text": "掉饭。",
+      "en": "Dropped lunch."
+    },
+    {
+      "n": 101,
+      "who": "cook",
+      "text": "什么？",
+      "en": "What?"
+    },
+    {
+      "n": 102,
+      "who": "mint",
+      "text": "今天屋顶掉了两份，一份我吃了，这份没动。留给你们。",
+      "en": "Two fell on the roof today. I ate one. Haven't touched this one. It's yours."
+    },
+    {
+      "n": 103,
+      "who": "owner",
+      "text": "拿走。",
+      "en": "Take it away."
+    },
+    {
+      "n": 104,
+      "who": "mint",
+      "text": "你先听我说完。",
+      "en": "Hear me out first."
+    },
+    {
+      "n": 105,
+      "text": "陶叔指了指餐盒。",
+      "en": "Tao points to the box."
+    },
+    {
+      "n": 106,
+      "who": "mint",
+      "text": "三楼屋顶上有架小配送机卡在檐边，转了二十多分钟。餐盒挂在机腹里，怎么都下不来。我把外壳拆了才拿出来。",
+      "en": "A delivery drone got stuck on the third-floor eaves. Spun for twenty minutes. Box wouldn't drop. I had to take the casing off."
+    },
+    {
+      "n": 107,
+      "who": "mint",
+      "text": "屏幕一直写着「请重新授权收件人」。我说我帮人拿的，它让我扫脸。",
+      "en": "Kept saying “Reauthorize recipient.” I said I was picking it up for someone. It wanted a face scan."
+    },
+    {
+      "n": 108,
+      "text": "他摸了摸自己的脸。",
+      "en": "He touches his face."
+    },
+    {
+      "n": 109,
+      "who": "mint",
+      "text": "我这张脸它不认，说「检测到非授权用户，已记录」。我一听这几个字，就把它断电了。",
+      "en": "Didn't like my face. “Unauthorized user detected. Logged.” I cut the power as soon as I heard that."
+    },
+    {
+      "n": 110,
+      "text": "陆闻看了一眼餐盒。「已记录」。配送设备发生异常时，通常会先将记录写入本地缓存。",
+      "en": "{name} looks at the box. “Logged.” A delivery device usually writes faults to a local cache first."
+    },
+    {
+      "n": 113,
+      "text": "但如果设备在反复尝试连接的过程中恢复过网络，记录也可能已经上传。他没有说出来。",
+      "en": "If it got a connection even once during those retries, the log might have gone up already. He keeps it to himself."
+    },
+    {
+      "n": 115,
+      "choice": "cache",
+      "options": [
+        {
+          "value": "A",
+          "label": "「如果它没联过网，记录多半还在本地缓存里。」",
+          "flag": "tao_notices_systems",
+          "en": "“If it never got online, the log's probably still in the local cache.”"
+        },
+        {
+          "value": "B",
+          "label": "「你拆之前，有没有看见它的通讯灯？」",
+          "flag": "device_interest",
+          "en": "“Did you see the comm light before you took it apart?”"
+        },
+        {
+          "value": "C",
+          "label": "「面要凉了。」",
+          "flag": "eat_first",
+          "en": "“Your noodles are getting cold.”"
+        }
+      ]
+    },
+    {
+      "n": 116,
+      "when": "cache:A",
+      "text": "陶叔抬起头。",
+      "en": "Tao looks up."
+    },
+    {
+      "n": 117,
+      "when": "cache:A",
+      "who": "mint",
+      "text": "你怎么知道还分本地缓存？",
+      "en": "How do you know about local caches?"
+    },
+    {
+      "n": 118,
+      "when": "cache:A",
+      "who": "cook",
+      "text": "……猜的。",
+      "en": "...A guess."
+    },
+    {
+      "n": 119,
+      "when": "cache:A",
+      "text": "陶叔看了他两秒。",
+      "en": "Tao studies him for two seconds."
+    },
+    {
+      "n": 120,
+      "when": "cache:A",
+      "who": "mint",
+      "text": "你这猜得还挺专业。",
+      "en": "That's a professional guess."
+    },
+    {
+      "n": 121,
+      "when": "cache:A",
+      "act": "glance"
+    },
+    {
+      "n": 121,
+      "when": "cache:A",
+      "text": "老板从账本上抬起眼睛，看了陆闻一下，又低下头。",
+      "en": "Saeki looks up from the ledger at {name}, then drops his eyes."
+    },
+    {
+      "n": 124,
+      "when": "cache:B",
+      "who": "mint",
+      "text": "红灯一直闪，我哪知道那是什么。",
+      "en": "Red, blinking. How would I know what it meant?"
+    },
+    {
+      "n": 125,
+      "when": "cache:B",
+      "who": "cook",
+      "text": "那就不好说了。",
+      "en": "Hard to say, then."
+    },
+    {
+      "n": 126,
+      "when": "cache:B",
+      "who": "mint",
+      "text": "你比老佐还啰嗦。",
+      "en": "You talk more than Saeki."
+    },
+    {
+      "n": 129,
+      "when": "cache:C",
+      "who": "mint",
+      "text": "对对，先吃。",
+      "en": "Right, right. Food first."
+    },
+    {
+      "n": 130,
+      "when": "cache:C",
+      "text": "他重新拿起勺子。",
+      "en": "He picks his spoon back up."
+    },
+    {
+      "n": 132,
+      "text": "白色餐盒仍然留在台面上。没有人去动它。",
+      "en": "The white box stays on the counter. Nobody touches it."
+    },
+    {
+      "n": 134,
+      "act": "outside"
+    },
+    {
+      "n": 134,
+      "text": "玻璃门外站着一个人。她没有马上进来。先是看了一眼黑板，又低头看了看自己的手腕。陆闻注意到了她。",
+      "en": "Someone waits outside the glass door. She looks at the board, then her wrist. {name} notices her."
+    },
+    {
+      "n": 138,
+      "who": "cook",
+      "text": "外面有人。",
+      "en": "Someone outside."
+    },
+    {
+      "n": 139,
+      "who": "mint",
+      "text": "别管，去了像拉客。",
+      "en": "Leave it. Go out there and you'll look desperate for business."
+    },
+    {
+      "n": 140,
+      "act": "enter amber"
+    },
+    {
+      "n": 140,
+      "text": "门外的人站了一会儿，终于推门进来。一把自洁伞在她手里不停甩水。",
+      "en": "After a while she comes in, a self-cleaning umbrella shaking water everywhere."
+    },
+    {
+      "n": 142,
+      "text": "她跨过门槛的瞬间，手腕上的屏幕抖了抖，一个灰色的图标开始转圈。",
+      "en": "As she steps inside, her wrist screen flickers. A gray icon begins to spin."
+    },
+    {
+      "n": 143,
+      "text": "伞柄发出一声提示音，自动收水功能停止了。她低头看了一眼，又抬头看向天花板。",
+      "en": "The handle beeps. The automatic drying stops. She glances down, then up at the ceiling."
+    },
+    {
+      "n": 145,
+      "who": "amber",
+      "text": "……请问，这里有访客网络吗？",
+      "en": "...Excuse me. Do you have a guest network?"
+    },
+    {
+      "n": 146,
+      "who": "cook",
+      "text": "没有。",
+      "en": "No."
+    },
+    {
+      "n": 147,
+      "who": "amber",
+      "text": "一个都没有？",
+      "en": "None at all?"
+    },
+    {
+      "n": 148,
+      "who": "cook",
+      "text": "墙里有层铜网，外面的信号进不来。",
+      "en": "Copper mesh in the walls. Nothing gets through."
+    },
+    {
+      "n": 149,
+      "text": "江岚看着手腕上的转圈图标。",
+      "en": "Jiang Lan watches the icon spin."
+    },
+    {
+      "n": 150,
+      "who": "amber",
+      "text": "我的导航从三个路口之前就开始绕路了。我还以为是地图数据出了问题。",
+      "en": "My navigation's been rerouting for three intersections. I thought the map data was wrong."
+    },
+    {
+      "n": 151,
+      "who": "mint",
+      "text": "那是它怕了。",
+      "en": "It got scared."
+    },
+    {
+      "n": 152,
+      "text": "陶叔继续吃面。",
+      "en": "Tao keeps eating."
+    },
+    {
+      "n": 153,
+      "act": "bucket"
+    },
+    {
+      "n": 153,
+      "text": "老板站起来，从柜台下面拿出一只旧塑料桶，放在门边。",
+      "en": "Saeki gets up and puts an old plastic bucket by the door."
+    },
+    {
+      "n": 154,
+      "who": "amber",
+      "text": "谢谢。",
+      "en": "Thank you."
+    },
+    {
+      "n": 155,
+      "text": "她把伞插进去。桶有点歪，她伸手扶了一下。江岚看了一眼吧台前的几个座位。先看第一个，又看第二个。",
+      "en": "She props the umbrella in it, steadies the crooked bucket and looks at the stools. First one, then another."
+    },
+    {
+      "n": 159,
+      "act": "seat amber"
+    },
+    {
+      "n": 159,
+      "text": "最后，她在吧台尽头、背靠墙的位置坐下。椅子吱了一声。老板正在叠手里的抹布。",
+      "en": "She finally takes the end seat with her back to the wall. It creaks. Saeki is folding his cloth."
+    },
+    {
+      "n": 162,
+      "act": "pause"
+    },
+    {
+      "n": 162,
+      "text": "他的手停了一下。",
+      "en": "His hands stop for a moment."
+    },
+    {
+      "n": 163,
+      "act": "fold"
+    },
+    {
+      "n": 163,
+      "text": "随后，他把抹布重新叠好，放在台面上。陆闻注意到老板看的不是客人，而是那把椅子。他没有问。",
+      "en": "He folds the cloth again, sets it down. His eyes are on the chair. {name} notices and says nothing."
+    },
+    {
+      "n": 166,
+      "text": "江岚抬起手腕，屏幕上有一行灰色的小字。",
+      "en": "Jiang raises her wrist. A line of gray text."
+    },
+    {
+      "n": 167,
+      "who": "amber",
+      "text": "我的营养方案没同步上。最后一次同步是十九点十二分。",
+      "en": "My nutrition plan won't sync. Last update was at 19:12."
+    },
+    {
+      "n": 168,
+      "text": "她看了一会儿。",
+      "en": "She studies it."
+    },
+    {
+      "n": 169,
+      "who": "amber",
+      "text": "蛋白质还差七克，钠剩六百四十毫克，碳水今天已经超了。",
+      "en": "Seven grams short on protein, 640 milligrams of sodium left. Already over on carbs."
+    },
+    {
+      "n": 170,
+      "text": "她抬起头。",
+      "en": "She looks up."
+    },
+    {
+      "n": 171,
+      "who": "amber",
+      "text": "可以按照这个给我做一份吗？",
+      "en": "Can you make me something based on that?"
+    },
+    {
+      "n": 172,
+      "who": "cook",
+      "text": "我这儿没有成分表。",
+      "en": "I don't have a nutrition chart."
+    },
+    {
+      "n": 173,
+      "who": "amber",
+      "text": "没有标注？",
+      "en": "No labels?"
+    },
+    {
+      "n": 174,
+      "who": "cook",
+      "text": "什么都没标。",
+      "en": "No labels."
+    },
+    {
+      "n": 175,
+      "text": "江岚看了看黑板。",
+      "en": "Jiang looks at the blackboard."
+    },
+    {
+      "n": 176,
+      "choice": "nutrition",
+      "options": [
+        {
+          "value": "A",
+          "label": "「汤面。盐我放少一点，可以给你加个蛋。」",
+          "flag": "natural",
+          "en": "“Noodle soup. I'll go easy on salt and add an egg.”"
+        },
+        {
+          "value": "B",
+          "label": "「您想吃什么？我这儿不是推荐系统。」",
+          "flag": "no_recommendations",
+          "en": "“What do you feel like? I'm not a recommendation system.”"
+        },
+        {
+          "value": "C",
+          "label": "「差七克蛋白质？一个蛋应该差不多能补上。」",
+          "flag": "food_interest",
+          "en": "“Seven grams short? An egg should just about cover it.”"
+        }
+      ]
+    },
+    {
+      "n": 177,
+      "when": "nutrition:A",
+      "text": "江岚看了陆闻一眼。",
+      "en": "Jiang glances at {name}."
+    },
+    {
+      "n": 178,
+      "when": "nutrition:A",
+      "who": "amber",
+      "text": "那就这样。",
+      "en": "That'll do."
+    },
+    {
+      "n": 179,
+      "when": "nutrition:A",
+      "text": "她把手腕放下来，肩膀稍微松了一些。",
+      "en": "Her wrist drops. Her shoulders relax a little."
+    },
+    {
+      "n": 181,
+      "when": "nutrition:B",
+      "text": "江岚愣了一下。",
+      "en": "Jiang freezes."
+    },
+    {
+      "n": 182,
+      "when": "nutrition:B",
+      "who": "amber",
+      "text": "……抱歉。通常都是系统先问我。",
+      "en": "...Sorry. Usually the system asks me first."
+    },
+    {
+      "n": 183,
+      "when": "nutrition:B",
+      "text": "她的声音重新变得拘谨。",
+      "en": "Her voice grows guarded again."
+    },
+    {
+      "n": 185,
+      "when": "nutrition:C",
+      "text": "江岚看向陆闻。",
+      "en": "Jiang looks at {name}."
+    },
+    {
+      "n": 186,
+      "when": "nutrition:C",
+      "who": "amber",
+      "text": "这个估算的依据是？",
+      "en": "What's that estimate based on?"
+    },
+    {
+      "n": 187,
+      "when": "nutrition:C",
+      "who": "cook",
+      "text": "猜的。",
+      "en": "A guess."
+    },
+    {
+      "n": 188,
+      "when": "nutrition:C",
+      "who": "amber",
+      "text": "……",
+      "en": "..."
+    },
+    {
+      "n": 189,
+      "when": "nutrition:C",
+      "text": "她停了一下。",
+      "en": "She pauses."
+    },
+    {
+      "n": 190,
+      "when": "nutrition:C",
+      "who": "amber",
+      "text": "那就加一个。",
+      "en": "Then add one."
+    },
+    {
+      "n": 196,
+      "act": "cook amber egg"
+    },
+    {
+      "n": 196,
+      "text": "陆闻转身下面。江岚没有看菜单，而是看着锅。",
+      "en": "{name} turns to put the noodles in. Jiang watches the pot instead of the menu."
+    },
+    {
+      "n": 198,
+      "act": "crack"
+    },
+    {
+      "n": 198,
+      "text": "他拿起一枚鸡蛋，在锅沿上轻轻磕了一下。蛋壳裂开。里面是一团透明、黏稠的蛋清，中间浮着一点蛋黄。",
+      "en": "He taps an egg on the rim. The shell cracks. Clear, sticky white around a spot of yolk."
+    },
+    {
+      "n": 201,
+      "text": "陆闻把蛋打进小碗，再慢慢滑进汤里。",
+      "en": "{name} cracks it into a small bowl and eases it into the broth."
+    },
+    {
+      "n": 202,
+      "who": "amber",
+      "text": "……它还是液体。",
+      "en": "...It's still liquid."
+    },
+    {
+      "n": 203,
+      "who": "cook",
+      "text": "刚敲开的。",
+      "en": "Just cracked it."
+    },
+    {
+      "n": 204,
+      "who": "amber",
+      "text": "我见过的都是成形的。",
+      "en": "I've only seen them solid."
+    },
+    {
+      "n": 205,
+      "who": "cook",
+      "text": "那是加工蛋。",
+      "en": "Processed eggs."
+    },
+    {
+      "n": 206,
+      "text": "江岚看着锅里的鸡蛋。",
+      "en": "Jiang watches the egg."
+    },
+    {
+      "n": 207,
+      "who": "amber",
+      "text": "原来是这样。",
+      "en": "Oh."
+    },
+    {
+      "n": 208,
+      "act": "white"
+    },
+    {
+      "n": 208,
+      "text": "汤里的蛋清慢慢变白，边缘逐渐卷起来。",
+      "en": "The white clouds over. The edges curl."
+    },
+    {
+      "n": 209,
+      "who": "amber",
+      "text": "那一部分变白了。",
+      "en": "That part turned white."
+    },
+    {
+      "n": 210,
+      "who": "cook",
+      "text": "熟了。",
+      "en": "It's cooked."
+    },
+    {
+      "n": 211,
+      "who": "amber",
+      "text": "是蛋白质变性，不可逆。",
+      "en": "Protein denaturation. Irreversible."
+    },
+    {
+      "n": 212,
+      "who": "cook",
+      "text": "对，就是你说的那个。",
+      "en": "Yeah, what you said."
+    },
+    {
+      "n": 213,
+      "who": "amber",
+      "text": "营养课程里学过。",
+      "en": "We learned it in nutrition class."
+    },
+    {
+      "n": 214,
+      "text": "她停了一下。",
+      "en": "She pauses."
+    },
+    {
+      "n": 215,
+      "who": "amber",
+      "text": "……没看过。",
+      "en": "...Never seen it happen."
+    },
+    {
+      "n": 216,
+      "text": "陆闻没有接话。他每天都在煮蛋，却从来没有认真盯着它变白的那几秒看过。",
+      "en": "{name} says nothing. He cooks eggs every day. He's never really watched those few seconds when they turn white."
+    },
+    {
+      "n": 218,
+      "act": "serve amber egg"
+    },
+    {
+      "n": 218,
+      "text": "面端到江岚面前。她用筷子碰了一下蛋黄。蛋黄破开，缓缓流进汤里。她拿起小勺，想拦一下，没拦住。",
+      "en": "Her bowl arrives. She touches the yolk with her chopsticks. It spills into the soup. She tries to catch it with a spoon. Too late."
+    },
+    {
+      "n": 222,
+      "who": "amber",
+      "text": "这个……要一起吃吗？",
+      "en": "Do I... eat it all together?"
+    },
+    {
+      "n": 223,
+      "who": "cook",
+      "text": "你想分开也行。",
+      "en": "Separate it if you like."
+    },
+    {
+      "n": 224,
+      "who": "amber",
+      "text": "怎么分开？",
+      "en": "How?"
+    },
+    {
+      "n": 225,
+      "text": "陆闻看着汤里散开的蛋黄。",
+      "en": "{name} looks at the yolk spreading through the soup."
+    },
+    {
+      "n": 226,
+      "who": "cook",
+      "text": "你已经弄开了。",
+      "en": "You've already broken it."
+    },
+    {
+      "n": 227,
+      "act": "smile"
+    },
+    {
+      "n": 227,
+      "text": "江岚低头看了看，没忍住，很轻地笑了一下。她拿起筷子，吃了一口。",
+      "en": "Jiang looks down and lets out a tiny laugh. She takes a bite."
+    },
+    {
+      "n": 229,
+      "who": "amber",
+      "text": "……烫。",
+      "en": "...Hot."
+    },
+    {
+      "n": 230,
+      "who": "cook",
+      "text": "是烫。",
+      "en": "It is."
+    },
+    {
+      "n": 231,
+      "text": "她继续吃面。陶叔看了她一眼。",
+      "en": "She keeps eating. Tao glances at her."
+    },
+    {
+      "n": 233,
+      "who": "mint",
+      "text": "不喜欢？",
+      "en": "Don't like it?"
+    },
+    {
+      "n": 234,
+      "who": "amber",
+      "text": "不是。",
+      "en": "I do."
+    },
+    {
+      "n": 235,
+      "who": "mint",
+      "text": "那就吃。凉了就不好吃了。",
+      "en": "Then eat. It's no good cold."
+    },
+    {
+      "n": 236,
+      "text": "江岚点点头。她低头喝了一口汤。江岚的目光落在台面上那只白色餐盒。",
+      "en": "Jiang nods, takes a sip. Her gaze settles on the white box."
+    },
+    {
+      "n": 239,
+      "who": "amber",
+      "text": "那是恒膳的配送盒。",
+      "en": "That's a Hengshan delivery box."
+    },
+    {
+      "n": 240,
+      "who": "cook",
+      "text": "它自己掉下来的。",
+      "en": "Fell down all by itself."
+    },
+    {
+      "n": 241,
+      "who": "amber",
+      "text": "我知道。",
+      "en": "I know."
+    },
+    {
+      "n": 242,
+      "text": "她看了一眼盒面上的配送失败标识。",
+      "en": "She looks at the delivery failure label."
+    },
+    {
+      "n": 243,
+      "who": "amber",
+      "text": "配送失败不等于订单取消。收件人可能还在等。",
+      "en": "A failed delivery doesn't cancel the order. The recipient might still be waiting."
+    },
+    {
+      "n": 244,
+      "who": "cook",
+      "text": "那你要不要告诉他？",
+      "en": "Want to tell them?"
+    },
+    {
+      "n": 245,
+      "text": "江岚看了一眼手腕上仍然转圈的图标。",
+      "en": "She checks the spinning icon."
+    },
+    {
+      "n": 246,
+      "who": "amber",
+      "text": "我现在没法联系任何人。",
+      "en": "I can't reach anyone right now."
+    },
+    {
+      "n": 247,
+      "text": "她没有再说话。陶叔把脸埋在碗里，继续吃面。过了一会儿，陆闻看了一眼门外。",
+      "en": "She falls silent. Tao buries his face in his bowl. After a while {name} glances outside."
+    },
+    {
+      "n": 250,
+      "who": "cook",
+      "text": "上面今天下雨吗？",
+      "en": "Is it raining up there today?"
+    },
+    {
+      "n": 251,
+      "who": "amber",
+      "text": "不下。",
+      "en": "No."
+    },
+    {
+      "n": 252,
+      "who": "cook",
+      "text": "那下面怎么一直下？",
+      "en": "Then why won't it stop down here?"
+    },
+    {
+      "n": 253,
+      "who": "amber",
+      "text": "下层的夜间降水是按排程来的。周二和周五。",
+      "en": "Night precipitation in the lower city runs on a schedule. Tuesdays and Fridays."
+    },
+    {
+      "n": 254,
+      "who": "cook",
+      "text": "连下雨都要排程。",
+      "en": "Even rain needs a schedule."
+    },
+    {
+      "n": 255,
+      "who": "amber",
+      "text": "不然施工区会积水。",
+      "en": "Otherwise the construction zones flood."
+    },
+    {
+      "n": 256,
+      "text": "陆闻笑了一下，用咳嗽掩饰过去。",
+      "en": "{name} disguises a laugh with a cough."
+    },
+    {
+      "n": 257,
+      "who": "amber",
+      "text": "很好笑吗？",
+      "en": "Is that funny?"
+    },
+    {
+      "n": 258,
+      "who": "cook",
+      "text": "没有。就是觉得……雨还要排程。",
+      "en": "No. Just... scheduling rain."
+    },
+    {
+      "n": 259,
+      "who": "amber",
+      "text": "需要排程。否则会有很多麻烦。",
+      "en": "It needs a schedule. There'd be a lot of trouble otherwise."
+    },
+    {
+      "n": 260,
+      "who": "cook",
+      "text": "……合理。",
+      "en": "...Fair."
+    },
+    {
+      "n": 261,
+      "text": "江岚没有继续解释。",
+      "en": "She leaves it there."
+    },
+    {
+      "n": 262,
+      "act": "finish amber"
+    },
+    {
+      "n": 262,
+      "text": "她把最后几口面吃完，汤还剩三分之一。",
+      "en": "She finishes the noodles. A third of the broth remains."
+    },
+    {
+      "n": 263,
+      "who": "amber",
+      "text": "这个汤，可以不喝完吗？",
+      "en": "Is it okay to leave the soup?"
+    },
+    {
+      "n": 264,
+      "who": "owner",
+      "text": "剩下也行。",
+      "en": "Leave it if you like."
+    },
+    {
+      "n": 265,
+      "text": "江岚看了老板一眼，点点头。",
+      "en": "Jiang looks at Saeki and nods."
+    },
+    {
+      "n": 266,
+      "act": "till"
+    },
+    {
+      "n": 266,
+      "text": "江岚起身，从口袋里拿出手腕终端。她对着收银台停了一会儿。旧终端毫无反应。",
+      "en": "She gets up and holds her wrist terminal over the register. No response."
+    },
+    {
+      "n": 269,
+      "who": "cook",
+      "text": "这里刷不了。收现金，或者记账。",
+      "en": "Can't scan here. Cash or a tab."
+    },
+    {
+      "n": 270,
+      "who": "amber",
+      "text": "现金？",
+      "en": "Cash?"
+    },
+    {
+      "n": 271,
+      "text": "她摸了摸外套口袋。",
+      "en": "She checks her coat pockets."
+    },
+    {
+      "n": 272,
+      "who": "amber",
+      "text": "我没有带现金。",
+      "en": "I didn't bring any."
+    },
+    {
+      "n": 273,
+      "text": "陆闻没有马上回答。",
+      "en": "{name} doesn't answer right away."
+    },
+    {
+      "n": 274,
+      "who": "owner",
+      "text": "店里不联网。",
+      "en": "We're offline."
+    },
+    {
+      "n": 275,
+      "who": "amber",
+      "text": "为什么？",
+      "en": "Why?"
+    },
+    {
+      "n": 276,
+      "who": "owner",
+      "text": "麻烦少。",
+      "en": "Less trouble."
+    },
+    {
+      "n": 277,
+      "text": "江岚看着两个人，似乎在考虑。",
+      "en": "She looks between them, thinking."
+    },
+    {
+      "n": 278,
+      "choice": "payment",
+      "options": [
+        {
+          "value": "A",
+          "label": "「记在本子上吧，您下次再付。」",
+          "flag": "bowl_owed",
+          "en": "“I'll write it down. Pay next time.”"
+        },
+        {
+          "value": "B",
+          "label": "「没关系，今天第一晚，算我请。」",
+          "flag": "no_free_favours",
+          "en": "“First night. It's on me.”"
+        },
+        {
+          "value": "C",
+          "label": "「东口有个离线兑换点，卖电池的铺子后面。」",
+          "flag": "knows_lower_city",
+          "en": "“There's an offline exchange at the east entrance, behind the battery shop.”"
+        }
+      ]
+    },
+    {
+      "n": 279,
+      "when": "payment:A",
+      "text": "江岚看了陆闻一眼。",
+      "en": "She looks at {name}."
+    },
+    {
+      "n": 280,
+      "when": "payment:A",
+      "who": "amber",
+      "text": "那就麻烦了。",
+      "en": "Thank you."
+    },
+    {
+      "n": 281,
+      "when": "payment:A",
+      "text": "陆闻拿起铅笔，在旧账本旁边写下：「面一份，江。」江岚看着那个名字。",
+      "en": "Pencil in hand, {name} writes beside the old ledger, “One bowl, Jiang.”"
+    },
+    {
+      "n": 284,
+      "when": "payment:A",
+      "who": "amber",
+      "text": "写得还挺简单。",
+      "en": "That's simple."
+    },
+    {
+      "n": 285,
+      "when": "payment:A",
+      "who": "cook",
+      "text": "不然呢？",
+      "en": "What else?"
+    },
+    {
+      "n": 286,
+      "when": "payment:A",
+      "text": "江岚笑了一下。",
+      "en": "She smiles."
+    },
+    {
+      "n": 289,
+      "when": "payment:B",
+      "text": "江岚摇摇头。",
+      "en": "She shakes her head."
+    },
+    {
+      "n": 290,
+      "when": "payment:B",
+      "who": "amber",
+      "text": "不用。我不太喜欢欠别人东西。",
+      "en": "No, thanks. I don't like owing people."
+    },
+    {
+      "n": 291,
+      "when": "payment:B",
+      "who": "cook",
+      "text": "一碗面而已。",
+      "en": "It's one bowl of noodles."
+    },
+    {
+      "n": 292,
+      "when": "payment:B",
+      "who": "amber",
+      "text": "那我下次带现金。",
+      "en": "I'll bring cash next time."
+    },
+    {
+      "n": 293,
+      "when": "payment:B",
+      "text": "她把手腕终端收起来。",
+      "en": "She puts the terminal away."
+    },
+    {
+      "n": 296,
+      "when": "payment:C",
+      "text": "江岚看了陆闻一眼。",
+      "en": "Jiang glances at {name}."
+    },
+    {
+      "n": 297,
+      "when": "payment:C",
+      "who": "amber",
+      "text": "你对这一带很熟。",
+      "en": "You know this place well."
+    },
+    {
+      "n": 298,
+      "when": "payment:C",
+      "who": "cook",
+      "text": "小时候在这条街上吃饭。",
+      "en": "I ate on this street as a kid."
+    },
+    {
+      "n": 299,
+      "when": "payment:C",
+      "who": "amber",
+      "text": "原来如此。",
+      "en": "I see."
+    },
+    {
+      "n": 300,
+      "when": "payment:C",
+      "text": "她停了一下。",
+      "en": "She pauses."
+    },
+    {
+      "n": 301,
+      "when": "payment:C",
+      "who": "amber",
+      "text": "那先记账吧。今天不想再走一趟了。",
+      "en": "Put it on my tab, then. I don't feel like going out again."
+    },
+    {
+      "n": 302,
+      "when": "payment:C",
+      "text": "陆闻在账本上写下：「面一份，江。」",
+      "en": "{name} writes, “One bowl, Jiang.”"
+    },
+    {
+      "n": 305,
+      "act": "credit amber"
+    },
+    {
+      "n": 306,
+      "act": "door amber"
+    },
+    {
+      "n": 306,
+      "text": "江岚走到门口，从桶里拿起伞。桶底积了一小滩水。她转过身。",
+      "en": "She collects her umbrella. A little water has pooled in the bucket. She turns back."
+    },
+    {
+      "n": 309,
+      "who": "amber",
+      "text": "今天的面不错。",
+      "en": "Good noodles tonight."
+    },
+    {
+      "n": 310,
+      "who": "cook",
+      "text": "谢谢。",
+      "en": "Thanks."
+    },
+    {
+      "n": 311,
+      "who": "amber",
+      "text": "菜单可以再丰富一点。",
+      "en": "You could use a bigger menu."
+    },
+    {
+      "n": 312,
+      "who": "cook",
+      "text": "我会考虑。",
+      "en": "I'll think about it."
+    },
+    {
+      "n": 313,
+      "text": "江岚整理了一下外套。",
+      "en": "She straightens her coat."
+    },
+    {
+      "n": 314,
+      "who": "amber",
+      "text": "周五……可以来吗？",
+      "en": "Can I come back... Friday?"
+    },
+    {
+      "n": 315,
+      "who": "cook",
+      "text": "营业。",
+      "en": "We're open."
+    },
+    {
+      "n": 316,
+      "text": "江岚点点头。",
+      "en": "She nods."
+    },
+    {
+      "n": 317,
+      "act": "exit amber"
+    },
+    {
+      "n": 317,
+      "text": "她推门出去。门开的一瞬间，手腕上的屏幕重新亮了起来。十几条通知一起往上跳。",
+      "en": "As she opens the door, her screen lights up. A dozen notifications jump up at once."
+    },
+    {
+      "n": 320,
+      "text": "她低头看了一眼，没有马上划掉。",
+      "en": "She looks down. She doesn't swipe them away right away."
+    },
+    {
+      "n": 321,
+      "act": "bell"
+    },
+    {
+      "n": 321,
+      "text": "机械铃响了一声。门关上了。",
+      "en": "The bell rings. The door closes."
+    },
+    {
+      "n": 323,
+      "act": "wipe"
+    },
+    {
+      "n": 323,
+      "text": "老板走到江岚刚才坐过的位置。他拿起抹布，把椅面和台面擦了一遍。动作很慢。陆闻看着他。",
+      "en": "Saeki walks to her seat and wipes the stool and counter very slowly. {name} watches."
+    },
+    {
+      "n": 327,
+      "text": "陶叔也看了一眼。他张了张嘴，似乎想说什么。",
+      "en": "Tao looks over and opens his mouth as if to speak."
+    },
+    {
+      "n": 329,
+      "act": "finish mint"
+    },
+    {
+      "n": 329,
+      "text": "最后只是端起碗，把剩下的汤喝完。",
+      "en": "Instead he lifts his bowl and drains the broth."
+    },
+    {
+      "n": 330,
+      "act": "fold"
+    },
+    {
+      "n": 330,
+      "text": "老板把抹布重新叠好。没有人说话。店里只剩下雨声和冰箱压缩机的运转声。",
+      "en": "Saeki refolds his cloth. Nobody speaks. Rain and the hum of the refrigerator."
+    },
+    {
+      "n": 333,
+      "act": "bell"
+    },
+    {
+      "n": 333,
+      "text": "铃再次响了。",
+      "en": "The bell rings again."
+    },
+    {
+      "n": 334,
+      "act": "enter violet"
+    },
+    {
+      "n": 334,
+      "text": "一个女人走进来。她穿着白色外套，衣服已经湿透，头发扎得有些凌乱。",
+      "en": "A woman enters, white coat soaked, hair tied up hastily."
+    },
+    {
+      "n": 336,
+      "text": "手背上贴着一块止血贴，边缘渗出一点红。她提着一只医用冷运箱。箱侧有一盏小小的绿灯，仍然亮着。",
+      "en": "A spot of red at the edge of a bandage on her hand. The little green light on her medical cooler still glows."
+    },
+    {
+      "n": 339,
+      "text": "她进门没有停顿，也没有看天花板。一看就是熟悉这间屋子的人。",
+      "en": "No pause at the door, no glance at the ceiling. She knows this room."
+    },
+    {
+      "n": 341,
+      "text": "她用脚把冷运箱轻轻推到桌子下面，动作很小心。",
+      "en": "With great care, she nudges the cooler under the table with her foot."
+    },
+    {
+      "n": 342,
+      "who": "violet",
+      "text": "还有吃的吗？",
+      "en": "Any food left?"
+    },
+    {
+      "n": 343,
+      "who": "cook",
+      "text": "有汤面。",
+      "en": "Noodle soup."
+    },
+    {
+      "n": 344,
+      "who": "violet",
+      "text": "快一点。",
+      "en": "Quickly."
+    },
+    {
+      "n": 345,
+      "act": "seat violet"
+    },
+    {
+      "n": 345,
+      "text": "她坐在吧台中间，避开了尽头的座位。看见老板。",
+      "en": "She sits in the middle, avoiding the end seat. She spots Saeki."
+    },
+    {
+      "n": 347,
+      "who": "violet",
+      "text": "老板。",
+      "en": "Boss."
+    },
+    {
+      "n": 348,
+      "text": "老板点点头。",
+      "en": "Saeki nods."
+    },
+    {
+      "n": 349,
+      "act": "cash mint"
+    },
+    {
+      "n": 349,
+      "text": "陶叔收拾自己的东西，准备离开。",
+      "en": "Tao packs his things."
+    },
+    {
+      "n": 350,
+      "who": "mint",
+      "text": "林医生。",
+      "en": "Dr. Lin."
+    },
+    {
+      "n": 351,
+      "who": "violet",
+      "text": "你那只手腕，别再扛重东西。",
+      "en": "Stop carrying heavy stuff with that wrist."
+    },
+    {
+      "n": 352,
+      "who": "mint",
+      "text": "我没扛。",
+      "en": "I haven't."
+    },
+    {
+      "n": 353,
+      "who": "violet",
+      "text": "你扛了。",
+      "en": "You have."
+    },
+    {
+      "n": 354,
+      "who": "mint",
+      "text": "行行行，知道了。",
+      "en": "All right, all right."
+    },
+    {
+      "n": 355,
+      "text": "陶叔把拆解箱背起来。",
+      "en": "Tao shoulders his kit."
+    },
+    {
+      "n": 356,
+      "who": "mint",
+      "text": "老佐，我先走了。",
+      "en": "See you, Saeki."
+    },
+    {
+      "n": 357,
+      "who": "owner",
+      "text": "嗯。",
+      "en": "Mm."
+    },
+    {
+      "n": 358,
+      "act": "exit mint"
+    },
+    {
+      "n": 358,
+      "text": "陶叔推门离开。",
+      "en": "Tao steps out."
+    },
+    {
+      "n": 359,
+      "act": "serve violet"
+    },
+    {
+      "n": 359,
+      "text": "陆闻端来一碗汤面。林澄喝了一口汤。",
+      "en": "{name} brings a bowl of noodle soup. Lin Cheng sips the broth."
+    },
+    {
+      "n": 361,
+      "who": "violet",
+      "text": "咸。",
+      "en": "Salty."
+    },
+    {
+      "n": 362,
+      "text": "陆闻刚想道歉。",
+      "en": "{name} starts to apologize."
+    },
+    {
+      "n": 363,
+      "who": "violet",
+      "text": "我今天出了很多汗。正好。",
+      "en": "I've been sweating all day. Just right."
+    },
+    {
+      "n": 364,
+      "who": "cook",
+      "text": "……那就好？",
+      "en": "...Good, then?"
+    },
+    {
+      "n": 365,
+      "who": "violet",
+      "text": "不是夸你。",
+      "en": "That wasn't praise."
+    },
+    {
+      "n": 366,
+      "text": "她继续吃面。吃到一半，她把碗往前推了半寸。",
+      "en": "She keeps eating. Halfway through, she pushes her bowl forward half an inch."
+    },
+    {
+      "n": 368,
+      "who": "violet",
+      "text": "你这儿有没有能读离线序列号的终端？",
+      "en": "Have you got a terminal that can read serial numbers offline?"
+    },
+    {
+      "n": 369,
+      "text": "陆闻停了一下。",
+      "en": "{name} pauses."
+    },
+    {
+      "n": 370,
+      "who": "cook",
+      "text": "吧台下面有一台旧的。没接外网。",
+      "en": "An old one under the counter. Never been online."
+    },
+    {
+      "n": 371,
+      "who": "violet",
+      "text": "被刮过的，还能读吗？",
+      "en": "Even a scratched one?"
+    },
+    {
+      "n": 372,
+      "who": "cook",
+      "text": "得看芯片有没有伤到。",
+      "en": "Depends on the chip."
+    },
+    {
+      "n": 373,
+      "text": "林澄从口袋里拿出一枚指甲盖大小的芯片。背面原本刻着的序列号已经被刮花，只剩下一点模糊的痕迹。",
+      "en": "She takes out a chip the size of a fingernail. The engraved serial on the back is scratched almost beyond recognition."
+    },
+    {
+      "n": 375,
+      "act": "chip"
+    },
+    {
+      "n": 375,
+      "text": "她把芯片放在台面上。",
+      "en": "She sets the chip on the counter."
+    },
+    {
+      "n": 376,
+      "who": "violet",
+      "text": "不是今天。我先吃完。",
+      "en": "Not today. Let me finish first."
+    },
+    {
+      "n": 377,
+      "text": "陆闻看了一眼芯片。",
+      "en": "{name} glances at the chip."
+    },
+    {
+      "n": 378,
+      "who": "cook",
+      "text": "你想让我读这个？",
+      "en": "You want me to read this?"
+    },
+    {
+      "n": 379,
+      "who": "violet",
+      "text": "先读出编号就行。不用修。",
+      "en": "Just the number. No repairs."
+    },
+    {
+      "n": 380,
+      "text": "她看了陆闻一眼。",
+      "en": "She looks at him."
+    },
+    {
+      "n": 381,
+      "who": "violet",
+      "text": "你以前是不是在上面干过？",
+      "en": "Did you work up there once?"
+    },
+    {
+      "n": 382,
+      "text": "陆闻没有回答。",
+      "en": "{name} doesn't answer."
+    },
+    {
+      "n": 383,
+      "act": "tap"
+    },
+    {
+      "n": 383,
+      "text": "他的手指正在台面上敲。一串很快、很有节奏的敲击，像是在输入某种命令。",
+      "en": "His fingers are tapping the counter. Quick, rhythmic, as if entering a command."
+    },
+    {
+      "n": 385,
+      "act": "stop"
+    },
+    {
+      "n": 385,
+      "text": "他意识到了，停了下来。林澄看着他的手。",
+      "en": "He notices and stops. Lin watches his hand."
+    },
+    {
+      "n": 387,
+      "who": "violet",
+      "text": "算了，不问你以前的事。我就是觉得，你刚才那一下很熟练。",
+      "en": "Never mind your past. That just looked very practiced."
+    },
+    {
+      "n": 388,
+      "text": "陆闻把芯片推回她面前。",
+      "en": "{name} slides the chip back."
+    },
+    {
+      "n": 389,
+      "who": "cook",
+      "text": "我没说一定能读。",
+      "en": "I never said I could read it."
+    },
+    {
+      "n": 390,
+      "who": "violet",
+      "text": "我知道。",
+      "en": "I know."
+    },
+    {
+      "n": 391,
+      "act": "return_chip"
+    },
+    {
+      "n": 391,
+      "text": "她把芯片重新推给陆闻。",
+      "en": "She pushes it toward him again."
+    },
+    {
+      "n": 392,
+      "who": "violet",
+      "text": "先放你这儿。别联网。",
+      "en": "Hold on to it. Keep it offline."
+    },
+    {
+      "n": 393,
+      "who": "cook",
+      "text": "明天？",
+      "en": "Tomorrow?"
+    },
+    {
+      "n": 394,
+      "who": "violet",
+      "text": "明天十点五十。我过来，店里没人的时候。",
+      "en": "Tomorrow at 10:50. I'll come by when the place is empty."
+    },
+    {
+      "n": 395,
+      "who": "cook",
+      "text": "十点五十？",
+      "en": "Ten fifty?"
+    },
+    {
+      "n": 396,
+      "who": "violet",
+      "text": "有问题？",
+      "en": "Problem?"
+    },
+    {
+      "n": 397,
+      "who": "cook",
+      "text": "没有。",
+      "en": "No."
+    },
+    {
+      "n": 398,
+      "text": "林澄继续吃面。",
+      "en": "Lin keeps eating."
+    },
+    {
+      "n": 399,
+      "act": "finish violet"
+    },
+    {
+      "n": 399,
+      "text": "她把剩下的面吃完，汤也喝光。",
+      "en": "She finishes the noodles and drinks every drop."
+    },
+    {
+      "n": 400,
+      "act": "cash violet"
+    },
+    {
+      "n": 400,
+      "text": "随后从口袋里拿出几张现金，放在台面上。陆闻数了一下。",
+      "en": "She sets a few bills on the counter. {name} counts them."
+    },
+    {
+      "n": 402,
+      "who": "cook",
+      "text": "多了。",
+      "en": "Too much."
+    },
+    {
+      "n": 403,
+      "who": "violet",
+      "text": "留着。",
+      "en": "Keep it."
+    },
+    {
+      "n": 404,
+      "who": "cook",
+      "text": "为什么？",
+      "en": "Why?"
+    },
+    {
+      "n": 405,
+      "who": "violet",
+      "text": "你灶台的火太小。",
+      "en": "Your stove's too weak."
+    },
+    {
+      "n": 406,
+      "text": "她提起冷运箱。",
+      "en": "She lifts the cooler."
+    },
+    {
+      "n": 407,
+      "who": "violet",
+      "text": "修一下。煮面太慢。",
+      "en": "Fix it. The noodles take too long."
+    },
+    {
+      "n": 408,
+      "act": "door violet"
+    },
+    {
+      "n": 408,
+      "text": "陆闻还没来得及回答，她已经走到了门口。",
+      "en": "Before {name} can answer, she's at the door."
+    },
+    {
+      "n": 409,
+      "act": "bell"
+    },
+    {
+      "n": 409,
+      "text": "机械铃响了一声。",
+      "en": "The bell rings."
+    },
+    {
+      "n": 410,
+      "act": "exit violet"
+    },
+    {
+      "n": 410,
+      "text": "林澄离开。芯片还放在吧台上。陆闻看着那枚小小的芯片。老板正在收拾餐具。",
+      "en": "Lin leaves. The chip stays on the counter. {name} looks at it as Saeki clears the dishes."
+    },
+    {
+      "n": 414,
+      "choice": "chip",
+      "options": [
+        {
+          "value": "A",
+          "label": "收进抽屉。",
+          "flag": "drawer",
+          "en": "Put it in the drawer."
+        },
+        {
+          "value": "B",
+          "label": "追出去还给林澄。",
+          "flag": "chase",
+          "en": "Run after Lin and give it back."
+        },
+        {
+          "value": "C",
+          "label": "看向老板。",
+          "flag": "consult_owner",
+          "en": "Look at Saeki."
+        }
+      ]
+    },
+    {
+      "n": 415,
+      "when": "chip:A",
+      "text": "陆闻拿起芯片，找了一块干净的布包好，放进吧台下面的抽屉。",
+      "en": "{name} wraps the chip in a clean cloth and stows it in the drawer under the counter."
+    },
+    {
+      "n": 418,
+      "when": "chip:B",
+      "act": "chase"
+    },
+    {
+      "n": 418,
+      "when": "chip:B",
+      "text": "陆闻推开门。外面只剩下雨声。街道上已经看不见林澄的身影。",
+      "en": "{name} opens the door. Just rain. Lin is already out of sight."
+    },
+    {
+      "n": 421,
+      "when": "chip:B",
+      "act": "return"
+    },
+    {
+      "n": 421,
+      "when": "chip:B",
+      "text": "他站了一会儿，最后重新回到店里，把芯片收好。",
+      "en": "He waits, heads back in and puts away the chip."
+    },
+    {
+      "n": 424,
+      "when": "chip:C",
+      "who": "cook",
+      "text": "这个东西……",
+      "en": "This thing..."
+    },
+    {
+      "n": 425,
+      "when": "chip:C",
+      "text": "老板看了一眼芯片。",
+      "en": "Saeki looks at the chip."
+    },
+    {
+      "n": 426,
+      "when": "chip:C",
+      "who": "owner",
+      "text": "先收起来。",
+      "en": "Put it away for now."
+    },
+    {
+      "n": 427,
+      "when": "chip:C",
+      "text": "他停了一下。",
+      "en": "He pauses."
+    },
+    {
+      "n": 428,
+      "when": "chip:C",
+      "who": "owner",
+      "text": "别在店里开。",
+      "en": "Don't open it here."
+    },
+    {
+      "n": 429,
+      "when": "chip:C",
+      "text": "陆闻没有继续问。他把芯片收进抽屉。",
+      "en": "{name} asks nothing more. He puts it in the drawer."
+    },
+    {
+      "n": 432,
+      "act": "unlock"
+    },
+    {
+      "n": 432,
+      "text": "店里的灯逐渐暗下来。",
+      "en": "The lights dim."
+    },
+    {
+      "n": 433,
+      "act": "dim"
+    },
+    {
+      "n": 433,
+      "text": "陆闻开始收拾厨房。老板把旧账本合上，放回柜台下面。今天的营业结束了。雨还没有停。",
+      "en": "{name} cleans the kitchen. Saeki closes the ledger and puts it under the counter. Service is over. The rain hasn't stopped."
+    },
+    {
+      "n": 437,
+      "act": "chair"
+    },
+    {
+      "n": 438,
+      "act": "end"
+    }
+  ]
+}

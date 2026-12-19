@@ -1,6 +1,7 @@
 extends RefCounted
 
 ## 订单由菜名或口味决定。口味单也记一份菜单中的可行参考，方便调试。
+var order_id := ""
 var customer_id: String
 var wait_elapsed: float = 0.0
 var outcome: String = "open"

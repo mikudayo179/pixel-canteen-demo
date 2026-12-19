@@ -9,6 +9,13 @@ const SITES := {
 var markers := {}
 var story := GameState.story
 
+func _draw_weather() -> void:
+	if story.run.is_empty():
+		return
+	var haze := CanvasModulate.new()
+	haze.color = Color("ced2e3") if story.weather()=="overcast" else Color("fffee8")
+	$Map.add_child(haze)
+
 func _ready() -> void:
 	# Build physical walls before the existing walk grid reads the collision shapes.
 	for key in ["repair","clinic"]:
@@ -22,6 +29,7 @@ func _ready() -> void:
 		wall.add_child(collider)
 		$Map.add_child(wall)
 	super()
+	_draw_weather()
 	$Map/CollectionPlots/PlotBLabel.text = tr("生鲜货箱")
 	$Map/Block.add_child(preload("res://counter/sites.gd").new())
 	for key: String in SITES:
@@ -45,7 +53,11 @@ func _ready() -> void:
 func _show_map(id: String, restoring := false) -> void:
 	super(id,restoring)
 	if id=="street":
-		status_label.text = story.objective() + "    /    " + tr("北边采购，南边开店。")
+		if story.visit_pending():
+			$Map/CanteenEntrance/EntranceLabel.text = tr("见林澄")
+			status_label.text = story.objective()
+		else:
+			status_label.text = story.objective() + "    /    " + tr("北边采购，南边开店。")
 
 func _populate_collection_spots() -> void:
 	var produce := ["greens","chili","mushroom","fish","egg","pork"]
@@ -77,6 +89,8 @@ func _on_arrival(target: Node2D) -> void:
 		super(target)
 
 func _get_interaction_hint() -> String:
+	if not market.visible and story.visit_pending() and _is_near(canteen_entrance,return_distance):
+		return tr("[E] 赴约  ·  林澄  %s") % story.tuesday.quest.time
 	if not market.visible:
 		for key: String in markers:
 			if _is_near(markers[key],52):
@@ -107,6 +121,9 @@ func _visit(key: String) -> void:
 				choice.present(title,tr("手术灯亮着。请在门外等候。") + "  " + story.objective())
 
 func _answer(id: String) -> void:
+	if id=="wait_for_lin":
+		_meet_lin()
+		return
 	if id not in ["search","deliver","home"]:
 		super(id)
 		return
@@ -127,5 +144,34 @@ func _answer(id: String) -> void:
 
 # Running out of ingredients should not lock the conversation at closing time.
 func _enter_canteen() -> void:
+	if _transitioning or choice.visible:
+		return
+	if story.visit_pending():
+		player.cancel_walk()
+		player.controls_enabled = false
+		player.set_interaction_hint("")
+		if GameState.minute < story.visit_minute():
+			choice.present(tr("《序列号》  ·  林澄"),tr("离约定时间还有 %d 分钟。等到她来，还是先去备货？") % (story.visit_minute()-GameState.minute),
+				{"wait_for_lin":tr("等到 %s") % story.tuesday.quest.time,"":tr("继续备货")})
+		else:
+			_meet_lin()
+		return
 	GameState.chime("open")
 	_change_scene("res://nighttime.tscn")
+
+func _meet_lin() -> void:
+	if _transitioning or not story.visit_pending():
+		player.controls_enabled = true
+		return
+	# Time advances through actions, so an exact minute match would lose this event.
+	var before := GameState.minute
+	GameState.minute = maxi(before,story.visit_minute())
+	GameState.mark_story_event_seen("serial_entered")
+	_transitioning = true
+	if _save() and GameState.enter_stage()==OK:
+		return
+	GameState.minute = before
+	GameState.seen_story_events.erase("serial_entered")
+	_transitioning = false
+	player.controls_enabled = true
+	status_label.text = tr("无法进入食堂，请重试。")

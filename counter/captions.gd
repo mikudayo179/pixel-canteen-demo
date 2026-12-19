@@ -22,6 +22,7 @@ func _ready() -> void:
 	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	column.add_theme_constant_override("separation",3)
 	var row := HBoxContainer.new()
+	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	row.add_theme_constant_override("separation",20)
 	content.add_child(row)
 	row.add_child(column)
@@ -42,5 +43,8 @@ func _layout() -> void:
 
 func _render_line() -> void:
 	super()
+	# Narration has no speaker row. Keep the advance button in the same place.
+	speaker_label.visible = not speaker_label.text.is_empty()
+	body_label.vertical_alignment = VERTICAL_ALIGNMENT_TOP if speaker_label.visible else VERTICAL_ALIGNMENT_CENTER
 	_layout()
 	line_started.emit(dialogue_lines[current_line])

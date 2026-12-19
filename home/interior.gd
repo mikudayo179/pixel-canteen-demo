@@ -79,7 +79,9 @@ func _skyline() -> void:
 	glow(238,74,19,53,"ff668944")
 	if dawn:
 		glow(192,81,98,72,"ffcf994b")
-	for i in (12 if dawn else 76):
+	if GameState.story.weather()=="overcast":
+		box(123,33,140,91,"4b465861")
+	for i in ((12 if dawn else 76) if GameState.story.weather()=="rain" else 0):
 		var y := 33+(i*47+int(ticks*(39+i%5*13)))%88
 		box(124+(i*51)%138,y,1,3+i%4,"b7e9ff44")
 	for x in [124,160,224,260]:

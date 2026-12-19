@@ -14,6 +14,8 @@ var leaving := false
 var destination := 0.0
 var look := 0
 var speaking := false
+var smiling := false
+var appearance := ""
 var highlight := false
 var alert := false
 var dish := ""
@@ -24,6 +26,7 @@ var _phase := 0.0
 
 func setup(key: String, data: Dictionary, at: Vector2, customer := false) -> void:
 	role = key
+	appearance = data.get("appearance",key)
 	profile = data
 	position = at
 	guest = customer
@@ -67,7 +70,7 @@ func _draw() -> void:
 		_legs()
 	draw_set_transform(Vector2(0,-bob))
 	_coat(gesture)
-	if guest and not walking and not leaving:
+	if guest and not standing and not walking and not leaving:
 		draw_set_transform(Vector2.ZERO)
 		_sitting(sip,gesture)
 	draw_set_transform(Vector2(_gaze*2,-bob+int(sip)))
@@ -75,7 +78,8 @@ func _draw() -> void:
 	draw_set_transform(Vector2.ZERO)
 	if guest and dish != "":
 		var dish_x := 14 if role=="colleague" else -27
-		draw_texture_rect(GameState.catalog.icon(dish),Rect2(dish_x,102-roundi(position.y),14,14),false)
+		var lift := roundi(6*sin(fmod(moment,3.7)*PI/1.15)) if sip else 0
+		draw_texture_rect(GameState.catalog.icon(dish),Rect2(dish_x+lift,102-roundi(position.y)-lift,14,14),false)
 		for n in 2:
 			var rise := (int(moment*12)+n*6)%12
 			draw_rect(Rect2(dish_x+3+n*5,15-rise,2,2),Color(1,0.89,0.74,0.5-rise*0.04))
@@ -232,7 +236,7 @@ func _head() -> void:
 	box(-8,12,5,4,hair)
 	box(-4,12,3,2,hair)
 	box(4,12,4,3,hair)
-	match role:
+	match appearance:
 		"cook":
 			box(-8,0,8,3,hair)
 			box(5,1,4,5,hair)
@@ -295,7 +299,10 @@ func _head() -> void:
 			box(x-3,16,7,1,INK)
 			box(x-3,17,1,4,INK)
 			box(x-2,21,5,1,INK)
-		if role == "violet" and d == 1:
+		if appearance == "violet" and d == 1:
 			box(x-1,21,4,1,"7af8f1")
 	box(_gaze*2-1,21,2,1,shadow)
 	box(_gaze*2-1,23,3,2 if speaking and sin(moment*21)>0 else 1,INK)
+	if smiling:
+		box(_gaze*2-2,22,1,1,INK)
+		box(_gaze*2+2,22,1,1,INK)

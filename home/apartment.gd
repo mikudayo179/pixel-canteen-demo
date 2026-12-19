@@ -8,6 +8,8 @@ var tabs := {}
 var heading: Label
 var page: Label
 var report_nodes := []
+const Device = preload("res://home/device.gd")
+var device: Device
 
 func _ready() -> void:
 	super()
@@ -27,11 +29,13 @@ func _ready() -> void:
 		outside.pressed.connect(_leave_home)
 		links.bed.disabled = true
 	elif _new_message():
-		links.pc.text = "• " + tr("新消息")
+		links.pc.text = "• " + (tr("新消息") if story.run.is_empty() else tr("对话记录"))
 		links.pc.modulate = Color("81ffcb")
 	_update_hint()
 
 func _new_message() -> bool:
+	if not story.run.is_empty():
+		return story.mail_read.size()<story.edition.directory.size()
 	return GameState.has_seen_story_event("archive_unlocked") and "record" not in story.mail_read
 
 func _leave_home() -> void:
@@ -41,6 +45,9 @@ func _leave_home() -> void:
 func _update_hint() -> void:
 	super()
 	if GameState.last_save_error != OK:
+		return
+	if not story.run.is_empty():
+		hint.text = story.objective()+"    /    "+tr("点击右上角前往街区。") if morning else tr("电脑可查看对话记录与委托。点击床睡到明天。")
 		return
 	if _new_message():
 		hint.text = tr("电脑收到一封新消息。打开收件箱，查看旧资料。")
@@ -92,7 +99,7 @@ func _arrive() -> void:
 		"bed":
 			if morning:
 				choice.present(tr("床"),tr("今天还可以在街区活动。"))
-			elif _new_message():
+			elif story.run.is_empty() and _new_message():
 				choice.present(tr("新消息"),tr("电脑还有一条未读记录。可以稍后查看。"),
 					{"sleep":tr("睡觉"),"check":tr("看电脑")})
 			else:
@@ -115,6 +122,14 @@ func _answer(id: String) -> void:
 		super(id)
 
 func _build_terminal() -> void:
+	if not story.run.is_empty():
+		device = preload("res://home/device.gd").new()
+		add_child(device)
+		terminal = device.build()
+		tabs = device.tabs
+		device.closed.connect(_close_terminal)
+		device.read_changed.connect(_read_note)
+		return
 	super()
 	terminal.position = Vector2(48,83)
 	terminal.size = Vector2(633,430)
@@ -134,7 +149,14 @@ func _build_terminal() -> void:
 	page.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	page.add_theme_constant_override("line_spacing",6)
 
+func _read_note() -> void:
+	links.pc.text = tr("电脑") if not _new_message() else "• " + tr("对话记录")
+	_save()
+
 func _show_page(id: String) -> void:
+	if device!=null:
+		device.show_page(id)
+		return
 	for key: String in tabs:
 		tabs[key].modulate = Color.WHITE if key==id else Color("ae9c97")
 	for node in report_nodes:

@@ -134,7 +134,7 @@ func _update_edge() -> void:
 		elif tool.can_time_heat():
 			label = tr("火候")
 		elif not tool.job.is_empty():
-			label = "%d%%" % roundi(tool.progress_ratio()*100)
+			label = tr("制作中")
 		hud.kitchen[key].text = label
 	if opened and _seconds >= _notice_until and not captions.visible:
 		hud.hint.text = _hint()
@@ -172,7 +172,7 @@ func _notice(value: String) -> void:
 	_notice_until = _seconds+3.2
 
 func _name_of(key: String) -> String:
-	return tr(data.cast[key].name)
+	return data.cast[key].name if key=="cook" and not GameState.story.run.is_empty() else tr(data.cast[key].name)
 
 func _hit(point: Vector2) -> String:
 	# A seated customer is in front of the staff. The upper row of faces is
@@ -297,6 +297,7 @@ func _act() -> void:
 	if shift.tray.is_empty():
 		var job = shift.assigned.find_key(key)
 		_use_tool(shift.tool_for(key) if job == null else job)
+		shift.preferred = key
 		return
 	_clear()
 	_pending = key
@@ -317,7 +318,8 @@ func _arrived() -> void:
 		cast[key].pose = Person.Pose.EAT
 		cast[key].moment = 0
 		cast.cook.look = -1
-		_notice("%s    •    %d/5     +$%d" % [_name_of(key),shift.ratings[key],shift.payments[key]])
+		if shift.payments.has(key):
+			_notice("%s    •    %d/5     +$%d" % [_name_of(key),shift.ratings[key],shift.payments[key]])
 		GameState.spend_minutes(40)
 		_after_plate(key)
 		_save()
@@ -330,6 +332,7 @@ func _use_tool(key: String) -> void:
 	if not bar.jobs.has(key) or not opened or captions.visible or get_tree().paused:
 		return
 	_clear()
+	shift.preferred = ""
 	_pending = key
 	var x: int = Bar.CENTERS[Bar.TOOLS.find(key)]
 	cast.cook.move_to(x-6)
@@ -534,12 +537,16 @@ func _save() -> bool:
 	state.owner_x = cast.owner.destination
 	state.cook_x = cast.cook.position.x
 	state.conversation = _scene if captions.visible else ""
+	_save_room(state)
 	GameState.sitting = state
 	if GameState.save_checkpoint("night") != OK:
 		_notice(tr("暂时无法存档，请检查磁盘。"))
 		pause.message_label.text = hud.hint.text
 		return false
 	return true
+
+func _save_room(_state: Dictionary) -> void:
+	pass
 
 func _restore_seats() -> void:
 	var state := GameState.sitting

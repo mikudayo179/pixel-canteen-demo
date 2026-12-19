@@ -22,13 +22,22 @@ func present(heading: String, body: String, options: Dictionary = {}) -> void:
 		button.hide()
 		button.queue_free()
 	buttons.clear()
-	get_child(0).get_child(2).visible = not required
+	var panel := get_child(0) as Panel
+	var wide := options.size()==3
+	panel.position.y = 487 if wide else 516
+	panel.size.y = 150 if wide else 120
+	title.visible = not wide
+	text.visible = not wide
+	panel.get_child(2).visible = not required
 	title.text = heading
 	text.text = body
 	text.size.x = 936 if options.is_empty() else 647
 	for id: String in options:
 		var x := 1014 - 160 * (options.size() - buttons.size())
 		var button := _button(get_child(0),Rect2(x,58,154,44),options[id])
+		if wide:
+			button.position = Vector2(16,8+buttons.size()*46)
+			button.size = Vector2(1000,42)
 		button.pressed.connect(finish.bind(id))
 		buttons[id] = button
 	show()

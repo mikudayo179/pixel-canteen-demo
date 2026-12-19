@@ -22,6 +22,7 @@ func _run() -> void:
 		if argument.begins_with("--capture="):
 			_capture_dir = argument.trim_prefix("--capture=")
 	GameState.checkpoint_path = _checkpoint_path
+	GameState.set_language("en")
 	if not _test_recipe_logic():
 		return
 	if not _check(get_tree().change_scene_to_file("res://main_menu.tscn") == OK, "main menu loads"):

@@ -18,6 +18,12 @@ func _ready() -> void:
 	sound.set_volume("music", 0)
 	await get_tree().create_timer(0.16).timeout
 	await _measure("muted music", true)
+	sound.set_weather("rain")
+	await get_tree().create_timer(0.95).timeout
+	await _measure("scheduled rain")
+	sound.set_weather("clear")
+	await get_tree().create_timer(0.95).timeout
+	await _measure("clear night", true)
 	for id in sound.CUES:
 		sound.play(id)
 		await _measure(id)

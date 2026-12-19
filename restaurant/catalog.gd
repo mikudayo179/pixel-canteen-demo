@@ -17,6 +17,12 @@ func _init() -> void:
 	for entry: Dictionary in raw.get("recipes", []):
 		recipes[str(entry["id"])] = entry
 
+func add_house(config: Dictionary) -> void:
+	for item in config.ingredients:
+		ingredients[item.id] = item
+	for recipe in config.recipes:
+		recipes[recipe.id] = recipe
+
 func cost(id: String, extra: String = "") -> Dictionary:
 	if not recipes.has(id) or (not extra.is_empty() and not ingredients.has(extra)):
 		return {}

@@ -14,9 +14,15 @@ var tray: Dictionary = {}
 var carrying := ""
 var payments := {}
 var ratings := {}
+var dining := {}
+var house := false
+var preferred := ""
 var guests := {}
 
 func setup(profiles: Dictionary, kitchen: Dictionary) -> void:
+	house = not GameState.story.run.is_empty()
+	if house and GameState.day_number==1:
+		people = ["mint","violet","amber"]
 	stations = kitchen
 	guests = profiles
 	if profiles.has("colleague"):
@@ -39,7 +45,8 @@ func setup(profiles: Dictionary, kitchen: Dictionary) -> void:
 			if not taste.is_empty() and not recipe.tags.has(taste):
 				profile = profile.duplicate()
 				profile.erase("request")
-			orders[key] = Order.new(id, recipe, 35, profile, profile.get("id","counter-" + key))
+			orders[key] = Order.new(id, recipe, int(profile.get("budget",35)), profile, profile.get("id","counter-" + key))
+			orders[key].order_id = "%d/%s" % [GameState.day_number,key]
 			break
 
 func _reserve(stock: Dictionary, cost: Dictionary) -> bool:
@@ -56,7 +63,7 @@ func take(key: String) -> void:
 		GameState.chime("pick")
 
 func pending(key: String) -> bool:
-	return accepted.has(key) and not payments.has(key)
+	return accepted.has(key) and not payments.has(key) and not dining.has(key) and orders[key].outcome=="open"
 
 func tickets() -> Dictionary:
 	var result := {}
@@ -76,7 +83,11 @@ func start(tool: String, id: String, extra: String) -> String:
 	var target := ""
 	# Reserve a real diner for each job. A flexible taste ticket may also match
 	# another table's plate, so named orders get first choice.
-	for key: String in people:
+	var candidates := people.duplicate()
+	if house and preferred in candidates:
+		candidates.erase(preferred)
+		candidates.push_front(preferred)
+	for key: String in candidates:
 		if not pending(key) or key in assigned.values() or key == carrying:
 			continue
 		var order: Order = orders[key]
@@ -92,6 +103,8 @@ func start(tool: String, id: String, extra: String) -> String:
 		return tr("剩余食材不足。")
 	for key: String in orders:
 		if key == target or key in assigned.values() or key == carrying or payments.has(key):
+			continue
+		if orders[key].outcome!="open":
 			continue
 		if not _reserve(stock, GameState.catalog.cost(orders[key].recipe_id)):
 			return tr("这份菜会占用另一桌预留的食材。")
@@ -115,7 +128,7 @@ func serve(key: String) -> bool:
 	if not pending(key) or tray.is_empty():
 		return false
 	var order: Order = orders[key]
-	if not order.matches(tray, GameState.active_menu):
+	if (house and carrying!=key) or not order.matches(tray, GameState.active_menu):
 		order.wrong_dish_attempts += 1
 		return false
 	# When two identical orders exchange places, keep the other job assigned.
@@ -133,20 +146,37 @@ func serve(key: String) -> bool:
 			return false
 	if not order.complete(tray.id):
 		return false
-	var rating := order.satisfaction(tray,1)
-	var price := order.payment_for(tray.price,rating)
-	var tip := order.tip_for(rating,price)
+	dining[key] = tray
+	tray = {}
+	carrying = ""
+	if house:
+		GameState.chime("serve")
+	else:
+		settle(key)
+	return true
+
+# Handoff, meal and payment are separate checkpoints. Only a plated meal can settle.
+func settle(key: String, credit := false) -> void:
+	if not dining.has(key):
+		return
+	var order: Order = orders[key]
+	var dish: Dictionary = dining[key]
+	dining.erase(key)
+	var patience := float(guests[key].get("patience",120))
+	var rating := order.satisfaction(dish,1.0-order.wait_elapsed/patience)
+	var price := order.payment_for(dish.price,rating) if not credit else 0
+	var tip := order.tip_for(rating,price) if not credit else 0
+	if house and GameState.day_number==1:
+		tip = maxi(tip,1) if key=="violet" else 0
 	var profile: Dictionary = guests[key].duplicate()
 	profile.id = profile.get("id","counter_" + key)
 	# GuestOrder rates from 1 to 5. The shared ledger and affinity use percentages.
 	GameState.record_service(price,tip,rating * 20,profile.id)
-	GameState.queue_gift(profile)
+	if not house:
+		GameState.queue_gift(profile)
 	ratings[key] = rating
 	payments[key] = price + tip
-	tray = {}
-	carrying = ""
 	GameState.chime("happy" if rating >= 4 else "serve")
-	return true
 
 # Store values only. Orders have to be reconstructed from their original recipe
 # IDs, not re-rolled from inventory that has already paid for meals.
@@ -155,11 +185,11 @@ func snapshot() -> Dictionary:
 	for key: String in orders:
 		var order: Order = orders[key]
 		tickets_by_guest[key] = {"id":order.recipe_id,"tag":order.requested_tag,
-			"served":order.delivered_recipe_id,"mistakes":order.wrong_dish_attempts}
+			"wait":order.wait_elapsed,"failed":order.outcome=="failed","served":order.delivered_recipe_id,"mistakes":order.wrong_dish_attempts}
 	var tools := {}
 	for tool: String in assigned:
 		tools[tool] = {"job":stations[tool].job, "plate":stations[tool].ready_meal}
-	return {"orders":tickets_by_guest,"tools":tools,"accepted":accepted,"assigned":assigned,
+	return {"dining":dining,"orders":tickets_by_guest,"tools":tools,"accepted":accepted,"assigned":assigned,
 		"carrying":carrying,"tray":tray,"payments":payments,"ratings":ratings}.duplicate(true)
 
 func _plate(saved: Dictionary) -> Dictionary:
@@ -170,7 +200,11 @@ func _plate(saved: Dictionary) -> Dictionary:
 func _restore(saved: Dictionary) -> void:
 	for key: String in saved.orders:
 		var ticket: Dictionary = saved.orders[key]
-		var order := Order.new(ticket.id,GameState.catalog.recipes[ticket.id],35,guests[key],guests[key].get("id","counter-" + key))
+		var order := Order.new(ticket.id,GameState.catalog.recipes[ticket.id],int(guests[key].get("budget",35)),guests[key],guests[key].get("id","counter-" + key))
+		order.order_id = "%d/%s" % [GameState.day_number,key]
+		order.wait_elapsed = ticket.get("wait",0.0)
+		if ticket.get("failed",false):
+			order.fail()
 		order.requested_tag = ticket.tag
 		order.wrong_dish_attempts = ticket.mistakes
 		if not ticket.served.is_empty():
@@ -179,6 +213,8 @@ func _restore(saved: Dictionary) -> void:
 	for tool: String in saved.tools:
 		stations[tool].job = saved.tools[tool].job.duplicate()
 		stations[tool].ready_meal = _plate(saved.tools[tool].plate)
+	for key in saved.get("dining",{}):
+		dining[key] = _plate(saved.dining[key])
 	accepted = saved.accepted.duplicate()
 	assigned = saved.assigned.duplicate()
 	carrying = saved.carrying

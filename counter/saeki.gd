@@ -1,0 +1,434 @@
+extends "res://counter/house.gd"
+
+# The cursor denotes the first unconfirmed event. Skipped branches have no effects.
+var target := ""
+var script_rows: Array
+var props := preload("res://counter/props.gd").new()
+var ending := false
+var auto_button: Button
+var save_button: Button
+var time_on_line := 0.0
+var autoplay := false
+var ticket: Panel
+var diner_name: Label
+var dish_title: Label
+var timing: ProgressBar
+
+func _profiles() -> Dictionary:
+	var profiles := super()
+	var identities := {"mint":["tao","陶叔","清淡"],"amber":["jiang","江岚","鲜美"],"violet":["lin","林澄","鲜美"]}
+	for key in identities:
+		var values: Array = identities[key]
+		profiles.cast[key].merge({"id":values[0],"name":values[1],"kind":"story","likes":[values[2]],"dish":"noodle_soup"},true)
+	profiles.cast.violet.coat = "e6dcce"
+	profiles.cast.violet.shade = "898397"
+	return profiles
+
+func _ready() -> void:
+	script_rows = story.tuesday.events
+	super()
+	$Stage.add_child(props)
+	$Stage.move_child(props,$Stage/Diners.get_index())
+	props.state = runtime
+	var reading := Control.new()
+	reading.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	$UI.add_child(reading)
+	auto_button = hud._button(reading,Rect2(800,5,133,35),tr("自动阅读"))
+	save_button = hud._button(reading,Rect2(941,5,191,35),tr("保存并返回主菜单"))
+	auto_button.hide()
+	save_button.hide()
+	auto_button.pressed.connect(func():
+		autoplay = not autoplay
+		time_on_line = 0
+		auto_button.text = tr("停止自动") if autoplay else tr("自动阅读"))
+	save_button.pressed.connect(_title)
+	if not preparing and story.can_play():
+		opened = true
+		if states.has("amber") and cast.has("amber"):
+			cast.amber.standing = runtime.has("till") or states.amber=="door"
+		_run_script()
+
+func _inspect(key: String) -> void:
+	if key in ["fridge","menu"]:
+		super(key)
+		return
+	if key not in story.checked:
+		story.checked.append(key)
+		GameState.save_checkpoint("night")
+	_inspect_mode()
+	if key=="tools":
+		prompt.present(tr("厨具"),tr("用下方的汤锅按钮开火。面煮好后，在同一处取餐、上菜。"))
+	else:
+		prompt.present(tr("吧台"),tr("三张凳子。尽头靠墙的那张，椅面磨得发亮。"))
+
+func _open_bar() -> void:
+	if not preparing or not _heard("handover") or story.checked.size()!=4 or not GameState.has_seen_story_event("prologue"):
+		return
+	# Temporary bridge for SC-1-02. The new-game prologue alone must not open the chapter.
+	GameState.mark_story_event_seen("SC-1-02")
+	if not story.can_play():
+		return
+	tour.hide()
+	preparing = false
+	GameState.mark_story_event_seen("first_open")
+	GameState.chime("open")
+	GameState.minute = int(story.tuesday.at)
+	opened = true
+	_run_script()
+
+func _process(delta: float) -> void:
+	if preparing or ending:
+		return
+	auto_button.visible = captions.visible
+	save_button.visible = captions.visible or prompt.visible
+	if captions.visible and autoplay:
+		time_on_line += delta
+		if time_on_line>=1.15+captions.body_label.text.length()*0.105:
+			captions._advance_dialogue()
+	_seconds += delta
+	_update_edge()
+
+func _run_script() -> void:
+	if ending or not story.can_play():
+		return
+	_pending = ""
+	target = ""
+	ticket.hide()
+	_clear()
+	hud.show_actions(false)
+	hud.hint.hide()
+	var run := story.run
+	while run.cursor < script_rows.size():
+		var row: Dictionary = script_rows[run.cursor]
+		if row.has("when"):
+			var args: PackedStringArray = row.when.split(":")
+			if run.choices.get(args[0])!=args[1]:
+				run.cursor += 1
+				continue
+		if row.has("choice"):
+			decision = row.choice
+			prompt.required = true
+			var options := {}
+			for option in row.options:
+				options[option.value] = option.value+"    "+_local(option.en if GameState.language=="en" else option.label)
+			prompt.present("","",options)
+			_save()
+			return
+		if row.has("text"):
+			var who: String = row.get("who","")
+			var speaker := _name_of(who) if who!="" else ""
+			var words := _local(row.en if GameState.language=="en" else row.text)
+			_scene = "tuesday"
+			captions.play([{"id":who,"speaker":speaker,"text":words,
+				"pitch":data.cast.get(who,{}).get("pitch",0.9),"tone":int(who=="amber"),"event":""}])
+			captions.step_label.text = ""
+			_save()
+			return
+		var action: PackedStringArray = row.act.split(" ")
+		if action[0] in ["serve","cook"]:
+			target = action[1]
+			shift.take(target)
+			recipes.fixed_extra = action[2] if action.size()>2 else ""
+			recipes.choose_salt = target=="mint"
+			recipes.guest_name = _name_of(target)
+			diner_name.text = _name_of(target)
+			dish_title.text = GameState.catalog.meal(shift.orders[target].recipe_id,recipes.fixed_extra,0).name
+			hud.bag.show()
+			hud.finish.show()
+			_notice_until = 0
+			_update_edge()
+			_save()
+			return
+		if action[0]=="end":
+			_end_night()
+			return
+		run.cursor += 1
+		var delay := _stage(action)
+		if delay>0:
+			locked = true
+			_save()
+			await get_tree().create_timer(delay,false).timeout
+			locked = false
+
+func _local(text: String) -> String:
+	return text.replace("{name}" if GameState.language=="en" else "陆闻",story.run.name)
+
+func _answer(id: String) -> void:
+	if decision.is_empty():
+		return
+	var row: Dictionary = script_rows[story.run.cursor]
+	for option in row.options:
+		if option.value==id:
+			story.run.choices[decision] = id
+			story.run.flags[option.flag] = true
+			story.run.cursor += 1
+			decision = ""
+			prompt.required = false
+			_run_script()
+			return
+
+func _line_started(row: Dictionary) -> void:
+	time_on_line = 0
+	if _scene=="handover":
+		super(row)
+		return
+	for person in cast.values():
+		person.speaking = row.id==person.role
+		if cast.has(row.id) and not person.speaking:
+			person.look = signi(int(cast[row.id].position.x-person.position.x))
+	if cast.has(row.id):
+		var speaker := cast[row.id]
+		speaker.look = -1 if row.id=="cook" else signi(int(cast.cook.position.x-speaker.position.x))
+		if row.id in shift.people:
+			story.note(speaker.profile.id).met = true
+	if cast.has("amber"):
+		cast.amber.smiling = int(script_rows[story.run.cursor].n) in [227,229,286]
+	if row.id=="amber" and story.run.flags.has("no_recommendations") and int(script_rows[story.run.cursor].n)<196:
+		cast.amber.look = -1
+
+func _conversation_ended() -> void:
+	if _scene=="handover":
+		super()
+		return
+	for person in cast.values():
+		person.speaking = false
+	story.run.cursor += 1
+	_run_script()
+
+# The script allows one guest at a time. Use one ticket for the entire job,
+# with the same pot and delivery controls as normal service.
+func _build_orders() -> void:
+	hud.bag.position.x = 907
+	hud.finish.text = tr("暂停")
+	hud.tray_label.hide()
+	hud.show_actions(false)
+	ticket = hud._panel(hud,Rect2(308,536,536,86),"211b28fc")
+	ticket.hide()
+	# The kitchen pauses this scene before its next frame, so clear the ticket immediately.
+	recipes.visibility_changed.connect(func():
+		if recipes.visible:
+			ticket.hide())
+	var icon := TextureRect.new()
+	icon.texture = GameState.catalog.icon("noodle_soup")
+	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	icon.position = Vector2(20,19)
+	icon.size = Vector2(48,48)
+	ticket.add_child(icon)
+	diner_name = hud._label(ticket,Rect2(86,10,264,28),17,"ffc47e")
+	dish_title = hud._label(ticket,Rect2(86,36,264,37),21,"fff0d8")
+	for button: Button in [hud.kitchen.pot,hud.action]:
+		button.reparent(ticket,false)
+		button.position = Vector2(358,19)
+		button.size = Vector2(158,48)
+		button.add_theme_font_size_override("font_size",18)
+		button.add_theme_stylebox_override("normal",hud._style("804027","ce8342",2))
+		button.add_theme_stylebox_override("hover",hud._style("a4552b","ffcc83",2))
+		button.add_theme_stylebox_override("disabled",hud._style("3b3036","624136",1))
+		button.add_theme_color_override("font_disabled_color",Color("edd0a6"))
+	hud.action.text = tr("上菜")
+	timing = ProgressBar.new()
+	timing.show_percentage = false
+	timing.position = Vector2(3,79)
+	timing.size = Vector2(530,4)
+	timing.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	timing.add_theme_stylebox_override("background",hud._style("41313b","41313b",0))
+	timing.add_theme_stylebox_override("fill",hud._style("92dcc2","92dcc2",0))
+	ticket.add_child(timing)
+
+func _update_orders() -> void:
+	if target.is_empty():
+		ticket.hide()
+		return
+	hud.hint.hide()
+	ticket.visible = not locked and not captions.visible and not prompt.visible and not recipes.visible
+	var pot: Button = hud.kitchen.pot
+	var stove = bar.jobs.pot
+	var carrying := shift.carrying==target
+	pot.visible = not carrying
+	hud.action.visible = carrying
+	hud.action.disabled = _pending==target
+	timing.visible = not stove.job.is_empty()
+	timing.value = 100.0*stove.progress_ratio()
+	pot.disabled = _pending=="pot" or (timing.visible and not stove.can_time_heat())
+	if stove.is_idle():
+		pot.text = tr("汤锅 · 选盐量") if recipes.choose_salt else tr("汤锅 · 烹饪")
+	elif stove.can_time_heat():
+		pot.text = tr("把握火候")
+	elif stove.job.get("timed_well",false):
+		pot.text = tr("火候恰好！")
+
+func _focus(key: String) -> void:
+	if key!=target or key.is_empty() or locked:
+		return
+	selected = key
+	_highlight()
+
+func _tickets() -> void:
+	_focus(target)
+
+func _act() -> void:
+	if not target.is_empty() and shift.carrying==target and _pending=="":
+		selected = target
+		super()
+
+func _hint() -> String:
+	return ""
+
+func _ready_dish(tool: Node) -> void:
+	super(tool)
+	_update_orders()
+
+func _use_tool(key: String) -> void:
+	if key=="pot" and not target.is_empty() and shift.tray.is_empty() and not locked:
+		super(key)
+
+func _start(id: String, extra: String) -> void:
+	if target.is_empty() or extra!=recipes.fixed_extra or id!="noodle_soup":
+		return
+	if target=="mint" and recipes.salt_level<1:
+		return
+	super(id,extra)
+	if recipes.visible:
+		return
+	if target=="mint":
+		story.run.choices.salt = ["","A","B","C"][recipes.salt_level]
+	if script_rows[story.run.cursor].act.begins_with("cook "):
+		story.run.cursor += 1
+		_run_script()
+	_save()
+
+func _after_plate(key: String) -> void:
+	states[key] = "eating"
+	if key=="amber":
+		runtime.erase("crack")
+		runtime.erase("white")
+	story.run.cursor += 1
+	_run_script()
+
+func _close_prompt() -> void:
+	if not opened or captions.visible or locked or prompt.visible:
+		return
+	super()
+	pause.title_button.disabled = true
+	pause.message_label.text = tr("首夜尚未结束。可保存进度，稍后继续。")
+
+func _go_home() -> void:
+	pass
+
+# Stage cues and timing are independent from captions, including on Continue.
+func _stage(action: PackedStringArray) -> float:
+	var key := action[1] if action.size()>1 else ""
+	match action[0]:
+		"enter":
+			runtime.erase("outside")
+			if key=="violet":
+				runtime.cooler = true
+			_enter_guest(key,false)
+			cast[key].move_to(56)
+			return 0.38
+		"seat":
+			_seat(key)
+			return absf(cast[key].position.x-bar.seats[shift.people.find(key)])/85.0+0.12
+		"bell":
+			GameState.chime("open")
+		"water":
+			props.slide(story.run.choices.salt=="C")
+			cast.owner.move_to(205)
+			return 0.55 if story.run.choices.salt=="C" else 1.0
+		"box":
+			cast.owner.move_to(94)
+			runtime.box = true
+			runtime.kit = true
+		"glance":
+			cast.owner.alert = true
+		"outside":
+			cast.owner.alert = false
+			runtime.outside = true
+		"bucket":
+			cast.owner.move_to(77)
+			runtime.bucket = true
+			runtime.umbrella = true
+		"pause":
+			cast.owner.alert = true
+			cast.owner.look = 1
+			return 0.45
+		"fold":
+			cast.owner.alert = false
+			cast.owner.move_to(94)
+			runtime.erase("wipe")
+		"finish":
+			states[key] = "finished"
+			cast[key].dish = ""
+			cast[key].pose = Person.Pose.IDLE
+			cast[key].look = -1
+			return 0.35
+		"till":
+			cast.amber.alert = false
+			cast.amber.standing = true
+			runtime.till = true
+		"credit","cash":
+			cast[key].alert = false
+			shift.settle(key,action[0]=="credit")
+			states[key] = "paid"
+			if key=="mint":
+				runtime.erase("kit")
+				runtime.erase("water")
+			if key=="amber":
+				story.run.ledger.jiang = "cash_next" if story.run.flags.has("no_free_favours") else "tab"
+				story.run.log.jiang = GameState.time_text()
+			else:
+				story.run.log[data.cast[key].id] = GameState.time_text()
+		"door":
+			seated = maxi(0,seated-1)
+			states[key] = "door"
+			runtime.erase("umbrella")
+			cast[key].standing = true
+			cast[key].move_to(55)
+			return absf(cast[key].position.x-55)/85.0+0.1
+		"exit":
+			if key=="violet":
+				runtime.erase("cooler")
+			var seconds := absf(cast[key].position.x-18)/85.0
+			_exit_guest(key)
+			return seconds+0.05
+		"wipe":
+			cast.owner.move_to(134)
+			runtime.wipe = true
+			return 0.55
+		"tap":
+			cast.cook.move_to(210)
+			runtime.tap = true
+		"stop":
+			runtime.erase("tap")
+		"chase":
+			cast.cook.move_to(48)
+			return 1.65
+		"return":
+			cast.cook.move_to(207)
+		"unlock":
+			story.run.tasks.serial = story.tuesday.quest.duplicate()
+			GameState.mark_story_event_seen("serial_unlocked")
+			runtime.erase("chip")
+			runtime.erase("return_chip")
+			GameState.chime("pick")
+		"dim":
+			create_tween().tween_property(dim,"color:a",0.35,1.2)
+		_:
+			runtime[action[0]] = true
+	return 0
+
+func _end_night() -> void:
+	ending = true
+	locked = true
+	hud.hide()
+	auto_button.hide()
+	save_button.hide()
+	props.state.chair = true
+	props.state.erase("ledger")
+	cast.owner.move_to(75)
+	cast.cook.move_to(320)
+	await get_tree().create_timer(1.45).timeout
+	await create_tween().tween_property(dim,"color:a",1.0,1.1).finished
+	GameState.mark_story_event_seen("tuesday_end")
+	_closing = true
+	GameState.go_home()

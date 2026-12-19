@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://counter/appointment.gd" id="visit"]
+[ext_resource type="Script" path="res://counter/interior.gd" id="back"]
+[ext_resource type="Script" path="res://counter/countertop.gd" id="bar"]
+[ext_resource type="PackedScene" path="res://counter/person.tscn" id="actor"]
+[ext_resource type="PackedScene" path="res://dialogue_box.tscn" id="dialogue"]
+[ext_resource type="Script" path="res://counter/captions.gd" id="captions"]
+[ext_resource type="Script" path="res://counter/panel_ui.gd" id="ui"]
+
+[node name="Appointment" type="Node2D"]
+script = ExtResource("visit")
+
+[node name="Stage" type="Node2D" parent="."]
+scale = Vector2(3, 3)
+
+[node name="Interior" type="Node2D" parent="Stage"]
+script = ExtResource("back")
+modulate = Color(0.94, 0.99, 1, 1)
+
+[node name="Cook" parent="Stage" instance=ExtResource("actor")]
+
+[node name="Counter" type="Node2D" parent="Stage"]
+script = ExtResource("bar")
+daytime_visit = true
+
+[node name="Lin" parent="Stage" instance=ExtResource("actor")]
+visible = false
+
+[node name="HUD" type="Control" parent="."]
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+script = ExtResource("ui")
+
+[node name="Dialogue" parent="." instance=ExtResource("dialogue")]
+script = ExtResource("captions")

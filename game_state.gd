@@ -21,6 +21,13 @@ var current_scene: String:
 		if story.active:
 			if stage == "home" or story.morning_home:
 				return "res://home/apartment.tscn"
+			if not story.run.is_empty():
+				if not has_seen_story_event("prologue"):
+					return "res://counter/prologue.tscn"
+				if story.visiting():
+					return Chapter.VISIT_SCENE
+				if stage=="night":
+					return "res://counter/saeki.tscn" if day_number==1 else "res://counter/daily.tscn"
 			if stage == "night":
 				return "res://counter/chapter_room.tscn"
 			if day_number == 1:
@@ -106,7 +113,7 @@ func _load_english() -> void:
 	for key: String in map:
 		translation.add_message(key, map[key])
 	TranslationServer.add_translation(translation)
-	set_language("en")
+	set_language("zh" if OS.get_name()=="Windows" else "en")
 
 func chime(event: String) -> void:
 	sound.play(event)
@@ -116,7 +123,18 @@ func start_chapter() -> void:
 	story.active = true
 	minute = 1050
 
+func start_edition(display_name: String) -> void:
+	start_chapter()
+	story.begin(display_name.strip_edges())
+	catalog.add_house(story.edition)
+	inventory.clear()
+	active_menu.assign(["noodle_soup","scallion","pan_tofu"])
+	for id in catalog.ingredients:
+		inventory[id] = int(story.edition.stock.get(id,0))
+		market_stock[id] = int(catalog.ingredients[id].get("market_stock",8))
+
 func start_new_game() -> void:
+	catalog = Catalog.new()
 	story = Chapter.new()
 	last_save_error = OK
 	requests.clear()
@@ -188,9 +206,43 @@ func place_name(at: String, map_id: String) -> String:
 func spend_minutes(amount: int) -> void:
 	minute = mini(minute + amount, 1079 if stage == "daytime" else 1379)
 
+func transition(place: String) -> void:
+	if story.run.is_empty():
+		return
+	sound.set_weather(story.weather())
+	var veil := CanvasLayer.new()
+	veil.layer = 20
+	var shade := ColorRect.new()
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shade.color = Color("101627")
+	shade.size = Vector2(1152,648)
+	veil.add_child(shade)
+	var caption := Label.new()
+	caption.size = shade.size
+	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	caption.text = tr("第 %d 天") % day_number+"    /    "+time_text()+"    ·    "+place
+	caption.add_theme_font_size_override("font_size",24)
+	caption.modulate = Color("ffdc97")
+	shade.add_child(caption)
+	add_child(veil)
+	var tween := create_tween()
+	tween.tween_interval(0.13)
+	tween.tween_property(shade,"modulate:a",0.0,0.42)
+	tween.tween_callback(veil.queue_free)
+
 func enter_stage() -> Error:
 	var result := get_tree().change_scene_to_file(current_scene)
 	if result == OK:
+		var where := place_name(stage,current_map)
+		if story.morning_home:
+			where = tr("清晨住所")
+		elif story.visiting():
+			where = tr("佐伯食堂")
+		elif day_number==1 and stage=="daytime":
+			where = tr("餐馆门口") if has_seen_story_event("prologue") else tr("下层城区")
+		transition(where)
 		save_checkpoint(stage)
 	return result
 
@@ -374,14 +426,30 @@ func read_progress() -> Dictionary:
 	# Load the last V3 morning only until the new slot exists. Never overwrite that file.
 	var path := checkpoint_path
 	if path == Checkpoint.PATH and not FileAccess.file_exists(path):
-		path = Checkpoint.PREVIOUS if FileAccess.file_exists(Checkpoint.PREVIOUS) else Checkpoint.LEGACY
+		path = Checkpoint.CHAPTER if FileAccess.file_exists(Checkpoint.CHAPTER) else (Checkpoint.PREVIOUS if FileAccess.file_exists(Checkpoint.PREVIOUS) else Checkpoint.LEGACY)
 	var data := Checkpoint.read(path)
 	if data.is_empty() or not world.maps.has(data.get("map","street")):
 		return {}
 	if not Chapter.valid(data.get("chapter",{}),data.get("stage","daytime"),data.day):
 		return {}
+	var edition: Dictionary = data.get("chapter",{}).get("run",{})
+	var saved_catalog := Catalog.new()
+	if not edition.is_empty():
+		saved_catalog.add_house(story.edition)
+		if edition.cursor < 0 or edition.cursor >= story.tuesday.events.size() or edition.page<0 or edition.page>story.edition.prologue.size():
+			return {}
+		if data.day>1 and "tuesday_end" not in data.seen:
+			return {}
+		if not data.sitting.is_empty():
+			if not data.sitting.get("states") is Dictionary or not data.sitting.get("runtime") is Dictionary or not data.sitting.get("seconds") is float:
+				return {}
+			for slot in data.sitting.states:
+				if slot not in ["mint","amber","violet"]:
+					return {}
+			if data.day==1 and (not data.seen.has("SC-1-02") or not data.seen.has("prologue") or not data.seen.has("bar_handover") or data.chapter.checked.size()!=4):
+				return {}
 	if not data.get("sitting",{}).is_empty():
-		if not Checkpoint.valid_sitting(data.sitting,catalog.recipes):
+		if not Checkpoint.valid_sitting(data.sitting,saved_catalog.recipes):
 			return {}
 		if not data.get("chapter",{}).is_empty():
 			var dialogue: String = data.sitting.conversation
@@ -418,6 +486,8 @@ func load_checkpoint() -> String:
 		return ""
 	start_new_game()
 	story.restore(data.get("chapter",{}))
+	if not story.run.is_empty():
+		catalog.add_house(story.edition)
 	stage = data.get("stage","daytime")
 	current_map = data.get("map","street")
 	for id: String in data.get("maps",[]):
@@ -431,7 +501,7 @@ func load_checkpoint() -> String:
 	for key: String in DAILY:
 		set(key, data.get("ledger",{}).get(key,0))
 	for item: String in catalog.ingredients:
-		market_stock[item] = data.get("stock",{}).get(item,market_stock[item])
+		market_stock[item] = data.get("stock",{}).get(item,market_stock.get(item,8))
 	daily_consumed.assign(data.get("consumed",{}))
 	for id: String in requests:
 		var status: String = data.get("requests",{}).get(id,"unaccepted")

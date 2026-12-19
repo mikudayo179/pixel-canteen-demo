@@ -18,16 +18,56 @@ var _recipe_ids: Array[String] = []
 var _selected_index: int = -1
 var _orders: Dictionary = {}
 var picks := {}
+var fixed_extra := "*"
+var salt_options := HBoxContainer.new()
+var salt_level := 0
+var guest_name := ""
+var choose_salt := false
 @onready var tickets: Label = $Center/Panel/Padding/Content/Selection/Side/Tickets
 
 func _ready() -> void:
+	salt_options.hide()
+	extra_option.get_parent().add_child(salt_options)
+	salt_options.add_theme_constant_override("separation",10)
+	var group := ButtonGroup.new()
+	var chosen := StyleBoxFlat.new()
+	chosen.bg_color = Color("28554b")
+	chosen.border_color = Color("85ddbb")
+	chosen.set_border_width_all(2)
+	for label in ["少盐","正常","多盐"]:
+		var option := Button.new()
+		option.text = tr(label)
+		option.custom_minimum_size.y = 42
+		option.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		option.toggle_mode = true
+		option.button_group = group
+		option.add_theme_stylebox_override("pressed",chosen)
+		option.add_theme_stylebox_override("hover_pressed",chosen)
+		option.pressed.connect(_season.bind(salt_options.get_child_count()+1))
+		salt_options.add_child(option)
 	recipe_list.item_selected.connect(_select_recipe)
 	extra_option.item_selected.connect(_on_extra_selected)
 	start_button.pressed.connect(_confirm)
 	close_button.pressed.connect(func() -> void: close_requested.emit())
 
+func _season(level: int) -> void:
+	salt_level = level
+	_refresh_details()
+
 func open_for(station_id: String, station_name: String, orders: Dictionary) -> void:
 	picks.clear()
+	# Scripted bowls have only one valid recipe. Keep just the actual decision.
+	var fixed := fixed_extra!="*"
+	$Center/Panel.custom_minimum_size = Vector2(494,0) if fixed else Vector2(850,540)
+	recipe_list.get_parent().visible = not fixed
+	extra_option.visible = not fixed
+	description.visible = not fixed
+	ingredients.get_node("../IngredientTitle").visible = not fixed
+	ingredients.visible = not fixed
+	salt_options.visible = choose_salt
+	salt_level = 0
+	for button: Button in salt_options.get_children():
+		button.set_pressed_no_signal(false)
 	_orders = orders
 	var tickets_text := PackedStringArray()
 	for table: int in _orders:
@@ -35,7 +75,7 @@ func open_for(station_id: String, station_name: String, orders: Dictionary) -> v
 		tickets_text.append("#%d   %s\n       %s" % [table, order.request_label(), order.preference_hint()])
 	tickets.text = "\n".join(tickets_text)
 	# 菜单是正式营业前选择好的菜谱，这里只显示该厨具能做的菜。
-	title_label.text = tr("%s · 选择菜谱") % station_name
+	title_label.text = guest_name+"   ·   "+station_name if fixed else tr("%s · 选择菜谱") % station_name
 	_recipe_ids.clear()
 	recipe_list.clear()
 	_selected_index = -1
@@ -95,6 +135,10 @@ func _select_recipe(index: int) -> void:
 	_selected_index = index
 	# 更换菜谱时重选配料，避免误把上次的加料带到下一道菜。
 	extra_option.select(0)
+	if fixed_extra!="*":
+		for i in extra_option.item_count:
+			if extra_option.get_item_metadata(i)==fixed_extra:
+				extra_option.select(i)
 	_refresh_details()
 
 func _on_extra_selected(_index: int) -> void:
@@ -133,14 +177,23 @@ func _refresh_details() -> void:
 	description.text = tr("%d 秒   ·   售价 $%d   ·   原料市价 $%d") % [int(recipe["seconds"]), int(recipe["price"]), value]
 	description.text += "\n" + tags + "\n" + tr("招牌搭配：%s   ·   基础品质 %d") % [
 			pairing, GameState.catalog.quality_for(recipe_id, extra_id, false)]
-	extra_option.disabled = false
+	extra_option.disabled = fixed_extra!="*"
 
 	# 预览应扣数量与玩家当前库存，确认时食堂脚本会再检查一次库存。
 	var costs: Dictionary = GameState.catalog.cost(recipe_id, extra_id)
+	var compact := PackedStringArray()
 	for ingredient_id in costs:
 		var id := str(ingredient_id)
 		var details: Dictionary = GameState.catalog.ingredients.get(id, {})
-		_add_ingredient(id, tr(details.get("name", id)), int(costs[id]))
+		if costs.size()>3:
+			compact.append("%s ×%d [%d]" % [tr(details.name),int(costs[id]),GameState.inventory.get(id,0)])
+		else:
+			_add_ingredient(id, tr(details.get("name", id)), int(costs[id]))
+	if not compact.is_empty():
+		var list := Label.new()
+		list.text = tr("自动备料  [库存]") + "\n" + "    ".join(compact.slice(0,3)) + "\n" + "    ".join(compact.slice(3))
+		list.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		ingredients.add_child(list)
 
 	var can_start: bool = GameState.can_consume(costs)
 	start_button.disabled = not can_start
@@ -173,10 +226,18 @@ func _refresh_details() -> void:
 		elif not (picks.get("rice",false) and picks.get("egg",false)):
 			start_button.disabled = true
 			feedback.text = tr("勾选大米和鸡蛋后开火。")
+	if fixed_extra!="*" and fixed_extra!=extra_id:
+		start_button.disabled = true
+		feedback.text = tr("食材不足")
+	elif choose_salt and salt_level==0 and can_start:
+		start_button.disabled = true
+		feedback.text = tr("请选择盐量")
+	elif fixed_extra!="*" and not start_button.disabled:
+		feedback.text = tr("已备好食材") + "   ·   " + tr("%.1f 秒") % recipe.seconds
 	feedback.modulate = Color.WHITE if can_start else Color("#ff9189")
 
 func _first_bowl() -> bool:
-	return GameState.story.active and GameState.day_number==1 and GameState.completed_order_count==0
+	return GameState.story.run.is_empty() and GameState.story.active and GameState.day_number==1 and GameState.completed_order_count==0
 
 func _pick_ingredient(checked: bool,id: String) -> void:
 	picks[id] = checked
