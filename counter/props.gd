@@ -24,7 +24,6 @@ func _draw() -> void:
 	if state.has("chop") and not state.has("box"):
 		for n in 4:
 			box(196+n*3,106,2,3,"9fc761")
-		box(208,102+roundi(2*sin(elapsed*9)),2,6,"fff4dc")
 	if state.has("water"):
 		var x := roundi(water_x)
 		box(x,101,6,10,"c8eee9")
@@ -60,7 +59,5 @@ func _draw() -> void:
 		box(x,109,8,5,"241d38")
 		box(x+1,110,6,3,"629e96")
 		box(x+3,110,1,2,"fffacb")
-	if state.has("tap"):
-		box(218,102+int(sin(elapsed*29)>0)*3,2,5,"efba8c")
 	if state.has("chair"):
 		glow(134,139,48,42,"ffd78591")

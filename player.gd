@@ -19,15 +19,15 @@ var _blocked_time := 0.0
 var _waypoint := 0
 
 var _facing: int = 0
-var _walk_time: float = 0.0
+const FACING := ["down","up","left","right"]
+var _track := preload("res://restaurant/pixel_track.gd").new("street")
 
 @onready var character_sprite: Sprite2D = $Sprite2D
 @onready var interaction_hint: Label = $InteractionHint
 
 func _ready() -> void:
 	motion_mode = MOTION_MODE_FLOATING
-	_build_walk_frames()
-	character_sprite.frame = _facing
+	_update_walk(Vector2.ZERO)
 
 func configure_room(room: Node) -> void:
 	cancel_walk()
@@ -67,7 +67,7 @@ func _draw() -> void:
 func _physics_process(delta: float) -> void:
 	if not controls_enabled:
 		velocity = Vector2.ZERO
-		_update_walk(Vector2.ZERO, delta)
+		_update_walk(Vector2.ZERO)
 		return
 
 	var arrows := Input.get_vector("ui_left", "ui_right", "ui_up", "ui_down")
@@ -80,7 +80,7 @@ func _physics_process(delta: float) -> void:
 		return
 	velocity = direction * move_speed
 	move_and_slide()
-	_update_walk(direction, delta)
+	_update_walk(get_position_delta())
 
 func _follow_route(delta: float) -> void:
 	var distance := _route[_waypoint] - global_position
@@ -90,7 +90,7 @@ func _follow_route(delta: float) -> void:
 			var arrived := _target
 			cancel_walk()
 			velocity = Vector2.ZERO
-			_update_walk(Vector2.ZERO, delta)
+			_update_walk(Vector2.ZERO)
 			if is_instance_valid(arrived) and not arrived.is_queued_for_deletion():
 				reached.emit(arrived)
 			return
@@ -98,41 +98,23 @@ func _follow_route(delta: float) -> void:
 	velocity = distance.limit_length(move_speed * delta) / delta
 	var before := position
 	move_and_slide()
-	_update_walk(velocity, delta)
+	_update_walk(get_position_delta())
 	queue_redraw()
 	_blocked_time = _blocked_time + delta if before.distance_to(position) < 0.1 else 0.0
 	if _blocked_time >= 0.3:
 		cancel_walk()
 		unreachable.emit()
 
-func _update_walk(direction: Vector2, delta: float) -> void:
-	if direction.is_zero_approx():
-		_walk_time = 0.0
-		character_sprite.frame = _facing
-		return
-	if absf(direction.x) >= absf(direction.y):
-		_facing = 2 if direction.x < 0.0 else 3
-	else:
-		_facing = 1 if direction.y < 0.0 else 0
-	_walk_time = fmod(_walk_time + delta, 0.40)
-	var row: int = 1 + int(_walk_time / 0.20)
-	character_sprite.frame = row * 4 + _facing
-
-func _build_walk_frames() -> void:
-	# 复用已有的四向占位画。第二、三行交替抬起一只脚，保持原尺寸和像素边缘。
-	var base: Image = character_sprite.texture.get_image()
-	var atlas := Image.create_empty(64, 60, false, Image.FORMAT_RGBA8)
-	atlas.blit_rect(base, Rect2i(0, 0, 64, 20), Vector2i.ZERO)
-	for step in range(2):
-		var y: int = (step + 1) * 20
-		atlas.blit_rect(base, Rect2i(0, 0, 64, 20), Vector2i(0, y))
-		for facing in range(4):
-			var x: int = facing * 16 + (3 if step == 0 else 8)
-			atlas.fill_rect(Rect2i(x, y + 17, 5, 3), Color.TRANSPARENT)
-			atlas.blit_rect(base, Rect2i(x, 17, 5, 3), Vector2i(x, y + 16))
-	character_sprite.texture = ImageTexture.create_from_image(atlas)
-	character_sprite.hframes = 4
-	character_sprite.vframes = 3
+func _update_walk(motion: Vector2) -> void:
+	var moving := not motion.is_zero_approx()
+	if moving:
+		if absf(motion.x) >= absf(motion.y):
+			_facing = 2 if motion.x < 0.0 else 3
+		else:
+			_facing = 1 if motion.y < 0.0 else 0
+	_track.select(("move_" if moving else "stopped_") + FACING[_facing])
+	_track.advance(0.0,motion.length())
+	character_sprite.frame = _track.cell
 
 func set_interaction_hint(text: String) -> void:
 	if interaction_hint.text != text:

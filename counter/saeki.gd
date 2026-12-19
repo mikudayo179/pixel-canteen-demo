@@ -30,6 +30,7 @@ func _ready() -> void:
 	$Stage.add_child(props)
 	$Stage.move_child(props,$Stage/Diners.get_index())
 	props.state = runtime
+	cast.cook.visual.stage = runtime
 	var reading := Control.new()
 	reading.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	$UI.add_child(reading)

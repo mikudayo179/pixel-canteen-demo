@@ -87,10 +87,12 @@ func _arrive() -> void:
 		return
 	match target:
 		"photo":
+			cook.visual.activity = "photo"
 			cook.look = -1
 			GameState.mark_story_event_seen("old_photo")
 			choice.present(tr("旧照片"),tr("老店主站在两个孩子中间。左边那个是小时候的我。相纸右下角已经磨白了。"))
 		"radio":
+			cook.visual.activity = "inspect"
 			cook.look = -1
 			story.radio = not story.radio
 			room.station = story.radio
@@ -106,6 +108,7 @@ func _arrive() -> void:
 				super()
 				return
 		"pc":
+			cook.visual.activity = "pc"
 			cook.look = 1
 			terminal.show()
 			_show_page("inbox")

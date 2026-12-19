@@ -88,6 +88,16 @@ func _run() -> void:
 			await _capture(first.decision)
 			await _press(first.prompt.buttons[route])
 		elif room.captions.visible:
+			if n in [42,383,385]:
+				var art := room.cast.cook.visual
+				if n==42:
+					if not _check(art.track.name=="chop_left","chop at scallions"):return
+					await _capture("chop")
+				elif n==383:
+					if not await _until(func():return art.track.name=="tap_right","tap at counter"):return
+					await _frames(3)
+					await _capture("tap")
+				elif not _check(art.track.name!="tap_right","stop clears finger cue"):return
 			if n==247:
 				if not _check(not room.captions.speaker_label.visible and room.captions.speaker_label.text.is_empty(),"narration without heading"):return
 				await _frames(46)
@@ -182,6 +192,7 @@ func _later() -> void:
 			await _press(home.links.pc)
 			if not await _until(func():return home.terminal.visible,"open device"):return
 			await _frames(6)
+			if not _check(home.cook.visual.track.name=="use_pc_right","typing behind device"):return
 			await _capture("device")
 			await _press(home.device.contacts.jiang)
 			if not _check(home.device.current=="jiang" and "jiang" in GameState.story.mail_read,"read transcript"):return
@@ -191,6 +202,7 @@ func _later() -> void:
 			await _capture("ledger")
 			_key(KEY_ESCAPE)
 			await _frames(5)
+			if not _check(home.cook.visual.track.name=="idle_right","device closed"):return
 		await _press(home.links.bed)
 		if not await _until(func():return home.choice.visible and home.choice.buttons.has("sleep"),"sleep"):return
 		await _press(home.choice.buttons.sleep)

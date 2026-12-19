@@ -33,6 +33,7 @@ func _ready() -> void:
 	cast.violet.coat = "e6dcce"
 	cast.violet.shade = "898397"
 	cook.setup("cook",cast.cook,Vector2(217,56))
+	cook.visual.dialogue = captions
 	cook.look = -1
 	lin.setup("violet",cast.violet,Vector2(30,85),true)
 	lin.standing = true

@@ -1,0 +1,110 @@
+-- Cross-check the reopened master, the CLI frame rectangles and the exported pixels.
+local id,view=app.params.character,app.params.view
+local function read(name)
+  local f=assert(io.open(id.."/"..name..".json","r"))
+  local data=json.decode(f:read("a"))
+  f:close()
+  return data
+end
+local cfg=read("config")[view]
+local data=read(view)
+local s=assert(app.sprite)
+local w,h=cfg.width,cfg.height
+local function sheet(part)
+  local image=Image{fromFile="../../assets/characters/"..id.."/"..view..part..".png"}
+  assert(image and image.width==data.meta.size.w and image.height==data.meta.size.h,"Sheet dimensions")
+  return image
+end
+local full=sheet("")
+local bg=cfg.front and sheet("-back")
+local fg=cfg.front and sheet("-front")
+assert(full.width%w==0 and full.height%h==0 and s.width==w and s.height==h)
+assert(#s.frames==#data.frames and #s.tags==#data.meta.frameTags)
+assert(cfg.order=="columns" or cfg.order=="rows","Unknown sheet order")
+for _,point in ipairs({cfg.origin,cfg.foot}) do
+  assert(point[1]>=0 and point[1]<w and point[2]>=0 and point[2]<h,"Anchor outside canvas")
+end
+local function check_offset(pt)
+  local x,y=cfg.origin[1]+pt[1],cfg.origin[2]+pt[2]
+  assert(x>=0 and x<w and y>=0 and y<h,"Contact or grip outside canvas")
+end
+local function xy(v)
+  if v then return {v[1],v[2]} end
+end
+local result={origin=xy(cfg.origin),foot=xy(cfg.foot),cell={w,h},columns=full.width//w,count=#s.frames,clips={},events={}}
+local expected,visited,occupied={},{},{}
+for action,clip in pairs(cfg.clips) do
+  for _,dir in ipairs(cfg.dirs) do
+    if not clip.dir or clip.dir==dir then expected[action.."_"..dir]={clip,dir} end
+  end
+end
+for _,tag in ipairs(data.meta.frameTags) do
+  local item=assert(expected[tag.name],"Missing clip spec "..tag.name)
+  local spec,dir=item[1],item[2]
+  local key=spec.when..(spec.dir and "" or "_"..dir)
+  assert(not result.events[key],"Ambiguous event "..key)
+  result.events[key]=tag.name
+  expected[tag.name]=nil
+  local clip={ms={},cells={},loop=not spec.once,dir=dir,stride=spec.stride,contact=xy(spec.contact),
+              release=spec.release}
+  if clip.contact then check_offset(clip.contact) end
+  if clip.stride then assert(clip.stride>0 and clip.loop,tag.name) end
+  if spec.grip then
+    assert(#spec.grip==(spec.release or #spec.ms) and #spec.grip<=#spec.ms,"Check release frame "..tag.name)
+    clip.grip={}
+    for _,pt in ipairs(spec.grip) do
+      local point=xy(pt)
+      if dir=="right" then point[1]=-point[1] end
+      check_offset(point)
+      table.insert(clip.grip,point)
+    end
+  end
+  result.clips[tag.name]=clip
+  local unique={}
+  assert(tag.to-tag.from+1==#spec.ms and tag.direction=="forward",tag.name)
+  for i=tag.from+1,tag.to+1 do
+    local entry=data.frames[i]
+    local r=entry.frame
+    assert(not entry.trimmed and not entry.rotated and r.w==w and r.h==h and r.x%w==0 and r.y%h==0)
+    assert(r.x>=0 and r.y>=0 and r.x+w<=full.width and r.y+h<=full.height)
+    local cell=(r.y//h)*result.columns+r.x//w
+    assert(not visited[i] and not occupied[cell],"Double mapping")
+    visited[i],occupied[cell]=true,true
+    if cfg.order=="columns" then
+      assert(r.x//w==((i-1)//cfg.span) and r.y//h==(i-1)%cfg.span,"Facing mismatch")
+    else
+      assert(r.x//w==(i-1)%cfg.span and r.y//h==((i-1)//cfg.span),"Row order mismatch")
+    end
+    assert(entry.duration>0 and entry.duration==math.floor(1000*s.frames[i].duration+0.5))
+    table.insert(clip.ms,entry.duration)
+    table.insert(clip.cells,cell)
+    local frame=Image(w,h,ColorMode.RGB)
+    frame:drawSprite(s,i)
+    assert(not frame:isEmpty() and not unique[frame.bytes],"Empty or duplicate in "..tag.name.." at "..i)
+    unique[frame.bytes]=true
+    local foot=false
+    for it in frame:pixels() do
+      local x,y=it.x,it.y
+      local col=it()
+      local u,v=r.x+x,r.y+y
+      assert(col==full:getPixel(u,v),"Mismatch at "..i)
+      if fg then
+        local front=fg:getPixel(u,v)
+        assert((front~=0 and front or bg:getPixel(u,v))==col,"Layer mix "..i)
+      end
+      if col~=0 then
+        assert(x>0 and x<w-1 and y>0 and y<h-1 and app.pixelColor.rgbaA(col)==255,"Edge or alpha "..i)
+        assert(y<=cfg.foot[2],"Foot slipped down "..i)
+        if y==cfg.foot[2] then foot=true end
+        local connected=false
+        for j=-1,1 do for k=-1,1 do
+          if (j~=0 or k~=0) and frame:getPixel(x+j,y+k)~=0 then connected=true end
+        end end
+        assert(connected,"Stray pixel "..i.." at "..x..","..y)
+      end
+    end
+    assert(foot,"Floating "..i)
+  end
+end
+assert(not next(expected) and #visited==#data.frames,"Missing tag")
+print("MAP "..json.encode(result))

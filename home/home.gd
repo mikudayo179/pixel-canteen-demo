@@ -24,7 +24,7 @@ func _ready() -> void:
 	GameState.sound.change_theme("")
 	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/counter.json"))
 	cook.standing = true
-	cook.setup("cook",data.cast.cook,Vector2(GameState.home_x,90))
+	cook.setup("cook",data.cast.cook,Vector2(GameState.home_x,90),false,"home")
 	cook.reached.connect(_arrive)
 	choice.answered.connect(_answer)
 	room.station = GameState.has_seen_story_event("tuned_radio")
@@ -131,11 +131,13 @@ func _arrive() -> void:
 			choice.present(tr("床"),tr("睡到明天早上？") + "    /    " + tr("第 %d 天") % (GameState.day_number+1),
 				{"later":tr("再待一会儿"),"sleep":tr("睡觉")})
 		"radio":
+			cook.visual.activity = "inspect"
 			cook.look = -1
 			GameState.mark_story_event_seen("tuned_radio")
 			room.station = true
 			choice.present(tr("旧收音机"),tr("旋钮卡在两个频道之间。指示灯还亮着。"))
 		"pc":
+			cook.visual.activity = "pc"
 			cook.look = 1
 			var note: Dictionary = GameState.world.inbox[0]
 			mail.text = tr(note.title) + "    /    " + tr("第 %d 天") % GameState.day_number + "\n" + tr(note.body)
@@ -149,9 +151,11 @@ func _arrive() -> void:
 
 func _close_terminal() -> void:
 	terminal.hide()
+	cook.visual.activity = ""
 	cook.look = 0
 
 func _answer(id: String) -> void:
+	cook.visual.activity = ""
 	cook.look = 0
 	if id == "title":
 		_exit_home()

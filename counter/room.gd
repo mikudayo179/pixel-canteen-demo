@@ -52,6 +52,9 @@ func _ready() -> void:
 	shift.setup(data.cast,bar.jobs)
 	_add_person("owner",Vector2(94,58))
 	_add_person("cook",Vector2(217,56))
+	cast.cook.visual.service = shift
+	cast.cook.visual.dialogue = captions
+	bar.draw.connect(_draw_hands)
 	cast.cook.reached.connect(_arrived)
 	cast.owner.reached.connect(_owner_arrived)
 	hud.tool_clicked.connect(_use_tool)
@@ -87,6 +90,9 @@ func _ready() -> void:
 		dim.color.a = 0
 	else:
 		create_tween().set_pause_mode(Tween.TWEEN_PAUSE_PROCESS).tween_property(dim,"color:a",0.0,0.55)
+
+func _draw_hands() -> void:
+	cast.cook.visual.draw_hands(bar,cast.cook.position)
 
 func _profiles() -> Dictionary:
 	return JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/counter.json"))
@@ -309,11 +315,14 @@ func _arrived() -> void:
 	if key in Bar.TOOLS:
 		_at_tool(key)
 	elif key in shift.people:
+		var meal: String = shift.tray.get("id","")
 		if not shift.serve(key):
 			_save()
 			GameState.chime("miss")
 			_notice(tr("口味不符，菜还在手里。"))
 			return
+		cast.cook.visual.perform("served",meal,cast[key].get_instance_id())
+		cast[key].delivery = cast.cook.visual
 		cast[key].dish = shift.orders[key].delivered_recipe_id
 		cast[key].pose = Person.Pose.EAT
 		cast[key].moment = 0
@@ -343,9 +352,13 @@ func _at_tool(key: String) -> void:
 		if not shift.collect(key):
 			_notice(tr("请先交付托盘里的餐品。"))
 		else:
+			cast.cook.visual.perform("collect")
 			_notice(_hint())
 	elif not tool.job.is_empty():
-		_notice(tr("火候恰好！") if tool.try_heat_timing() else tr("餐品还在制作。"))
+		var timed: bool = tool.try_heat_timing()
+		if timed:
+			cast.cook.visual.perform("heat")
+		_notice(tr("火候恰好！") if timed else tr("餐品还在制作。"))
 	elif shift.tickets().is_empty():
 		_notice(tr("客人点单后再开火。"))
 	else:
@@ -359,6 +372,7 @@ func _start(id: String, extra: String) -> void:
 	if problem != "":
 		recipes.set_feedback(problem)
 		return
+	cast.cook.visual.perform("start")
 	GameState.spend_minutes(15)
 	_save()
 	_close_recipes()

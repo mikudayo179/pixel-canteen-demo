@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://sr4voylu5luw"]
 
-[ext_resource type="Texture2D" path="res://assets/player_placeholder.svg" id="1_4flbx"]
+[ext_resource type="Texture2D" path="res://assets/characters/luwen/street.png" id="1_4flbx"]
 [ext_resource type="Script" uid="uid://dty7l2uvqtehy" path="res://player.gd" id="1_onrkg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vkqoe"]
@@ -16,6 +16,7 @@ shape = SubResource("RectangleShape2D_vkqoe")
 scale = Vector2(2, 2)
 texture_filter = 1
 hframes = 4
+vframes = 5
 texture = ExtResource("1_4flbx")
 
 [node name="InteractionHint" type="Label" parent="."]

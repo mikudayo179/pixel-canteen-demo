@@ -109,7 +109,7 @@ func _face(parent: Control, role: String, x: int, y: int) -> void:
 	parent.add_child(crop)
 	var face := preload("res://counter/person.tscn").instantiate()
 	face.setup(role,profiles[role],Vector2(26,0))
-	face.scale = Vector2(1.55,1.55)
+	face.scale = Vector2(2,2) if role=="cook" else Vector2(1.55,1.55)
 	crop.add_child(face)
 
 func _open(id: String) -> void:

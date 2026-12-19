@@ -5,6 +5,9 @@ signal reached
 
 enum Pose { WALK, IDLE, EAT, TURN_AWAY }
 const INK := "191624"
+const LuWen = preload("res://counter/luwen.gd")
+var visual: LuWen
+var delivery: LuWen
 var role := ""
 var profile := {}
 var pose := Pose.IDLE
@@ -24,7 +27,7 @@ var _step := 0.0
 var _gaze := 0
 var _phase := 0.0
 
-func setup(key: String, data: Dictionary, at: Vector2, customer := false) -> void:
+func setup(key: String, data: Dictionary, at: Vector2, customer := false, outfit := "side") -> void:
 	role = key
 	appearance = data.get("appearance",key)
 	profile = data
@@ -33,12 +36,16 @@ func setup(key: String, data: Dictionary, at: Vector2, customer := false) -> voi
 	destination = at.x
 	_phase = float(key.hash() % 117) * 0.051
 	moment = _phase
+	if role == "cook" and not guest:
+		visual = LuWen.new(outfit)
+		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
 func move_to(x: float) -> void:
 	destination = x
 	pose = Pose.WALK
 
 func _process(delta: float) -> void:
+	var before := position.x
 	moment += delta
 	if pose == Pose.WALK:
 		_step += delta * 12
@@ -52,6 +59,8 @@ func _process(delta: float) -> void:
 				seated.emit()
 			else:
 				reached.emit()
+	if visual:
+		visual.update(delta,position,position.x-before,pose==Pose.WALK,look,speaking)
 	queue_redraw()
 
 func _draw() -> void:
@@ -66,17 +75,22 @@ func _draw() -> void:
 		_gaze = -1 if position.x>=190 else 1
 	if speaking or highlight:
 		glow(0,24,29,38,"ffb24b4a")
-	if walking or standing:
-		_legs()
-	draw_set_transform(Vector2(0,-bob))
-	_coat(gesture)
-	if guest and not standing and not walking and not leaving:
+	if visual:
+		if standing or walking:
+			cut(-16,79,32,4,"19132088")
+		visual.draw_body(self)
+	else:
+		if walking or standing:
+			_legs()
+		draw_set_transform(Vector2(0,-bob))
+		_coat(gesture)
+		if guest and not standing and not walking and not leaving:
+			draw_set_transform(Vector2.ZERO)
+			_sitting(sip,gesture)
+		draw_set_transform(Vector2(_gaze*2,-bob+int(sip)))
+		_head()
 		draw_set_transform(Vector2.ZERO)
-		_sitting(sip,gesture)
-	draw_set_transform(Vector2(_gaze*2,-bob+int(sip)))
-	_head()
-	draw_set_transform(Vector2.ZERO)
-	if guest and dish != "":
+	if guest and dish != "" and not (delivery and delivery.transferring(get_instance_id())):
 		var dish_x := 14 if role=="colleague" else -27
 		var lift := roundi(6*sin(fmod(moment,3.7)*PI/1.15)) if sip else 0
 		draw_texture_rect(GameState.catalog.icon(dish),Rect2(dish_x+lift,102-roundi(position.y)-lift,14,14),false)

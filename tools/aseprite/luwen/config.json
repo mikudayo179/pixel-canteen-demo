@@ -1,0 +1,180 @@
+{
+  "street": {
+    "mirror_grid": true,
+    "width": 16,
+    "height": 20,
+    "origin": [8,10],
+    "foot": [8,18],
+    "order": "columns",
+    "span": 5,
+    "dirs": [
+      "down",
+      "up",
+      "left",
+      "right"
+    ],
+    "clips": {
+      "idle": {
+        "ms": [500],
+        "when": "stopped"
+      },
+      "walk": {
+        "ms": [75,75,75,75],
+        "when": "move",
+        "stride": 56
+      }
+    },
+    "preview": [
+      "walk_down",
+      "walk_right"
+    ]
+  },
+  "side": {
+    "space": "origin",
+    "width": 64,
+    "height": 88,
+    "origin": [32,4],
+    "foot": [32,83],
+    "order": "rows",
+    "span": 10,
+    "dirs": [
+      "left",
+      "right"
+    ],
+    "front": [
+      "Far arm",
+      "Near arm",
+      "Terminal",
+      "Tools"
+    ],
+    "clips": {
+      "idle": {
+        "ms": [1080,680,105],
+        "when": "rest"
+      },
+      "walk": {
+        "ms": [90,80,90,90,80,90],
+        "when": "move",
+        "stride": 60
+      },
+      "talk": {
+        "ms": [95,105,110],
+        "when": "speaking"
+      },
+      "listen": {
+        "ms": [760,210],
+        "when": "listener"
+      },
+      "carry_idle": {
+        "ms": [850,680],
+        "when": "tray",
+        "grip": [[-14,34],[-14,34]]
+      },
+      "carry_walk": {
+        "ms": [90,80,90,90,80,90],
+        "when": "tray_move",
+        "stride": 60,
+        "grip": [[-14,34],[-14,34],[-14,34],[-14,34],[-14,34],[-14,34]]
+      },
+      "chop": {
+        "ms": [170,100,110,120],
+        "when": "chop",
+        "dir": "left",
+        "contact": [-13,51]
+      },
+      "tap": {
+        "ms": [64,60,68,80],
+        "when": "tap",
+        "dir": "right",
+        "contact": [8,53]
+      },
+      "cook_start": {
+        "ms": [100,85,110,105],
+        "when": "start",
+        "dir": "right",
+        "once": true
+      },
+      "heat": {
+        "ms": [85,110,95],
+        "when": "heat",
+        "dir": "right",
+        "once": true
+      },
+      "pickup": {
+        "ms": [95,110,100],
+        "when": "collect",
+        "dir": "left",
+        "once": true,
+        "grip": [[4,40],[-6,33],[-14,34]]
+      },
+      "serve": {
+        "ms": [90,105,110,110],
+        "when": "served",
+        "dir": "left",
+        "once": true,
+        "grip": [[-14,34],[-18,30],[-22,33]],
+        "release": 3
+      },
+      "carry_talk": {
+        "ms": [95,105,110],
+        "when": "tray_speaking",
+        "grip": [[-14,34],[-14,34],[-14,34]]
+      },
+      "carry_listen": {
+        "ms": [760,210],
+        "when": "tray_listener",
+        "grip": [[-14,34],[-14,34]]
+      }
+    },
+    "preview": [
+      "walk_left",
+      "chop_left",
+      "tap_right",
+      "serve_left"
+    ]
+  },
+  "home": {
+    "space": "origin",
+    "width": 64,
+    "height": 88,
+    "origin": [32,4],
+    "foot": [32,83],
+    "order": "rows",
+    "span": 9,
+    "dirs": [
+      "left",
+      "right"
+    ],
+    "clips": {
+      "idle": {
+        "ms": [1080,680,105],
+        "when": "rest"
+      },
+      "walk": {
+        "ms": [90,80,90,90,80,90],
+        "when": "move",
+        "stride": 60
+      },
+      "inspect": {
+        "ms": [570,220,420],
+        "when": "inspect",
+        "dir": "left"
+      },
+      "inspect_photo": {
+        "ms": [900,720,100],
+        "when": "photo",
+        "dir": "left"
+      },
+      "use_pc": {
+        "ms": [200,160,240],
+        "when": "pc",
+        "dir": "right"
+      }
+    },
+    "preview": [
+      "walk_right",
+      "inspect_photo_left",
+      "use_pc_right"
+    ]
+  }
+}

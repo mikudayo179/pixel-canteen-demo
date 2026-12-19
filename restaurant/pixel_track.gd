@@ -1,0 +1,47 @@
+extends RefCounted
+
+# An exported clip is a list of atlas cells. Time drives gestures, distance drives steps.
+static var atlas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/luwen.json"))
+var view: Dictionary
+var name := ""
+var clip: Dictionary
+var index := 0
+var elapsed := 0.0
+var period := 0.0
+var cell: int:
+	get: return int(clip.cells[index])
+
+func _init(which: String) -> void:
+	view = atlas[which]
+
+func select(event: String, restart := false) -> void:
+	var next: String = view.events[event]
+	if name == next and not restart:
+		return
+	name = next
+	clip = view.clips[name]
+	index = 0
+	elapsed = 0.0
+	period = 0.0
+	for ms in clip.ms:
+		period += float(ms)
+
+# True only when a non-looping clip has reached its end.
+func advance(delta: float, pixels := 0.0) -> bool:
+	elapsed += pixels * period / float(clip.stride) if clip.has("stride") else delta * 1000.0
+	if elapsed >= period and clip.loop:
+		elapsed = fmod(elapsed,period)
+	while elapsed >= float(clip.ms[index]):
+		elapsed -= float(clip.ms[index])
+		if index + 1 == clip.cells.size():
+			if not clip.loop:
+				return true
+			index = 0
+		else:
+			index += 1
+	return false
+
+func region() -> Rect2:
+	var size := Vector2(view.cell[0],view.cell[1])
+	var columns := int(view.columns)
+	return Rect2(Vector2(cell % columns, floori(float(cell)/columns))*size, size)
