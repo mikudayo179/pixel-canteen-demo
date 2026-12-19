@@ -11,6 +11,8 @@ var meet: Button
 var leave: Button
 var result: Panel
 var summary: Label
+var save_error: Label
+var step := "opening"
 
 func _ready() -> void:
 	replay = not GameState.saving_enabled
@@ -40,6 +42,7 @@ func _ready() -> void:
 	var stamp: String = story.tuesday.quest.time if replay else GameState.time_text()
 	hud._label(band,Rect2(25,0,830,46),19,"ffda9d").text = tr("周三  %s     /     营业前     ·     序列号") % stamp
 	hud._button(band,Rect2(941,5,191,35),tr("返回主菜单") if replay else tr("保存并返回主菜单")).pressed.connect(_title)
+	save_error = hud._label(band,Rect2(580,0,355,46),17,"ffda9d")
 	meet = hud._button(hud,Rect2(462,553,228,53),tr("迎接林澄  [E]"))
 	meet.hide()
 	meet.pressed.connect(_greet)
@@ -50,8 +53,30 @@ func _ready() -> void:
 	leave = hud._button(result,Rect2(406,19,158,48),tr("返回主菜单") if replay else tr("返回街区"))
 	leave.pressed.connect(_leave)
 	result.hide()
+	_resume("opening" if replay else story.run.get("visit_step","opening"))
+
+func _resume(saved_step: String) -> void:
+	step = saved_step
+	if step=="arriving":
+		_enter_lin()
+		return
+	if step in ["greet","memory","warning","result"]:
+		lin.show()
+		lin.position = Vector2(165,88)
+		lin.look = 1
+		if step=="greet":
+			_arrived()
+			return
+		cook.position.x = 200
+		if step=="result":
+			result.show()
+		else:
+			_play_memories(step=="warning")
+		return
+	step = "opening"
 	captions.dialogue_finished.connect(_enter_lin,CONNECT_ONE_SHOT)
-	captions.play([_memory(394,"林澄")])
+	var opening: Array[Dictionary] = [_memory(394,"林澄")]
+	captions.play(opening)
 
 # Reuse the signed Tuesday lines as memories, never as new Wednesday dialogue.
 func _memory(number: int, who: String) -> Dictionary:
@@ -61,11 +86,13 @@ func _memory(number: int, who: String) -> Dictionary:
 	return {}
 
 func _enter_lin() -> void:
+	step = "arriving"
 	GameState.chime("open")
 	lin.show()
 	lin.move_to(165)
 
 func _arrived() -> void:
+	step = "greet"
 	lin.look = 1
 	lin.highlight = true
 	meet.show()
@@ -74,17 +101,29 @@ func _greet() -> void:
 	if not meet.visible:
 		return
 	meet.hide()
+	step = "memory"
 	lin.highlight = false
 	cook.move_to(200)
 	await cook.reached
 	cook.look = -1
+	_play_memories()
+
+func _play_memories(resume_warning := false) -> void:
 	var lines: Array[Dictionary] = [_memory(392,"林澄")]
 	if consulted:
 		lines.append(_memory(428,"佐伯修一"))
-	captions.dialogue_finished.connect(result.show,CONNECT_ONE_SHOT)
+		if resume_warning:
+			lines.pop_front()
+	captions.dialogue_finished.connect(_show_result,CONNECT_ONE_SHOT)
 	captions.play(lines)
 
+func _show_result() -> void:
+	step = "result"
+	result.show()
+
 func _unhandled_input(event: InputEvent) -> void:
+	# Both _title and _leave can detach this scene during the current event.
+	var viewport := get_viewport()
 	if event.is_action_pressed("ui_cancel"):
 		_title()
 	elif event.is_action_pressed("interact"):
@@ -99,9 +138,15 @@ func _unhandled_input(event: InputEvent) -> void:
 			_greet()
 	else:
 		return
-	get_viewport().set_input_as_handled()
+	viewport.set_input_as_handled()
 
 func _title() -> void:
+	# Old saves without this cursor still start at the first memory. Replay is read-only.
+	if not replay and story.visiting():
+		story.run.visit_step = "warning" if step=="memory" and captions.current_line==1 and captions.is_playing else step
+		if GameState.save_checkpoint("daytime")!=OK:
+			save_error.text = tr("暂时无法存档，请检查磁盘。")
+			return
 	get_tree().change_scene_to_file("res://main_menu.tscn")
 
 func _leave() -> void:
@@ -111,6 +156,7 @@ func _leave() -> void:
 	if not story.visiting():
 		return
 	GameState.mark_story_event_seen("serial_met")
+	story.run.erase("visit_step")
 	if GameState.save_checkpoint("daytime")!=OK:
 		GameState.seen_story_events.erase("serial_met")
 		summary.text = tr("暂时无法存档，请检查磁盘。")

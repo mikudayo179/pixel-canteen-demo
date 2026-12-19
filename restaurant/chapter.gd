@@ -97,6 +97,8 @@ static func valid(data: Variant, stage: String, day: int) -> bool:
 	if not state.is_empty():
 		if not state.get("name") is String or not state.get("cursor") is int or not state.get("page") is int:
 			return false
+		if not state.get("visit_step","opening") is String:
+			return false
 		for field in ["flags","choices","tasks","memory","ledger","log"]:
 			if not state.get(field) is Dictionary:
 				return false

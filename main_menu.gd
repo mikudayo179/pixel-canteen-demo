@@ -13,6 +13,10 @@ var settings := VBoxContainer.new()
 var fullscreen := CheckButton.new()
 
 func _ready() -> void:
+	$BuildInfo.text = "%s\nDevelopment Build v%s\n%s" % [
+		ProjectSettings.get_setting("application/config/name"),
+		ProjectSettings.get_setting("application/config/version"),
+		ProjectSettings.get_setting("application/config/build_date")]
 	GameState.sound.change_theme("")
 	GameState.sound.set_weather("clear")
 	GameState.saving_enabled = false

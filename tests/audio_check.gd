@@ -15,6 +15,9 @@ func _ready() -> void:
 	sound.change_theme("night")
 	await get_tree().create_timer(0.92).timeout
 	await _measure("night")
+	sound.change_theme("home")
+	await get_tree().create_timer(0.92).timeout
+	await _measure("home")
 	sound.set_volume("music", 0)
 	await get_tree().create_timer(0.16).timeout
 	await _measure("muted music", true)

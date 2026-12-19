@@ -26,6 +26,8 @@ func _run() -> void:
 	get_tree().current_scene = null
 	_checkpoint_path = "user://pointer_check_%d.cfg" % Time.get_ticks_usec()
 	GameState.checkpoint_path = _checkpoint_path
+	# This fixture checks the English Fish / Pond strings even on Chinese Windows.
+	GameState.set_language("en")
 	_legacy_start()
 	await get_tree().scene_changed
 	var day := get_tree().current_scene as Day

@@ -29,3 +29,21 @@ export_credentials.cfg
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Local release staging, QA captures and save data
+/Releases/
+/test-results/
+/logs/
+/override.cfg
+*.dmp
+*.temp
+*.save
+*.sav
+*.cfg.tmp
+bar_story*.cfg
+restaurant_progress.cfg
+canteen_save.json
+*_check_*.cfg
+chapter_test_*.cfg
+restaurant_smoke_*.cfg
+__pycache__/

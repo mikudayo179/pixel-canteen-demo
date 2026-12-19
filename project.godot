@@ -11,10 +11,12 @@ config_version=5
 [application]
 
 config/name="Bar Story"
-config/version="3.2"
+config/version="3.2.1"
+config/build_date="2026.12.19"
 run/main_scene="res://main_menu.tscn"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="Godot/app_userdata/食堂经营 Demo"
+config/custom_user_dir_name.author_playtest="Godot/app_userdata/Bar Story Playtest"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 boot_splash/bg_color=Color(0.105, 0.09, 0.155, 1)
 boot_splash/show_image=false
