@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>林澄的表情试演 · 层间食堂</title>
+<title>陆闻与林澄的表情试演 · 层间食堂</title>
 <style>
 :root{color-scheme:dark;--ink:#16141c;--panel:#25202a;--paper:#fff0d9;--sub:#c6b5ad;--line:#50404a;--amber:#ffc57d;--mint:#96ddc4}
 *{box-sizing:border-box}
@@ -14,7 +14,7 @@ header img{width:42px;image-rendering:pixelated}
 header b{font-size:19px;letter-spacing:3px}
 header .badge{margin-left:auto;color:var(--mint);font-size:13px;letter-spacing:1px}
 .badge:before{content:"";display:inline-block;background:currentColor;width:7px;height:7px;margin:0 9px 1px 0;box-shadow:0 0 10px #75e0b599}
-.intro{margin:24px 0 20px;display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
+.intro{margin:18px 0 14px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
 h1,h2,p{margin:0}
 h1{font-size:25px;letter-spacing:2px}
 h1 span{color:var(--amber);margin-right:15px}
@@ -37,19 +37,33 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px soli
 #counter{min-width:48px;color:var(--sub);font:14px monospace;text-align:center}
 #zoom{border-left:1px solid var(--line);border-radius:0;padding-left:14px}
 .row{justify-content:space-between;margin-bottom:12px}
-.writing{margin-top:23px}
+.writing{margin-top:16px}
 .writing .row{margin-bottom:8px}
 #prompt{font-weight:600;color:var(--amber)}
 textarea{display:block;background:#201c24;border:1px solid #69535b;border-radius:4px;width:100%;resize:vertical;min-height:74px;padding:12px 15px;font-size:17px;line-height:1.6}
 .writing p{font-size:13px;margin-top:8px}
-.choices{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:22px}
-#listener{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:0}
-.choices button{position:relative;padding:7px 0 8px;font-weight:600;letter-spacing:1px}
+.choices{display:grid;gap:8px;grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:22px}
+.tabs,.looks{display:flex;align-items:center;gap:5px}
+.tabs button,.looks button{font-size:14px;padding:6px 13px}
+.tabs button[aria-pressed=true]{border-color:var(--amber);color:var(--amber);background:#453035}
+.looks button[aria-pressed=true]{color:var(--mint);border-color:var(--mint);background:#213338}
+#costume[hidden]{display:none}
+#facing{margin-left:auto;color:var(--mint)}
+.looks{height:36px;margin-bottom:12px}
+#hint{font-size:13px;margin-bottom:10px}
+.choices{margin:0}
+#selector .row{margin-bottom:8px}
+.choices canvas{max-width:64px}
+#selector button{letter-spacing:0}
+#selector .tabs{width:100%}
+#selector .tabs button{flex:1;white-space:nowrap}
+#wear{color:var(--sub);font-size:14px}
+.choices button{position:relative;padding:4px 0 5px;font-weight:600;letter-spacing:1px}
 .choices canvas{width:min(72px,93%);height:auto;image-rendering:pixelated;display:block;margin:auto}
 .choices [aria-pressed=true]{background:#473136;color:var(--amber);border-color:var(--amber);box-shadow:inset 0 0 0 1px var(--amber)}
 .choices [aria-pressed=true]:before{position:absolute;left:8px;top:8px;background:var(--amber);content:"";width:6px;height:6px}
 #plain{font-weight:400;color:var(--sub)}
-.handoff{margin-top:22px;border-top:1px solid var(--line);padding-top:15px}
+.handoff{margin-top:16px;border-top:1px solid var(--line);padding-top:15px}
 #output{display:block;overflow-wrap:anywhere;white-space:pre-wrap;max-height:120px;overflow:auto;padding:0 0 14px;font-size:16px;color:var(--mint);user-select:all}
 .actions{gap:10px}
 #copy{font-weight:700;background:var(--amber);color:#2c1d24;border-color:var(--amber)}
@@ -69,15 +83,27 @@ main{width:min(528px,92%)}header{height:58px}header img{width:32px}header b{font
 .controls{gap:6px;padding:7px}#zoom{padding-left:8px}.row{gap:6px}
 .choices button{padding:4px 0 6px;font-size:14px}
 .actions button{padding:8px;font-size:14px}
+.choices{grid-template-columns:repeat(4,minmax(0,1fr))}
+.intro p{display:none}.intro{justify-content:space-between}
+.tabs button,.looks button{padding:6px 9px}
+#selector .tabs button{padding:6px 4px}
 }
 </style>
 <main>
   <header><img src="../../assets/bowl.svg" alt=""><b>层间食堂</b><span class="badge">本地试演</span></header>
-  <div class="intro"><h1><span>林澄</span>表情试演</h1><p>写一句台词，点头像换个演法。也可以先用首夜的例句看看。</p></div>
+  <div class="intro"><h1>表情试演</h1>
+    <div class="tabs" aria-label="选择角色"><button id="player">陆闻</button><button id="doctor">林澄</button></div>
+    <p>写一句台词，点头像换个演法。也可以用首夜的例句试一试。</p>
+  </div>
   <div class="layout">
-    <section aria-label="吧台坐姿预览">
+    <section aria-label="动作预览">
+      <div class="looks">
+        <div id="costume" class="looks" style="margin:0"><button id="uniform">工作装</button><button id="knit">居家服</button></div>
+        <span id="wear" hidden>诊所外套 · 吧台坐姿</span>
+        <button id="facing" title="切换左右朝向"></button>
+      </div>
       <div class="frame">
-        <canvas id="stage" width="528" height="348" aria-label="林澄在吧台前的坐姿动画"></canvas>
+        <canvas id="stage" width="528" height="348" aria-label="游戏原速动画"></canvas>
         <span id="label">正在载入</span>
       </div>
       <div class="controls">
@@ -86,16 +112,15 @@ main{width:min(528px,92%)}header{height:58px}header img{width:32px}header b{font
         <span id="counter"></span><button id="zoom">看全身</button>
       </div>
       <div class="writing">
-        <div class="row"><label id="prompt" for="line">林澄的台词</label><button id="reset">换回例句</button></div>
+        <div class="row"><label id="prompt" for="line">台词</label><button id="reset">重置示例</button></div>
         <textarea id="line" rows="2" placeholder="写一句，或粘贴之前复制的整句…"></textarea>
-        <p>换表情会保留你写的字。关闭页面前，请把想留下的句子复制到自己的稿子里。</p>
+        <p>切换表情时保留手写内容。关闭前请把要留的句子复制到自己的稿子里。</p>
       </div>
     </section>
     <section id="selector" aria-label="表情选择">
-      <div class="row"><h2>林澄开口</h2><span>平常说话可以选“不指定”</span></div>
-      <div class="choices" id="speaker"></div>
-      <div class="row"><h2>林澄的反应</h2><span>放在别人的台词或旁白上</span></div>
-      <div class="choices" id="listener"></div>
+      <div class="row"><div class="tabs"><button id="speaker">说话</button><button id="listener">无声反应</button></div></div>
+      <p id="hint"></p>
+      <div class="choices" id="options"></div>
       <div class="handoff">
         <output id="output" for="line"></output>
         <div class="actions"><button id="copy">复制这一句</button><button id="json" title="复制到事件对象内的表情字段">复制 JSON 字段</button></div>
@@ -103,22 +128,40 @@ main{width:min(528px,92%)}header{height:58px}header img{width:32px}header b{font
       </div>
     </section>
   </div>
-  <footer>试演使用游戏里的坐姿图集和帧时长，背景取自吧台实录。这里只看林澄的动作，不播放整场剧情。<br>【】里的提示留给接入时使用，不会写入游戏对白。本页不上传、不保存，也不改动工程。</footer>
+  <footer>动作与时长取自游戏图集。近景放大两倍，场景取自实录。居家服可供后续剧情选用。<br>【】内是给接入者的提示，游戏中只显示原文。本页在本机运行，不保存草稿或改动工程。</footer>
 </main>
 <img hidden id="back" src="../lin/scenes/exit.png" alt="">
-<img hidden id="sheet" src="../../assets/characters/lin/side.png" alt="">
+<img hidden id="lin" src="../../assets/characters/lin/side.png" alt="">
+<img hidden id="side" src="../../assets/characters/luwen/side.png" alt="">
+<img hidden id="home" src="../../assets/characters/luwen/home.png" alt="">
+<img hidden id="bar" src="../luwen/scenes/acting-bar.png" alt="">
+<img hidden id="door" src="../luwen/scenes/acting-door.png" alt="">
+<img hidden id="room" src="../luwen/scenes/acting-home.png" alt="">
 <script src="expressions-data.js"></script>
 <script>
 "use strict";
 const el = id => document.getElementById(id);
-const samples = {
+const playerSamples = {
+  "关心":"手？", "疑问":"……老样子是什么？", "反问":"我现在在问。", "遮掩":"……猜的。", "认真":"得看芯片有没有伤到。",
+  "解释":"墙里有层铜网，外面的信号进不来。", "无奈":"……合理。", "打趣":"你已经弄开了。", "微笑":"谢谢。",
+  "安慰":"一碗面而已。", "迟疑":"……那就好？", "追问":"你想让我读这个？", "":"什么？",
+  "端详":"陆闻看了一眼芯片。", "沉思":"陆闻没有接话。他每天都在煮蛋，却从来没有认真盯着它变白的那几秒看过。",
+  "观察":"她没有再说话。陶叔把脸埋在碗里，继续吃面。过了一会儿，陆闻看了一眼门外。",
+  "掩笑":"陆闻笑了一下，用咳嗽掩饰过去。", "欲言又止":"陆闻刚想道歉。", "释然":"林澄：我今天出了很多汗。正好。",
+  "尴尬":"林澄：不是夸你。", "愣住":"陆闻停了一下。", "警觉":"林澄：你以前是不是在上面干过？",
+  "回避":"陆闻没有回答。", "倾听":"林澄：先放你这儿。别联网。", "点头":"佐伯：别在店里开。"
+};
+const linSamples = {
   "招呼":"老板。", "关心":"你那只手腕，别再扛重东西。", "挑眉":"你扛了。",
   "尝味":"咸。", "放松":"我今天出了很多汗。正好。", "试探":"你以前是不是在上面干过？",
   "警告":"先放你这儿。别联网。", "观察":"她看了陆闻一眼。", "低头":"陆闻把芯片推回她面前。",
   "倾听":"陶叔：林医生。", "":"你这儿有没有能读离线序列号的终端？"
 };
 const line = el("line"), scrub = el("scrub"), ctx = el("stage").getContext("2d");
-const buttons = new Map();
+let view, atlas, choice, playerView = "side", facing = "left";
+const isLin = () => view === "lin";
+const nameOfActor = () => isLin() ? "林澄" : "陆闻";
+const direction = () => isLin() ? "right" : facing;
 let clip, custom = false, closeUp = true, frame = 0, timer, running = false;
 ctx.imageSmoothingEnabled = false;
 
@@ -127,12 +170,29 @@ function region(cell) {
   return [(cell % atlas.columns)*w, Math.floor(cell/atlas.columns)*h, w, h];
 }
 function draw() {
-  // Native game coordinates at 3x. Keep sprite and stool on the same pixel grid.
-  const [x,y,k] = closeUp ? [444,243,2] : [312,159,1];
   const [w,h] = atlas.cell, [ox,oy] = atlas.origin;
-  ctx.drawImage(el("back"), x,y,528/k,348/k, 0,0,528,348);
-  ctx.drawImage(el("sheet"), ...region(clip.cells[frame]),
-    (576-ox*3-x)*k,(264-oy*3-y)*k,w*3*k,h*3*k);
+  const k = closeUp ? 2 : 1;
+  let x, y;
+  if (isLin()) {
+    // Lin's seat and the stool are anchored in the original game viewport.
+    const [bx,by] = closeUp ? [444,243] : [312,159];
+    ctx.drawImage(el("back"),bx,by,528/k,348/k,0,0,528,348);
+    x = (576-bx)*k;
+    y = (264-by)*k;
+  } else {
+    const home = view === "home";
+    const bg = home ? "room" : closeUp ? "bar" : "door";
+    const [bx,by] = home && closeUp ? [132,63] : [0,0];
+    ctx.drawImage(el(bg),bx,by,528/k,348/k,0,0,528,348);
+    x = 264;
+    y = closeUp ? 36 : home ? 81 : 72;
+    if (!closeUp) {
+      ctx.fillStyle = "rgba(21,15,26,.48)";
+      ctx.fillRect(x-51,y+228,102,12);
+      ctx.fillRect(x-42,y+240,84,3);
+    }
+  }
+  ctx.drawImage(el(view), ...region(clip.cells[frame]),x-ox*3*k,y-oy*3*k,w*3*k,h*3*k);
   scrub.value = frame;
   el("counter").textContent = (frame+1)+" / "+clip.cells.length;
 }
@@ -154,21 +214,56 @@ function play(i) {
   },clip.ms[frame]);
 }
 function updateDraft() {
-  const label = clip.label;
-  const prefix = clip.mode === "listener" ? "【林澄·"+label+"】" : label ? "林澄【"+label+"】" : "林澄：";
+  const {label,mode} = choice, actor = nameOfActor();
+  const prefix = mode === "listener" ? "【"+actor+"·"+label+"】" : label ? actor+"【"+label+"】" : actor+"：";
   el("output").textContent = prefix + line.value;
   el("json").hidden = !label;
   el("status").textContent = "";
 }
 function choose(next) {
-  clip = next;
-  for (const [c,button] of buttons) button.setAttribute("aria-pressed", c===clip);
-  el("prompt").textContent = clip.mode === "speaker" ? "林澄的台词" : "别人的台词或旁白";
-  el("label").textContent = clip.label || "日常说话";
-  if (!custom) line.value = samples[clip.label] || "";
+  choice = next;
+  clip = choice.variants[direction()];
+  for (const button of el("options").children) button.setAttribute("aria-pressed", button.dataset.label===choice.label);
+  el("prompt").textContent = choice.mode === "speaker" ? nameOfActor()+"的台词" : "别人的台词或旁白";
+  el("label").textContent = choice.label || "日常说话";
+  if (!custom) line.value = (isLin() ? linSamples : playerSamples)[choice.label] || "";
   updateDraft();
   scrub.max = clip.cells.length-1;
   play(0);
+}
+function show(nextView, mode, label) {
+  view = nextView;
+  atlas = atlases[view];
+  if (!isLin()) playerView = view;
+  el("costume").hidden = el("facing").hidden = isLin();
+  el("wear").hidden = !isLin();
+  el("facing").textContent = facing === "left" ? "← 朝左" : "朝右 →";
+  for (const [id,active] of Object.entries({player:!isLin(),doctor:isLin(),uniform:view==="side",knit:view==="home"})) {
+    el(id).setAttribute("aria-pressed",active);
+  }
+  for (const [id,title] of [["speaker","说话"],["listener","无声反应"]]) {
+    el(id).textContent = title+" · "+atlas.clips.filter(c => c.mode===id && c.label).length;
+    el(id).setAttribute("aria-pressed",mode===id);
+  }
+  el("hint").textContent = mode==="speaker" ? "放在本人台词上。平常说话可以选“不指定”。" : "放在别人的台词或旁白上。角色只做动作，不开口。";
+  const list = atlas.clips.filter(c => c.mode===mode);
+  el("options").replaceChildren();
+  for (const c of list) {
+    const button = document.createElement("button");
+    button.dataset.label = c.label;
+    const mug = document.createElement("canvas"), [x,y] = region(c.variants[direction()].poster);
+    mug.width = 64;
+    mug.height = 54;
+    mug.setAttribute("aria-hidden","true");
+    const pen = mug.getContext("2d");
+    pen.imageSmoothingEnabled = false;
+    pen.drawImage(el(view),x+(isLin()?24:16),y+(isLin()?5:0),32,27,0,0,64,54);
+    if (!c.label) button.id = "plain";
+    button.append(mug,c.label || "不指定");
+    el("options").append(button);
+    button.onclick = () => choose(c);
+  }
+  choose(list.find(c => c.label===label) || list[0]);
 }
 async function copyText(value) {
   const status = el("status");
@@ -184,22 +279,17 @@ async function copyText(value) {
   }
 }
 async function init() {
-  await Promise.all([el("back").decode(), el("sheet").decode()]);
-  for (const c of atlas.clips) {
-    const button = document.createElement("button");
-    const mug = document.createElement("canvas"), [x,y] = region(c.poster);
-    mug.width = 72;
-    mug.height = 60;
-    mug.setAttribute("aria-hidden","true");
-    const pen = mug.getContext("2d");
-    pen.imageSmoothingEnabled = false;
-    pen.drawImage(el("sheet"),x+22,y+4,36,30,0,0,72,60);
-    if (!c.label) button.id = "plain";
-    button.append(mug,c.label || "不指定");
-    el(c.mode).append(button);
-    button.onclick = () => choose(c);
-    buttons.set(c,button);
-  }
+  await Promise.all(Array.from(document.querySelectorAll("img[hidden]"), img => img.decode()));
+  el("player").onclick = () => show(playerView, choice.mode, choice.label);
+  el("doctor").onclick = () => show("lin", choice.mode, choice.label);
+  el("uniform").onclick = () => show("side", choice.mode, choice.label);
+  el("knit").onclick = () => show("home", choice.mode, choice.label);
+  el("facing").onclick = () => {
+    facing = facing === "left" ? "right" : "left";
+    show(view, choice.mode, choice.label);
+  };
+  el("speaker").onclick = () => show(view, "speaker", "关心");
+  el("listener").onclick = () => show(view, "listener", isLin() ? "观察" : "掩笑");
   el("again").onclick = () => play(0);
   el("pause").onclick = () => running ? stop() : play(frame === clip.cells.length-1 ? 0 : frame);
   scrub.oninput = () => { frame = Number(scrub.value); stop(); draw(); };
@@ -210,20 +300,20 @@ async function init() {
     if (line.selectionStart !== 0 || line.selectionEnd !== line.value.length) return;
     const text = event.clipboardData?.getData("text/plain")?.trim();
     if (!text || /[\r\n]/.test(text)) return;
-    const mark = /^(?:林澄【([^】]+)】|【林澄·([^】]+)】|林澄[：:])/.exec(text);
+    const mark = /^(?:(林澄|陆闻)【([^】]+)】|【(林澄|陆闻)·([^】]+)】|(林澄|陆闻)[：:])/.exec(text);
     if (!mark) return;
-    const mode = mark[2] ? "listener" : "speaker";
-    const next = atlas.clips.find(c => c.mode===mode && c.label===(mark[1] || mark[2] || ""));
-    if (!next) return;
+    const nextView = (mark[1] || mark[3] || mark[5])==="林澄" ? "lin" : playerView;
+    const mode = mark[3] ? "listener" : "speaker", label = mark[2] || mark[4] || "";
+    if (!atlases[nextView].clips.some(c => c.mode===mode && c.label===label)) return;
     event.preventDefault();
     line.value = text.slice(mark[0].length);
     custom = true;
-    choose(next);
+    show(nextView, mode, label);
   };
-  el("reset").onclick = () => { custom = false; choose(clip); };
+  el("reset").onclick = () => { custom = false; choose(choice); };
   el("copy").onclick = () => copyText(el("output").textContent);
-  el("json").onclick = () => copyText('"expressions": ' + JSON.stringify({lin:clip.label}));
-  choose(atlas.clips.find(c => c.label==="关心") || atlas.clips[0]);
+  el("json").onclick = () => copyText('"expressions": ' + JSON.stringify({[isLin()?"lin":"player"]:choice.label}));
+  show(location.hash==="#lin" ? "lin" : "side", "speaker", "关心");
 }
 init().catch(() => { el("label").textContent = "缺少试演文件，请解压完整工程或使用单文件版。"; });
 </script>

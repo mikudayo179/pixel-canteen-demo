@@ -193,6 +193,8 @@
     {
       "n": 55,
       "who": "cook",
+      "look_at": "tao",
+      "expressions": {"player": "关心"},
       "text": "手？",
       "en": "Your hand?"
     },
@@ -227,6 +229,8 @@
     {
       "n": 61,
       "who": "cook",
+      "look_at": "tao",
+      "expressions": {"player": "疑问"},
       "text": "……老样子是什么？",
       "en": "...What's the usual?"
     },
@@ -245,6 +249,7 @@
     {
       "n": 64,
       "who": "cook",
+      "expressions": {"player": "反问"},
       "text": "我现在在问。",
       "en": "I'm asking now."
     },
@@ -392,6 +397,7 @@
     {
       "n": 101,
       "who": "cook",
+      "expressions": {"player": "疑问"},
       "text": "什么？",
       "en": "What?"
     },
@@ -443,11 +449,13 @@
     },
     {
       "n": 110,
+      "expressions": {"player": "端详"},
       "text": "陆闻看了一眼餐盒。「已记录」。配送设备发生异常时，通常会先将记录写入本地缓存。",
       "en": "{name} looks at the box. “Logged.” A delivery device usually writes faults to a local cache first."
     },
     {
       "n": 113,
+      "expressions": {"player": "沉思"},
       "text": "但如果设备在反复尝试连接的过程中恢复过网络，记录也可能已经上传。他没有说出来。",
       "en": "If it got a connection even once during those retries, the log might have gone up already. He keeps it to himself."
     },
@@ -492,6 +500,7 @@
       "n": 118,
       "when": "cache:A",
       "who": "cook",
+      "expressions": {"player": "遮掩"},
       "text": "……猜的。",
       "en": "...A guess."
     },
@@ -530,6 +539,7 @@
       "n": 125,
       "when": "cache:B",
       "who": "cook",
+      "expressions": {"player": "认真"},
       "text": "那就不好说了。",
       "en": "Hard to say, then."
     },
@@ -564,6 +574,7 @@
     },
     {
       "n": 134,
+      "expressions": {"player": "观察"},
       "text": "玻璃门外站着一个人。她没有马上进来。先是看了一眼黑板，又低头看了看自己的手腕。陆闻注意到了她。",
       "en": "Someone waits outside the glass door. She looks at the board, then her wrist. {name} notices her."
     },
@@ -619,6 +630,7 @@
     {
       "n": 148,
       "who": "cook",
+      "expressions": {"player": "解释"},
       "text": "墙里有层铜网，外面的信号进不来。",
       "en": "Copper mesh in the walls. Nothing gets through."
     },
@@ -688,6 +700,7 @@
     },
     {
       "n": 163,
+      "expressions": {"player": "观察"},
       "text": "随后，他把抹布重新叠好，放在台面上。陆闻注意到老板看的不是客人，而是那把椅子。他没有问。",
       "en": "He folds the cloth again, sets it down. His eyes are on the chair. {name} notices and says nothing."
     },
@@ -727,6 +740,7 @@
     {
       "n": 172,
       "who": "cook",
+      "expressions": {"player": "无奈"},
       "text": "我这儿没有成分表。",
       "en": "I don't have a nutrition chart."
     },
@@ -826,6 +840,7 @@
       "n": 187,
       "when": "nutrition:C",
       "who": "cook",
+      "expressions": {"player": "打趣"},
       "text": "猜的。",
       "en": "A guess."
     },
@@ -893,6 +908,7 @@
     {
       "n": 205,
       "who": "cook",
+      "expressions": {"player": "解释"},
       "text": "那是加工蛋。",
       "en": "Processed eggs."
     },
@@ -937,6 +953,7 @@
     {
       "n": 212,
       "who": "cook",
+      "expressions": {"player": "微笑"},
       "text": "对，就是你说的那个。",
       "en": "Yeah, what you said."
     },
@@ -959,6 +976,7 @@
     },
     {
       "n": 216,
+      "expressions": {"player": "沉思"},
       "text": "陆闻没有接话。他每天都在煮蛋，却从来没有认真盯着它变白的那几秒看过。",
       "en": "{name} says nothing. He cooks eggs every day. He's never really watched those few seconds when they turn white."
     },
@@ -991,12 +1009,14 @@
     },
     {
       "n": 225,
+      "expressions": {"player": "端详"},
       "text": "陆闻看着汤里散开的蛋黄。",
       "en": "{name} looks at the yolk spreading through the soup."
     },
     {
       "n": 226,
       "who": "cook",
+      "expressions": {"player": "打趣"},
       "text": "你已经弄开了。",
       "en": "You've already broken it."
     },
@@ -1097,6 +1117,7 @@
     },
     {
       "n": 247,
+      "expressions": {"player": "观察"},
       "text": "她没有再说话。陶叔把脸埋在碗里，继续吃面。过了一会儿，陆闻看了一眼门外。",
       "en": "She falls silent. Tao buries his face in his bowl. After a while {name} glances outside."
     },
@@ -1115,6 +1136,7 @@
     {
       "n": 252,
       "who": "cook",
+      "expressions": {"player": "疑问"},
       "text": "那下面怎么一直下？",
       "en": "Then why won't it stop down here?"
     },
@@ -1127,6 +1149,7 @@
     {
       "n": 254,
       "who": "cook",
+      "expressions": {"player": "反问"},
       "text": "连下雨都要排程。",
       "en": "Even rain needs a schedule."
     },
@@ -1138,6 +1161,7 @@
     },
     {
       "n": 256,
+      "expressions": {"player": "掩笑"},
       "text": "陆闻笑了一下，用咳嗽掩饰过去。",
       "en": "{name} disguises a laugh with a cough."
     },
@@ -1150,6 +1174,7 @@
     {
       "n": 258,
       "who": "cook",
+      "expressions": {"player": "遮掩"},
       "text": "没有。就是觉得……雨还要排程。",
       "en": "No. Just... scheduling rain."
     },
@@ -1162,6 +1187,7 @@
     {
       "n": 260,
       "who": "cook",
+      "expressions": {"player": "无奈"},
       "text": "……合理。",
       "en": "...Fair."
     },
@@ -1230,6 +1256,7 @@
     },
     {
       "n": 273,
+      "expressions": {"player": "欲言又止"},
       "text": "陆闻没有马上回答。",
       "en": "{name} doesn't answer right away."
     },
@@ -1310,6 +1337,7 @@
       "n": 285,
       "when": "payment:A",
       "who": "cook",
+      "expressions": {"player": "反问"},
       "text": "不然呢？",
       "en": "What else?"
     },
@@ -1336,6 +1364,7 @@
       "n": 291,
       "when": "payment:B",
       "who": "cook",
+      "expressions": {"player": "安慰"},
       "text": "一碗面而已。",
       "en": "It's one bowl of noodles."
     },
@@ -1369,6 +1398,7 @@
       "n": 298,
       "when": "payment:C",
       "who": "cook",
+      "expressions": {"player": "微笑"},
       "text": "小时候在这条街上吃饭。",
       "en": "I ate on this street as a kid."
     },
@@ -1420,6 +1450,7 @@
     {
       "n": 310,
       "who": "cook",
+      "expressions": {"player": "微笑"},
       "text": "谢谢。",
       "en": "Thanks."
     },
@@ -1486,6 +1517,7 @@
     },
     {
       "n": 323,
+      "expressions": {"player": "观察"},
       "text": "老板走到江岚刚才坐过的位置。他拿起抹布，把椅面和台面擦了一遍。动作很慢。陆闻看着他。",
       "en": "Saeki walks to her seat and wipes the stool and counter very slowly. {name} watches."
     },
@@ -1670,26 +1702,28 @@
     },
     {
       "n": 362,
+      "expressions": {"player": "欲言又止"},
       "text": "陆闻刚想道歉。",
       "en": "{name} starts to apologize."
     },
     {
       "n": 363,
       "who": "violet",
-      "expressions": {"lin": "放松"},
+      "expressions": {"lin": "放松", "player": "释然"},
       "text": "我今天出了很多汗。正好。",
       "en": "I've been sweating all day. Just right."
     },
     {
       "n": 364,
       "who": "cook",
+      "expressions": {"player": "迟疑"},
       "text": "……那就好？",
       "en": "...Good, then?"
     },
     {
       "n": 365,
       "who": "violet",
-      "expressions": {"lin": "挑眉"},
+      "expressions": {"lin": "挑眉", "player": "尴尬"},
       "text": "不是夸你。",
       "en": "That wasn't praise."
     },
@@ -1707,6 +1741,7 @@
     },
     {
       "n": 369,
+      "expressions": {"player": "愣住"},
       "text": "陆闻停了一下。",
       "en": "{name} pauses."
     },
@@ -1726,6 +1761,7 @@
     {
       "n": 372,
       "who": "cook",
+      "expressions": {"player": "认真"},
       "text": "得看芯片有没有伤到。",
       "en": "Depends on the chip."
     },
@@ -1755,12 +1791,14 @@
     },
     {
       "n": 377,
+      "expressions": {"player": "端详"},
       "text": "陆闻看了一眼芯片。",
       "en": "{name} glances at the chip."
     },
     {
       "n": 378,
       "who": "cook",
+      "expressions": {"player": "追问"},
       "text": "你想让我读这个？",
       "en": "You want me to read this?"
     },
@@ -1779,12 +1817,13 @@
     {
       "n": 381,
       "who": "violet",
-      "expressions": {"lin": "试探"},
+      "expressions": {"lin": "试探", "player": "警觉"},
       "text": "你以前是不是在上面干过？",
       "en": "Did you work up there once?"
     },
     {
       "n": 382,
+      "expressions": {"player": "回避"},
       "text": "陆闻没有回答。",
       "en": "{name} doesn't answer."
     },
@@ -1804,7 +1843,7 @@
     },
     {
       "n": 385,
-      "expressions": {"lin": "观察"},
+      "expressions": {"lin": "观察", "player": "愣住"},
       "text": "他意识到了，停了下来。林澄看着他的手。",
       "en": "He notices and stops. Lin watches his hand."
     },
@@ -1823,6 +1862,7 @@
     {
       "n": 389,
       "who": "cook",
+      "expressions": {"player": "认真"},
       "text": "我没说一定能读。",
       "en": "I never said I could read it."
     },
@@ -1846,7 +1886,7 @@
     {
       "n": 392,
       "who": "violet",
-      "expressions": {"lin": "警告"},
+      "expressions": {"lin": "警告", "player": "倾听"},
       "text": "先放你这儿。别联网。",
       "en": "Hold on to it. Keep it offline."
     },
@@ -1865,6 +1905,7 @@
     {
       "n": 395,
       "who": "cook",
+      "expressions": {"player": "疑问"},
       "text": "十点五十？",
       "en": "Ten fifty?"
     },
@@ -1920,6 +1961,7 @@
     {
       "n": 404,
       "who": "cook",
+      "expressions": {"player": "疑问"},
       "text": "为什么？",
       "en": "Why?"
     },
@@ -1948,6 +1990,7 @@
     {
       "n": 408,
       "gestures": {"lin": "fetch"},
+      "expressions": {"player": "欲言又止"},
       "text": "陆闻还没来得及回答，她已经走到了门口。",
       "en": "Before {name} can answer, she's at the door."
     },
@@ -1966,6 +2009,7 @@
     },
     {
       "n": 410,
+      "expressions": {"player": "沉思"},
       "text": "林澄离开。芯片还放在吧台上。陆闻看着那枚小小的芯片。老板正在收拾餐具。",
       "en": "Lin leaves. The chip stays on the counter. {name} looks at it as Saeki clears the dishes."
     },
@@ -2025,6 +2069,7 @@
       "n": 424,
       "when": "chip:C",
       "who": "cook",
+      "expressions": {"player": "迟疑"},
       "text": "这个东西……",
       "en": "This thing..."
     },
@@ -2051,6 +2096,7 @@
       "n": 428,
       "when": "chip:C",
       "who": "owner",
+      "expressions": {"player": "点头"},
       "text": "别在店里开。",
       "en": "Don't open it here."
     },

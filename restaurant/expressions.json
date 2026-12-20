@@ -14,5 +14,47 @@
       "低头": "glance",
       "倾听": "listen"
     }
+  },
+  "player": {
+    "speaker": {
+      "招呼": "greet",
+      "微笑": "smile",
+      "打趣": "tease",
+      "关心": "care",
+      "安慰": "comfort",
+      "道歉": "sorry",
+      "疑问": "ask",
+      "反问": "retort",
+      "追问": "press",
+      "解释": "explain",
+      "迟疑": "hesitate",
+      "遮掩": "deflect",
+      "无奈": "resigned",
+      "认真": "serious",
+      "坚定": "resolve",
+      "警告": "warn",
+      "生气": "angry",
+      "低落": "sad"
+    },
+    "listener": {
+      "倾听": "heed",
+      "点头": "nod",
+      "观察": "notice",
+      "端详": "examine",
+      "沉思": "ponder",
+      "欲言又止": "unsaid",
+      "忍笑": "amused",
+      "掩笑": "cough",
+      "释然": "relief",
+      "惊讶": "surprise",
+      "愣住": "freeze",
+      "尴尬": "awkward",
+      "警觉": "alert",
+      "回避": "avert",
+      "担忧": "worry",
+      "忍怒": "simmer",
+      "难过": "grief",
+      "疲倦": "weary"
+    }
   }
 }

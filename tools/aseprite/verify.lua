@@ -6,7 +6,17 @@ local function read(name)
   f:close()
   return data
 end
-local cfg=read("config")[view]
+local cfg=dofile("read_view.lua")(id,view)
+-- Only opt in for designs with dedicated eye colors. Check the composited
+-- frame so a fringe drawn over the eyes cannot pass on the face layer alone.
+local eyes=cfg.eye_check
+local sclera={}
+if eyes then
+  for _,hex in ipairs(eyes.colors) do
+    local rgb=assert(tonumber(hex,16))
+    sclera[app.pixelColor.rgba(rgb>>16,(rgb>>8)&255,rgb&255,255)]=true
+  end
+end
 local check_walk=dofile("check_walk.lua")
 local data=read(view)
 local s=assert(app.sprite)
@@ -96,6 +106,7 @@ for _,tag in ipairs(data.meta.frameTags) do
   end
   result.clips[tag.name]=clip
   local unique={}
+  local closed_ms=0
   assert(tag.to-tag.from+1==#spec.ms and tag.direction=="forward",tag.name)
   for i=tag.from+1,tag.to+1 do
     local entry=data.frames[i]
@@ -126,9 +137,11 @@ for _,tag in ipairs(data.meta.frameTags) do
     end
     if cfg.seat then check_support(i,baseline,frame) end
     local foot=false
+    local left,right=w,-1
     for it in frame:pixels() do
       local x,y=it.x,it.y
       local col=it()
+      if eyes and sclera[col] then left,right=math.min(left,x),math.max(right,x) end
       local u,v=r.x+x,r.y+y
       assert(col==full:getPixel(u,v),"Mismatch at "..i)
       if fg then
@@ -147,6 +160,14 @@ for _,tag in ipairs(data.meta.frameTags) do
       end
     end
     assert(foot,"Floating "..i)
+    if eyes then
+      local open=right-left>=eyes.span
+      closed_ms=open and 0 or closed_ms+entry.duration
+      assert(closed_ms<=eyes.max_closed_ms,"Check eye visibility in "..tag.name.." at "..i)
+      if spec.acting and i==tag.to+1 then
+        assert(open,"Eyes hidden on final pose in "..tag.name)
+      end
+    end
   end
   if spec.gait then check_walk(s,cfg,tag,clip,spec.gait) end
 end

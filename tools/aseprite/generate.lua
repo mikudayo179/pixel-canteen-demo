@@ -1,8 +1,6 @@
 -- Called from tools/aseprite. Regeneration is opt-in: the .aseprite is the editable master.
 local id, view = app.params.character, app.params.view
-local f = assert(io.open(id.."/config.json", "r"))
-local spec = json.decode(f:read("a"))[view]
-f:close()
+local spec = dofile("read_view.lua")(id,view)
 local art = dofile(id.."/"..view..".lua")
 local swatches = dofile(id.."/palette.lua")
 local w,h = spec.width,spec.height
@@ -92,6 +90,11 @@ for _,dir in ipairs(spec.dirs) do
   for _,name in ipairs(art.order) do
     local c=spec.clips[name]
     if (not app.params.fit or name=="idle") and (not c.dir or c.dir==dir) then clip(name,dir) end
+  end
+end
+if spec.extra and not app.params.fit then
+  for _,dir in ipairs(spec.dirs) do
+    for _,name in ipairs(spec.extra) do clip(name,dir) end
   end
 end
 -- Appending frames extends tags that end at the previous last frame.

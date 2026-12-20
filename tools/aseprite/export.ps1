@@ -47,12 +47,7 @@ try {
         $maps[$v]=$result.Substring(4) | ConvertFrom-Json
         if ($maps[$v].origin.Count -ne 2 -or $maps[$v].foot.Count -ne 2) { throw "Missing anchors $v" }
         Write-Host "Verified $v $($maps[$v].count) frames, $($maps[$v].clips.PSObject.Properties.Name.Count) clips"
-        foreach ($scale in 1,4) {
-            Invoke-PixelBatch (@('--frame-range','0,0',$src,'--scale',"$scale",'--save-as',"$preview\$v-$scale.png")) | Out-Null
-        }
-        foreach ($tag in $spec.preview) {
-            Invoke-PixelBatch (@('--tag',$tag,$src,'--scale','4','--save-as',"$preview\$v-$tag.gif")) | Out-Null
-        }
+        Write-Host (Invoke-PixelBatch (@($src)+$params+@('--script','preview.lua')))
     }
     $map = $maps | ConvertTo-Json -Depth 16 -Compress
     [IO.File]::WriteAllText("$root\restaurant\$Character.json",$map + [Environment]::NewLine,[Text.UTF8Encoding]::new($false))

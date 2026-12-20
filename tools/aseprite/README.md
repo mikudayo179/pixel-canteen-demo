@@ -79,6 +79,16 @@ local front, back = pose.near, pose.far
 
 普通重导时，校验读取这些帧的表情图层，去掉透明留白后逐像素比较。整头平移或改变衣袖不会让相同表情通过。留白处理只用于比较，导出格子仍保持原始尺寸。不同人物可以重复自己的习惯表情，只把需要区分的反应放进这一组。校验只能发现完全相同的像素，仍需对照[游戏中的眼神、语气和手势](../../docs/lin/scenes/expressions.gif)。
 
+### 多套服装共享对白动作
+
+陆闻的工作装与居家服在各自视角配置中引用同一份 [acting.json](luwen/acting.json)。`name` 是稳定的动作键，`ms` 逐帧设置生成时长，`poster` 从 1 开始，`loop` 默认关闭。[read_view.lua](read_view.lua)把表演追加在原标签和 `extra` 指定的动作之后，同时为左右朝向生成代表帧索引。修改原动作顺序时另查既有索引。
+
+[acting.lua](luwen/acting.lua)负责眉眼、口型、头肩位置与手臂关键点。衣袖、围裙、腕机和身体仍由各自视角绘制。新增表情时同步[中文词表](../../restaurant/expressions.json)、动作和时长。重导后从项目根目录运行 `python tools/check_expressions.py --refresh`，复查[试演页](../../docs/character-art/expressions.html)和[游戏里的触发](../../docs/TESTING.md)。只给现有台词换提示时运行 `python tools/check_expressions.py` 即可。
+
+有眼白专用颜色的双眼造型可选配 `eye_check`。校验从最终合成帧读取 `colors` 的不透明像素。陆闻以横向跨度至少 4 像素作为两眼可见的近似判断，连续不可见不得超过 400 毫秒，表情尾帧须睁眼。若修改配色、加眼镜或设计长时间合眼的动作，按实际造型复查这个条件。手工还需看眉毛与瞳孔能否分开、视线是否对准对象。
+
+[preview.lua](preview.lua)每个视角只打开一次源稿来生成全部预览，按标签提取帧后再做最近邻放大。运行时仍使用原尺寸图集和源稿的毫秒时长。GIF 格式的时长精度为 10 毫秒。
+
 ## 从绘制代码重建
 
 **以下开关会重写该角色的全部同名源稿。** 只在首次生成或确认手修已经另存后使用。

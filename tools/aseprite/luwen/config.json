@@ -38,7 +38,9 @@
     "origin": [32,4],
     "foot": [32,83],
     "order": "rows",
-    "span": 12,
+    "span": 16,
+    "acting": "acting.json",
+    "eye_check": {"colors": ["fff1d7", "d4c2b2"], "span": 4, "max_closed_ms": 400},
     "dirs": [
       "left",
       "right"
@@ -51,7 +53,7 @@
     ],
     "clips": {
       "idle": {
-        "ms": [1080,680,105],
+        "ms": [1740,1140,90],
         "when": "rest"
       },
       "walk": {
@@ -138,7 +140,11 @@
       "carry_walk_left",
       "chop_left",
       "tap_right",
-      "serve_left"
+      "serve_left",
+      "care_right",
+      "cough_left",
+      "avert_left",
+      "unsaid_left"
     ]
   },
   "home": {
@@ -148,14 +154,17 @@
     "origin": [32,4],
     "foot": [32,83],
     "order": "rows",
-    "span": 8,
+    "span": 16,
+    "acting": "acting.json",
+    "eye_check": {"colors": ["fff1d7", "d4c2b2"], "span": 4, "max_closed_ms": 400},
+    "extra": ["talk","listen"],
     "dirs": [
       "left",
       "right"
     ],
     "clips": {
       "idle": {
-        "ms": [1080,680,105],
+        "ms": [1740,1140,90],
         "when": "rest"
       },
       "walk": {
@@ -165,6 +174,8 @@
         "entry": 4,
         "gait": "walk"
       },
+      "talk": {"ms": [95,105,110], "when": "speaking"},
+      "listen": {"ms": [760,210], "when": "listener"},
       "inspect": {
         "ms": [570,220,420],
         "when": "inspect",
@@ -185,7 +196,9 @@
       "walk_left",
       "walk_right",
       "inspect_photo_left",
-      "use_pc_right"
+      "use_pc_right",
+      "weary_right",
+      "ponder_left"
     ]
   }
 }

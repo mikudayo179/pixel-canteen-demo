@@ -2,6 +2,8 @@ extends RefCounted
 
 # Only presentation state lives here. All transactions and movement belong to the room.
 const Track = preload("res://restaurant/pixel_track.gd")
+const Expressions = preload("res://restaurant/expressions.gd")
+const ID := "player"
 const Service = preload("res://counter/service.gd")
 const WORK = preload("res://assets/characters/luwen/side.png")
 const HOME = preload("res://assets/characters/luwen/home.png")
@@ -12,7 +14,10 @@ var service: Service
 var dialogue: CanvasItem
 var stage := {}
 var activity := ""
+var taking_orders := false
 var facing := "left"
+var _expressions := {}
+var _restart := false
 var _once := ""
 var _serving := ""
 var _recipient := 0
@@ -24,6 +29,20 @@ func _init(view: String) -> void:
 	_outfit = HOME if view=="home" else WORK
 	_offset = -Vector2(track.view.origin[0],track.view.origin[1])
 	track.select("rest_left")
+
+func caption(row: Dictionary, speaking: bool) -> void:
+	end_caption()
+	if not row.has("expressions"):return
+	# Facing may still change while an earlier delivery finishes.
+	for dir in ["left","right"]:
+		var event := Expressions.resolve(row,ID,speaking,track.view,dir)
+		if not event.is_empty():
+			_expressions[dir] = event
+	_restart = true
+
+func end_caption() -> void:
+	_expressions.clear()
+	_restart = false
 
 func perform(event: String, meal := "", guest_id := 0) -> void:
 	_once = event
@@ -66,8 +85,16 @@ func update(delta: float, position: Vector2, dx: float, walking: bool, look: int
 		event = activity
 	elif stage.has("tap") and not walking and is_equal_approx(position.x,210.0):
 		event = "tap"
-	elif stage.has("chop") and not stage.has("box") and not walking and is_equal_approx(position.x,217.0):
+	elif stage.has("chop") and not taking_orders and not stage.has("box") and not walking and is_equal_approx(position.x,217.0):
 		event = "chop"
+	elif _expressions.has(facing):
+		# Single reactions play once per caption. Sustained looks may keep
+		# breathing across two adjacent lines with the same annotation.
+		event = _expressions[facing]
+		track.select(event,_restart and not track.view.clips[track.view.events[event]].loop)
+		_restart = false
+		track.advance(delta)
+		return
 	elif speaking:
 		event = "speaking_" + facing
 	elif listening:

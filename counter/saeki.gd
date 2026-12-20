@@ -188,15 +188,25 @@ func _line_started(row: Dictionary) -> void:
 	if _scene=="handover":
 		super(row)
 		return
+	var cue: Dictionary = script_rows[story.run.cursor]
 	for person in cast.values():
 		person.speaking = row.id==person.role
 		if person.lin_art:
-			person.lin_art.caption(script_rows[story.run.cursor],person.speaking)
+			person.lin_art.caption(cue,person.speaking)
+		if person.visual and person.profile.get("id")=="player":
+			# Stop the preparation loop once a diner sits down to order.
+			person.visual.taking_orders = seated>0
+			person.visual.caption(cue,person.speaking)
 		if cast.has(row.id) and not person.speaking:
 			person.look = signi(int(cast[row.id].position.x-person.position.x))
 	if cast.has(row.id):
 		var speaker := cast[row.id]
 		speaker.look = -1 if row.id=="cook" else signi(int(cast.cook.position.x-speaker.position.x))
+		if row.id=="cook" and cue.has("look_at"):
+			for other in cast.values():
+				if other.profile.get("id","")==cue.look_at:
+					speaker.look = signi(int(other.position.x-speaker.position.x))
+					break
 		if row.id in shift.people:
 			story.note(speaker.profile.id).met = true
 	if cast.has("amber"):
@@ -212,6 +222,8 @@ func _conversation_ended() -> void:
 		person.speaking = false
 		if person.lin_art:
 			person.lin_art.end_caption()
+		if person.visual:
+			person.visual.end_caption()
 	story.run.cursor += 1
 	_run_script()
 

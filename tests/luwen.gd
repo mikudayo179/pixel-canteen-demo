@@ -151,8 +151,11 @@ func _kitchen() -> bool:
 	await _capture("resumed")
 	room._play("owner")
 	await _frames(3)
+	art.caption({"expressions":{"player":"解释"}},true)
+	await _frames(3)
 	if not _check(cook.speaking and art.track.name=="carry_talk_left" and art.held_meal()=="egg_rice","speech keeps tray"): return false
 	await _capture("tray-talk")
+	art.end_caption()
 	await _press(room.captions.next_button)
 	if not _check(art.track.name=="carry_listen_left" and art.held_meal()=="egg_rice","reply keeps tray"):return false
 	await _read()

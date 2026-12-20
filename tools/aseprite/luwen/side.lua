@@ -1,10 +1,12 @@
 local art={
-  layers={"Back swing","Far leg","Near leg","Shirt","Apron","Linen and spoon","Face","Hair","Implant","Far arm","Near arm","Terminal","Tools"},
+  layers={"Back swing","Far leg","Near leg","Shirt","Apron","Linen and spoon","Face","Expression","Hair","Implant","Far arm","Near arm","Terminal","Tools"},
   order={"idle","walk","talk","listen","carry_idle","carry_walk","carry_talk","carry_listen","chop","tap","cook_start","heat","pickup","serve"}
 }
 
+local acting=dofile(app.params.character.."/acting.lua")
+
 -- Geometry faces left. The ear, parting, kit, apron folds and wrist are handed.
-local function head(p,x,y,mouth,eyes)
+local function head(p,x,y,mouth,eyes,pose)
   p.layer("Face")
   p.stamp(x-8,y+5,{
     "..kqrrrrrrqqqk",
@@ -22,20 +24,7 @@ local function head(p,x,y,mouth,eyes)
     "...kstsssqqk",
     "....kkqqqk"
   })
-  p.stamp(x-7,y+9,{"Dqq..qDDq","..s..sss."})
-  if eyes=="blink" then
-    p.stamp(x-7,y+11,{"Dq...Dqqq","......rr."})
-  elseif eyes=="down" then
-    p.stamp(x-7,y+11,{"rs...qDqq",".q...rrr."})
-  elseif eyes=="up" then
-    p.stamp(x-7,y+10,{"kW...kkWq","rt...stts","st...tttr"})
-  else
-    p.stamp(x-7,y+10,{"st...stts","kW...kkWq","rs...rss."})
-  end
-  p.stamp(x-6,y+12,{"..s",".rs","..t"})
-  if mouth==1 then p.stamp(x-5,y+15,{"Dqqq",".rs."})
-  elseif mouth==2 then p.stamp(x-5,y+15,{"aDDq",".qr."})
-  else p.stamp(x-5,y+15,{"qrrq"}) end
+  acting.face(p,x,y,pose or {eyes,({"rest","say","open"})[mouth+1]})
   p.layer("Hair")
   p.stamp(x-10,y,{
     ".........kk..kk.....",
@@ -46,9 +35,9 @@ local function head(p,x,y,mouth,eyes)
     ".kabbcbabbabbbaaaak.",
     "..kabbaabaabaaabaakk",
     ".kaabaakabkkaaaabak.",
-    "kkaakkak.k..kaaaakk.",
-    ".k...kk.....kkaaak..",
-    ".....k.......kakaak.",
+    "kkaakkak.....aaaakk.",
+    ".k....k......kaaak..",
+    ".............kakaak.",
     ".............k...kk.",
     ".................ak.",
     ".................k..",
@@ -295,6 +284,12 @@ local function kitchen(p,n,start)
 end
 
 function art.draw(p,action,dir,n,spec)
+  if spec.acting then
+    leg(p,false,-5,-6,-8,0)
+    leg(p,true,5,5,6,0)
+    acting.draw(p,action,n,spec,head,p.casual and sweatshirt or uniform,arm)
+    return
+  end
   local walking=action=="walk" or action=="carry_walk"
   local lean=action=="chop" or action=="inspect" or action=="use_pc" or action=="cook_start" or action=="heat"
   local hold=spec.hold or (spec.grip and spec.grip[n])

@@ -88,6 +88,7 @@ func _run() -> void:
 			await _capture(first.decision)
 			await _press(first.prompt.buttons[route])
 		elif room.captions.visible:
+			if row.get("expressions",{}).has("player") and not await _player_line(row):return
 			if n>=334 and n<=410 and not await _lin_line(n):return
 			if n in [42,383,385]:
 				var art := room.cast.cook.visual
@@ -167,6 +168,9 @@ func _run() -> void:
 	await _later()
 
 # The animation fixture can linger on particular cues. Ordinary runs skip quickly.
+func _player_line(_row: Dictionary) -> bool:
+	return true
+
 func _lin_line(_number: int) -> bool:
 	return true
 
