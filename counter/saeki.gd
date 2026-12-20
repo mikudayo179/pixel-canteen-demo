@@ -24,6 +24,16 @@ func _profiles() -> Dictionary:
 
 func _add_person(key: String, at: Vector2, guest := false) -> void:
 	super(key,at,guest)
+	if cast[key].tao_art:
+		var art := cast[key].tao_art
+		props.tao_art = art
+		if states.has(key):
+			art.restore(states[key],script_rows,story.run.cursor,_selected)
+			if states[key]=="door":
+				cast[key].position.x = 56
+				cast[key].destination = 56
+		else:
+			art.at_door()
 	if cast[key].jiang_art:
 		var art := cast[key].jiang_art
 		props.jiang_art = art
@@ -213,6 +223,8 @@ func _line_started(row: Dictionary) -> void:
 			person.lin_art.caption(cue,person.speaking)
 		if person.jiang_art:
 			person.jiang_art.caption(cue,person.speaking)
+		if person.tao_art:
+			person.tao_art.caption(cue,person.speaking)
 		if person.visual and person.profile.get("id")=="player":
 			# Stop the preparation loop once a diner sits down to order.
 			person.visual.taking_orders = seated>0
@@ -242,6 +254,8 @@ func _conversation_ended() -> void:
 			person.lin_art.end_caption()
 		if person.jiang_art:
 			person.jiang_art.end_caption()
+		if person.tao_art:
+			person.tao_art.end_caption()
 		if person.visual:
 			person.visual.end_caption()
 	story.run.cursor += 1
@@ -412,6 +426,8 @@ func _stage(action: PackedStringArray) -> float:
 			runtime.erase("wipe")
 		"finish":
 			states[key] = "finished"
+			if cast[key].tao_art:
+				cast[key].tao_art.finish_meal(cast[key].dish)
 			cast[key].dish = ""
 			cast[key].pose = Person.Pose.IDLE
 			cast[key].look = -1

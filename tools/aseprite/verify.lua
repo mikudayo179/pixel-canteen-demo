@@ -81,6 +81,20 @@ for _,tag in ipairs(data.meta.frameTags) do
   local clip={ms={},cells={},loop=not spec.once,dir=dir,stride=spec.stride,contact=xy(spec.contact),
               release=spec.release,entry=spec.entry}
   if clip.contact then check_offset(clip.contact) end
+  if spec.bowl then
+    assert(#spec.bowl==#spec.ms,"Bowl path length "..tag.name)
+    clip.bowl={}
+    for i,point in ipairs(spec.bowl) do
+      check_offset(point)
+      clip.bowl[i]=xy(point)
+    end
+  end
+  if spec.slide then
+    local prop=assert(cfg.detached[spec.prop],"Missing sliding prop "..tag.name)
+    assert(prop.tag==tag.name and spec.release==prop.step and #spec.slide+spec.release==#spec.ms,"Prop release "..tag.name)
+    clip.slide={}
+    for i,x in ipairs(spec.slide) do clip.slide[i]=x end
+  end
   if spec.support then
     assert(cfg.seat and (type(spec.support)=="number" or #spec.support==#spec.ms),"Bad support list")
     clip.support={}
@@ -180,6 +194,26 @@ assert(not next(expected) and #visited==#data.frames,"Missing tag")
 local tags,layers={},{}
 for _,tag in ipairs(s.tags) do tags[tag.name]=tag end
 for _,layer in ipairs(s.layers) do layers[layer.name]=layer end
+-- Check the visible pixels in the flattened artwork, not just the existence
+-- of a layer. A sleeve covering a signature detail should fail the export.
+for tag,details in pairs(cfg.visible_details or {}) do
+  local t=assert(tags[tag],"Missing detail pose "..tag)
+  for i=t.fromFrame.frameNumber,t.toFrame.frameNumber do
+    local frame=Image(s.spec)
+    frame:drawSprite(s,i)
+    for name,minimum in pairs(details) do
+      local layer=assert(layers[name],name)
+      local c=layer:cel(i)
+      local count=0
+      if c and layer.isVisible then
+        for px in c.image:pixels() do
+          if px()~=0 and px()==frame:getPixel(c.position.x+px.x,c.position.y+px.y) then count=count+1 end
+        end
+      end
+      assert(count>=minimum,"Hidden detail "..name.." in "..tag.." at "..i)
+    end
+  end
+end
 if cfg.stool then dofile("check_stool.lua")(s,cfg,tags) end
 -- Compare only selected acting beats. A different hand pose or a one-pixel
 -- shift of the whole head must not disguise the same eyes and mouth.
@@ -220,18 +254,38 @@ for name,prop in pairs(cfg.detached or {}) do
     local clip=assert(result.clips[key],key)
     assert(not clip.loop and not clip.held,"Expected one handoff in "..key)
     local first=tags[key].fromFrame.frameNumber
+    -- The prop may start in a pocket and become visible just before release.
+    local start=starts_held and (prop.acquired or 1) or 1
+    assert(start>=1 and start<=#clip.cells and start%1==0,"Pickup index "..key)
     local previous,changes=starts_held,0
     clip.held={}
     for j=1,#clip.cells do
       local cel=layer:cel(first+j-1)
       local held=cel~=nil and not cel.image:isEmpty()
-      if held~=previous then changes=changes+1 end
-      previous=held
+      if j<start then
+        assert(not held,"Premature prop "..name.." at "..j)
+      else
+        if held~=previous then changes=changes+1 end
+        previous=held
+      end
       clip.held[j]=held
     end
-    assert(clip.held[1]==starts_held and changes==1,"Broken handoff "..name.." in "..key)
+    assert(clip.held[start]==starts_held and changes==1,"Broken handoff "..name.." in "..key)
     if starts_held then
       assert(clip.held[prop.step] and clip.held[prop.step+1]==false,"Check detached frame "..name)
+      if clip.slide then
+        local c=layer:cel(first+prop.step-1)
+        local r,b=prop.rect,c.image:shrinkBounds()
+        assert(r[1]==c.position.x+b.x and r[2]==c.position.y+b.y and r[3]==b.width and r[4]==b.height,
+          "Check detached crop "..name)
+        local previous_x=r[1]-cfg.origin[1]
+        local sign=clip.slide[#clip.slide]>previous_x and 1 or -1
+        for i,x in ipairs(clip.slide) do
+          local dx=(x-previous_x)*sign
+          assert(dx>=0 and dx<r[3] and (i>1 or dx<=2),"Discontinuous slide "..name)
+          previous_x=x
+        end
+      end
     end
   end
   transfer(prop.tag,true)

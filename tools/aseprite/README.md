@@ -103,6 +103,18 @@ local front, back = pose.near, pose.far
 
 在 [read_view.lua](read_view.lua) 里用原生 Lua 表积累代表帧。Aseprite 的 JSON 对象收到空表时会转成数组，后写的字符串键可能丢失。必须验证表中有可比较的帧。新人物接入时还需给 [Godot](../../counter/jiang.gd) 和[试演索引](../check_expressions.py)设置实际的姿势选择规则。
 
+## 陶叔的拖箱、义手和餐盒
+
+在根目录运行 `.\tools\aseprite\export.ps1 -Character tao`。先看[角色档案](../../docs/character-art/tao.md)、[配置](tao/config.json)和[实机对照](../../docs/tao/scenes/handoff.png)。重导读取现有 [22 层源稿](tao/side.aseprite)，按需运行 `python tools/check_expressions.py --refresh`。
+
+| 配置 | 怎样复用 |
+|---|---|
+| `gait` 选 `tow` | 将箱轮和拉杆画在 Case，拉杆手掌画在 Palm。按帧填握点 `grip`，朝右时导出会换算横坐标。[步态检查](check_walk.lua)检查相邻腕部位置、箱轮落地和握点附近两层都有像素。空手侧仍需反向摆臂 |
+| `visible_details` | 按标签、分层名称填写最低可见像素数。每帧把该层的非透明像素与合成结果逐点对色，关键姿势过度遮挡会报错。重色可能产生误判，另看场景实录。远近手归属按人物自身左右核对 |
+| `detached` 的 `acquired` | 物件开始时藏在袋里。首次看见为第 7 帧，最后手持为第 18 帧。没有 `acquired` 则默认从第 1 帧持有，沿用江岚的伞。放下后导出同一层的独立 PNG。实际交给[场景](../../counter/props.gd)的时间还取决于遮挡关系 |
+| `prop`、`release`、`slide` | 用 `prop` 引用 `detached` 的名称。最后手持帧和 `step` 一致。逐帧填写松手后的相对横坐标。首步与上一帧左缘差不超过 2 格，之后保持同向，单步小于物件宽度。校验同时检查裁切范围和独立层的实际像素边界 |
+| `bowl` | 逐帧填写相对原点的碗左上角，和动作时长表等长。碗由游戏读取原菜品图标。要检查真实菜品消失和字幕出现之间的时间差 |
+
 ## 从绘制代码重建
 
 **以下开关会重写该角色的全部同名源稿。** 只在首次生成或确认手修已经另存后使用。

@@ -98,5 +98,47 @@
       "失落": "disappointed",
       "犹豫": "unsure"
     }
+  },
+  "tao": {
+    "speaker": {
+      "招呼": "hail",
+      "打趣": "joke",
+      "追问": "probe",
+      "反问": "retort",
+      "解释": "explain",
+      "坚持": "insist",
+      "自嘲": "shrug",
+      "点单": "order",
+      "将就": "mild",
+      "满意": "pleased",
+      "偏咸": "salty",
+      "好奇": "curious",
+      "提醒": "warn",
+      "关心": "care",
+      "嘴硬": "deny",
+      "应承": "accept",
+      "道别": "bye_now",
+      "叮嘱": "urge"
+    },
+    "listener": {
+      "倾听": "listen",
+      "打量": "size_up",
+      "看菜单": "menu",
+      "困惑": "puzzled",
+      "警觉": "guard",
+      "端详": "study",
+      "思量": "ponder",
+      "挑眉": "arch",
+      "发愣": "freeze",
+      "点头": "agree",
+      "摇头": "shake",
+      "忍笑": "hold",
+      "大笑": "laugh",
+      "迟疑": "doubt",
+      "担心": "concern",
+      "松口气": "relief",
+      "看手": "wrist",
+      "欲言又止": "unsaid"
+    }
   }
 }

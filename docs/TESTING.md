@@ -37,6 +37,10 @@ Invoke-BarStoryTest jiangLibrary jiang @('--expressions-only')
 Invoke-BarStoryTest jiangA jiang @('--route=A')
 Invoke-BarStoryTest jiangB jiang @('--route=B','--en')
 Invoke-BarStoryTest jiangC jiang @('--route=C')
+Invoke-BarStoryTest taoLibrary tao @('--expressions-only')
+Invoke-BarStoryTest taoA tao @('--route=A')
+Invoke-BarStoryTest taoB tao @('--route=B','--en')
+Invoke-BarStoryTest taoC tao @('--route=C')
 Invoke-BarStoryTest luwen luwen
 Invoke-BarStoryTest luLibrary luwen_expressions @('--expressions-only')
 Invoke-BarStoryTest luA luwen_expressions @('--route=A')
@@ -62,6 +66,7 @@ Select-String -Path "$qa\*.log" -Pattern 'SCRIPT ERROR|ERROR:|WARNING:|FAIL|_PAS
 |saeki|三条同字母选择和盐量路线，命名、交接、首夜、电脑、约见、再营业至周五。A 08:00 取消再等，B 11:05，C 10:50。检查回看只读。|`SAEKI_PASS`，仅 `TUESDAY_PASS` 不算通关|
 |lin|[对白标记检查和试演](character-art/expressions.md)。专项检查发言、听者、缺省、重复和动作优先级。完整路线另查当前首夜演出与续玩|专项 `EXPRESSIONS_PASS`，完整路线还要有 `LIN_PASS` 及 `SAEKI_PASS`|
 |jiang|[三种姿势、步态、收取伞和读档](character-art/jiang.md)。专项测 108 组、快速翻页和 30/60/120 Hz 过渡。完整路线按实际选择逐句核对，再从终端走到跨日换客与回看|专项 `JIANG_LIBRARY_PASS`，另查 240 次翻页和 120 Hz 检查。完整路线还要有 `JIANG_SCENE_PASS` 与 `SAEKI_PASS`|
+|tao|[四种姿势、拖箱转身与交接](character-art/tao.md)。专项检查 144 组表演、180 个翻页时刻以及 30/60/120 Hz 的入座与起身。三条完整路线覆盖三种盐量、取餐盒、喝汤、续玩和跨日换客|专项查 `TAO_LIBRARY_PASS` 和最后的 120 Hz 检查。完整路线还要有 `TAO_SCENE_PASS` 与 `SAEKI_PASS`|
 |luwen|[步态、持盘、出餐和住所](LuWen.md)，包括端着菜说话时不能被空手表情抢掉|`LUWEN_PASS`|
 |luwen_expressions|两套衣服与左右朝向、说听不符、暂停和动作优先级。完整路线逐条核对本分支的提示，检查 382 续玩后持有芯片且恢复回避。见[图形采集命令](LuWen.md#复现与验收)|专项 `LUWEN_EXPRESSIONS_PASS`，完整路线还要有 `LUWEN_SCENE_PASS` 与 `SAEKI_PASS`|
 |chapter|旧章接受、两种拒绝、暂缓、延期，跨进程保存与恢复|`CHAPTER_PASS`，分段先找 `CHAPTER_SAVE_PASS`|

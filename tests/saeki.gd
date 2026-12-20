@@ -88,6 +88,7 @@ func _run() -> void:
 			await _capture(first.decision)
 			await _press(first.prompt.buttons[route])
 		elif room.captions.visible:
+			if n>=38 and n<=359 and not await _tao_line(row):return
 			if row.get("expressions",{}).has("player") and not await _player_line(row):return
 			if n>=134 and n<=323 and not await _jiang_line(row):return
 			if n>=334 and n<=410 and not await _lin_line(n):return
@@ -193,6 +194,9 @@ func _resume_first(n: int) -> bool:
 	room = first
 	return _check(first.captions.visible and int(first.script_rows[GameState.story.run.cursor].n)==n and before==GameState.inventory and flags==GameState.story.run.flags and room.shift.dining.size()==2,"resume both meals and branch")
 
+func _tao_line(_row: Dictionary) -> bool:
+	return true
+
 func _later() -> void:
 	var last_names := []
 	var last_phrase := ""
@@ -215,6 +219,10 @@ func _later() -> void:
 			var jiang_faces: Array = home.device.feed.find_children("*","Node2D",true,false).filter(func(face):return face.profile.get("id")=="jiang")
 			if not _check(jiang_faces.size()==3 and jiang_faces.all(func(face):return face.jiang_art and face.jiang_art.track.name=="idle_right"),"Jiang portrait and transcript use the same dry outfit"):return
 			await _capture("jiang-device")
+			await _press(home.device.contacts.tao)
+			var tao_faces: Array = home.device.feed.find_children("*","Node2D",true,false).filter(func(face):return face.profile.get("id")=="tao")
+			if not _check(tao_faces.size()==4 and tao_faces.all(func(face):return face.tao_art and face.tao_art.track.name=="idle_left"),"Tao contact and three replies use his empty-handed portrait"):return
+			await _capture("tao-device")
 			await _press(home.tabs.quest)
 			await _capture("quest")
 			await _press(home.tabs.stock)
@@ -249,6 +257,7 @@ func _later() -> void:
 			if not _check(house.states.get(key)=="waiting" and room.data.cast[key].kind!="story","independent seat "+key):return
 		if not _check(room.cast.values().all(func(person):return person.lin_art==null),"regulars never inherit Lin day %d" % day):return
 		if not _check(room.cast.values().all(func(person):return person.jiang_art==null),"regulars never inherit Jiang day %d" % day):return
+		if not _check(room.cast.values().all(func(person):return person.tao_art==null),"regulars never inherit Tao day %d" % day):return
 		if not _check(names!=last_names and GameState.daily_arrivals==3,"rotating guests"):return
 		last_names = names
 		if day==4:

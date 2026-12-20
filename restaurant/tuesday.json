@@ -109,17 +109,20 @@
     },
     {
       "n": 40,
+      "gestures": {"tao": "inspect"},
       "text": "他的左手是一只旧款义手，颜色和右手对不上，指关节缝隙里还缠着胶带。",
       "en": "His old prosthetic left hand doesn't match his right. Tape wraps the joints."
     },
     {
       "n": 41,
+      "gestures": {"tao": "signal"},
       "text": "进门的瞬间，耳后的二手接收器闪了一下，随即熄灭。",
       "en": "The secondhand receiver behind his ear flashes once and dies."
     },
     {
       "n": 42,
       "who": "mint",
+      "expressions": {"tao": "反问"},
       "text": "老佐，你这屏蔽层是不是又厚了？我一进门，耳朵里先「嘟」一声。",
       "en": "Saeki, did you thicken that shielding again? I get one beep in my ear the second I walk in."
     },
@@ -132,17 +135,20 @@
     {
       "n": 44,
       "who": "mint",
+      "expressions": {"tao": "打趣"},
       "text": "旧的更灵。",
       "en": "Old ones work better."
     },
     {
       "n": 45,
+      "expressions": {"tao": "打量"},
       "text": "他看见陆闻。",
       "en": "He spots {name}."
     },
     {
       "n": 46,
       "who": "mint",
+      "expressions": {"tao": "好奇"},
       "text": "新店主？",
       "en": "New owner?"
     },
@@ -155,23 +161,27 @@
     {
       "n": 48,
       "who": "mint",
+      "expressions": {"tao": "招呼"},
       "text": "陶叔。",
       "en": "Uncle Tao."
     },
     {
       "n": 49,
       "who": "owner",
+      "expressions": {"tao": "发愣"},
       "text": "箱子别放那儿。",
       "en": "Don't put the case there."
     },
     {
       "n": 50,
       "who": "mint",
+      "expressions": {"tao": "追问"},
       "text": "放哪？",
       "en": "Where, then?"
     },
     {
       "n": 51,
+      "gestures": {"tao": "unload"},
       "text": "老板用下巴指了指门后。",
       "en": "Saeki nods toward the space behind the door."
     },
@@ -181,12 +191,14 @@
     },
     {
       "n": 52,
+      "gestures": {"tao": "knock"},
       "text": "陶叔把拆解箱拖过去，在吧台前坐下。左手往台面上一搁，指关节「咔」地响了一声。",
       "en": "Tao drags his case over and sits down. His left hand clicks as it hits the counter."
     },
     {
       "n": 54,
       "who": "mint",
+      "expressions": {"tao": "自嘲"},
       "text": "卡了。",
       "en": "Stuck."
     },
@@ -194,35 +206,40 @@
       "n": 55,
       "who": "cook",
       "look_at": "tao",
-      "expressions": {"player": "关心"},
+      "expressions": {"player": "关心", "tao": "看手"},
       "text": "手？",
       "en": "Your hand?"
     },
     {
       "n": 56,
       "who": "mint",
+      "expressions": {"tao": "解释"},
       "text": "嗯。上个月保养费又涨了一成，名目叫「固件服务费」。现在更新还要重新绑定使用者。",
       "en": "Yeah. Maintenance went up ten percent last month. “Firmware service fee.” Now updates need a new user binding."
     },
     {
       "n": 57,
+      "gestures": {"tao": "flex"},
       "text": "他活动了一下手指。",
       "en": "He flexes his fingers."
     },
     {
       "n": 58,
       "who": "mint",
+      "expressions": {"tao": "坚持"},
       "text": "我跟它磨合八年了，没必要。",
       "en": "Took us eight years to get used to each other. No need."
     },
     {
       "n": 59,
+      "expressions": {"tao": "看菜单"},
       "text": "陶叔看向菜单。",
       "en": "Tao looks at the menu."
     },
     {
       "n": 60,
       "who": "mint",
+      "expressions": {"tao": "点单"},
       "text": "老样子。",
       "en": "The usual."
     },
@@ -230,19 +247,21 @@
       "n": 61,
       "who": "cook",
       "look_at": "tao",
-      "expressions": {"player": "疑问"},
+      "expressions": {"player": "疑问", "tao": "挑眉"},
       "text": "……老样子是什么？",
       "en": "...What's the usual?"
     },
     {
       "n": 62,
       "who": "mint",
+      "expressions": {"tao": "反问"},
       "text": "你没教他？",
       "en": "You didn't teach him?"
     },
     {
       "n": 63,
       "who": "owner",
+      "expressions": {"tao": "忍笑"},
       "text": "他没问。",
       "en": "He didn't ask."
     },
@@ -255,12 +274,14 @@
     },
     {
       "n": 65,
+      "expressions": {"tao": "大笑"},
       "text": "陶叔笑了一声。",
       "en": "Tao laughs."
     },
     {
       "n": 66,
       "who": "mint",
+      "expressions": {"tao": "点单"},
       "text": "汤面。别太咸，豆腐多给一块。",
       "en": "Noodle soup. Easy on the salt. An extra piece of tofu."
     },
@@ -291,6 +312,7 @@
     {
       "n": 68,
       "when": "order:A",
+      "expressions": {"tao": "看菜单"},
       "text": "陶叔看了一眼菜单。",
       "en": "Tao glances at the menu."
     },
@@ -298,6 +320,7 @@
       "n": 69,
       "when": "order:A",
       "who": "mint",
+      "expressions": {"tao": "将就"},
       "text": "汤面吧。选择多了反而麻烦。",
       "en": "Soup, then. Too many choices are a pain."
     },
@@ -305,6 +328,7 @@
       "n": 71,
       "when": "order:B",
       "who": "mint",
+      "expressions": {"tao": "打趣"},
       "text": "你这人比老佐还会做生意。汤面。",
       "en": "You're even better at business than Saeki. Soup."
     },
@@ -319,6 +343,7 @@
       "n": 74,
       "when": "order:C",
       "who": "mint",
+      "expressions": {"tao": "自嘲"},
       "text": "他替我点了。",
       "en": "He ordered for me."
     },
@@ -329,6 +354,7 @@
     {
       "n": 84,
       "when": "salt:A",
+      "gestures": {"tao": "taste"},
       "text": "陶叔喝了一口汤。",
       "en": "Tao takes a sip."
     },
@@ -336,12 +362,14 @@
       "n": 85,
       "when": "salt:A",
       "who": "mint",
+      "expressions": {"tao": "将就"},
       "text": "淡了点。不过今天想吃清淡的，行。",
       "en": "A bit bland. But I wanted something light today. Good."
     },
     {
       "n": 87,
       "when": "salt:B",
+      "gestures": {"tao": "eat"},
       "text": "陶叔吃了几口。",
       "en": "Tao takes a few bites."
     },
@@ -349,12 +377,14 @@
       "n": 88,
       "when": "salt:B",
       "who": "mint",
+      "expressions": {"tao": "满意"},
       "text": "行，不坏。",
       "en": "Yeah, pretty good."
     },
     {
       "n": 90,
       "when": "salt:C",
+      "gestures": {"tao": "taste"},
       "text": "陶叔喝了一口汤，停了一下。",
       "en": "Tao takes a sip and pauses."
     },
@@ -362,6 +392,7 @@
       "n": 91,
       "when": "salt:C",
       "who": "mint",
+      "expressions": {"tao": "偏咸"},
       "text": "咸了点……不过下雨天，倒也合适。",
       "en": "A little salty... Just right for a rainy day, though."
     },
@@ -371,6 +402,7 @@
     },
     {
       "n": 94,
+      "gestures": {"tao": "eat"},
       "text": "陶叔继续吃面。",
       "en": "Tao keeps eating."
     },
@@ -380,17 +412,20 @@
     },
     {
       "n": 95,
+      "gestures": {"tao": "parcel"},
       "text": "陶叔吃了几口，弯腰从拆解箱侧袋里掏出一只白色密封餐盒，放到台面上。盒面印着一个企业标识。恒膳",
       "en": "After a few bites, he pulls a sealed white food box from his kit. A corporate logo on the lid reads Hengshan."
     },
     {
       "n": 98,
+      "expressions": {"tao": "端详"},
       "text": "下面还有一行小字：配送失败",
       "en": "In fine print underneath, “Delivery failed.”"
     },
     {
       "n": 100,
       "who": "mint",
+      "expressions": {"tao": "打趣"},
       "text": "掉饭。",
       "en": "Dropped lunch."
     },
@@ -404,52 +439,60 @@
     {
       "n": 102,
       "who": "mint",
+      "expressions": {"tao": "解释"},
       "text": "今天屋顶掉了两份，一份我吃了，这份没动。留给你们。",
       "en": "Two fell on the roof today. I ate one. Haven't touched this one. It's yours."
     },
     {
       "n": 103,
       "who": "owner",
+      "expressions": {"tao": "摇头"},
       "text": "拿走。",
       "en": "Take it away."
     },
     {
       "n": 104,
       "who": "mint",
+      "expressions": {"tao": "坚持"},
       "text": "你先听我说完。",
       "en": "Hear me out first."
     },
     {
       "n": 105,
+      "gestures": {"tao": "indicate"},
       "text": "陶叔指了指餐盒。",
       "en": "Tao points to the box."
     },
     {
       "n": 106,
       "who": "mint",
+      "expressions": {"tao": "解释"},
       "text": "三楼屋顶上有架小配送机卡在檐边，转了二十多分钟。餐盒挂在机腹里，怎么都下不来。我把外壳拆了才拿出来。",
       "en": "A delivery drone got stuck on the third-floor eaves. Spun for twenty minutes. Box wouldn't drop. I had to take the casing off."
     },
     {
       "n": 107,
       "who": "mint",
+      "expressions": {"tao": "自嘲"},
       "text": "屏幕一直写着「请重新授权收件人」。我说我帮人拿的，它让我扫脸。",
       "en": "Kept saying “Reauthorize recipient.” I said I was picking it up for someone. It wanted a face scan."
     },
     {
       "n": 108,
+      "gestures": {"tao": "cheek"},
       "text": "他摸了摸自己的脸。",
       "en": "He touches his face."
     },
     {
       "n": 109,
       "who": "mint",
+      "expressions": {"tao": "打趣"},
       "text": "我这张脸它不认，说「检测到非授权用户，已记录」。我一听这几个字，就把它断电了。",
       "en": "Didn't like my face. “Unauthorized user detected. Logged.” I cut the power as soon as I heard that."
     },
     {
       "n": 110,
-      "expressions": {"player": "端详"},
+      "expressions": {"player": "端详", "tao": "倾听"},
       "text": "陆闻看了一眼餐盒。「已记录」。配送设备发生异常时，通常会先将记录写入本地缓存。",
       "en": "{name} looks at the box. “Logged.” A delivery device usually writes faults to a local cache first."
     },
@@ -486,6 +529,7 @@
     {
       "n": 116,
       "when": "cache:A",
+      "expressions": {"tao": "警觉"},
       "text": "陶叔抬起头。",
       "en": "Tao looks up."
     },
@@ -493,6 +537,7 @@
       "n": 117,
       "when": "cache:A",
       "who": "mint",
+      "expressions": {"tao": "追问"},
       "text": "你怎么知道还分本地缓存？",
       "en": "How do you know about local caches?"
     },
@@ -500,13 +545,14 @@
       "n": 118,
       "when": "cache:A",
       "who": "cook",
-      "expressions": {"player": "遮掩"},
+      "expressions": {"player": "遮掩", "tao": "挑眉"},
       "text": "……猜的。",
       "en": "...A guess."
     },
     {
       "n": 119,
       "when": "cache:A",
+      "expressions": {"tao": "打量"},
       "text": "陶叔看了他两秒。",
       "en": "Tao studies him for two seconds."
     },
@@ -514,6 +560,7 @@
       "n": 120,
       "when": "cache:A",
       "who": "mint",
+      "expressions": {"tao": "打趣"},
       "text": "你这猜得还挺专业。",
       "en": "That's a professional guess."
     },
@@ -532,6 +579,7 @@
       "n": 124,
       "when": "cache:B",
       "who": "mint",
+      "expressions": {"tao": "解释"},
       "text": "红灯一直闪，我哪知道那是什么。",
       "en": "Red, blinking. How would I know what it meant?"
     },
@@ -547,6 +595,7 @@
       "n": 126,
       "when": "cache:B",
       "who": "mint",
+      "expressions": {"tao": "打趣"},
       "text": "你比老佐还啰嗦。",
       "en": "You talk more than Saeki."
     },
@@ -554,12 +603,14 @@
       "n": 129,
       "when": "cache:C",
       "who": "mint",
+      "expressions": {"tao": "应承"},
       "text": "对对，先吃。",
       "en": "Right, right. Food first."
     },
     {
       "n": 130,
       "when": "cache:C",
+      "gestures": {"tao": "spoon"},
       "text": "他重新拿起勺子。",
       "en": "He picks his spoon back up."
     },
@@ -587,6 +638,7 @@
     {
       "n": 139,
       "who": "mint",
+      "expressions": {"tao": "提醒"},
       "text": "别管，去了像拉客。",
       "en": "Leave it. Go out there and you'll look desperate for business."
     },
@@ -654,12 +706,13 @@
     {
       "n": 151,
       "who": "mint",
-      "expressions": {"jiang": "愣住"},
+      "expressions": {"jiang": "愣住", "tao": "打趣"},
       "text": "那是它怕了。",
       "en": "It got scared."
     },
     {
       "n": 152,
+      "gestures": {"tao": "eat"},
       "text": "陶叔继续吃面。",
       "en": "Tao keeps eating."
     },
@@ -1084,12 +1137,14 @@
     {
       "n": 231,
       "gestures": {"jiang": "eat"},
+      "expressions": {"tao": "打量"},
       "text": "她继续吃面。陶叔看了她一眼。",
       "en": "She keeps eating. Tao glances at her."
     },
     {
       "n": 233,
       "who": "mint",
+      "expressions": {"tao": "关心"},
       "text": "不喜欢？",
       "en": "Don't like it?"
     },
@@ -1102,6 +1157,7 @@
     {
       "n": 235,
       "who": "mint",
+      "expressions": {"tao": "叮嘱"},
       "text": "那就吃。凉了就不好吃了。",
       "en": "Then eat. It's no good cold."
     },
@@ -1163,6 +1219,7 @@
     {
       "n": 247,
       "expressions": {"jiang": "担忧", "player": "观察"},
+      "gestures": {"tao": "eat"},
       "text": "她没有再说话。陶叔把脸埋在碗里，继续吃面。过了一会儿，陆闻看了一眼门外。",
       "en": "She falls silent. Tao buries his face in his bowl. After a while {name} glances outside."
     },
@@ -1599,6 +1656,7 @@
     },
     {
       "n": 327,
+      "expressions": {"tao": "欲言又止"},
       "text": "陶叔也看了一眼。他张了张嘴，似乎想说什么。",
       "en": "Tao looks over and opens his mouth as if to speak."
     },
@@ -1608,6 +1666,7 @@
     },
     {
       "n": 329,
+      "gestures": {"tao": "finish"},
       "text": "最后只是端起碗，把剩下的汤喝完。",
       "en": "Instead he lifts his bowl and drains the broth."
     },
@@ -1635,6 +1694,7 @@
     },
     {
       "n": 334,
+      "expressions": {"tao": "倾听"},
       "text": "一个女人走进来。她穿着白色外套，衣服已经湿透，头发扎得有些凌乱。",
       "en": "A woman enters, white coat soaked, hair tied up hastily."
     },
@@ -1678,6 +1738,7 @@
     },
     {
       "n": 345,
+      "expressions": {"tao": "打量"},
       "text": "她坐在吧台中间，避开了尽头的座位。看见老板。",
       "en": "She sits in the middle, avoiding the end seat. She spots Saeki."
     },
@@ -1699,55 +1760,62 @@
     },
     {
       "n": 349,
+      "gestures": {"tao": "rise"},
       "text": "陶叔收拾自己的东西，准备离开。",
       "en": "Tao packs his things."
     },
     {
       "n": 350,
       "who": "mint",
+      "expressions": {"tao": "招呼"},
       "text": "林医生。",
       "en": "Dr. Lin."
     },
     {
       "n": 351,
       "who": "violet",
-      "expressions": {"lin": "关心"},
+      "expressions": {"lin": "关心", "tao": "看手"},
       "text": "你那只手腕，别再扛重东西。",
       "en": "Stop carrying heavy stuff with that wrist."
     },
     {
       "n": 352,
       "who": "mint",
+      "expressions": {"tao": "嘴硬"},
       "text": "我没扛。",
       "en": "I haven't."
     },
     {
       "n": 353,
       "who": "violet",
-      "expressions": {"lin": "挑眉"},
+      "expressions": {"lin": "挑眉", "tao": "迟疑"},
       "text": "你扛了。",
       "en": "You have."
     },
     {
       "n": 354,
       "who": "mint",
+      "expressions": {"tao": "应承"},
       "text": "行行行，知道了。",
       "en": "All right, all right."
     },
     {
       "n": 355,
+      "gestures": {"tao": "hoist"},
       "text": "陶叔把拆解箱背起来。",
       "en": "Tao shoulders his kit."
     },
     {
       "n": 356,
       "who": "mint",
+      "expressions": {"tao": "道别"},
       "text": "老佐，我先走了。",
       "en": "See you, Saeki."
     },
     {
       "n": 357,
       "who": "owner",
+      "expressions": {"tao": "点头"},
       "text": "嗯。",
       "en": "Mm."
     },

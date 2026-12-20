@@ -8,9 +8,11 @@ const INK := "191624"
 const LuWen = preload("res://counter/luwen.gd")
 const Lin = preload("res://counter/lin.gd")
 const Jiang = preload("res://counter/jiang.gd")
+const Tao = preload("res://counter/tao.gd")
 var visual: LuWen
 var lin_art: Lin
 var jiang_art: Jiang
+var tao_art: Tao
 var delivery: LuWen
 var role := ""
 var profile := {}
@@ -42,6 +44,7 @@ func setup(key: String, data: Dictionary, at: Vector2, customer := false, outfit
 	moment = _phase
 	lin_art = null
 	jiang_art = null
+	tao_art = null
 	visual = null
 	if role == "cook" and not guest:
 		visual = LuWen.new(outfit)
@@ -51,6 +54,9 @@ func setup(key: String, data: Dictionary, at: Vector2, customer := false, outfit
 		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	elif data.get("id","") == Jiang.ID:
 		jiang_art = Jiang.new(outfit)
+		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	elif data.get("id","") == Tao.ID:
+		tao_art = Tao.new(outfit)
 		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
 func move_to(x: float) -> void:
@@ -78,6 +84,8 @@ func _process(delta: float) -> void:
 		lin_art.update(self,delta,position.x-before,pose==Pose.WALK,pose==Pose.EAT)
 	elif jiang_art:
 		jiang_art.update(self,delta,position.x-before,pose==Pose.WALK,pose==Pose.EAT)
+	elif tao_art:
+		tao_art.update(self,delta,position.x-before,pose==Pose.WALK,pose==Pose.EAT)
 	queue_redraw()
 
 func _draw() -> void:
@@ -111,6 +119,16 @@ func _draw() -> void:
 			_draw_meal(Vector2(-27,12))
 		jiang_art.draw_body(self)
 		draw_set_transform(Vector2.ZERO)
+	elif tao_art:
+		# Two pixels between the doorway and this diner's floor.
+		if tao_art.track.name=="enter_right":
+			draw_set_transform(Vector2(0,roundi(clampf((position.x-28)/14.0,0,2))))
+		if tao_art.on_floor():
+			cut(-17,79,34,4,"19132088")
+		if show_meal:
+			_draw_meal(Tao.BOWL)
+		tao_art.draw_body(self)
+		draw_set_transform(Vector2.ZERO)
 	else:
 		if walking or standing:
 			_legs()
@@ -122,7 +140,7 @@ func _draw() -> void:
 		draw_set_transform(Vector2(_gaze*2,-bob+int(sip)))
 		_head()
 		draw_set_transform(Vector2.ZERO)
-	if show_meal and not lin_art and not jiang_art:
+	if show_meal and not lin_art and not jiang_art and not tao_art:
 		var dish_x := 14 if role=="colleague" else -27
 		var lift := roundi(6*sin(fmod(moment,3.7)*PI/1.15)) if sip else 0
 		_draw_meal(Vector2(dish_x+lift,102-roundi(position.y)-lift),lift)

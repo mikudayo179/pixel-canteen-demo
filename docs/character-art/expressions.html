@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>江岚、林澄与陆闻的表情试演 · 层间食堂</title>
+<title>陶叔、江岚、林澄与陆闻的表情试演 · 层间食堂</title>
 <style>
 :root{color-scheme:dark;--ink:#16141c;--panel:#25202a;--paper:#fff0d9;--sub:#c6b5ad;--line:#50404a;--amber:#ffc57d;--mint:#96ddc4}
 *{box-sizing:border-box}
@@ -88,11 +88,12 @@ main{width:min(528px,92%)}header{height:58px}header img{width:32px}header b{font
 .tabs button,.looks button{padding:6px 9px}
 #selector .tabs button{padding:6px 4px}
 }
+@media(max-width:400px){.intro .tabs button,#toolkit button{padding:6px}}
 </style>
 <main>
   <header><img src="../../assets/bowl.svg" alt=""><b>层间食堂</b><span class="badge">本地试演</span></header>
   <div class="intro"><h1>表情试演</h1>
-    <div class="tabs" aria-label="选择角色"><button id="player">陆闻</button><button id="doctor">林澄</button><button id="manager">江岚</button></div>
+    <div class="tabs" aria-label="选择角色"><button id="player">陆闻</button><button id="doctor">林澄</button><button id="manager">江岚</button><button id="recycler">陶叔</button></div>
     <p>写一句台词，点头像换个演法。也可以用首夜的例句试一试。</p>
   </div>
   <div class="layout">
@@ -101,6 +102,7 @@ main{width:min(528px,92%)}header{height:58px}header img{width:32px}header b{font
         <div id="costume" class="looks" style="margin:0"><button id="uniform">工作装</button><button id="knit">居家服</button></div>
         <span id="wear" hidden>诊所外套 · 吧台坐姿</span>
         <div id="poses" class="looks" style="margin:0" hidden aria-label="江岚的姿势"><button id="seat">坐姿</button><button id="stand">站姿</button><button id="rain">持伞</button></div>
+        <div id="toolkit" class="looks" style="margin:0" hidden aria-label="陶叔的姿势"><button data-pose="doorway">进门</button><button data-pose="seat">坐姿</button><button data-pose="stand">站姿</button><button data-pose="packed">背箱</button></div>
         <button id="facing" title="切换左右朝向"></button>
       </div>
       <div class="frame">
@@ -129,10 +131,11 @@ main{width:min(528px,92%)}header{height:58px}header img{width:32px}header b{font
       </div>
     </section>
   </div>
-  <footer>动作与时长取自游戏图集。近景放大两倍，场景取自实录。江岚会根据剧情自动换姿势，写稿只需选表情。<br>【】内是给接入者的提示，游戏中只显示原文。本页在本机运行，不保存草稿或改动工程。</footer>
+  <footer>动作与时长取自游戏图集。近景放大两倍，场景取自实录。陶叔和江岚会根据剧情自动换姿势，写稿只需选表情。<br>【】内是给接入者的提示，游戏中只显示原文。本页在本机运行，不保存草稿或改动工程。</footer>
 </main>
 <img hidden id="back" src="../lin/scenes/exit.png" alt="">
 <img hidden id="lin" src="../../assets/characters/lin/side.png" alt="">
+<img hidden id="tao" src="../../assets/characters/tao/side.png" alt="">
 <img hidden id="jiang" src="../../assets/characters/jiang/side.png" alt="">
 <img hidden id="entrance" src="../jiang/scenes/exit.png" alt="">
 <img hidden id="side" src="../../assets/characters/luwen/side.png" alt="">
@@ -160,6 +163,16 @@ const linSamples = {
   "警告":"先放你这儿。别联网。", "观察":"她看了陆闻一眼。", "低头":"陆闻把芯片推回她面前。",
   "倾听":"陶叔：林医生。", "":"你这儿有没有能读离线序列号的终端？"
 };
+const taoSamples = {
+  "招呼":"林医生。", "打趣":"你比老佐还啰嗦。", "追问":"放哪？", "反问":"你没教他？",
+  "解释":"红灯一直闪，我哪知道那是什么。", "坚持":"我跟它磨合八年了，没必要。", "自嘲":"卡了。", "点单":"汤面。别太咸，豆腐多给一块。",
+  "将就":"淡了点。不过今天想吃清淡的，行。", "满意":"行，不坏。", "偏咸":"咸了点……不过下雨天，倒也合适。", "好奇":"新店主？",
+  "提醒":"别管，去了像拉客。", "关心":"不喜欢？", "嘴硬":"我没扛。", "应承":"行行行，知道了。", "道别":"老佐，我先走了。", "叮嘱":"那就吃。凉了就不好吃了。",
+  "倾听":"一个女人走进来。", "打量":"陶叔看了他两秒。", "看菜单":"陶叔看向菜单。",
+  "警觉":"陶叔抬起头。", "端详":"下面还有一行小字：配送失败", "挑眉":"……猜的。",
+  "发愣":"箱子别放那儿。", "点头":"嗯。", "摇头":"拿走。", "忍笑":"他没问。", "大笑":"陶叔笑了一声。", "迟疑":"你扛了。",
+  "看手":"手？", "欲言又止":"陶叔也看了一眼。他张了张嘴，似乎想说什么。"
+};
 const jiangSamples = {
   "询问":"……请问，这里有访客网络吗？", "追问":"这个估算的依据是？", "确认":"那就加一个。", "陈述":"不下。",
   "解释":"我见过的都是成形的。", "请求":"这个汤，可以不喝完吗？", "致谢":"谢谢。", "歉意":"……抱歉。通常都是系统先问我。",
@@ -173,11 +186,12 @@ const jiangSamples = {
   "拘谨":"她的声音重新变得拘谨。", "担忧":"她没有再说话。", "犹豫":"她停了一下。"
 };
 const line = el("line"), scrub = el("scrub"), ctx = el("stage").getContext("2d");
-let view, atlas, choice, playerView = "side", facing = "left", pose = "seat";
+let view, atlas, choice, playerView = "side", facing = "left", pose = "seat", taoPose = "seat";
+const isTao = () => view === "tao";
 const isLin = () => view === "lin";
 const isJiang = () => view === "jiang";
-const nameOfActor = () => isJiang() ? "江岚" : isLin() ? "林澄" : "陆闻";
-const direction = () => isJiang() ? pose : isLin() ? "right" : facing;
+const nameOfActor = () => isTao() ? "陶叔" : isJiang() ? "江岚" : isLin() ? "林澄" : "陆闻";
+const direction = () => isTao() ? taoPose : isJiang() ? pose : isLin() ? "right" : facing;
 let clip, custom = false, closeUp = true, frame = 0, timer, running = false;
 ctx.imageSmoothingEnabled = false;
 
@@ -189,10 +203,10 @@ function draw() {
   const [w,h] = atlas.cell, [ox,oy] = atlas.origin;
   const k = closeUp ? 2 : 1;
   let x, y;
-  if (isLin() || isJiang()) {
+  if (isLin() || isJiang() || isTao()) {
     // Keep the real stool and bucket in the same positions as in the game.
     const standing = isJiang() && pose !== "seat";
-    const [ax,ay] = isLin() ? [576,264] : [standing ? 168 : 402,270];
+    const [ax,ay] = isTao() ? [taoPose==="doorway" ? 168 : 750,264] : isLin() ? [576,264] : [standing ? 168 : 402,270];
     const bx = Math.max(0,ax-264/k), by = ay-(closeUp ? 21 : 105);
     ctx.drawImage(el(standing ? "entrance" : "back"),bx,by,528/k,348/k,0,0,528,348);
     x = (ax-bx)*k;
@@ -244,7 +258,7 @@ function choose(next) {
   for (const button of el("options").children) button.setAttribute("aria-pressed", button.dataset.label===choice.label);
   el("prompt").textContent = choice.mode === "speaker" ? nameOfActor()+"的台词" : "别人的台词或旁白";
   el("label").textContent = choice.label || "日常说话";
-  if (!custom) line.value = (isJiang() ? jiangSamples : isLin() ? linSamples : playerSamples)[choice.label] || "";
+  if (!custom) line.value = (isTao() ? taoSamples : isJiang() ? jiangSamples : isLin() ? linSamples : playerSamples)[choice.label] || "";
   updateDraft();
   scrub.max = clip.cells.length-1;
   play(0);
@@ -252,14 +266,16 @@ function choose(next) {
 function show(nextView, mode, label) {
   view = nextView;
   atlas = atlases[view];
-  const player = !isLin() && !isJiang();
+  const player = !isTao() && !isLin() && !isJiang();
   if (player) playerView = view;
   el("costume").hidden = el("facing").hidden = !player;
   el("wear").hidden = !isLin();
+  el("toolkit").hidden = !isTao();
+  for (const button of el("toolkit").children) button.setAttribute("aria-pressed",button.dataset.pose===taoPose);
   el("poses").hidden = !isJiang();
   for (const button of el("poses").children) button.setAttribute("aria-pressed",button.id===pose);
   el("facing").textContent = facing === "left" ? "← 朝左" : "朝右 →";
-  for (const [id,active] of Object.entries({player,doctor:isLin(),manager:isJiang(),uniform:view==="side",knit:view==="home"})) {
+  for (const [id,active] of Object.entries({player,doctor:isLin(),manager:isJiang(),recycler:isTao(),uniform:view==="side",knit:view==="home"})) {
     el(id).setAttribute("aria-pressed",active);
   }
   for (const [id,title] of [["speaker","说话"],["listener","无声反应"]]) {
@@ -303,6 +319,11 @@ async function init() {
   await Promise.all(Array.from(document.querySelectorAll("img[hidden]"), img => img.decode()));
   el("player").onclick = () => show(playerView, choice.mode, choice.label);
   el("doctor").onclick = () => show("lin", choice.mode, choice.label);
+  el("recycler").onclick = () => show("tao", choice.mode, choice.label);
+  for (const button of el("toolkit").children) button.onclick = () => {
+    taoPose = button.dataset.pose;
+    show("tao",choice.mode,choice.label);
+  };
   el("manager").onclick = () => show("jiang", choice.mode, choice.label);
   for (const button of el("poses").children) button.onclick = () => {
     pose = button.id;
@@ -314,8 +335,8 @@ async function init() {
     facing = facing === "left" ? "right" : "left";
     show(view, choice.mode, choice.label);
   };
-  el("speaker").onclick = () => show(view, "speaker", isJiang() ? "询问" : "关心");
-  el("listener").onclick = () => show(view, "listener", isJiang() ? "核对" : isLin() ? "观察" : "掩笑");
+  el("speaker").onclick = () => show(view, "speaker", isTao() ? "招呼" : isJiang() ? "询问" : "关心");
+  el("listener").onclick = () => show(view, "listener", isTao() ? "看手" : isJiang() ? "核对" : isLin() ? "观察" : "掩笑");
   el("again").onclick = () => play(0);
   el("pause").onclick = () => running ? stop() : play(frame === clip.cells.length-1 ? 0 : frame);
   scrub.oninput = () => { frame = Number(scrub.value); stop(); draw(); };
@@ -326,9 +347,9 @@ async function init() {
     if (line.selectionStart !== 0 || line.selectionEnd !== line.value.length) return;
     const text = event.clipboardData?.getData("text/plain")?.trim();
     if (!text || /[\r\n]/.test(text)) return;
-    const mark = /^(?:(林澄|陆闻|江岚)【([^】]+)】|【(林澄|陆闻|江岚)·([^】]+)】|(林澄|陆闻|江岚)[：:])/.exec(text);
+    const mark = /^(?:(林澄|陆闻|江岚|陶叔)【([^】]+)】|【(林澄|陆闻|江岚|陶叔)·([^】]+)】|(林澄|陆闻|江岚|陶叔)[：:])/.exec(text);
     if (!mark) return;
-    const nextView = {林澄:"lin",陆闻:playerView,江岚:"jiang"}[mark[1] || mark[3] || mark[5]];
+    const nextView = {林澄:"lin",陆闻:playerView,江岚:"jiang",陶叔:"tao"}[mark[1] || mark[3] || mark[5]];
     const mode = mark[3] ? "listener" : "speaker", label = mark[2] || mark[4] || "";
     if (!atlases[nextView].clips.some(c => c.mode===mode && c.label===label)) return;
     event.preventDefault();
@@ -338,9 +359,9 @@ async function init() {
   };
   el("reset").onclick = () => { custom = false; choose(choice); };
   el("copy").onclick = () => copyText(el("output").textContent);
-  el("json").onclick = () => copyText('"expressions": ' + JSON.stringify({[isJiang()?"jiang":isLin()?"lin":"player"]:choice.label}));
-  const first = {"#lin":"lin","#player":"side"}[location.hash] || "jiang";
-  show(first, "speaker", first==="jiang" ? "询问" : "关心");
+  el("json").onclick = () => copyText('"expressions": ' + JSON.stringify({[isTao()?"tao":isJiang()?"jiang":isLin()?"lin":"player"]:choice.label}));
+  const first = {"#lin":"lin","#player":"side","#jiang":"jiang","#tao":"tao"}[location.hash] || "tao";
+  show(first, "speaker", first==="tao" ? "招呼" : first==="jiang" ? "询问" : "关心");
 }
 init().catch(() => { el("label").textContent = "缺少试演文件，请解压完整工程或使用单文件版。"; });
 </script>

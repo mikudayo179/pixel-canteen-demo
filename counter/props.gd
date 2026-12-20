@@ -2,12 +2,16 @@ extends "res://counter/pixels.gd"
 
 var state := {}
 var elapsed := 0.0
-var water_x := 222.0
+# Leave four pixels between the glass and the bowl at x=223, including Continue.
+const WATER_END := 213.0
+var water_x := WATER_END
 const Lin = preload("res://counter/lin.gd")
 var lin_art: Lin
 const Jiang = preload("res://counter/jiang.gd")
 const UMBRELLA = preload("res://assets/characters/jiang/umbrella.png")
 var jiang_art: Jiang
+const Tao = preload("res://counter/tao.gd")
+var tao_art: Tao
 var _window: Jiang
 
 func window_caption(row: Dictionary) -> void:
@@ -22,7 +26,7 @@ func window_caption(row: Dictionary) -> void:
 func slide(fast: bool) -> void:
 	state.water = true
 	water_x = 143
-	create_tween().tween_property(self,"water_x",222.0,0.42 if fast else 0.91)
+	create_tween().tween_property(self,"water_x",WATER_END,0.42 if fast else 0.91)
 
 func _process(delta: float) -> void:
 	elapsed += delta
@@ -43,10 +47,8 @@ func _draw() -> void:
 		var x := roundi(water_x)
 		box(x,101,6,10,"c8eee9")
 		box(x+1,104,4,6,"689cb1")
-	if state.has("box"):
-		cut(150,104,15,9,"e9e4ce",1)
-		box(151,106,13,1,"b2a8b4")
-		box(155,108,5,3,"ba5243")
+	if state.has("box") and (not tao_art or tao_art.parcel_x()==Tao.COUNTER.x):
+		draw_texture(Tao.PARCEL,Tao.COUNTER)
 	if state.has("bucket"):
 		if jiang_art and jiang_art.parked():
 			draw_texture(UMBRELLA,Vector2(73,125))
@@ -57,7 +59,7 @@ func _draw() -> void:
 		box(71,153,13,1,"b4b4b8")
 	if state.has("wipe"):
 		box(124+roundi(sin(elapsed*4)*6),110,13,4,"ffe9c4")
-	if state.has("kit"):
+	if state.has("kit") and not tao_art:
 		cut(25,140,23,18,"2e2735",2)
 		box(27,142,19,13,"607582")
 		box(27,146,19,2,"342c39")
