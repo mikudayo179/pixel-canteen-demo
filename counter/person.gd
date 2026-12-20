@@ -9,6 +9,8 @@ const LuWen = preload("res://counter/luwen.gd")
 const Lin = preload("res://counter/lin.gd")
 const Jiang = preload("res://counter/jiang.gd")
 const Tao = preload("res://counter/tao.gd")
+const Shuichi = preload("res://counter/shuichi.gd")
+var owner_art: Shuichi
 var visual: LuWen
 var lin_art: Lin
 var jiang_art: Jiang
@@ -45,6 +47,7 @@ func setup(key: String, data: Dictionary, at: Vector2, customer := false, outfit
 	lin_art = null
 	jiang_art = null
 	tao_art = null
+	owner_art = null
 	visual = null
 	if role == "cook" and not guest:
 		visual = LuWen.new(outfit)
@@ -57,6 +60,9 @@ func setup(key: String, data: Dictionary, at: Vector2, customer := false, outfit
 		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	elif data.get("id","") == Tao.ID:
 		tao_art = Tao.new(outfit)
+		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	elif data.get("id","") == Shuichi.ID:
+		owner_art = Shuichi.new(outfit)
 		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
 func move_to(x: float) -> void:
@@ -86,6 +92,8 @@ func _process(delta: float) -> void:
 		jiang_art.update(self,delta,position.x-before,pose==Pose.WALK,pose==Pose.EAT)
 	elif tao_art:
 		tao_art.update(self,delta,position.x-before,pose==Pose.WALK,pose==Pose.EAT)
+	elif owner_art:
+		owner_art.update(self,delta,position.x-before,pose==Pose.WALK,pose==Pose.TURN_AWAY)
 	queue_redraw()
 
 func _draw() -> void:
@@ -105,6 +113,8 @@ func _draw() -> void:
 		if standing or walking:
 			cut(-16,79,32,4,"19132088")
 		visual.draw_body(self)
+	elif owner_art:
+		owner_art.draw_body(self)
 	elif lin_art:
 		if lin_art.on_floor():
 			cut(-16,79,32,4,"19132088")
@@ -147,7 +157,7 @@ func _draw() -> void:
 		if sip:
 			box(-17,23,14,1,"ffce8b")
 			box(-17,25,14,1,"cf9255")
-	if speaking or highlight or alert:
+	if speaking or highlight or (alert and not owner_art):
 		var mark := "8af1dc" if highlight and not speaking else "ffdb85"
 		var y := -7+roundi(sin(moment*5))
 		if alert:

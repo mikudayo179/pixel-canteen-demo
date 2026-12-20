@@ -23,6 +23,16 @@ return function(sprite,cfg,clips)
     return im.bytes
   end
   local floor,rail=cfg.foot[2],cfg.origin[2]+entry.rail
+  -- Low stools have no raised foot rail. Read the ground contact from
+  -- each shoe layer so a full-body preview cannot hide a sliding sole.
+  local function contact(name,i)
+    local c=cell(name,i)
+    local y=floor-c.position.y
+    if y<0 or y>=c.image.height then return nil end
+    for x=0,c.image.width-1 do
+      if app.pixelColor.rgbaA(c.image:getPixel(x,y))>0 then return x+c.position.x end
+    end
+  end
   local rest=picture(assert(clips[entry.rest]).fromFrame.frameNumber)
   -- The last displayed walking frame depends on the actual approach distance,
   -- entry phase and tick rate. The arrival tick already renders the sit clip.
@@ -64,6 +74,15 @@ return function(sprite,cfg,clips)
       local b=limits("Far leg",i)
       local _,head=limits("Hair",i)
       local where=name.." frame "..(i-start+1)
+      if rail==floor then
+        assert(math.max(a,b)==floor,"No support on low stool "..where)
+        if prev then
+          for _,leg in ipairs({"Near leg","Far leg"}) do
+            local x,u=contact(leg,prev.i),contact(leg,i)
+            assert(not x or not u or x==u,"Sliding sole "..leg.." "..where)
+          end
+        end
+      end
       if not prev then assert(math.max(a,b)==floor,"No starting support "..where) end
       if prev then
         assert(math.abs(head-prev.head)<=entry.head_step,"Head jump "..where)
@@ -75,7 +94,7 @@ return function(sprite,cfg,clips)
       if math.max(a,b)<floor then
         assert(split and math.min(a,b)==rail,"Both feet left the floor together "..where)
       end
-      prev={head=head,a=a,b=b}
+      prev={head=head,a=a,b=b,i=i}
     end
     assert(split and prev.a==rail and prev.b==rail,name.." does not settle on both feet")
     assert(picture(sitting and stop or start)==rest,"Pose pops at rest boundary "..name)

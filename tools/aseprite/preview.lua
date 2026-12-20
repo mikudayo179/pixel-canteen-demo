@@ -18,7 +18,8 @@ for _,tag in ipairs(source.tags) do tags[tag.name]=tag end
 -- original layer at native resolution from the handoff frame, including edits.
 for name,prop in pairs(spec.detached or {}) do
   local clip=assert(tags[prop.tag],prop.tag)
-  local i=clip.fromFrame.frameNumber+prop.step-1
+  -- An object may change shape before release (e.g. an open ledger).
+  local i=clip.fromFrame.frameNumber+(prop.sample or prop.step)-1
   assert(i>=clip.fromFrame.frameNumber and i<=clip.toFrame.frameNumber)
   local im=Image(source.spec)
   for _,layer in ipairs(source.layers) do
@@ -28,6 +29,11 @@ for name,prop in pairs(spec.detached or {}) do
     end
   end
   local r=prop.rect
+  local bounds=im:shrinkBounds()
+  -- Existing crops can include transparent padding for a grip/hook anchor.
+  assert(bounds.x>=r[1] and bounds.y>=r[2] and bounds.x+bounds.width<=r[1]+r[3]
+         and bounds.y+bounds.height<=r[2]+r[4],
+         "Check detached crop "..name)
   local crop=Image(im,Rectangle(r[1],r[2],r[3],r[4]))
   assert(not crop:isEmpty(),name)
   crop:saveAs("../../assets/characters/"..id.."/"..name..".png")
@@ -44,5 +50,8 @@ for _,name in ipairs(spec.preview) do
   end
   out:saveCopyAs(base..name..".gif")
   out:close()
+end
+if spec.overview then
+  dofile("overview.lua")(spec,base,tags,composite)
 end
 print("PREVIEWS "..view.." "..#spec.preview)

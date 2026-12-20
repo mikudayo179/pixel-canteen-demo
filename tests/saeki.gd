@@ -88,6 +88,7 @@ func _run() -> void:
 			await _capture(first.decision)
 			await _press(first.prompt.buttons[route])
 		elif room.captions.visible:
+			if not await _owner_line(row):return
 			if n>=38 and n<=359 and not await _tao_line(row):return
 			if row.get("expressions",{}).has("player") and not await _player_line(row):return
 			if n>=134 and n<=323 and not await _jiang_line(row):return
@@ -170,6 +171,12 @@ func _run() -> void:
 	await _later()
 
 # The animation fixture can linger on particular cues. Ordinary runs skip quickly.
+func _owner_line(_row: Dictionary) -> bool:
+	return true
+
+func _owner_daily(_day: int) -> bool:
+	return true
+
 func _player_line(_row: Dictionary) -> bool:
 	return true
 
@@ -223,6 +230,10 @@ func _later() -> void:
 			var tao_faces: Array = home.device.feed.find_children("*","Node2D",true,false).filter(func(face):return face.profile.get("id")=="tao")
 			if not _check(tao_faces.size()==4 and tao_faces.all(func(face):return face.tao_art and face.tao_art.track.name=="idle_left"),"Tao contact and three replies use his empty-handed portrait"):return
 			await _capture("tao-device")
+			await _press(home.device.contacts.saeki)
+			var faces: Array = home.device.feed.find_children("*","Node2D",true,false).filter(func(face):return face.profile.get("id")=="saeki")
+			if not _check(faces.size()==3 and faces.all(func(face):return face.owner_art and face.owner_art.track.name=="idle_left"),"Saeki portrait and two replies"):return
+			await _capture("saeki-device")
 			await _press(home.tabs.quest)
 			await _capture("quest")
 			await _press(home.tabs.stock)
@@ -258,6 +269,8 @@ func _later() -> void:
 		if not _check(room.cast.values().all(func(person):return person.lin_art==null),"regulars never inherit Lin day %d" % day):return
 		if not _check(room.cast.values().all(func(person):return person.jiang_art==null),"regulars never inherit Jiang day %d" % day):return
 		if not _check(room.cast.values().all(func(person):return person.tao_art==null),"regulars never inherit Tao day %d" % day):return
+		if not _check(room.cast.owner.owner_art and room.cast.values().filter(func(person):return person.owner_art!=null).size()==1,"Saeki only at his own station %d" % day):return
+		if not await _owner_daily(day):return
 		if not _check(names!=last_names and GameState.daily_arrivals==3,"rotating guests"):return
 		last_names = names
 		if day==4:

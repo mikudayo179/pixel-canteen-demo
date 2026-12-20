@@ -45,6 +45,7 @@
     },
     {
       "n": 26,
+      "gestures": {"saeki": "settle"},
       "text": "吧台尽头靠墙的那个座位，椅面比其他位置磨得亮一些。老板坐在门边的小凳上，面前摊着一本旧账本。",
       "en": "The stool against the wall at the far end is worn smoother than the others. Saeki sits by the door, his old ledger open."
     },
@@ -54,29 +55,34 @@
     },
     {
       "n": 28,
+      "expressions": {"saeki": "看刀工"},
       "text": "陆闻站在案板前，切第三根葱。刀不快，他还没来得及磨。",
       "en": "{name} is chopping a third scallion. The blade is dull. No time to sharpen it yet."
     },
     {
       "n": 30,
       "who": "owner",
+      "expressions": {"saeki": "纠正"},
       "text": "太细了。",
       "en": "Too thin."
     },
     {
       "n": 31,
       "who": "cook",
+      "expressions": {"saeki": "倾听"},
       "text": "细的不行吗？",
       "en": "What's wrong with thin?"
     },
     {
       "n": 32,
       "who": "owner",
+      "expressions": {"saeki": "说明"},
       "text": "下锅就没了。",
       "en": "It'll vanish in the pan."
     },
     {
       "n": 33,
+      "expressions": {"saeki": "默许"},
       "text": "陆闻看了看案板，把剩下的葱切粗了一点。",
       "en": "{name} cuts the remaining scallion a little thicker."
     },
@@ -86,6 +92,7 @@
     },
     {
       "n": 34,
+      "gestures": {"saeki": "page"},
       "text": "老板翻了一页账本。那一页是空白的。门是手拉的，门楣上挂着一只机械铃。",
       "en": "Saeki turns a page in the ledger. Blank. A mechanical bell hangs over the sliding door."
     },
@@ -95,6 +102,8 @@
     },
     {
       "n": 37,
+      "gestures": {"saeki": "door"},
+      "expressions": {"saeki": "循声"},
       "text": "铃响了。",
       "en": "The bell rings."
     },
@@ -109,7 +118,8 @@
     },
     {
       "n": 40,
-      "gestures": {"tao": "inspect"},
+      "gestures": {"tao": "inspect","saeki": "door"},
+      "expressions": {"saeki": "端详"},
       "text": "他的左手是一只旧款义手，颜色和右手对不上，指关节缝隙里还缠着胶带。",
       "en": "His old prosthetic left hand doesn't match his right. Tape wraps the joints."
     },
@@ -122,13 +132,15 @@
     {
       "n": 42,
       "who": "mint",
-      "expressions": {"tao": "反问"},
+      "expressions": {"tao": "反问","saeki": "倾听"},
       "text": "老佐，你这屏蔽层是不是又厚了？我一进门，耳朵里先「嘟」一声。",
       "en": "Saeki, did you thicken that shielding again? I get one beep in my ear the second I walk in."
     },
     {
       "n": 43,
       "who": "owner",
+      "gestures": {"saeki": "door"},
+      "expressions": {"saeki": "淡答"},
       "text": "墙是旧的。",
       "en": "Same old walls."
     },
@@ -168,20 +180,21 @@
     {
       "n": 49,
       "who": "owner",
-      "expressions": {"tao": "发愣"},
+      "expressions": {"tao": "发愣","saeki": "提醒"},
+      "gestures": {"saeki": "door"},
       "text": "箱子别放那儿。",
       "en": "Don't put the case there."
     },
     {
       "n": 50,
       "who": "mint",
-      "expressions": {"tao": "追问"},
+      "expressions": {"tao": "追问","saeki": "留心"},
       "text": "放哪？",
       "en": "Where, then?"
     },
     {
       "n": 51,
-      "gestures": {"tao": "unload"},
+      "gestures": {"tao": "unload","saeki": "chin"},
       "text": "老板用下巴指了指门后。",
       "en": "Saeki nods toward the space behind the door."
     },
@@ -220,6 +233,7 @@
     {
       "n": 57,
       "gestures": {"tao": "flex"},
+      "expressions": {"saeki": "思量"},
       "text": "他活动了一下手指。",
       "en": "He flexes his fingers."
     },
@@ -254,14 +268,14 @@
     {
       "n": 62,
       "who": "mint",
-      "expressions": {"tao": "反问"},
+      "expressions": {"tao": "反问","saeki": "留心"},
       "text": "你没教他？",
       "en": "You didn't teach him?"
     },
     {
       "n": 63,
       "who": "owner",
-      "expressions": {"tao": "忍笑"},
+      "expressions": {"tao": "忍笑","saeki": "淡答"},
       "text": "他没问。",
       "en": "He didn't ask."
     },
@@ -274,7 +288,7 @@
     },
     {
       "n": 65,
-      "expressions": {"tao": "大笑"},
+      "expressions": {"tao": "大笑","saeki": "忍笑"},
       "text": "陶叔笑了一声。",
       "en": "Tao laughs."
     },
@@ -336,6 +350,7 @@
       "n": 73,
       "when": "order:C",
       "who": "owner",
+      "expressions": {"saeki": "代点"},
       "text": "汤面。",
       "en": "Noodle soup."
     },
@@ -363,6 +378,7 @@
       "when": "salt:A",
       "who": "mint",
       "expressions": {"tao": "将就"},
+      "gestures": {"saeki": "rise"},
       "text": "淡了点。不过今天想吃清淡的，行。",
       "en": "A bit bland. But I wanted something light today. Good."
     },
@@ -378,6 +394,7 @@
       "when": "salt:B",
       "who": "mint",
       "expressions": {"tao": "满意"},
+      "gestures": {"saeki": "rise"},
       "text": "行，不坏。",
       "en": "Yeah, pretty good."
     },
@@ -393,6 +410,7 @@
       "when": "salt:C",
       "who": "mint",
       "expressions": {"tao": "偏咸"},
+      "gestures": {"saeki": "rise"},
       "text": "咸了点……不过下雨天，倒也合适。",
       "en": "A little salty... Just right for a rainy day, though."
     },
@@ -412,13 +430,13 @@
     },
     {
       "n": 95,
-      "gestures": {"tao": "parcel"},
+      "gestures": {"tao": "parcel","saeki": "settle"},
       "text": "陶叔吃了几口，弯腰从拆解箱侧袋里掏出一只白色密封餐盒，放到台面上。盒面印着一个企业标识。恒膳",
       "en": "After a few bites, he pulls a sealed white food box from his kit. A corporate logo on the lid reads Hengshan."
     },
     {
       "n": 98,
-      "expressions": {"tao": "端详"},
+      "expressions": {"tao": "端详","saeki": "端详"},
       "text": "下面还有一行小字：配送失败",
       "en": "In fine print underneath, “Delivery failed.”"
     },
@@ -446,7 +464,7 @@
     {
       "n": 103,
       "who": "owner",
-      "expressions": {"tao": "摇头"},
+      "expressions": {"tao": "摇头","saeki": "回绝"},
       "text": "拿走。",
       "en": "Take it away."
     },
@@ -486,7 +504,7 @@
     {
       "n": 109,
       "who": "mint",
-      "expressions": {"tao": "打趣"},
+      "expressions": {"tao": "打趣","saeki": "思量"},
       "text": "我这张脸它不认，说「检测到非授权用户，已记录」。我一听这几个字，就把它断电了。",
       "en": "Didn't like my face. “Unauthorized user detected. Logged.” I cut the power as soon as I heard that."
     },
@@ -552,7 +570,7 @@
     {
       "n": 119,
       "when": "cache:A",
-      "expressions": {"tao": "打量"},
+      "expressions": {"tao": "打量","saeki": "看账"},
       "text": "陶叔看了他两秒。",
       "en": "Tao studies him for two seconds."
     },
@@ -572,6 +590,7 @@
     {
       "n": 121,
       "when": "cache:A",
+      "gestures": {"saeki": "glance"},
       "text": "老板从账本上抬起眼睛，看了陆闻一下，又低下头。",
       "en": "Saeki looks up from the ledger at {name}, then drops his eyes."
     },
@@ -625,7 +644,8 @@
     },
     {
       "n": 134,
-      "expressions": {"player": "观察"},
+      "expressions": {"player": "观察","saeki": "循声"},
+      "gestures": {"saeki": "door"},
       "text": "玻璃门外站着一个人。她没有马上进来。先是看了一眼黑板，又低头看了看自己的手腕。陆闻注意到了她。",
       "en": "Someone waits outside the glass door. She looks at the board, then her wrist. {name} notices her."
     },
@@ -667,7 +687,7 @@
     {
       "n": 145,
       "who": "amber",
-      "expressions": {"jiang": "询问"},
+      "expressions": {"jiang": "询问","saeki": "留心"},
       "text": "……请问，这里有访客网络吗？",
       "en": "...Excuse me. Do you have a guest network?"
     },
@@ -712,7 +732,7 @@
     },
     {
       "n": 152,
-      "gestures": {"tao": "eat"},
+      "gestures": {"tao": "eat","saeki": "rise"},
       "text": "陶叔继续吃面。",
       "en": "Tao keeps eating."
     },
@@ -722,13 +742,14 @@
     },
     {
       "n": 153,
+      "gestures": {"saeki": "pail"},
       "text": "老板站起来，从柜台下面拿出一只旧塑料桶，放在门边。",
       "en": "Saeki gets up and puts an old plastic bucket by the door."
     },
     {
       "n": 154,
       "who": "amber",
-      "expressions": {"jiang": "致谢"},
+      "expressions": {"jiang": "致谢","saeki": "默许"},
       "text": "谢谢。",
       "en": "Thank you."
     },
@@ -744,6 +765,7 @@
     },
     {
       "n": 159,
+      "gestures": {"saeki": "open"},
       "text": "最后，她在吧台尽头、背靠墙的位置坐下。椅子吱了一声。老板正在叠手里的抹布。",
       "en": "She finally takes the end seat with her back to the wall. It creaks. Saeki is folding his cloth."
     },
@@ -753,6 +775,7 @@
     },
     {
       "n": 162,
+      "gestures": {"saeki": "still"},
       "text": "他的手停了一下。",
       "en": "His hands stop for a moment."
     },
@@ -763,12 +786,14 @@
     {
       "n": 163,
       "expressions": {"player": "观察"},
+      "gestures": {"saeki": "place"},
       "text": "随后，他把抹布重新叠好，放在台面上。陆闻注意到老板看的不是客人，而是那把椅子。他没有问。",
       "en": "He folds the cloth again, sets it down. His eyes are on the chair. {name} notices and says nothing."
     },
     {
       "n": 166,
-      "expressions": {"jiang": "核对"},
+      "expressions": {"jiang": "核对","saeki": "看座位"},
+      "gestures": {"saeki": "bar"},
       "text": "江岚抬起手腕，屏幕上有一行灰色的小字。",
       "en": "Jiang raises her wrist. A line of gray text."
     },
@@ -1080,7 +1105,7 @@
     {
       "n": 222,
       "who": "amber",
-      "expressions": {"jiang": "询问"},
+      "expressions": {"jiang": "询问","saeki": "留心"},
       "text": "这个……要一起吃吗？",
       "en": "Do I... eat it all together?"
     },
@@ -1315,13 +1340,14 @@
     {
       "n": 263,
       "who": "amber",
-      "expressions": {"jiang": "请求"},
+      "expressions": {"jiang": "请求","saeki": "倾听"},
       "text": "这个汤，可以不喝完吗？",
       "en": "Is it okay to leave the soup?"
     },
     {
       "n": 264,
       "who": "owner",
+      "expressions": {"saeki": "宽慰"},
       "text": "剩下也行。",
       "en": "Leave it if you like."
     },
@@ -1363,7 +1389,7 @@
     {
       "n": 272,
       "who": "amber",
-      "expressions": {"jiang": "歉意"},
+      "expressions": {"jiang": "歉意","saeki": "思量"},
       "text": "我没有带现金。",
       "en": "I didn't bring any."
     },
@@ -1376,18 +1402,21 @@
     {
       "n": 274,
       "who": "owner",
+      "expressions": {"saeki": "规矩"},
       "text": "店里不联网。",
       "en": "We're offline."
     },
     {
       "n": 275,
       "who": "amber",
+      "expressions": {"saeki": "倾听"},
       "text": "为什么？",
       "en": "Why?"
     },
     {
       "n": 276,
       "who": "owner",
+      "expressions": {"saeki": "淡答"},
       "text": "麻烦少。",
       "en": "Less trouble."
     },
@@ -1437,7 +1466,7 @@
     {
       "n": 281,
       "when": "payment:A",
-      "expressions": {"jiang": "打量"},
+      "expressions": {"jiang": "打量","saeki": "看账"},
       "text": "陆闻拿起铅笔，在旧账本旁边写下：「面一份，江。」江岚看着那个名字。",
       "en": "Pencil in hand, {name} writes beside the old ledger, “One bowl, Jiang.”"
     },
@@ -1549,7 +1578,7 @@
     {
       "n": 302,
       "when": "payment:C",
-      "expressions": {"jiang": "观察"},
+      "expressions": {"jiang": "观察","saeki": "默许"},
       "text": "陆闻在账本上写下：「面一份，江。」",
       "en": "{name} writes, “One bowl, Jiang.”"
     },
@@ -1563,7 +1592,8 @@
     },
     {
       "n": 306,
-      "gestures": {"jiang": "fetch"},
+      "gestures": {"jiang": "fetch","saeki": "door"},
+      "expressions": {"saeki": "默送"},
       "text": "江岚走到门口，从桶里拿起伞。桶底积了一小滩水。她转过身。",
       "en": "She collects her umbrella. A little water has pooled in the bucket. She turns back."
     },
@@ -1625,7 +1655,8 @@
     },
     {
       "n": 317,
-      "gestures": {"jiang": "online"},
+      "gestures": {"jiang": "online","saeki": "bar"},
+      "expressions": {"saeki": "看座位"},
       "text": "她推门出去。门开的一瞬间，手腕上的屏幕重新亮了起来。十几条通知一起往上跳。",
       "en": "As she opens the door, her screen lights up. A dozen notifications jump up at once."
     },
@@ -1651,6 +1682,7 @@
     {
       "n": 323,
       "expressions": {"player": "观察"},
+      "gestures": {"saeki": "wipe"},
       "text": "老板走到江岚刚才坐过的位置。他拿起抹布，把椅面和台面擦了一遍。动作很慢。陆闻看着他。",
       "en": "Saeki walks to her seat and wipes the stool and counter very slowly. {name} watches."
     },
@@ -1676,6 +1708,7 @@
     },
     {
       "n": 330,
+      "gestures": {"saeki": "tuck"},
       "text": "老板把抹布重新叠好。没有人说话。店里只剩下雨声和冰箱压缩机的运转声。",
       "en": "Saeki refolds his cloth. Nobody speaks. Rain and the hum of the refrigerator."
     },
@@ -1685,6 +1718,8 @@
     },
     {
       "n": 333,
+      "gestures": {"saeki": "door"},
+      "expressions": {"saeki": "循声"},
       "text": "铃再次响了。",
       "en": "The bell rings again."
     },
@@ -1700,6 +1735,8 @@
     },
     {
       "n": 336,
+      "gestures": {"saeki": "door"},
+      "expressions": {"saeki": "端详"},
       "text": "手背上贴着一块止血贴，边缘渗出一点红。她提着一只医用冷运箱。箱侧有一盏小小的绿灯，仍然亮着。",
       "en": "A spot of red at the edge of a bandage on her hand. The little green light on her medical cooler still glows."
     },
@@ -1745,12 +1782,14 @@
     {
       "n": 347,
       "who": "violet",
-      "expressions": {"lin": "招呼"},
+      "expressions": {"lin": "招呼","saeki": "倾听"},
       "text": "老板。",
       "en": "Boss."
     },
     {
       "n": 348,
+      "gestures": {"saeki": "bar"},
+      "expressions": {"saeki": "点头"},
       "text": "老板点点头。",
       "en": "Saeki nods."
     },
@@ -1808,14 +1847,14 @@
     {
       "n": 356,
       "who": "mint",
-      "expressions": {"tao": "道别"},
+      "expressions": {"tao": "道别","saeki": "默送"},
       "text": "老佐，我先走了。",
       "en": "See you, Saeki."
     },
     {
       "n": 357,
       "who": "owner",
-      "expressions": {"tao": "点头"},
+      "expressions": {"tao": "点头","saeki": "应声"},
       "text": "嗯。",
       "en": "Mm."
     },
@@ -1923,7 +1962,7 @@
     {
       "n": 375,
       "gestures": {"lin": "place"},
-      "expressions": {"lin": "低头"},
+      "expressions": {"lin": "低头","saeki": "留意芯片"},
       "text": "她把芯片放在台面上。",
       "en": "She sets the chip on the counter."
     },
@@ -1977,7 +2016,7 @@
     },
     {
       "n": 383,
-      "expressions": {"lin": "观察"},
+      "expressions": {"lin": "观察","saeki": "留心"},
       "text": "他的手指正在台面上敲。一串很快、很有节奏的敲击，像是在输入某种命令。",
       "en": "His fingers are tapping the counter. Quick, rhythmic, as if entering a command."
     },
@@ -2133,8 +2172,8 @@
     },
     {
       "n": 408,
-      "gestures": {"lin": "fetch"},
-      "expressions": {"player": "欲言又止"},
+      "gestures": {"lin": "fetch","saeki": "door"},
+      "expressions": {"player": "欲言又止","saeki": "默送"},
       "text": "陆闻还没来得及回答，她已经走到了门口。",
       "en": "Before {name} can answer, she's at the door."
     },
@@ -2154,6 +2193,7 @@
     {
       "n": 410,
       "expressions": {"player": "沉思"},
+      "gestures": {"saeki": "dishes"},
       "text": "林澄离开。芯片还放在吧台上。陆闻看着那枚小小的芯片。老板正在收拾餐具。",
       "en": "Lin leaves. The chip stays on the counter. {name} looks at it as Saeki clears the dishes."
     },
@@ -2220,6 +2260,7 @@
     {
       "n": 425,
       "when": "chip:C",
+      "expressions": {"saeki": "留意芯片"},
       "text": "老板看了一眼芯片。",
       "en": "Saeki looks at the chip."
     },
@@ -2227,12 +2268,14 @@
       "n": 426,
       "when": "chip:C",
       "who": "owner",
+      "expressions": {"saeki": "吩咐"},
       "text": "先收起来。",
       "en": "Put it away for now."
     },
     {
       "n": 427,
       "when": "chip:C",
+      "expressions": {"saeki": "停手"},
       "text": "他停了一下。",
       "en": "He pauses."
     },
@@ -2240,7 +2283,7 @@
       "n": 428,
       "when": "chip:C",
       "who": "owner",
-      "expressions": {"player": "点头"},
+      "expressions": {"player": "点头","saeki": "叮嘱"},
       "text": "别在店里开。",
       "en": "Don't open it here."
     },
@@ -2265,6 +2308,7 @@
     },
     {
       "n": 433,
+      "gestures": {"saeki": "close"},
       "text": "陆闻开始收拾厨房。老板把旧账本合上，放回柜台下面。今天的营业结束了。雨还没有停。",
       "en": "{name} cleans the kitchen. Saeki closes the ledger and puts it under the counter. Service is over. The rain hasn't stopped."
     },

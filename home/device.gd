@@ -110,8 +110,10 @@ func _face(parent: Control, role: String, x: int, y: int, contact: String) -> vo
 	var profile: Dictionary = profiles[role].duplicate()
 	if story.edition.directory[contact].role==role:
 		profile.id = contact
-	face.setup(role,profile,Vector2(26,0),false,"portrait" if profile.get("id") in ["lin","jiang","tao"] else "side")
-	face.scale = Vector2(2,2) if role=="cook" or face.lin_art or face.jiang_art or face.tao_art else Vector2(1.55,1.55)
+	face.setup(role,profile,Vector2(26,0),false,"portrait" if profile.get("id") in ["lin","jiang","tao","saeki"] else "side")
+	face.scale = Vector2(2,2) if role=="cook" or face.lin_art or face.jiang_art or face.tao_art or face.owner_art else Vector2(1.55,1.55)
+	if face.owner_art:
+		face.position.x += 9 # Centre his forward-leaning head inside the contact crop.
 	if face.tao_art:
 		face.position.x -= 3 # Leave room for the receiver behind his left ear.
 	if face.lin_art or face.jiang_art:

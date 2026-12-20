@@ -197,6 +197,8 @@ func _restore_seats() -> void:
 	opened = true
 	cast.owner.position.x = state.owner_x
 	cast.owner.destination = state.owner_x
+	if cast.owner.owner_art:
+		_owner_arrived()
 	cast.cook.position.x = state.cook_x
 	cast.cook.destination = state.cook_x
 	for key: String in states:

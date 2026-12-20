@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>陶叔、江岚、林澄与陆闻的表情试演 · 层间食堂</title>
+<title>五人表情试演 · 层间食堂</title>
 <style>
 :root{color-scheme:dark;--ink:#16141c;--panel:#25202a;--paper:#fff0d9;--sub:#c6b5ad;--line:#50404a;--amber:#ffc57d;--mint:#96ddc4}
 *{box-sizing:border-box}
@@ -88,12 +88,12 @@ main{width:min(528px,92%)}header{height:58px}header img{width:32px}header b{font
 .tabs button,.looks button{padding:6px 9px}
 #selector .tabs button{padding:6px 4px}
 }
-@media(max-width:400px){.intro .tabs button,#toolkit button{padding:6px}}
+@media(max-width:480px){.intro{gap:8px}.intro .tabs{width:100%}.intro .tabs button{padding:6px 4px;flex:auto}#toolkit button{padding:6px}}
 </style>
 <main>
   <header><img src="../../assets/bowl.svg" alt=""><b>层间食堂</b><span class="badge">本地试演</span></header>
   <div class="intro"><h1>表情试演</h1>
-    <div class="tabs" aria-label="选择角色"><button id="player">陆闻</button><button id="doctor">林澄</button><button id="manager">江岚</button><button id="recycler">陶叔</button></div>
+    <div class="tabs" aria-label="选择角色"><button id="player">陆闻</button><button id="doctor">林澄</button><button id="manager">江岚</button><button id="recycler">陶叔</button><button id="keeper">佐伯修一</button></div>
     <p>写一句台词，点头像换个演法。也可以用首夜的例句试一试。</p>
   </div>
   <div class="layout">
@@ -103,6 +103,7 @@ main{width:min(528px,92%)}header{height:58px}header img{width:32px}header b{font
         <span id="wear" hidden>诊所外套 · 吧台坐姿</span>
         <div id="poses" class="looks" style="margin:0" hidden aria-label="江岚的姿势"><button id="seat">坐姿</button><button id="stand">站姿</button><button id="rain">持伞</button></div>
         <div id="toolkit" class="looks" style="margin:0" hidden aria-label="陶叔的姿势"><button data-pose="doorway">进门</button><button data-pose="seat">坐姿</button><button data-pose="stand">站姿</button><button data-pose="packed">背箱</button></div>
+        <div id="station" class="looks" style="margin:0" hidden aria-label="佐伯修一的姿势"><button data-prefix="">站姿</button><button data-prefix="book_">坐姿</button></div>
         <button id="facing" title="切换左右朝向"></button>
       </div>
       <div class="frame">
@@ -131,10 +132,13 @@ main{width:min(528px,92%)}header{height:58px}header img{width:32px}header b{font
       </div>
     </section>
   </div>
-  <footer>动作与时长取自游戏图集。近景放大两倍，场景取自实录。陶叔和江岚会根据剧情自动换姿势，写稿只需选表情。<br>【】内是给接入者的提示，游戏中只显示原文。本页在本机运行，不保存草稿或改动工程。</footer>
+  <footer>动作与时长取自游戏图集。近景放大两倍，场景取自实录。佐伯、陶叔和江岚会根据剧情自动换姿势，写稿只需选表情。<br>【】内是给接入者的提示，游戏中只显示原文。本页在本机运行，不保存草稿或改动工程。</footer>
 </main>
 <img hidden id="back" src="../lin/scenes/exit.png" alt="">
 <img hidden id="lin" src="../../assets/characters/lin/side.png" alt="">
+<img hidden id="saeki" src="../../assets/characters/shuichi/side.png" alt="">
+<img hidden id="counterBg" src="../shuichi/scenes/acting-counter.png" alt="">
+<img hidden id="ledger" src="../../assets/characters/shuichi/ledger.png" alt="">
 <img hidden id="tao" src="../../assets/characters/tao/side.png" alt="">
 <img hidden id="jiang" src="../../assets/characters/jiang/side.png" alt="">
 <img hidden id="entrance" src="../jiang/scenes/exit.png" alt="">
@@ -163,6 +167,13 @@ const linSamples = {
   "警告":"先放你这儿。别联网。", "观察":"她看了陆闻一眼。", "低头":"陆闻把芯片推回她面前。",
   "倾听":"陶叔：林医生。", "":"你这儿有没有能读离线序列号的终端？"
 };
+const saekiSamples = {
+  "招呼":"回来了啊。", "纠正":"太细了。", "说明":"下锅就没了。", "淡答":"他没问。", "提醒":"箱子别放那儿。", "代点":"汤面。",
+  "回绝":"拿走。", "宽慰":"剩下也行。", "规矩":"店里不联网。", "应声":"嗯。", "吩咐":"先收起来。", "叮嘱":"别在店里开。",
+  "交代":"钥匙在桌上。冰箱里还有些东西，够今晚用了。", "倾听":"细的不行吗？", "看刀工":"陆闻站在案板前，切第三根葱。",
+  "循声":"铃响了。", "点头":"老板点点头。", "端详":"下面还有一行小字：配送失败", "思量":"我没有带现金。", "留心":"放哪？",
+  "看座位":"机械铃响了一声。门关上了。", "停手":"他停了一下。", "忍笑":"陶叔笑了一声。", "留意芯片":"老板看了一眼芯片。", "默送":"老佐，我先走了。"
+};
 const taoSamples = {
   "招呼":"林医生。", "打趣":"你比老佐还啰嗦。", "追问":"放哪？", "反问":"你没教他？",
   "解释":"红灯一直闪，我哪知道那是什么。", "坚持":"我跟它磨合八年了，没必要。", "自嘲":"卡了。", "点单":"汤面。别太咸，豆腐多给一块。",
@@ -187,11 +198,13 @@ const jiangSamples = {
 };
 const line = el("line"), scrub = el("scrub"), ctx = el("stage").getContext("2d");
 let view, atlas, choice, playerView = "side", facing = "left", pose = "seat", taoPose = "seat";
+let station = "", ownerFacing = "right";
+const isOwner = () => view === "saeki";
 const isTao = () => view === "tao";
 const isLin = () => view === "lin";
 const isJiang = () => view === "jiang";
-const nameOfActor = () => isTao() ? "陶叔" : isJiang() ? "江岚" : isLin() ? "林澄" : "陆闻";
-const direction = () => isTao() ? taoPose : isJiang() ? pose : isLin() ? "right" : facing;
+const nameOfActor = () => isOwner() ? "佐伯修一" : isTao() ? "陶叔" : isJiang() ? "江岚" : isLin() ? "林澄" : "陆闻";
+const direction = () => isOwner() ? station + ownerFacing : isTao() ? taoPose : isJiang() ? pose : isLin() ? "right" : facing;
 let clip, custom = false, closeUp = true, frame = 0, timer, running = false;
 ctx.imageSmoothingEnabled = false;
 
@@ -203,7 +216,11 @@ function draw() {
   const [w,h] = atlas.cell, [ox,oy] = atlas.origin;
   const k = closeUp ? 2 : 1;
   let x, y;
-  if (isLin() || isJiang() || isTao()) {
+  if (isOwner() && closeUp) {
+    ctx.drawImage(el("counterBg"),0,0,528,348);
+    x = 264;
+    y = 30;
+  } else if (isLin() || isJiang() || isTao()) {
     // Keep the real stool and bucket in the same positions as in the game.
     const standing = isJiang() && pose !== "seat";
     const [ax,ay] = isTao() ? [taoPose==="doorway" ? 168 : 750,264] : isLin() ? [576,264] : [standing ? 168 : 402,270];
@@ -222,9 +239,31 @@ function draw() {
       ctx.fillStyle = "rgba(21,15,26,.48)";
       ctx.fillRect(x-51,y+228,102,12);
       ctx.fillRect(x-42,y+240,84,3);
+      if (isOwner() && station) {
+        // A low stool, independent of the transparent character atlas.
+        const left = x + (ownerFacing==="right" ? -45 : -27);
+        for (const offset of [6,54]) {
+          ctx.fillStyle = "#211b29";
+          ctx.fillRect(left+offset,y+180,12,72);
+          ctx.fillStyle = "#714139";
+          ctx.fillRect(left+offset+3,y+183,6,66);
+        }
+        ctx.fillStyle = "#231928";
+        ctx.fillRect(left,y+174,72,15);
+        ctx.fillStyle = "#914c38";
+        ctx.fillRect(left+3,y+177,66,9);
+        ctx.fillStyle = "#c7784a";
+        ctx.fillRect(left+3,y+177,66,3);
+      }
     }
   }
   ctx.drawImage(el(view), ...region(clip.cells[frame]),x-ox*3*k,y-oy*3*k,w*3*k,h*3*k);
+  if (isOwner() && closeUp) {
+    // Restore the jars and the counter lip in front of the staff layer.
+    ctx.drawImage(el("counterBg"),72,147,45,27,144,294,90,54);
+    ctx.drawImage(el("counterBg"),0,168,264,6,0,336,528,12);
+    if (station) ctx.drawImage(el("ledger"),240,318,126,36);
+  }
   scrub.value = frame;
   el("counter").textContent = (frame+1)+" / "+clip.cells.length;
 }
@@ -258,7 +297,7 @@ function choose(next) {
   for (const button of el("options").children) button.setAttribute("aria-pressed", button.dataset.label===choice.label);
   el("prompt").textContent = choice.mode === "speaker" ? nameOfActor()+"的台词" : "别人的台词或旁白";
   el("label").textContent = choice.label || "日常说话";
-  if (!custom) line.value = (isTao() ? taoSamples : isJiang() ? jiangSamples : isLin() ? linSamples : playerSamples)[choice.label] || "";
+  if (!custom) line.value = (isOwner() ? saekiSamples : isTao() ? taoSamples : isJiang() ? jiangSamples : isLin() ? linSamples : playerSamples)[choice.label] || "";
   updateDraft();
   scrub.max = clip.cells.length-1;
   play(0);
@@ -266,16 +305,19 @@ function choose(next) {
 function show(nextView, mode, label) {
   view = nextView;
   atlas = atlases[view];
-  const player = !isTao() && !isLin() && !isJiang();
+  const player = !isOwner() && !isTao() && !isLin() && !isJiang();
   if (player) playerView = view;
-  el("costume").hidden = el("facing").hidden = !player;
+  el("costume").hidden = !player;
+  el("facing").hidden = !player && !isOwner();
+  el("station").hidden = !isOwner();
+  for (const button of el("station").children) button.setAttribute("aria-pressed",button.dataset.prefix===station);
   el("wear").hidden = !isLin();
   el("toolkit").hidden = !isTao();
   for (const button of el("toolkit").children) button.setAttribute("aria-pressed",button.dataset.pose===taoPose);
   el("poses").hidden = !isJiang();
   for (const button of el("poses").children) button.setAttribute("aria-pressed",button.id===pose);
-  el("facing").textContent = facing === "left" ? "← 朝左" : "朝右 →";
-  for (const [id,active] of Object.entries({player,doctor:isLin(),manager:isJiang(),recycler:isTao(),uniform:view==="side",knit:view==="home"})) {
+  el("facing").textContent = (isOwner() ? ownerFacing : facing) === "left" ? "← 朝左" : "朝右 →";
+  for (const [id,active] of Object.entries({player,doctor:isLin(),manager:isJiang(),recycler:isTao(),keeper:isOwner(),uniform:view==="side",knit:view==="home"})) {
     el(id).setAttribute("aria-pressed",active);
   }
   for (const [id,title] of [["speaker","说话"],["listener","无声反应"]]) {
@@ -294,7 +336,7 @@ function show(nextView, mode, label) {
     mug.setAttribute("aria-hidden","true");
     const pen = mug.getContext("2d");
     pen.imageSmoothingEnabled = false;
-    pen.drawImage(el(view),x+atlas.origin[0]-16,y+atlas.origin[1],32,27,0,0,64,54);
+    pen.drawImage(el(view),x+atlas.origin[0]-16,y+atlas.origin[1]+(isOwner() && station ? 7 : 0),32,27,0,0,64,54);
     if (!c.label) button.id = "plain";
     button.append(mug,c.label || "不指定");
     el("options").append(button);
@@ -319,6 +361,11 @@ async function init() {
   await Promise.all(Array.from(document.querySelectorAll("img[hidden]"), img => img.decode()));
   el("player").onclick = () => show(playerView, choice.mode, choice.label);
   el("doctor").onclick = () => show("lin", choice.mode, choice.label);
+  el("keeper").onclick = () => show("saeki", choice.mode, choice.label);
+  for (const button of el("station").children) button.onclick = () => {
+    station = button.dataset.prefix;
+    show("saeki",choice.mode,choice.label);
+  };
   el("recycler").onclick = () => show("tao", choice.mode, choice.label);
   for (const button of el("toolkit").children) button.onclick = () => {
     taoPose = button.dataset.pose;
@@ -332,11 +379,12 @@ async function init() {
   el("uniform").onclick = () => show("side", choice.mode, choice.label);
   el("knit").onclick = () => show("home", choice.mode, choice.label);
   el("facing").onclick = () => {
-    facing = facing === "left" ? "right" : "left";
+    if (isOwner()) ownerFacing = ownerFacing === "left" ? "right" : "left";
+    else facing = facing === "left" ? "right" : "left";
     show(view, choice.mode, choice.label);
   };
-  el("speaker").onclick = () => show(view, "speaker", isTao() ? "招呼" : isJiang() ? "询问" : "关心");
-  el("listener").onclick = () => show(view, "listener", isTao() ? "看手" : isJiang() ? "核对" : isLin() ? "观察" : "掩笑");
+  el("speaker").onclick = () => show(view, "speaker", isOwner() || isTao() ? "招呼" : isJiang() ? "询问" : "关心");
+  el("listener").onclick = () => show(view, "listener", isOwner() ? "点头" : isTao() ? "看手" : isJiang() ? "核对" : isLin() ? "观察" : "掩笑");
   el("again").onclick = () => play(0);
   el("pause").onclick = () => running ? stop() : play(frame === clip.cells.length-1 ? 0 : frame);
   scrub.oninput = () => { frame = Number(scrub.value); stop(); draw(); };
@@ -347,9 +395,9 @@ async function init() {
     if (line.selectionStart !== 0 || line.selectionEnd !== line.value.length) return;
     const text = event.clipboardData?.getData("text/plain")?.trim();
     if (!text || /[\r\n]/.test(text)) return;
-    const mark = /^(?:(林澄|陆闻|江岚|陶叔)【([^】]+)】|【(林澄|陆闻|江岚|陶叔)·([^】]+)】|(林澄|陆闻|江岚|陶叔)[：:])/.exec(text);
+    const mark = /^(?:(林澄|陆闻|江岚|陶叔|佐伯修一)【([^】]+)】|【(林澄|陆闻|江岚|陶叔|佐伯修一)·([^】]+)】|(林澄|陆闻|江岚|陶叔|佐伯修一)[：:])/.exec(text);
     if (!mark) return;
-    const nextView = {林澄:"lin",陆闻:playerView,江岚:"jiang",陶叔:"tao"}[mark[1] || mark[3] || mark[5]];
+    const nextView = {林澄:"lin",陆闻:playerView,江岚:"jiang",陶叔:"tao",佐伯修一:"saeki"}[mark[1] || mark[3] || mark[5]];
     const mode = mark[3] ? "listener" : "speaker", label = mark[2] || mark[4] || "";
     if (!atlases[nextView].clips.some(c => c.mode===mode && c.label===label)) return;
     event.preventDefault();
@@ -359,9 +407,9 @@ async function init() {
   };
   el("reset").onclick = () => { custom = false; choose(choice); };
   el("copy").onclick = () => copyText(el("output").textContent);
-  el("json").onclick = () => copyText('"expressions": ' + JSON.stringify({[isTao()?"tao":isJiang()?"jiang":isLin()?"lin":"player"]:choice.label}));
-  const first = {"#lin":"lin","#player":"side","#jiang":"jiang","#tao":"tao"}[location.hash] || "tao";
-  show(first, "speaker", first==="tao" ? "招呼" : first==="jiang" ? "询问" : "关心");
+  el("json").onclick = () => copyText('"expressions": ' + JSON.stringify({[isTao() || isOwner() || isLin() || isJiang() ? view : "player"]:choice.label}));
+  const first = {"#lin":"lin","#player":"side","#jiang":"jiang","#tao":"tao","#saeki":"saeki"}[location.hash] || "saeki";
+  show(first, "speaker", first==="saeki" || first==="tao" ? "招呼" : first==="jiang" ? "询问" : "关心");
 }
 init().catch(() => { el("label").textContent = "缺少试演文件，请解压完整工程或使用单文件版。"; });
 </script>

@@ -68,6 +68,7 @@ func _ready() -> void:
 	$Stage.add_child(props)
 	$Stage.move_child(props,$Stage/Diners.get_index())
 	props.state = runtime
+	props.owner_art = cast.owner.owner_art
 	props.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	cast.cook.visual.stage = runtime
 	var reading := Control.new()
@@ -84,6 +85,12 @@ func _ready() -> void:
 	save_button.pressed.connect(_title)
 	if not preparing and story.can_play():
 		opened = true
+		if props.owner_art:
+			props.owner_art.restore(script_rows,story.run.cursor,_selected)
+			# Earlier saves kept the cook at the original serving position.
+			if runtime.has("till") and states.get("amber") in ["door","gone"] and not states.has("violet") and cast.cook.position.x<bar.seats[1]:
+				cast.cook.position.x = bar.seats[1]
+				cast.cook.destination = bar.seats[1]
 		if states.has("amber") and cast.has("amber"):
 			cast.amber.standing = runtime.has("till") or states.amber=="door"
 		_run_script()
@@ -214,6 +221,12 @@ func _line_started(row: Dictionary) -> void:
 	time_on_line = 0
 	if _scene=="handover":
 		super(row)
+		if cast.owner.owner_art:
+			var label := "倾听"
+			if row.id=="owner":
+				label = "招呼" if captions.current_line==0 else "交代"
+				if captions.current_line==captions.dialogue_lines.size()-1:label = "淡答"
+			cast.owner.owner_art.caption({"expressions":{"saeki":label}},row.id=="owner",1)
 		return
 	var cue: Dictionary = script_rows[story.run.cursor]
 	props.window_caption(cue)
@@ -243,8 +256,12 @@ func _line_started(row: Dictionary) -> void:
 			story.note(speaker.profile.id).met = true
 	if row.id=="amber" and story.run.flags.has("no_recommendations") and int(script_rows[story.run.cursor].n)<196:
 		cast.amber.look = -1
+	if props.owner_art:
+		props.owner_art.caption(cue,cast.owner.speaking,cast.owner.look)
 
 func _conversation_ended() -> void:
+	if cast.owner.owner_art:
+		cast.owner.owner_art.end_caption()
 	if _scene=="handover":
 		super()
 		return
@@ -384,6 +401,9 @@ func _go_home() -> void:
 # Stage cues and timing are independent from captions, including on Continue.
 func _stage(action: PackedStringArray) -> float:
 	var key := action[1] if action.size()>1 else ""
+	if props.owner_art:
+		var event := "open" if action[0]=="seat" and key=="amber" else ("still" if action[0]=="pause" else action[0])
+		props.owner_art.stage(event)
 	match action[0]:
 		"enter":
 			runtime.erase("outside")
@@ -454,6 +474,10 @@ func _stage(action: PackedStringArray) -> float:
 			seated = maxi(0,seated-1)
 			states[key] = "door"
 			runtime.erase("umbrella")
+			# Leave room for Saeki to lean over the end stool. Lu Wen
+			# steps back during the existing walk to collect the umbrella.
+			if key=="amber" and props.owner_art:
+				cast.cook.move_to(bar.seats[1])
 			cast[key].standing = true
 			cast[key].move_to(55)
 			return absf(cast[key].position.x-55)/85.0+0.1
@@ -464,6 +488,7 @@ func _stage(action: PackedStringArray) -> float:
 			_exit_guest(key)
 			return seconds+0.05
 		"wipe":
+			if props.owner_art:cast.cook.look = -1
 			cast.owner.move_to(134)
 			runtime.wipe = true
 			return 0.55
@@ -491,6 +516,7 @@ func _stage(action: PackedStringArray) -> float:
 
 func _end_night() -> void:
 	ending = true
+	if props.owner_art:props.owner_art.stage("end")
 	locked = true
 	hud.hide()
 	auto_button.hide()

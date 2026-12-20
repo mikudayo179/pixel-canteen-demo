@@ -174,7 +174,9 @@ for _,tag in ipairs(data.meta.frameTags) do
       end
     end
     assert(foot,"Floating "..i)
-    if eyes then
+    if eyes and spec.rear then
+      assert(not spec.acting and left>right,"Unexpected eyes on rear view "..tag.name)
+    elseif eyes then
       local open=right-left>=eyes.span
       closed_ms=open and 0 or closed_ms+entry.duration
       saw_open=saw_open or open
@@ -185,7 +187,7 @@ for _,tag in ipairs(data.meta.frameTags) do
       end
     end
   end
-  if eyes and clip.loop then
+  if eyes and clip.loop and not spec.rear then
     assert(saw_open and first_closed+closed_ms<=eyes.max_closed_ms,"Closed eyes across loop in "..tag.name)
   end
   if spec.gait then check_walk(s,cfg,tag,clip,spec.gait) end

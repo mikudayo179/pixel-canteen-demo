@@ -19,6 +19,20 @@ $art = "$PSScriptRoot\$Character"
 $runtime = "$root\assets\characters\$Character"
 $preview = "$root\docs\$Character"
 $config = Get-Content -LiteralPath "$art\config.json" -Encoding UTF8 -Raw | ConvertFrom-Json
+# A story ID may already name a narrative file (saeki.json). Refuse before
+# generating any masters, textures or previews if the target is not an atlas.
+$target = "$root\restaurant\$Character.json"
+if (Test-Path -LiteralPath $target) {
+    $previous = Get-Content -LiteralPath $target -Encoding UTF8 -Raw | ConvertFrom-Json
+    foreach ($view in $previous.PSObject.Properties) {
+        if (-not $config.PSObject.Properties[$view.Name] -or
+            -not $view.Value.PSObject.Properties['clips'] -or
+            -not $view.Value.PSObject.Properties['events'] -or
+            -not $view.Value.PSObject.Properties['cell']) {
+            throw "Refusing to replace non-atlas data in $target. Use a separate art directory."
+        }
+    }
+}
 foreach ($path in $runtime,$preview) { [void][IO.Directory]::CreateDirectory($path) }
 $maps = [ordered]@{}
 Push-Location -LiteralPath $PSScriptRoot
@@ -50,7 +64,7 @@ try {
         Write-Host (Invoke-PixelBatch (@($src)+$params+@('--script','preview.lua')))
     }
     $map = $maps | ConvertTo-Json -Depth 16 -Compress
-    [IO.File]::WriteAllText("$root\restaurant\$Character.json",$map + [Environment]::NewLine,[Text.UTF8Encoding]::new($false))
+    [IO.File]::WriteAllText($target,$map + [Environment]::NewLine,[Text.UTF8Encoding]::new($false))
 } finally {
     Pop-Location
 }

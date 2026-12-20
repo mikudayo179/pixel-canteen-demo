@@ -115,6 +115,24 @@ local front, back = pose.near, pose.far
 | `prop`、`release`、`slide` | 用 `prop` 引用 `detached` 的名称。最后手持帧和 `step` 一致。逐帧填写松手后的相对横坐标。首步与上一帧左缘差不超过 2 格，之后保持同向，单步小于物件宽度。校验同时检查裁切范围和独立层的实际像素边界 |
 | `bowl` | 逐帧填写相对原点的碗左上角，和动作时长表等长。碗由游戏读取原菜品图标。要检查真实菜品消失和字幕出现之间的时间差 |
 
+## 佐伯的低凳和台面道具
+
+[佐伯修一](../../docs/character-art/shuichi.md)的剧情身份是 `saeki`，导出目录为 `shuichi`。`restaurant/saeki.json` 已经用于故事和联系人。新建人物目录前要查同名文件。脚本会在创建源稿前核对已存在的映射目标，防止覆盖这类剧情数据。
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\aseprite\export.ps1 -Character shuichi
+python tools/check_expressions.py --refresh
+```
+
+第一条命令读取[分层稿](shuichi/side.aseprite)，按[人物配置](shuichi/config.json)重导并校验。第二条同步[试演页](../../docs/character-art/expressions.html#saeki)。实机截图与连拍由 [Godot 专项](../../tests/shuichi.gd)另行采集。下一位人物按自己的实测位置决定是否使用下列配置。
+
+| 配置 | 作用与检查 |
+|---|---|
+| `stool.rail` | 以原点计的脚踏高度。佐伯的矮凳没有高脚踏，设为地面 83。双脚分先后在地面挪动，每帧至少一脚支撑。相邻两帧同一鞋底持续着地时，左缘不能滑动。见[起坐检查](check_stool.lua) |
+| `rear` | 仅在朝向后方的片段启用，要求合成帧里没有用于眼白的颜色。禁止用于表情。其余方向仍按 `eye_check` 检查停留和眨眼 |
+| `detached.sample` | `step` 仍是最后持有帧，另可指定从哪一帧裁下场景物件。打开的账本取合书第 1 帧，最后持有在第 12 帧。抹布直接用第 10 帧。两种帧号都从 1 起算。裁框允许带透明留白，不能截掉不透明像素 |
+| `overview` | [预览工具](overview.lua)从重开的源稿读 `poses` 中的标签和帧号，输出透明连图和四倍展示图。可选 `stool` 只在展示图画凳子。`faces` 指定方向，按 `acting.json` 顺序生成代表帧表，站坐复用的表情只列一次 |
+
 ## 从绘制代码重建
 
 **以下开关会重写该角色的全部同名源稿。** 只在首次生成或确认手修已经另存后使用。

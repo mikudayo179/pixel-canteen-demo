@@ -140,5 +140,47 @@
       "看手": "wrist",
       "欲言又止": "unsaid"
     }
+  },
+  "saeki": {
+    "speaker": {
+      "招呼": "welcome",
+      "纠正": "correct",
+      "说明": "explain",
+      "淡答": "laconic",
+      "提醒": "caution",
+      "代点": "order",
+      "回绝": "refuse",
+      "宽慰": "reassure",
+      "规矩": "rule",
+      "打趣": "wry",
+      "应声": "assent",
+      "吩咐": "direct",
+      "叮嘱": "warn",
+      "交代": "entrust",
+      "问询": "ask",
+      "辞别": "farewell",
+      "回想": "recall",
+      "关切": "care"
+    },
+    "listener": {
+      "倾听": "listen",
+      "看刀工": "appraise",
+      "循声": "notice",
+      "端详": "size_up",
+      "点头": "nod",
+      "摇头": "decline",
+      "默许": "allow",
+      "看账": "study",
+      "思量": "think",
+      "留心": "attend",
+      "看座位": "seat_look",
+      "停手": "pause",
+      "疑惑": "doubt",
+      "忍笑": "suppress",
+      "松气": "relieve",
+      "欲言又止": "unsaid",
+      "留意芯片": "chip",
+      "默送": "see_off"
+    }
   }
 }
