@@ -7,8 +7,10 @@ enum Pose { WALK, IDLE, EAT, TURN_AWAY }
 const INK := "191624"
 const LuWen = preload("res://counter/luwen.gd")
 const Lin = preload("res://counter/lin.gd")
+const Jiang = preload("res://counter/jiang.gd")
 var visual: LuWen
 var lin_art: Lin
+var jiang_art: Jiang
 var delivery: LuWen
 var role := ""
 var profile := {}
@@ -39,12 +41,16 @@ func setup(key: String, data: Dictionary, at: Vector2, customer := false, outfit
 	_phase = float(key.hash() % 117) * 0.051
 	moment = _phase
 	lin_art = null
+	jiang_art = null
 	visual = null
 	if role == "cook" and not guest:
 		visual = LuWen.new(outfit)
 		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	elif data.get("id","") == "lin":
 		lin_art = Lin.new(outfit)
+		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	elif data.get("id","") == Jiang.ID:
+		jiang_art = Jiang.new(outfit)
 		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
 func move_to(x: float) -> void:
@@ -70,6 +76,8 @@ func _process(delta: float) -> void:
 		visual.update(delta,position,position.x-before,pose==Pose.WALK,look,speaking)
 	elif lin_art:
 		lin_art.update(self,delta,position.x-before,pose==Pose.WALK,pose==Pose.EAT)
+	elif jiang_art:
+		jiang_art.update(self,delta,position.x-before,pose==Pose.WALK,pose==Pose.EAT)
 	queue_redraw()
 
 func _draw() -> void:
@@ -95,6 +103,14 @@ func _draw() -> void:
 		if show_meal:
 			_draw_meal(lin_art.bowl_position(moment))
 		lin_art.draw_body(self)
+	elif jiang_art:
+		draw_set_transform(Vector2(0,jiang_art.entrance_offset(position.x)))
+		if jiang_art.on_floor():
+			cut(-16,79,32,4,"19132088")
+		if show_meal:
+			_draw_meal(Vector2(-27,12))
+		jiang_art.draw_body(self)
+		draw_set_transform(Vector2.ZERO)
 	else:
 		if walking or standing:
 			_legs()
@@ -106,7 +122,7 @@ func _draw() -> void:
 		draw_set_transform(Vector2(_gaze*2,-bob+int(sip)))
 		_head()
 		draw_set_transform(Vector2.ZERO)
-	if show_meal and not lin_art:
+	if show_meal and not lin_art and not jiang_art:
 		var dish_x := 14 if role=="colleague" else -27
 		var lift := roundi(6*sin(fmod(moment,3.7)*PI/1.15)) if sip else 0
 		_draw_meal(Vector2(dish_x+lift,102-roundi(position.y)-lift),lift)

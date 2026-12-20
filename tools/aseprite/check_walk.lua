@@ -50,7 +50,7 @@ return function(sprite,cfg,tag,clip,kind)
     return
   end
 
-  check(kind=="walk" or kind=="carry" or kind=="luggage","Unknown gait")
+  check(kind=="walk" or kind=="carry" or kind=="luggage" or kind=="umbrella","Unknown gait")
   local floor=cfg.foot[2]
   local height=floor-sample("Hair",1).top+1
   local contacts={}
@@ -92,7 +92,12 @@ return function(sprite,cfg,tag,clip,kind)
       check(tool.x==base.x and tool.y==base.y and clip.grip[k][1]==clip.grip[1][1]
         and clip.grip[k][2]==clip.grip[1][2],"Tray moves",k)
     else
-      if kind=="luggage" then
+      if kind=="umbrella" then
+        local handle=sample("Umbrella",k)
+        local grip={handle.x*(clip.dir=="right" and -1 or 1),handle.top+6-cfg.origin[2]}
+        check(touches("Hands",k,grip) and touches("Umbrella",k,grip),"Palm off umbrella",k)
+        check(math.abs(handle.y-sample("Umbrella",next).y)<=1,"Umbrella jumps",k)
+      elseif kind=="luggage" then
         local bag=sample("Cooler",k)
         local grip=clip.grip[k]
         local x=grip[1]*(clip.dir=="right" and -1 or 1)
@@ -107,7 +112,7 @@ return function(sprite,cfg,tag,clip,kind)
       end
     end
   end
-  if kind=="walk" or kind=="luggage" then
+  if kind=="walk" or kind=="luggage" or kind=="umbrella" then
     if kind=="walk" or clip.dir=="left" then
       check(sample("Near arm",a).x>sample("Near arm",b).x,"Near arm must oppose the leg")
     end

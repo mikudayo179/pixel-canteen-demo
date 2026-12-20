@@ -24,6 +24,22 @@ func _profiles() -> Dictionary:
 
 func _add_person(key: String, at: Vector2, guest := false) -> void:
 	super(key,at,guest)
+	if cast[key].jiang_art:
+		var art := cast[key].jiang_art
+		props.jiang_art = art
+		art.arrive()
+		if states.has(key):
+			for i in story.run.cursor:
+				var past: Dictionary = script_rows[i]
+				if past.has("gestures") and _selected(past):
+					art.remember_pose(past)
+			if script_rows[story.run.cursor].has("text"):
+				art.restored()
+			if states[key]=="door":
+				# The generic restored door position would put the hand 18 px
+				# away from the bucket and change the last step into her seat.
+				cast[key].position.x = 55 if runtime.has("till") else 56
+				cast[key].destination = cast[key].position.x
 	if cast[key].lin_art:
 		props.lin_art = cast[key].lin_art
 		if states.has(key):
@@ -42,6 +58,7 @@ func _ready() -> void:
 	$Stage.add_child(props)
 	$Stage.move_child(props,$Stage/Diners.get_index())
 	props.state = runtime
+	props.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	cast.cook.visual.stage = runtime
 	var reading := Control.new()
 	reading.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -189,10 +206,13 @@ func _line_started(row: Dictionary) -> void:
 		super(row)
 		return
 	var cue: Dictionary = script_rows[story.run.cursor]
+	props.window_caption(cue)
 	for person in cast.values():
 		person.speaking = row.id==person.role
 		if person.lin_art:
 			person.lin_art.caption(cue,person.speaking)
+		if person.jiang_art:
+			person.jiang_art.caption(cue,person.speaking)
 		if person.visual and person.profile.get("id")=="player":
 			# Stop the preparation loop once a diner sits down to order.
 			person.visual.taking_orders = seated>0
@@ -209,8 +229,6 @@ func _line_started(row: Dictionary) -> void:
 					break
 		if row.id in shift.people:
 			story.note(speaker.profile.id).met = true
-	if cast.has("amber"):
-		cast.amber.smiling = int(script_rows[story.run.cursor].n) in [227,229,286]
 	if row.id=="amber" and story.run.flags.has("no_recommendations") and int(script_rows[story.run.cursor].n)<196:
 		cast.amber.look = -1
 
@@ -222,6 +240,8 @@ func _conversation_ended() -> void:
 		person.speaking = false
 		if person.lin_art:
 			person.lin_art.end_caption()
+		if person.jiang_art:
+			person.jiang_art.end_caption()
 		if person.visual:
 			person.visual.end_caption()
 	story.run.cursor += 1
@@ -399,6 +419,8 @@ func _stage(action: PackedStringArray) -> float:
 		"till":
 			cast.amber.alert = false
 			cast.amber.standing = true
+			if cast.amber.jiang_art:
+				cast.amber.jiang_art.rise()
 			runtime.till = true
 		"credit","cash":
 			cast[key].alert = false

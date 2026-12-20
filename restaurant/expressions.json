@@ -56,5 +56,47 @@
       "难过": "grief",
       "疲倦": "weary"
     }
+  },
+  "jiang": {
+    "speaker": {
+      "询问": "ask",
+      "追问": "press",
+      "确认": "confirm",
+      "陈述": "state",
+      "解释": "explain",
+      "请求": "request",
+      "致谢": "thanks",
+      "歉意": "sorry",
+      "迟疑": "hesitate",
+      "意外": "wonder",
+      "好奇": "curious",
+      "认同": "agree",
+      "认真": "serious",
+      "坚持": "insist",
+      "微笑": "smile",
+      "打趣": "tease",
+      "烫口": "hot",
+      "期待": "hope"
+    },
+    "listener": {
+      "倾听": "listen",
+      "打量": "survey",
+      "看菜单": "menu",
+      "核对": "check",
+      "抬眼": "lift",
+      "观察": "watch",
+      "专注": "study",
+      "惊讶": "surprise",
+      "愣住": "freeze",
+      "沉思": "think",
+      "点头": "nod",
+      "摇头": "shake",
+      "放松": "relax",
+      "轻笑": "laugh",
+      "拘谨": "stiff",
+      "担忧": "concern",
+      "失落": "disappointed",
+      "犹豫": "unsure"
+    }
   }
 }

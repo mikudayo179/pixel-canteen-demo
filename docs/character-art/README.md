@@ -1,10 +1,10 @@
 # 《层间食堂》角色制作档案
 
-第 1.4 版 · 2026-12-20 · 工程名 Bar Story /《吧台故事》
+第 1.5 版 · 2026-12-20 · 工程名 Bar Story /《吧台故事》
 
 **接手新角色时，先确认这个人站在吧台后还看得见什么。** 用一句话写出远看能认出的身份，以及走近才会注意到的一处生活痕迹。先看原尺寸，再用放大图核对细节。
 
-[人物与剧情依据](../CHARACTERS.md) · [复制角色卡](card-template.md) · [错误案例与前后对比](cases.md) · [源稿与导出](../../tools/aseprite/README.md) · [实机验收](../TESTING.md)
+[人物与剧情依据](../CHARACTERS.md) · [画前清单](preflight.md) · [复制角色卡](card-template.md) · [错误案例与前后对比](cases.md) · [源稿与导出](../../tools/aseprite/README.md) · [实机验收](../TESTING.md)
 
 ## 当前采用的参考
 
@@ -25,7 +25,7 @@
 | 场景与服装 | 街区偏冷、餐馆偏暖、住所安静。底色跨场景保持稳定。换装保留人物固定特征 | 光照、气泡、菜品、蒸汽和地影由场景处理。看换装前后能否认出同一个人 |
 | 人物左右 | 按人物自身的左、右记义体、惯用手和配件。翻面时重画受遮挡的细节 | 并排看左右朝向、背面和头像。远侧配件可以被遮住，不能凭空换手 |
 
-陆闻靠黑发、蓝肩、棕围裙和一点青色接口辨认。林澄的识别点是松散低发髻、旧白外套和左手止血贴。冷运箱只在首夜进出门时短暂出现。看[同一场景中的两人](../lin/scenes/seat.gif)，比较成年人的头身比和重心。陶叔的剧本明确写了左手义手，设计时可优先检查它的轮廓与抓握。
+陆闻靠黑发、蓝肩、棕围裙和一点青色接口辨认。林澄的识别点是松散低发髻、旧白外套和左手止血贴。冷运箱只在首夜进出门时短暂出现。看[同一场景中的两人](../lin/scenes/seat.gif)，比较成年人的头身比和重心。江岚扎整齐的低马尾，蓝灰外套的长驳领衬着浅灰衬衫，左腕终端和右手的伞各有用途。看[四个全身姿势](../jiang/scenes/lineup.png)和[入座实录](../jiang/scenes/seat.gif)。陶叔的剧本明确写了左手义手，设计时可优先检查它的轮廓与抓握。
 
 ## 人物索引
 
@@ -36,10 +36,10 @@
 | 陆闻 | `player` | `cook` | [已接入的源稿、动作和测试](../LuWen.md)，资源目录为 `luwen` |
 | 佐伯修一 | `saeki` | `owner` | [首夜人物](../CHARACTERS.md)，另查账本、转身与擦台触发 |
 | 陶叔 | `tao` | `mint` | [首夜事件](../../restaurant/tuesday.json)，拆解箱、旧款左手义手 |
-| 江岚 | `jiang` | `amber` | [首夜人物](../CHARACTERS.md)，发问内容可查，职业和服装留待确认 |
+| 江岚 | `jiang` | `amber` | [上层企业管理人员，角色卡与验收](jiang.md) · [转身取伞](../jiang/scenes/fetch.gif) · [表情试演](expressions.html#jiang) · [终端头像](../jiang/scenes/jiang-device.png) |
 | 林澄 | `lin` | `violet` | [角色卡、提箱和坐姿动作](lin.md) · [周三赴约](../lin/scenes/lin-arrival.png) · [终端头像](../lin/scenes/device.png)。旧原型医生仍单独保留 |
 
-**剧本还在写时**，照常写对白和旁白。想指定表情时，可在[陆闻与林澄试演页](expressions.html)里比较同一句话的不同演法。按[接入说明](expressions.md)把可选提示放在对应事件上。后续角色可以共用提示方式。先画常用说话与听者反应，适当留出人物性格能支撑的其他表演。检查实际站位、原尺寸的眼神与慢读停留帧。
+**剧本还在写时**，照常写对白和旁白。想指定表情时，可在[三人表情试演页](expressions.html)里比较同一句话的不同演法。按[接入说明](expressions.md)把可选提示放在对应事件上。后续角色可以共用提示方式。先画常用说话与听者反应，适当留出人物性格能支撑的其他表演。检查实际站位、原尺寸的眼神与慢读停留帧。
 
 [赴约](../../counter/appointment.gd)从任务的 `contact` 补入身份，[终端头像](../../home/device.gd)从[联系人目录](../../restaurant/saeki.json)核对记录的发言人。为客人接入后，至少让同一席位在不同营业日换一次人，检查是否串脸。
 
@@ -70,9 +70,9 @@
 | Aseprite 分层、画布和标签 | [生成脚本](../../tools/aseprite/generate.lua) · [陆闻配置](../../tools/aseprite/luwen/config.json) · [色板](../../tools/aseprite/luwen/palette.lua) | 新人物单独建目录。按人重画造型和动作，保留手修源稿 |
 | 图集、帧表、动作映射和预览 | [导出脚本](../../tools/aseprite/export.ps1) · [逐帧校验](../../tools/aseprite/verify.lua) · [步态校验](../../tools/aseprite/check_walk.lua) | 普通重导读取已保存的源稿。`-RebuildSource` 会重写同名源稿 |
 | 吧凳过渡 | [落座与起身关键帧](../../tools/aseprite/stool.lua) · [双脚与接帧检查](../../tools/aseprite/check_stool.lua) | 先看脚踏是否存在。按姿势调整人物的衣摆、手部、鞋型和节奏 |
-| 对白表情 | [写稿与试演](expressions.md) · [角色词表](../../restaurant/expressions.json) · [标记检查](../../tools/check_expressions.py) | 目前接通首夜林澄的坐姿。按稳定身份、发言状态和可用动画选择表情。对照[案例 10](cases.md) |
-| Godot 动作播放 | [帧序列](../../restaurant/pixel_track.gd) · [陆闻](../../counter/luwen.gd) · [林澄](../../counter/lin.gd) · [角色选择](../../counter/person.gd) | 帧序列默认读陆闻配置。其他角色将自己的映射作为第二个参数传入，再接入贴图和真实事件。单独执行导出不会改变场景 |
-| 验收 | [角色专项](../../tests/luwen.gd) · [首夜路线](../../tests/saeki.gd) · [实机证据](../luwen/scenes) | 陆闻专项可作参考。新角色要验证自己的动作、身份切换和遮挡 |
+| 对白表情 | [写稿与试演](expressions.md) · [角色词表](../../restaurant/expressions.json) · [标记检查](../../tools/check_expressions.py) | 首夜支持陆闻的站姿、林澄的坐姿和江岚的三种姿势。按稳定身份、发言状态和可用动画选择表情。对照[案例 10](cases.md) |
+| Godot 动作播放 | [帧序列](../../restaurant/pixel_track.gd) · [陆闻](../../counter/luwen.gd) · [林澄](../../counter/lin.gd) · [江岚](../../counter/jiang.gd) · [角色选择](../../counter/person.gd) | 帧序列默认读陆闻配置。其他角色将自己的映射作为第二个参数传入，再接入贴图和真实事件。单独执行导出不会改变场景 |
+| 验收 | [角色专项](../../tests/luwen.gd) · [江岚专项](../../tests/jiang.gd) · [首夜路线](../../tests/saeki.gd) · [实机证据](../luwen/scenes) | 陆闻专项可作参考。新角色要验证自己的动作、身份切换和遮挡 |
 
 从工程根目录重导陆闻现有源稿的命令如下。
 

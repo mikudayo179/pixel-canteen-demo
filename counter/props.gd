@@ -5,6 +5,19 @@ var elapsed := 0.0
 var water_x := 222.0
 const Lin = preload("res://counter/lin.gd")
 var lin_art: Lin
+const Jiang = preload("res://counter/jiang.gd")
+const UMBRELLA = preload("res://assets/characters/jiang/umbrella.png")
+var jiang_art: Jiang
+var _window: Jiang
+
+func window_caption(row: Dictionary) -> void:
+	var cue := Jiang.Expressions.cue(row,"gestures",Jiang.ID)
+	if state.has("outside") or cue in ["online","notifications"]:
+		if not _window:
+			_window = Jiang.new("window")
+		_window.track.select("window" if state.has("outside") else "online")
+	else:
+		_window = null
 
 func slide(fast: bool) -> void:
 	state.water = true
@@ -13,13 +26,13 @@ func slide(fast: bool) -> void:
 
 func _process(delta: float) -> void:
 	elapsed += delta
+	if _window:
+		_window.track.advance(delta)
 	queue_redraw()
 
 func _draw() -> void:
-	if state.has("outside"):
-		cut(26,74,13,17,"282848",4)
-		cut(22,89,19,47,"313052",4)
-		box(22,94,2,39,"6984af")
+	if _window and (state.has("outside") or _window.track.name=="online_left"):
+		_window.draw_window(self)
 	if state.has("ledger") and not state.has("chair"):
 		box(90,106,20,5,"e7ae71")
 		box(99,106,2,5,"864a39")
@@ -35,11 +48,13 @@ func _draw() -> void:
 		box(151,106,13,1,"b2a8b4")
 		box(155,108,5,3,"ba5243")
 	if state.has("bucket"):
-		cut(56,137,14,14,"52536e",2)
-		box(54,135,18,3,"877f83")
-		if state.has("umbrella"):
-			box(63,110,2,27,"77a6bd")
-			box(63,109,6,2,"e6c994")
+		if jiang_art and jiang_art.parked():
+			draw_texture(UMBRELLA,Vector2(73,125))
+		cut(70,154,15,15,"272538",2)
+		cut(71,155,13,13,"52536e",2)
+		box(72,156,2,10,"747589")
+		box(69,153,17,3,"877f83")
+		box(71,153,13,1,"b4b4b8")
 	if state.has("wipe"):
 		box(124+roundi(sin(elapsed*4)*6),110,13,4,"ffe9c4")
 	if state.has("kit"):

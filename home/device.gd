@@ -110,10 +110,10 @@ func _face(parent: Control, role: String, x: int, y: int, contact: String) -> vo
 	var profile: Dictionary = profiles[role].duplicate()
 	if story.edition.directory[contact].role==role:
 		profile.id = contact
-	face.setup(role,profile,Vector2(26,0),false,"portrait" if profile.get("id")=="lin" else "side")
-	face.scale = Vector2(2,2) if role=="cook" or face.lin_art else Vector2(1.55,1.55)
-	if face.lin_art:
-		face.position.x += 5 # Allow for the knot behind her head in the 52 px crop.
+	face.setup(role,profile,Vector2(26,0),false,"portrait" if profile.get("id") in ["lin","jiang"] else "side")
+	face.scale = Vector2(2,2) if role=="cook" or face.lin_art or face.jiang_art else Vector2(1.55,1.55)
+	if face.lin_art or face.jiang_art:
+		face.position.x += 5 # Keep the knot or ponytail in the 52 px crop.
 	crop.add_child(face)
 
 func _open(id: String) -> void:

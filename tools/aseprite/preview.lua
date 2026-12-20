@@ -14,6 +14,24 @@ end
 for _,k in ipairs({1,4}) do composite(1,k):saveAs(base..k..".png") end
 local tags={}
 for _,tag in ipairs(source.tags) do tags[tag.name]=tag end
+-- A prop left in the room must not include the hand holding it. Export its
+-- original layer at native resolution from the handoff frame, including edits.
+for name,prop in pairs(spec.detached or {}) do
+  local clip=assert(tags[prop.tag],prop.tag)
+  local i=clip.fromFrame.frameNumber+prop.step-1
+  assert(i>=clip.fromFrame.frameNumber and i<=clip.toFrame.frameNumber)
+  local im=Image(source.spec)
+  for _,layer in ipairs(source.layers) do
+    if layer.name==prop.layer then
+      local cel=assert(layer:cel(i),prop.layer)
+      im:drawImage(cel.image,cel.position)
+    end
+  end
+  local r=prop.rect
+  local crop=Image(im,Rectangle(r[1],r[2],r[3],r[4]))
+  assert(not crop:isEmpty(),name)
+  crop:saveAs("../../assets/characters/"..id.."/"..name..".png")
+end
 for _,name in ipairs(spec.preview) do
   local clip=assert(tags[name],name)
   local first,last=clip.fromFrame.frameNumber,clip.toFrame.frameNumber

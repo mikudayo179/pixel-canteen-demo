@@ -24,6 +24,34 @@ return function(sprite,cfg,clips)
   end
   local floor,rail=cfg.foot[2],cfg.origin[2]+entry.rail
   local rest=picture(assert(clips[entry.rest]).fromFrame.frameNumber)
+  -- The last displayed walking frame depends on the actual approach distance,
+  -- entry phase and tick rate. The arrival tick already renders the sit clip.
+  if entry.approach then
+    local path=entry.approach
+    local tag=assert(clips[path.tag],path.tag)
+    local step=cfg.clips[path.action]
+    local first=clips[entry.sit].fromFrame.frameNumber
+    local start,stop=tag.fromFrame.frameNumber,tag.toFrame.frameNumber
+    local period=0
+    for i=start,stop do period=period+sprite.frames[i].duration end
+    for _,hz in ipairs({30,60,120}) do
+      local ticks=math.ceil(path.distance*hz/path.speed)-1
+      local elapsed=(ticks*path.speed/hz % step.stride)*period/step.stride
+      local i=start+(step.entry or 0)
+      while elapsed>=sprite.frames[i].duration do
+        elapsed=elapsed-sprite.frames[i].duration
+        i=i==stop and start or i+1
+      end
+      local _,head=limits("Hair",i)
+      local _,next_head=limits("Hair",first)
+      assert(math.abs(head-next_head)<=entry.head_step,"Head jump into seat at "..hz.." Hz")
+      for _,leg in ipairs({"Near leg","Far leg"}) do
+        local a,b=limits(leg,i),limits(leg,first)
+        assert(math.abs(a-b)<=entry.foot_step and (a==floor)==(b==floor),
+          leg.." loses support entering seat at "..hz.." Hz")
+      end
+    end
+  end
   for _,name in ipairs({entry.sit,entry.rise}) do
     local tag=assert(clips[name],"Missing "..name)
     local start,stop=tag.fromFrame.frameNumber,tag.toFrame.frameNumber

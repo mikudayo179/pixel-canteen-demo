@@ -89,6 +89,20 @@ local front, back = pose.near, pose.far
 
 [preview.lua](preview.lua)每个视角只打开一次源稿来生成全部预览，按标签提取帧后再做最近邻放大。运行时仍使用原尺寸图集和源稿的毫秒时长。GIF 格式的时长精度为 10 毫秒。
 
+## 江岚的三套姿势和伞
+
+在项目根目录运行 `.\tools\aseprite\export.ps1 -Character jiang`。保留 [17 层源稿](jiang/side.aseprite)中的手工修改。改动帧次序或表情词表后再运行 `python tools/check_expressions.py --refresh`。先读[验收清单](../../docs/character-art/preflight.md)，再按人物选用[配置项](jiang/config.json)。
+
+| 配置 | 怎样复用 |
+|---|---|
+| `poses` 和 `acting` | 在 `acting.json` 里给每个表情写一次时长和代表帧。每套姿势指定名称前缀、朝向、可选脚踏高度与道具层。无前缀组提供比较用的表情，另外两组分别画空手站姿和持伞站姿。[绘制入口](jiang/side.lua)按实际姿势换衣摆、腿和手臂。没有 `poses` 的陆闻仍按衣服和方向展开 |
+| `eye_check` | 江岚两种眼白的色值见[色板](jiang/palette.lua)，最大连续不可见时间 390 毫秒。循环首尾相接计算。开启 `open_end` 后还检查所有单次动作尾帧。校验不能判断视线和情感，仍需查看实机 |
+| `gait` 选 `umbrella` | 检查握伞点附近的手与伞、伞尖的相邻高度、空手侧与腿的反向摆动。按角色自身左右分别绘制。其他负重方式先重测握点 |
+| `stool.approach` | 填实际行走动作、标签、距离和速度。[检查脚本](check_stool.lua)按步幅、起步相位、时长和 30、60、120 Hz 还原到达前最后一帧，与落座起始帧比较发顶、两脚高度和支撑侧。江岚 78 px、85 px/s。改门或凳子的位置后重测 |
+| `detached` | 场景物件写明独立图层、放下标签 `tag`、最后持有帧 `step`（从 1 起算）、画布上的 `rect` 和可选取回标签 `pickup`。放下和取回各只允许一次交接。校验将该层每帧的有无写入 `clip.held`。预览脚本从最后持有帧只取该层导出透明 PNG，另行接到场景绘制 |
+
+在 [read_view.lua](read_view.lua) 里用原生 Lua 表积累代表帧。Aseprite 的 JSON 对象收到空表时会转成数组，后写的字符串键可能丢失。必须验证表中有可比较的帧。新人物接入时还需给 [Godot](../../counter/jiang.gd) 和[试演索引](../check_expressions.py)设置实际的姿势选择规则。
+
 ## 从绘制代码重建
 
 **以下开关会重写该角色的全部同名源稿。** 只在首次生成或确认手修已经另存后使用。

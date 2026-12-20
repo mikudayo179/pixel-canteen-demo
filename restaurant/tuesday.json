@@ -596,22 +596,26 @@
     },
     {
       "n": 140,
+      "gestures": {"jiang": "drain"},
       "text": "门外的人站了一会儿，终于推门进来。一把自洁伞在她手里不停甩水。",
       "en": "After a while she comes in, a self-cleaning umbrella shaking water everywhere."
     },
     {
       "n": 142,
+      "gestures": {"jiang": "signal"},
       "text": "她跨过门槛的瞬间，手腕上的屏幕抖了抖，一个灰色的图标开始转圈。",
       "en": "As she steps inside, her wrist screen flickers. A gray icon begins to spin."
     },
     {
       "n": 143,
+      "gestures": {"jiang": "ceiling"},
       "text": "伞柄发出一声提示音，自动收水功能停止了。她低头看了一眼，又抬头看向天花板。",
       "en": "The handle beeps. The automatic drying stops. She glances down, then up at the ceiling."
     },
     {
       "n": 145,
       "who": "amber",
+      "expressions": {"jiang": "询问"},
       "text": "……请问，这里有访客网络吗？",
       "en": "...Excuse me. Do you have a guest network?"
     },
@@ -624,6 +628,7 @@
     {
       "n": 147,
       "who": "amber",
+      "expressions": {"jiang": "追问"},
       "text": "一个都没有？",
       "en": "None at all?"
     },
@@ -636,6 +641,7 @@
     },
     {
       "n": 149,
+      "expressions": {"jiang": "核对"},
       "text": "江岚看着手腕上的转圈图标。",
       "en": "Jiang Lan watches the icon spin."
     },
@@ -648,6 +654,7 @@
     {
       "n": 151,
       "who": "mint",
+      "expressions": {"jiang": "愣住"},
       "text": "那是它怕了。",
       "en": "It got scared."
     },
@@ -668,11 +675,13 @@
     {
       "n": 154,
       "who": "amber",
+      "expressions": {"jiang": "致谢"},
       "text": "谢谢。",
       "en": "Thank you."
     },
     {
       "n": 155,
+      "gestures": {"jiang": "stow"},
       "text": "她把伞插进去。桶有点歪，她伸手扶了一下。江岚看了一眼吧台前的几个座位。先看第一个，又看第二个。",
       "en": "She props the umbrella in it, steadies the crooked bucket and looks at the stools. First one, then another."
     },
@@ -706,34 +715,40 @@
     },
     {
       "n": 166,
+      "expressions": {"jiang": "核对"},
       "text": "江岚抬起手腕，屏幕上有一行灰色的小字。",
       "en": "Jiang raises her wrist. A line of gray text."
     },
     {
       "n": 167,
       "who": "amber",
+      "gestures": {"jiang": "readout"},
       "text": "我的营养方案没同步上。最后一次同步是十九点十二分。",
       "en": "My nutrition plan won't sync. Last update was at 19:12."
     },
     {
       "n": 168,
+      "expressions": {"jiang": "专注"},
       "text": "她看了一会儿。",
       "en": "She studies it."
     },
     {
       "n": 169,
       "who": "amber",
+      "gestures": {"jiang": "numbers"},
       "text": "蛋白质还差七克，钠剩六百四十毫克，碳水今天已经超了。",
       "en": "Seven grams short on protein, 640 milligrams of sodium left. Already over on carbs."
     },
     {
       "n": 170,
+      "expressions": {"jiang": "抬眼"},
       "text": "她抬起头。",
       "en": "She looks up."
     },
     {
       "n": 171,
       "who": "amber",
+      "expressions": {"jiang": "请求"},
       "text": "可以按照这个给我做一份吗？",
       "en": "Can you make me something based on that?"
     },
@@ -747,6 +762,7 @@
     {
       "n": 173,
       "who": "amber",
+      "expressions": {"jiang": "意外"},
       "text": "没有标注？",
       "en": "No labels?"
     },
@@ -758,6 +774,7 @@
     },
     {
       "n": 175,
+      "expressions": {"jiang": "看菜单"},
       "text": "江岚看了看黑板。",
       "en": "Jiang looks at the blackboard."
     },
@@ -801,12 +818,14 @@
     {
       "n": 179,
       "when": "nutrition:A",
+      "expressions": {"jiang": "放松"},
       "text": "她把手腕放下来，肩膀稍微松了一些。",
       "en": "Her wrist drops. Her shoulders relax a little."
     },
     {
       "n": 181,
       "when": "nutrition:B",
+      "expressions": {"jiang": "愣住"},
       "text": "江岚愣了一下。",
       "en": "Jiang freezes."
     },
@@ -814,12 +833,14 @@
       "n": 182,
       "when": "nutrition:B",
       "who": "amber",
+      "expressions": {"jiang": "歉意"},
       "text": "……抱歉。通常都是系统先问我。",
       "en": "...Sorry. Usually the system asks me first."
     },
     {
       "n": 183,
       "when": "nutrition:B",
+      "expressions": {"jiang": "拘谨"},
       "text": "她的声音重新变得拘谨。",
       "en": "Her voice grows guarded again."
     },
@@ -833,6 +854,7 @@
       "n": 186,
       "when": "nutrition:C",
       "who": "amber",
+      "expressions": {"jiang": "追问"},
       "text": "这个估算的依据是？",
       "en": "What's that estimate based on?"
     },
@@ -848,12 +870,14 @@
       "n": 188,
       "when": "nutrition:C",
       "who": "amber",
+      "expressions": {"jiang": "迟疑"},
       "text": "……",
       "en": "..."
     },
     {
       "n": 189,
       "when": "nutrition:C",
+      "expressions": {"jiang": "犹豫"},
       "text": "她停了一下。",
       "en": "She pauses."
     },
@@ -861,6 +885,7 @@
       "n": 190,
       "when": "nutrition:C",
       "who": "amber",
+      "expressions": {"jiang": "确认"},
       "text": "那就加一个。",
       "en": "Then add one."
     },
@@ -879,17 +904,20 @@
     },
     {
       "n": 198,
+      "expressions": {"jiang": "惊讶"},
       "text": "他拿起一枚鸡蛋，在锅沿上轻轻磕了一下。蛋壳裂开。里面是一团透明、黏稠的蛋清，中间浮着一点蛋黄。",
       "en": "He taps an egg on the rim. The shell cracks. Clear, sticky white around a spot of yolk."
     },
     {
       "n": 201,
+      "expressions": {"jiang": "专注"},
       "text": "陆闻把蛋打进小碗，再慢慢滑进汤里。",
       "en": "{name} cracks it into a small bowl and eases it into the broth."
     },
     {
       "n": 202,
       "who": "amber",
+      "expressions": {"jiang": "意外"},
       "text": "……它还是液体。",
       "en": "...It's still liquid."
     },
@@ -902,6 +930,7 @@
     {
       "n": 204,
       "who": "amber",
+      "expressions": {"jiang": "解释"},
       "text": "我见过的都是成形的。",
       "en": "I've only seen them solid."
     },
@@ -929,12 +958,14 @@
     },
     {
       "n": 208,
+      "expressions": {"jiang": "专注"},
       "text": "汤里的蛋清慢慢变白，边缘逐渐卷起来。",
       "en": "The white clouds over. The edges curl."
     },
     {
       "n": 209,
       "who": "amber",
+      "expressions": {"jiang": "好奇"},
       "text": "那一部分变白了。",
       "en": "That part turned white."
     },
@@ -947,6 +978,7 @@
     {
       "n": 211,
       "who": "amber",
+      "expressions": {"jiang": "认真"},
       "text": "是蛋白质变性，不可逆。",
       "en": "Protein denaturation. Irreversible."
     },
@@ -965,12 +997,14 @@
     },
     {
       "n": 214,
+      "expressions": {"jiang": "犹豫"},
       "text": "她停了一下。",
       "en": "She pauses."
     },
     {
       "n": 215,
       "who": "amber",
+      "expressions": {"jiang": "迟疑"},
       "text": "……没看过。",
       "en": "...Never seen it happen."
     },
@@ -986,12 +1020,14 @@
     },
     {
       "n": 218,
+      "gestures": {"jiang": "poke"},
       "text": "面端到江岚面前。她用筷子碰了一下蛋黄。蛋黄破开，缓缓流进汤里。她拿起小勺，想拦一下，没拦住。",
       "en": "Her bowl arrives. She touches the yolk with her chopsticks. It spills into the soup. She tries to catch it with a spoon. Too late."
     },
     {
       "n": 222,
       "who": "amber",
+      "expressions": {"jiang": "询问"},
       "text": "这个……要一起吃吗？",
       "en": "Do I... eat it all together?"
     },
@@ -1004,6 +1040,7 @@
     {
       "n": 224,
       "who": "amber",
+      "expressions": {"jiang": "追问"},
       "text": "怎么分开？",
       "en": "How?"
     },
@@ -1016,7 +1053,7 @@
     {
       "n": 226,
       "who": "cook",
-      "expressions": {"player": "打趣"},
+      "expressions": {"jiang": "愣住", "player": "打趣"},
       "text": "你已经弄开了。",
       "en": "You've already broken it."
     },
@@ -1026,12 +1063,15 @@
     },
     {
       "n": 227,
+      "expressions": {"jiang": "轻笑"},
+      "gestures": {"jiang": "bite"},
       "text": "江岚低头看了看，没忍住，很轻地笑了一下。她拿起筷子，吃了一口。",
       "en": "Jiang looks down and lets out a tiny laugh. She takes a bite."
     },
     {
       "n": 229,
       "who": "amber",
+      "expressions": {"jiang": "烫口"},
       "text": "……烫。",
       "en": "...Hot."
     },
@@ -1043,6 +1083,7 @@
     },
     {
       "n": 231,
+      "gestures": {"jiang": "eat"},
       "text": "她继续吃面。陶叔看了她一眼。",
       "en": "She keeps eating. Tao glances at her."
     },
@@ -1066,6 +1107,7 @@
     },
     {
       "n": 236,
+      "gestures": {"jiang": "sip"},
       "text": "江岚点点头。她低头喝了一口汤。江岚的目光落在台面上那只白色餐盒。",
       "en": "Jiang nods, takes a sip. Her gaze settles on the white box."
     },
@@ -1089,12 +1131,14 @@
     },
     {
       "n": 242,
+      "expressions": {"jiang": "专注"},
       "text": "她看了一眼盒面上的配送失败标识。",
       "en": "She looks at the delivery failure label."
     },
     {
       "n": 243,
       "who": "amber",
+      "expressions": {"jiang": "认真"},
       "text": "配送失败不等于订单取消。收件人可能还在等。",
       "en": "A failed delivery doesn't cancel the order. The recipient might still be waiting."
     },
@@ -1106,6 +1150,7 @@
     },
     {
       "n": 245,
+      "expressions": {"jiang": "核对"},
       "text": "江岚看了一眼手腕上仍然转圈的图标。",
       "en": "She checks the spinning icon."
     },
@@ -1117,7 +1162,7 @@
     },
     {
       "n": 247,
-      "expressions": {"player": "观察"},
+      "expressions": {"jiang": "担忧", "player": "观察"},
       "text": "她没有再说话。陶叔把脸埋在碗里，继续吃面。过了一会儿，陆闻看了一眼门外。",
       "en": "She falls silent. Tao buries his face in his bowl. After a while {name} glances outside."
     },
@@ -1130,6 +1175,7 @@
     {
       "n": 251,
       "who": "amber",
+      "expressions": {"jiang": "陈述"},
       "text": "不下。",
       "en": "No."
     },
@@ -1143,6 +1189,7 @@
     {
       "n": 253,
       "who": "amber",
+      "expressions": {"jiang": "解释"},
       "text": "下层的夜间降水是按排程来的。周二和周五。",
       "en": "Night precipitation in the lower city runs on a schedule. Tuesdays and Fridays."
     },
@@ -1161,13 +1208,14 @@
     },
     {
       "n": 256,
-      "expressions": {"player": "掩笑"},
+      "expressions": {"jiang": "打量", "player": "掩笑"},
       "text": "陆闻笑了一下，用咳嗽掩饰过去。",
       "en": "{name} disguises a laugh with a cough."
     },
     {
       "n": 257,
       "who": "amber",
+      "expressions": {"jiang": "询问"},
       "text": "很好笑吗？",
       "en": "Is that funny?"
     },
@@ -1181,6 +1229,7 @@
     {
       "n": 259,
       "who": "amber",
+      "expressions": {"jiang": "坚持"},
       "text": "需要排程。否则会有很多麻烦。",
       "en": "It needs a schedule. There'd be a lot of trouble otherwise."
     },
@@ -1193,6 +1242,7 @@
     },
     {
       "n": 261,
+      "expressions": {"jiang": "拘谨"},
       "text": "江岚没有继续解释。",
       "en": "She leaves it there."
     },
@@ -1208,6 +1258,7 @@
     {
       "n": 263,
       "who": "amber",
+      "expressions": {"jiang": "请求"},
       "text": "这个汤，可以不喝完吗？",
       "en": "Is it okay to leave the soup?"
     },
@@ -1219,6 +1270,7 @@
     },
     {
       "n": 265,
+      "expressions": {"jiang": "点头"},
       "text": "江岚看了老板一眼，点点头。",
       "en": "Jiang looks at Saeki and nods."
     },
@@ -1228,6 +1280,7 @@
     },
     {
       "n": 266,
+      "gestures": {"jiang": "pay"},
       "text": "江岚起身，从口袋里拿出手腕终端。她对着收银台停了一会儿。旧终端毫无反应。",
       "en": "She gets up and holds her wrist terminal over the register. No response."
     },
@@ -1240,17 +1293,20 @@
     {
       "n": 270,
       "who": "amber",
+      "expressions": {"jiang": "意外"},
       "text": "现金？",
       "en": "Cash?"
     },
     {
       "n": 271,
+      "gestures": {"jiang": "pocket"},
       "text": "她摸了摸外套口袋。",
       "en": "She checks her coat pockets."
     },
     {
       "n": 272,
       "who": "amber",
+      "expressions": {"jiang": "歉意"},
       "text": "我没有带现金。",
       "en": "I didn't bring any."
     },
@@ -1280,6 +1336,7 @@
     },
     {
       "n": 277,
+      "expressions": {"jiang": "沉思"},
       "text": "江岚看着两个人，似乎在考虑。",
       "en": "She looks between them, thinking."
     },
@@ -1323,6 +1380,7 @@
     {
       "n": 281,
       "when": "payment:A",
+      "expressions": {"jiang": "打量"},
       "text": "陆闻拿起铅笔，在旧账本旁边写下：「面一份，江。」江岚看着那个名字。",
       "en": "Pencil in hand, {name} writes beside the old ledger, “One bowl, Jiang.”"
     },
@@ -1330,6 +1388,7 @@
       "n": 284,
       "when": "payment:A",
       "who": "amber",
+      "expressions": {"jiang": "打趣"},
       "text": "写得还挺简单。",
       "en": "That's simple."
     },
@@ -1344,12 +1403,14 @@
     {
       "n": 286,
       "when": "payment:A",
+      "expressions": {"jiang": "轻笑"},
       "text": "江岚笑了一下。",
       "en": "She smiles."
     },
     {
       "n": 289,
       "when": "payment:B",
+      "expressions": {"jiang": "摇头"},
       "text": "江岚摇摇头。",
       "en": "She shakes her head."
     },
@@ -1357,6 +1418,7 @@
       "n": 290,
       "when": "payment:B",
       "who": "amber",
+      "expressions": {"jiang": "坚持"},
       "text": "不用。我不太喜欢欠别人东西。",
       "en": "No, thanks. I don't like owing people."
     },
@@ -1372,12 +1434,14 @@
       "n": 292,
       "when": "payment:B",
       "who": "amber",
+      "expressions": {"jiang": "确认"},
       "text": "那我下次带现金。",
       "en": "I'll bring cash next time."
     },
     {
       "n": 293,
       "when": "payment:B",
+      "gestures": {"jiang": "putaway"},
       "text": "她把手腕终端收起来。",
       "en": "She puts the terminal away."
     },
@@ -1391,6 +1455,7 @@
       "n": 297,
       "when": "payment:C",
       "who": "amber",
+      "expressions": {"jiang": "好奇"},
       "text": "你对这一带很熟。",
       "en": "You know this place well."
     },
@@ -1412,6 +1477,7 @@
     {
       "n": 300,
       "when": "payment:C",
+      "expressions": {"jiang": "犹豫"},
       "text": "她停了一下。",
       "en": "She pauses."
     },
@@ -1419,12 +1485,14 @@
       "n": 301,
       "when": "payment:C",
       "who": "amber",
+      "expressions": {"jiang": "确认"},
       "text": "那先记账吧。今天不想再走一趟了。",
       "en": "Put it on my tab, then. I don't feel like going out again."
     },
     {
       "n": 302,
       "when": "payment:C",
+      "expressions": {"jiang": "观察"},
       "text": "陆闻在账本上写下：「面一份，江。」",
       "en": "{name} writes, “One bowl, Jiang.”"
     },
@@ -1438,12 +1506,14 @@
     },
     {
       "n": 306,
+      "gestures": {"jiang": "fetch"},
       "text": "江岚走到门口，从桶里拿起伞。桶底积了一小滩水。她转过身。",
       "en": "She collects her umbrella. A little water has pooled in the bucket. She turns back."
     },
     {
       "n": 309,
       "who": "amber",
+      "expressions": {"jiang": "微笑"},
       "text": "今天的面不错。",
       "en": "Good noodles tonight."
     },
@@ -1457,6 +1527,7 @@
     {
       "n": 311,
       "who": "amber",
+      "expressions": {"jiang": "打趣"},
       "text": "菜单可以再丰富一点。",
       "en": "You could use a bigger menu."
     },
@@ -1468,12 +1539,14 @@
     },
     {
       "n": 313,
+      "gestures": {"jiang": "smooth"},
       "text": "江岚整理了一下外套。",
       "en": "She straightens her coat."
     },
     {
       "n": 314,
       "who": "amber",
+      "expressions": {"jiang": "期待"},
       "text": "周五……可以来吗？",
       "en": "Can I come back... Friday?"
     },
@@ -1485,6 +1558,7 @@
     },
     {
       "n": 316,
+      "expressions": {"jiang": "点头"},
       "text": "江岚点点头。",
       "en": "She nods."
     },
@@ -1494,11 +1568,13 @@
     },
     {
       "n": 317,
+      "gestures": {"jiang": "online"},
       "text": "她推门出去。门开的一瞬间，手腕上的屏幕重新亮了起来。十几条通知一起往上跳。",
       "en": "As she opens the door, her screen lights up. A dozen notifications jump up at once."
     },
     {
       "n": 320,
+      "gestures": {"jiang": "notifications"},
       "text": "她低头看了一眼，没有马上划掉。",
       "en": "She looks down. She doesn't swipe them away right away."
     },

@@ -7,10 +7,15 @@ return function(id,view)
     f:close()
     return data
   end
-  local spec=assert(read("config.json")[view],view)
+  -- JSON converts an empty Lua table assigned to a decoded object into an
+  -- array. Keep the generated name → frame index in a Lua table instead.
+  local spec={}
+  for k,v in pairs(assert(read("config.json")[view],view)) do spec[k]=v end
   if spec.acting then
     if not spec.extra then spec.extra={} end
-    if not spec.distinct_expressions then spec.distinct_expressions={} end
+    local posters={}
+    for name,index in pairs(spec.distinct_expressions or {}) do posters[name]=index end
+    spec.distinct_expressions=posters
     for _,item in ipairs(read(spec.acting)) do
       local name=item.name
       assert(not spec.clips[name],"Duplicate clip "..name)
@@ -18,12 +23,23 @@ return function(id,view)
       -- inside a Lua table that is written back into the decoded config.
       local ms={}
       for i,duration in ipairs(item.ms) do ms[i]=duration end
-      spec.clips[name]={ms=ms,when=name,once=not item.loop,acting=true}
-      table.insert(spec.extra,name)
-      for _,dir in ipairs(spec.dirs) do
-        spec.distinct_expressions[name.."_"..dir]=item.poster
+      -- A seated guest can use the same facial timing at the till or door,
+      -- with different hands and support. Outfit-only actors keep both facings.
+      for _,pose in ipairs(spec.poses or {{prefix=""}}) do
+        local key=pose.prefix..name
+        assert(not spec.clips[key],"Duplicate pose "..key)
+        spec.clips[key]={ms=ms,when=key,once=not item.loop,acting=true,
+          expression=name,pose=pose.prefix,dir=pose.dir,support=pose.support}
+        table.insert(spec.extra,key)
+        if pose.prop then table.insert(spec.prop_tags[pose.prop],key.."_"..pose.dir) end
+        if pose.prefix=="" then
+          for _,dir in ipairs(pose.dir and {pose.dir} or spec.dirs) do
+            spec.distinct_expressions[name.."_"..dir]=item.poster
+          end
+        end
       end
     end
+    assert(next(posters),"No named expression frames for "..id.." / "..view)
   end
   return spec
 end

@@ -106,7 +106,7 @@ for _,tag in ipairs(data.meta.frameTags) do
   end
   result.clips[tag.name]=clip
   local unique={}
-  local closed_ms=0
+  local closed_ms,first_closed,saw_open=0,0,false
   assert(tag.to-tag.from+1==#spec.ms and tag.direction=="forward",tag.name)
   for i=tag.from+1,tag.to+1 do
     local entry=data.frames[i]
@@ -163,11 +163,16 @@ for _,tag in ipairs(data.meta.frameTags) do
     if eyes then
       local open=right-left>=eyes.span
       closed_ms=open and 0 or closed_ms+entry.duration
+      saw_open=saw_open or open
+      if not saw_open then first_closed=closed_ms end
       assert(closed_ms<=eyes.max_closed_ms,"Check eye visibility in "..tag.name.." at "..i)
-      if spec.acting and i==tag.to+1 then
+      if (spec.acting or (eyes.open_end and not clip.loop)) and i==tag.to+1 then
         assert(open,"Eyes hidden on final pose in "..tag.name)
       end
     end
+  end
+  if eyes and clip.loop then
+    assert(saw_open and first_closed+closed_ms<=eyes.max_closed_ms,"Closed eyes across loop in "..tag.name)
   end
   if spec.gait then check_walk(s,cfg,tag,clip,spec.gait) end
 end
@@ -206,5 +211,30 @@ for name,names in pairs(cfg.prop_tags or {}) do
     allowed[tag.name]=nil
   end
   assert(not next(allowed),"Unknown tag for "..name)
+end
+-- A detached object has exactly one owner per rendered frame. Derive both
+-- handoffs from the edited cels, including the first and last hand poses.
+for name,prop in pairs(cfg.detached or {}) do
+  local layer=assert(layers[prop.layer],prop.layer)
+  local function transfer(key,starts_held)
+    local clip=assert(result.clips[key],key)
+    assert(not clip.loop and not clip.held,"Expected one handoff in "..key)
+    local first=tags[key].fromFrame.frameNumber
+    local previous,changes=starts_held,0
+    clip.held={}
+    for j=1,#clip.cells do
+      local cel=layer:cel(first+j-1)
+      local held=cel~=nil and not cel.image:isEmpty()
+      if held~=previous then changes=changes+1 end
+      previous=held
+      clip.held[j]=held
+    end
+    assert(clip.held[1]==starts_held and changes==1,"Broken handoff "..name.." in "..key)
+    if starts_held then
+      assert(clip.held[prop.step] and clip.held[prop.step+1]==false,"Check detached frame "..name)
+    end
+  end
+  transfer(prop.tag,true)
+  if prop.pickup then transfer(prop.pickup,false) end
 end
 print("MAP "..json.encode(result))

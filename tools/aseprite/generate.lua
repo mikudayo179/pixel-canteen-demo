@@ -94,7 +94,10 @@ for _,dir in ipairs(spec.dirs) do
 end
 if spec.extra and not app.params.fit then
   for _,dir in ipairs(spec.dirs) do
-    for _,name in ipairs(spec.extra) do clip(name,dir) end
+    for _,name in ipairs(spec.extra) do
+      local c=spec.clips[name]
+      if not c.dir or c.dir==dir then clip(name,dir) end
+    end
   end
 end
 -- Appending frames extends tags that end at the previous last frame.

@@ -89,6 +89,7 @@ func _run() -> void:
 			await _press(first.prompt.buttons[route])
 		elif room.captions.visible:
 			if row.get("expressions",{}).has("player") and not await _player_line(row):return
+			if n>=134 and n<=323 and not await _jiang_line(row):return
 			if n>=334 and n<=410 and not await _lin_line(n):return
 			if n in [42,383,385]:
 				var art := room.cast.cook.visual
@@ -171,6 +172,9 @@ func _run() -> void:
 func _player_line(_row: Dictionary) -> bool:
 	return true
 
+func _jiang_line(_row: Dictionary) -> bool:
+	return true
+
 func _lin_line(_number: int) -> bool:
 	return true
 
@@ -207,6 +211,10 @@ func _later() -> void:
 			await _capture("device")
 			await _press(home.device.contacts.jiang)
 			if not _check(home.device.current=="jiang" and "jiang" in GameState.story.mail_read,"read transcript"):return
+			# The contact button and both transcript bubbles are children of feed.
+			var jiang_faces: Array = home.device.feed.find_children("*","Node2D",true,false).filter(func(face):return face.profile.get("id")=="jiang")
+			if not _check(jiang_faces.size()==3 and jiang_faces.all(func(face):return face.jiang_art and face.jiang_art.track.name=="idle_right"),"Jiang portrait and transcript use the same dry outfit"):return
+			await _capture("jiang-device")
 			await _press(home.tabs.quest)
 			await _capture("quest")
 			await _press(home.tabs.stock)
@@ -240,6 +248,7 @@ func _later() -> void:
 			names.append(room.data.cast[key].name)
 			if not _check(house.states.get(key)=="waiting" and room.data.cast[key].kind!="story","independent seat "+key):return
 		if not _check(room.cast.values().all(func(person):return person.lin_art==null),"regulars never inherit Lin day %d" % day):return
+		if not _check(room.cast.values().all(func(person):return person.jiang_art==null),"regulars never inherit Jiang day %d" % day):return
 		if not _check(names!=last_names and GameState.daily_arrivals==3,"rotating guests"):return
 		last_names = names
 		if day==4:
