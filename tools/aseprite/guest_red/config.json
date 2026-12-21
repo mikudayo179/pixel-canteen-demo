@@ -1,0 +1,26 @@
+{
+  "side": {
+    "order": "rows",
+    "span": 12,
+    "diner": {
+      "settle": 0.88,
+      "wait": 0.81,
+      "talk": 0.83,
+      "bite": 0.73,
+      "glance": true
+    },
+    "visible_details": {
+      "idle_right": {
+        "Hair": 121,
+        "Collar": 66,
+        "Fastener": 5
+      },
+      "wait_right": {
+        "Collar": 54
+      },
+      "walk_left": {
+        "Hair": 130
+      }
+    }
+  }
+}

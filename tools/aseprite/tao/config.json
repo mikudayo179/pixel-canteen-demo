@@ -1,5 +1,6 @@
 {
   "side": {
+    "sip_check": {"tag":"finish_left","action":"finish","first":4,"last":13,"sip":8,"far":"Palm","near":"Alloy","arm":"Far arm","front":true},
     "width": 96,
     "height": 88,
     "origin": [48,4],

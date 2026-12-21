@@ -140,7 +140,7 @@ local function torso(p,x,y,seated,hem)
   p.stamp(x-15,y+32,{"g.n","n.g","g.n"})
 end
 
-local function sleeve(p,near,x,y,ex,ey,hx,hy,back)
+local function sleeve(p,near,x,y,ex,ey,hx,hy,back,raised)
   p.layer(back and "Back swing" or near and "Near arm" or "Far arm")
   local sx=x+(near and 12 or -12)
   local sy=y+26
@@ -152,19 +152,22 @@ local function sleeve(p,near,x,y,ex,ey,hx,hy,back)
     p.line(c,sx,sy,ex,ey,r+1)
     p.line(c,ex,ey,wx,wy,r)
   end
-  base("k",5)
-  base(near and "n" or "m",4)
-  p.line(near and "p" or "o",ex-2,ey,wx-2,wy,1)
   local function band(c,d,r)
     local a,b=wx+round(ux*d),wy+round(uy*d)
     local i,j=round(uy*r),round(ux*r)
     p.line(c,a-i,b+j,a+i,b-j)
   end
-  band("a",-2,4)
-  band(near and "V" or "U",-1,4)
-  band("a",0,4)
-  band(near and "o" or "n",-5,3)
-  band(near and "p" or "o",-6,2)
+  local function forearm()
+    p.line(near and "p" or "o",ex-2,ey,wx-2,wy,1)
+    band("a",-2,4)
+    band(near and "V" or "U",-1,4)
+    band("a",0,4)
+    band(near and "o" or "n",-5,3)
+    band(near and "p" or "o",-6,2)
+  end
+  base("k",5)
+  base(near and "n" or "m",4)
+  if not raised then forearm() end
   local rain=near and "D" or "C"
   for i=0,12 do
     local cx=round(sx+(ex-sx)*i/15)
@@ -181,6 +184,12 @@ local function sleeve(p,near,x,y,ex,ey,hx,hy,back)
       end
       if i==10 then p.box("A",cx-w+1,v,2*w-1,1) end
     end
+  end
+  if raised then
+    -- Keep the bent forearm in front of the poncho, from elbow to taped hand.
+    p.line("k",ex,ey,wx,wy,5)
+    p.line(near and "n" or "m",ex,ey,wx,wy,4)
+    forearm()
   end
   if near then p.stamp(sx-2,sy-1,{"agYgXa","ZXYYXa","gYXgXa"}) end
 end
@@ -565,9 +574,18 @@ local function drain(p,n,spec)
   dressed(p,"",x,y)
   local look=(n<=3 or n==11) and "down" or n==9 and "blink" or n==10 and "focus" or n>13 and "kind" or "low"
   face(p,x-1,y+1,look,n<=4 and "pause" or n>12 and "smile" or "sip")
-  local h=({43,38,33,29,26,24,23,23,22,23,24,25,29,33,38,43})[n]
-  local u=({3,-1,-6,-9,-11,-10,-9,-8,-8,-9,-10,-11,-9,-6,-1,3})[n]
-  hands(p,"",x,y,{-22,37,math.max(-23,a+2),h,n<3 and "offer" or "grip"},{4,36,u,h,"offer"})
+  local phase=math.min(n,17-n)
+  if phase==1 then return hands(p,"",x,y) end
+  local contact=phase>=4
+  local h=contact and spec.bowl[n][2]+11 or phase==2 and 38 or 32
+  local far=contact and a or phase==2 and -19 or -23
+  local near=contact and a+13 or phase==2 and -3 or -9
+  local ex=contact and (phase==8 and 5 or 6) or phase==2 and 12 or 9
+  sleeve(p,false,x,y,-23,39,far,h,false,contact)
+  local drop=n>=11 and n<=14 and 2 or n==10 and 1 or 0
+  sleeve(p,true,x,y,ex,40+drop,near,h+1,false,phase>=3)
+  palm(p,far,h,contact and "grip" or "offer")
+  alloy(p,near,h+1,"offer")
 end
 
 -- Extract the parcel from the side pocket and slide it towards Saeki.

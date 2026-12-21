@@ -40,7 +40,7 @@
     "order": "rows",
     "span": 16,
     "acting": "acting.json",
-    "eye_check": {"colors": ["fff1d7", "d4c2b2"], "span": 4, "max_closed_ms": 400},
+    "eye_check": {"colors": ["eddac2", "c9ae9e"], "span": 4, "max_closed_ms": 400},
     "dirs": [
       "left",
       "right"
@@ -156,7 +156,7 @@
     "order": "rows",
     "span": 16,
     "acting": "acting.json",
-    "eye_check": {"colors": ["fff1d7", "d4c2b2"], "span": 4, "max_closed_ms": 400},
+    "eye_check": {"colors": ["eddac2", "c9ae9e"], "span": 4, "max_closed_ms": 400},
     "extra": ["talk","listen"],
     "dirs": [
       "left",

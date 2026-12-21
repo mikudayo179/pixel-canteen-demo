@@ -11,6 +11,7 @@ return function(id,view)
   -- array. Keep the generated name → frame index in a Lua table instead.
   local spec={}
   for k,v in pairs(assert(read("config.json")[view],view)) do spec[k]=v end
+  if spec.diner then dofile("diners/motion.lua")(spec) end
   if spec.acting then
     if not spec.extra then spec.extra={} end
     local posters={}

@@ -1,0 +1,24 @@
+{
+  "side": {
+    "order": "rows",
+    "span": 12,
+    "diner": {
+      "settle": 1.02,
+      "wait": 1.13,
+      "talk": 1.22,
+      "bite": 1.14
+    },
+    "visible_details": {
+      "idle_right": {
+        "Hair": 116,
+        "Glasses": 15
+      },
+      "eat_right": {
+        "Glasses": 15
+      },
+      "wait_right": {
+        "Glasses": 15
+      }
+    }
+  }
+}

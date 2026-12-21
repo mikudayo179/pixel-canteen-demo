@@ -15,14 +15,14 @@ local function head(p,x,y,mouth,eyes,pose)
     ".ktttutttttsssqk",
     ".kttsttttssrrrqk",
     ".ksssttusssrstsrk",
-    ".kttsttuuutsqtrrk",
-    "kttsrtttttsrqsqk",
-    ".kssssutttsrqqk",
-    "..kttttttssrqk",
-    "..ksssttssrrqk",
-    "...kttttsrqqk",
-    "...kstsssqqk",
-    "....kkqqqk"
+    ".kttsttuuuttsstrk",
+    "kttsrttttttsrssrk",
+    ".ktsssuttttssrrk",
+    ".kstttttttsssrqk",
+    ".ksssssttsssrqk",
+    "..kstttttssrrqk",
+    "...ksttsssrrqk",
+    "....kqqqqqkk"
   })
   acting.face(p,x,y,pose or {eyes,({"rest","say","open"})[mouth+1]})
   p.layer("Hair")

@@ -19,6 +19,11 @@ func _profiles() -> Dictionary:
 		profiles.greetings[key] = [guest.first,guest.first]
 	return profiles
 
+func _add_person(key: String, at: Vector2, guest := false) -> void:
+	super(key,at,guest)
+	if cast[key].diner_art:
+		cast[key].diner_art.bind(states,runtime,captions)
+
 func _ready() -> void:
 	super()
 	opened = true

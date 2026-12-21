@@ -6,10 +6,10 @@ local acting={}
 -- scale the pupil needs two rows and a patch of sclera even when looking
 -- down. Keep the darkest rim off the lower lid except during a real blink.
 local eyes={
-  open   ={"Dq...qDDqs","st...tuuts","rkj..Dkkjq","rki..kkiis","rs...rssst"},
+  open   ={"Dq...qDDqr","st...tttts","rkj..DkkDq","rki..kkiis","ss...sttst"},
   up     ={"qq...qDDqr","sW...WkWWs","rkj..kkiji","rss..qssrs","ss...tttss"},
   blink  ={"qq...qDqqs","ss...tttts","ss...stsss","rDq..DDqqr","rs...srrss"},
-  soft   ={"rq...rqqrs","ts...ttuts","rkj..qkkjr","rki..Dkiis","ss...srsss"},
+  soft   ={"rq...rqqrs","ts...tttts","rkj..qkkjr","rki..Dkijs","ss...sttss"},
   bright ={"Dq...qDDss","tu...tuuts","rkj..Dkkij","rki..kiiir","st...sstts"},
   happy  ={"sr...rqqss","tt...uttus","sr...srrss","rDq..DqqDr","st...sttts"},
   warm   ={"rq...qqrrs","st...uutts","rkj..qDkjr","rki..kiijs","ss...strss"},

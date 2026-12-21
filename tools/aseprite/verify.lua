@@ -217,6 +217,7 @@ for tag,details in pairs(cfg.visible_details or {}) do
   end
 end
 if cfg.stool then dofile("check_stool.lua")(s,cfg,tags) end
+if cfg.diner or cfg.sip_check then dofile("check_meal.lua")(s,cfg,tags,layers) end
 -- Compare only selected acting beats. A different hand pose or a one-pixel
 -- shift of the whole head must not disguise the same eyes and mouth.
 local seen={}

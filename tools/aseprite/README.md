@@ -15,6 +15,19 @@
 | `restaurant/<id>.json` | 根据当前导出帧矩形和时间计算的动作、事件、方向与锚点，沿用现有餐馆 JSON 导出范围 |
 | `docs/<id>/` | 首帧 1 倍与 4 倍 PNG、指定标签的 4 倍 GIF。游戏截图由测试单独采集 |
 
+## 批量重导普通食客
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\aseprite\export-diners.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\aseprite\export.ps1 -Character guest_green
+```
+
+第一条按 `restaurant/saeki.json` 的 `guests` 逐人调用原导出器，读取已保存的分层母版，再用 `diners/lineup.lua` 生成[同尺度对照图](../../docs/diners/lineup.png)。第二条只重导绿夹克。批量入口不提供覆盖源稿的开关。
+
+- `read_view.lua` 通过 `side.diner` 启用 `diners/motion.lua` 的动作表。角色自己的 `palette.lua` 和 `side.lua` 负责颜色、头脸、肩线与饰物，`diners/rig.lua` 复用承重、收脚、交谈和餐具轨迹。坐下末帧与起身首帧必须与本人的等待姿势一致。
+- `check_stool.lua` 支持一组进店距离。`check_meal.lua` 从源稿检查夹菜、送入口中和两手端碗。新增端碗片段要声明 `sip_check` 的起止、接触帧及两手图层。`front` 指碗是否绘制在手前面。前景碗还要核对碗下露出的指节。
+- [第六人添加步骤与实机验收](../../docs/character-art/diners.md)。另有可选的 `diners/preview-service.ps1`，用本机 FFmpeg 拼排测试场景的原速录屏。导出角色和运行游戏不依赖 FFmpeg。
+
 ## 新角色
 
 1. 用稳定身份创建独立目录，如 `tools/aseprite/cook_demo/`。复制并精简 [陆闻配置](luwen/config.json)，仅保留实际要用的视角。ID 使用小写英文字母开头，后面可用小写字母、数字和下划线。

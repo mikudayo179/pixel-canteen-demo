@@ -1,6 +1,6 @@
 # 《层间食堂》角色制作档案
 
-第 1.7 版 · 2026-12-21 · 工程名 Bar Story /《吧台故事》
+第 1.8 版 · 2026-12-21 · 工程名 Bar Story /《吧台故事》
 
 **接手新角色时，先确认这个人站在吧台后还看得见什么。** 用一句话写出远看能认出的身份，以及走近才会注意到的一处生活痕迹。先看原尺寸，再用放大图核对细节。
 
@@ -13,7 +13,7 @@
 | ![街区原始帧](../luwen/street-1.png) | ![陆闻工作装](../luwen/side-4.png) | ![陆闻居家服](../luwen/home-4.png) |
 | [四向图集](../../assets/characters/luwen/street.png) | [吧台遮挡](../luwen/scenes/chop.png) | [住所原速往返](../luwen/scenes/home-walk.gif) |
 
-[陆闻 V3 档案](../LuWen.md)记录了作者接受的步态修订方案。步态沿用 `b9449c5`，初版 `72667bb` 的六帧行走已替换。最新的[眼神对照](../luwen/scenes/eyes.png)和[六段对白反应](../luwen/scenes/reactions.gif)供检查眉眼与手势，尚待作者体验。脸型、义体位置和过往经历仍按角色卡与[剧情来源](../STORY.md)分别核对。
+[陆闻 V3 档案](../LuWen.md)记录了作者接受的步态修订方案。步态沿用 `b9449c5`，初版 `72667bb` 的六帧行走已替换。本轮的[脸型与眼神对照](../luwen/scenes/face-v3.png)和[六段对白反应](../luwen/scenes/reactions.gif)供检查眉眼与手势，尚待作者体验。脸型、义体位置和过往经历仍按角色卡与[剧情来源](../STORY.md)分别核对。
 
 ## 美术方向
 
@@ -35,6 +35,7 @@
 |---|---|---|---|
 | 陆闻 | `player` | `cook` | [已接入的源稿、动作和测试](../LuWen.md)，资源目录为 `luwen` |
 | 佐伯修一 | `saeki` | `owner` | [前任老板，角色卡与验收](shuichi.md) · [全身四姿](../shuichi/side-lineup.png) · [表情试演](expressions.html#saeki) · [终端头像](../shuichi/scenes/saeki-device.png) |
+| 普通营业的五位食客 | `guest_green`、`guest_red`、`guest_grey`、`regular_blue`、`regular_brown` | 按名单换座 | [五人档案与复用](diners.md) · [站坐对照](../diners/lineup.png) · [完整动作](../diners/service.gif) · [端碗修正](../diners/soup.png) |
 | 陶叔 | `tao` | `mint` | [设备回收者，角色卡与验收](tao.md) · [义手与拆解箱](../tao/scenes/lineup.png) · [表情试演](expressions.html#tao) · [终端头像](../tao/scenes/tao-device.png) |
 | 江岚 | `jiang` | `amber` | [上层企业管理人员，角色卡与验收](jiang.md) · [转身取伞](../jiang/scenes/fetch.gif) · [表情试演](expressions.html#jiang) · [终端头像](../jiang/scenes/jiang-device.png) |
 | 林澄 | `lin` | `violet` | [角色卡、提箱和坐姿动作](lin.md) · [周三赴约](../lin/scenes/lin-arrival.png) · [终端头像](../lin/scenes/device.png)。旧原型医生仍单独保留 |
