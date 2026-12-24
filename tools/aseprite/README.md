@@ -15,6 +15,10 @@
 | `restaurant/<id>.json` | 根据当前导出帧矩形和时间计算的动作、事件、方向与锚点，沿用现有餐馆 JSON 导出范围 |
 | `docs/<id>/` | 首帧 1 倍与 4 倍 PNG、指定标签的 4 倍 GIF。游戏截图由测试单独采集 |
 
+## 白天固定站位
+
+[摊主与街坊](../../docs/character-art/street-people.md)共用单向 `street` 帧表。照着[摊主配置](seller/config.json)或[街坊配置](neighbor/config.json)新建目录。固定视角给每个动作填 `dir`，让事件名直接对应游戏动作。设置 `origin`、支撑线 `foot`、瞳孔专色和道具可见标签。按真实场景比例核对脚底或台沿。运行时用 [street_actor.gd](../../restaurant/street_actor.gd) 播放，人物各自接游戏事件。只有移动人物才需要四向走路。
+
 ## 批量重导普通食客
 
 ```powershell

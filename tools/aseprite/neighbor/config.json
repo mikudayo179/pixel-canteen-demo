@@ -1,0 +1,82 @@
+{
+  "street": {
+    "width": 20,
+    "height": 20,
+    "origin": [10,11],
+    "foot": [10,18],
+    "order": "rows",
+    "span": 6,
+    "dirs": [
+      "down"
+    ],
+    "clips": {
+      "idle": {
+        "when": "idle",
+        "dir": "down",
+        "ms": [1790,700,100,1010]
+      },
+      "wave": {
+        "when": "wave",
+        "dir": "down",
+        "ms": [100,120,190,145,150,110],
+        "once": true
+      },
+      "talk": {
+        "when": "talk",
+        "dir": "down",
+        "ms": [180,140,220,1020]
+      },
+      "receive": {
+        "when": "receive",
+        "dir": "down",
+        "ms": [100,145,200,230,190,130],
+        "once": true
+      }
+    },
+    "eye_check": {
+      "colors": [
+        "211827"
+      ],
+      "span": 4,
+      "max_closed_ms": 140,
+      "open_end": true
+    },
+    "visible_details": {
+      "idle_down": {
+        "Knit cap": 25,
+        "Coat": 4,
+        "Boots": 8,
+        "Face": 10
+      },
+      "wave_down": {
+        "Knit cap": 25,
+        "Coat": 4,
+        "Boots": 8,
+        "Face": 10
+      },
+      "talk_down": {
+        "Knit cap": 25,
+        "Coat": 4,
+        "Boots": 8,
+        "Face": 10
+      },
+      "receive_down": {
+        "Knit cap": 25,
+        "Coat": 4,
+        "Boots": 8,
+        "Face": 10
+      }
+    },
+    "prop_tags": {
+      "Rice": [
+        "receive_down"
+      ]
+    },
+    "preview": [
+      "idle_down",
+      "wave_down",
+      "talk_down",
+      "receive_down"
+    ]
+  }
+}

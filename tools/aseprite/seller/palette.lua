@@ -1,0 +1,8 @@
+-- Indigo-black hair, silver temples, worn jade apron and a rice-paper head tie.
+return {
+  {"k",0x171623},{"e",0x211827},{"a",0x262337},{"b",0x3c3b4a},{"c",0x606074},{"d",0x92878a},
+  {"q",0x713533},{"r",0x9f4c39},{"s",0xcf7143},{"t",0xf09d5c},{"u",0xffbf78},
+  {"N",0x103338},{"B",0x195456},{"V",0x287473},{"F",0x44a090},{"H",0x9ec9a4},
+  {"P",0x39273c},{"T",0x583449},{"S",0x874350},{"D",0x9d5531},{"M",0xd78538},{"G",0xffb946},
+  {"v",0xb18b67},{"w",0xe6c496},{"W",0xfff3cd},{"j",0x5e3839}
+}

@@ -38,6 +38,8 @@ func _process(delta: float) -> void:
 	if choice.visible:
 		return
 	super(delta)
+	if player.controls_enabled:
+		neighbor.watch_player(player.position)
 	if _transitioning:
 		return
 	# Save once when a walk ends, never once per frame.
@@ -80,6 +82,13 @@ func _on_arrival(target: Node2D) -> void:
 	else:
 		super(target)
 
+func _hint_position() -> Vector2:
+	if not market.visible and _is_near(neighbor,60):
+		# Keep the label on the path, away from the crops and both faces.
+		var side := 1 if player.position.x >= neighbor.position.x else -1
+		return Vector2(_usual_hint.x + side * 84,neighbor.position.y - player.position.y - 14)
+	return super()
+
 func _get_interaction_hint() -> String:
 	if market.visible and _is_near(exit_gate,56):
 		return tr("[E] 返回街区")
@@ -101,9 +110,11 @@ func _speak() -> void:
 	elif state == "in_progress":
 		options = {"completed":tr("交给街坊")}
 	var title := tr(npc.name) + "    /    " + tr(request.name) + "    +$%d" % int(request.reward.money)
+	neighbor.set_talking(true)
 	choice.present(title,tr(GameState.world.dialogue[npc.dialogue][state]),options)
 
 func _answer(id: String) -> void:
+	neighbor.set_talking(false)
 	player.controls_enabled = true
 	if id.is_empty():
 		return
@@ -114,6 +125,7 @@ func _answer(id: String) -> void:
 	var npc: Dictionary = GameState.world.npcs[request.issuer]
 	status_label.text = tr(request.description) if id == "accepted" else tr(GameState.world.dialogue[npc.dialogue][id])
 	if id == "completed":
+		neighbor.play("receive")
 		status_label.text += "   +$%d" % int(request.reward.money)
 	neighbor.queue_redraw()
 	_refresh_hud()

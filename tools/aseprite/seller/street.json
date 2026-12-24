@@ -1,0 +1,180 @@
+{ "frames": [
+   {
+    "filename": "street 0.aseprite",
+    "frame": { "x": 0, "y": 0, "w": 20, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 20 },
+    "sourceSize": { "w": 20, "h": 20 },
+    "duration": 1240
+   },
+   {
+    "filename": "street 1.aseprite",
+    "frame": { "x": 20, "y": 0, "w": 20, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 20 },
+    "sourceSize": { "w": 20, "h": 20 },
+    "duration": 980
+   },
+   {
+    "filename": "street 2.aseprite",
+    "frame": { "x": 40, "y": 0, "w": 20, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 20 },
+    "sourceSize": { "w": 20, "h": 20 },
+    "duration": 110
+   },
+   {
+    "filename": "street 3.aseprite",
+    "frame": { "x": 60, "y": 0, "w": 20, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 20 },
+    "sourceSize": { "w": 20, "h": 20 },
+    "duration": 1930
+   },
+   {
+    "filename": "street 4.aseprite",
+    "frame": { "x": 80, "y": 0, "w": 20, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 20 },
+    "sourceSize": { "w": 20, "h": 20 },
+    "duration": 460
+   },
+   {
+    "filename": "street 5.aseprite",
+    "frame": { "x": 100, "y": 0, "w": 20, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 20 },
+    "sourceSize": { "w": 20, "h": 20 },
+    "duration": 155
+   },
+   {
+    "filename": "street 6.aseprite",
+    "frame": { "x": 0, "y": 20, "w": 20, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 20 },
+    "sourceSize": { "w": 20, "h": 20 },
+    "duration": 100
+   },
+   {
+    "filename": "street 7.aseprite",
+    "frame": { "x": 20, "y": 20, "w": 20, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 20 },
+    "sourceSize": { "w": 20, "h": 20 },
+    "duration": 185
+   },
+   {
+    "filename": "street 8.aseprite",
+    "frame": { "x": 40, "y": 20, "w": 20, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 20 },
+    "sourceSize": { "w": 20, "h": 20 },
+    "duration": 120
+   },
+   {
+    "filename": "street 9.aseprite",
+    "frame": { "x": 60, "y": 20, "w": 20, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 20 },
+    "sourceSize": { "w": 20, "h": 20 },
+    "duration": 95
+   },
+   {
+    "filename": "street 10.aseprite",
+    "frame": { "x": 80, "y": 20, "w": 20, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 20 },
+    "sourceSize": { "w": 20, "h": 20 },
+    "duration": 120
+   },
+   {
+    "filename": "street 11.aseprite",
+    "frame": { "x": 100, "y": 20, "w": 20, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 20 },
+    "sourceSize": { "w": 20, "h": 20 },
+    "duration": 120
+   },
+   {
+    "filename": "street 12.aseprite",
+    "frame": { "x": 0, "y": 40, "w": 20, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 20 },
+    "sourceSize": { "w": 20, "h": 20 },
+    "duration": 140
+   },
+   {
+    "filename": "street 13.aseprite",
+    "frame": { "x": 20, "y": 40, "w": 20, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 20 },
+    "sourceSize": { "w": 20, "h": 20 },
+    "duration": 190
+   },
+   {
+    "filename": "street 14.aseprite",
+    "frame": { "x": 40, "y": 40, "w": 20, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 20 },
+    "sourceSize": { "w": 20, "h": 20 },
+    "duration": 235
+   },
+   {
+    "filename": "street 15.aseprite",
+    "frame": { "x": 60, "y": 40, "w": 20, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 20 },
+    "sourceSize": { "w": 20, "h": 20 },
+    "duration": 170
+   },
+   {
+    "filename": "street 16.aseprite",
+    "frame": { "x": 80, "y": 40, "w": 20, "h": 20 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 20 },
+    "sourceSize": { "w": 20, "h": 20 },
+    "duration": 100
+   }
+ ],
+ "meta": {
+  "app": "https://www.aseprite.org/",
+  "version": "1.3.18.7-x64",
+  "image": "street.png",
+  "format": "RGBA8888",
+  "size": { "w": 120, "h": 60 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "idle_down", "from": 0, "to": 3, "direction": "forward", "color": "#37a5a7ff" },
+   { "name": "greet_down", "from": 4, "to": 10, "direction": "forward", "color": "#f7a350ff" },
+   { "name": "pack_down", "from": 11, "to": 16, "direction": "forward", "color": "#f7a350ff" }
+  ],
+  "layers": [
+   { "name": "Jacket", "opacity": 255, "blendMode": "normal" },
+   { "name": "Apron", "opacity": 255, "blendMode": "normal" },
+   { "name": "Face", "opacity": 255, "blendMode": "normal" },
+   { "name": "Hair", "opacity": 255, "blendMode": "normal" },
+   { "name": "Headband", "opacity": 255, "blendMode": "normal" },
+   { "name": "Eyes", "opacity": 255, "blendMode": "normal" },
+   { "name": "Forearms", "opacity": 255, "blendMode": "normal" },
+   { "name": "Parcel", "opacity": 255, "blendMode": "normal" },
+   { "name": "Hands", "opacity": 255, "blendMode": "normal" }
+  ]
+ }
+}

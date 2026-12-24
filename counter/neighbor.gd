@@ -1,20 +1,36 @@
-extends "res://counter/pixels.gd"
+extends "res://restaurant/street_actor.gd"
+
+var nearby := false
+var _talking := false
+
+func _init() -> void:
+	super("neighbor",preload("res://assets/characters/neighbor/street.png"))
+
+func set_talking(value: bool) -> void:
+	_talking = value
+	# A short approach can open the dialogue while the hand is still up.
+	if track.name != "wave_down":
+		rest()
+
+func rest() -> void:
+	play("talk" if _talking else "idle")
+
+func wants_rice() -> bool:
+	return GameState.requests.rice_run in ["unaccepted","in_progress"]
+
+func watch_player(point: Vector2) -> void:
+	var distance := position.distance_to(point)
+	if distance > 150 or not is_visible_in_tree():
+		nearby = false
+	elif distance < 122 and not nearby:
+		nearby = true
+		if GameState.requests.rice_run == "unaccepted" and track.name == "idle_down":
+			play("wave")
 
 func _draw() -> void:
-	cut(-7,4,15,4,"12172788")
-	for x in [-4,1]:
-		box(x,2,4,5,DARK)
-	cut(-6,-3,13,7,DARK)
-	box(-5,-2,11,5,"a14f3b")
-	box(-4,-2,2,5,"d98543")
-	cut(-5,-10,11,9,DARK,2)
-	box(-4,-8,9,6,"e5a575")
-	for x in [-2,2]:
-		box(x,-6,1,2,DARK)
-	box(-5,-10,11,3,"1c3344")
-	box(-3,-11,7,2,"478285")
-	box(-5,-8,10,1,"78ccc0")
-	box(0,-2,2,4,"ffbd65")
-	if GameState.requests.rice_run in ["unaccepted","in_progress"]:
-		box(0,-18,2,4,"ffe49a")
-		box(0,-13,2,1,"ffe49a")
+	draw_rect(Rect2(-6,6,12,3),Color("12172788"))
+	draw_rect(Rect2(-7,7,14,1),Color("12172788"))
+	super()
+	if wants_rice():
+		draw_rect(Rect2(-1,-18,2,4),Color("ffe49a"))
+		draw_rect(Rect2(-1,-13,2,1),Color("ffe49a"))

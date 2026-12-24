@@ -19,6 +19,7 @@ const MARKET_REACH := 96.0
 @onready var status_label: Label = $HUD/StatusLabel
 @onready var prep_panel: PrepPanel = $HUD/PrepPanel
 
+@onready var _usual_hint := player.interaction_hint.position
 @onready var market: Node2D = $Market
 @onready var vendor: Node2D = $Market/Seller
 @onready var exit_gate: Node2D = $Market/Exit
@@ -45,6 +46,8 @@ func _ready() -> void:
 	if GameState.last_save_error != OK:
 		status_label.text = tr("无法写入存档，本次进度可能丢失。")
 
+	prep_panel.purchased.connect(market.record_purchase)
+	prep_panel.closed.connect(market.finish_shopping)
 	prep_panel.closed.connect(_on_panel_closed)
 	prep_panel.changed.connect(_on_panel_changed)
 	prep_panel.title_requested.connect(_return_to_title)
@@ -58,6 +61,14 @@ func _process(_delta: float) -> void:
 		player.set_interaction_hint("")
 		return
 	player.set_interaction_hint(_get_interaction_hint())
+	if player.interaction_hint.visible:
+		player.interaction_hint.position = _hint_position()
+
+func _hint_position() -> Vector2:
+	# Leave the stall sign and hands visible even at the closest approach.
+	if market.visible and _is_near(vendor, MARKET_REACH):
+		return Vector2(_usual_hint.x,22)
+	return _usual_hint
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _transitioning or letter.visible:

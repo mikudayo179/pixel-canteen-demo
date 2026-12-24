@@ -1,6 +1,7 @@
 extends Control
 
 signal closed
+signal purchased
 signal changed(message: String)
 signal title_requested
 
@@ -359,6 +360,7 @@ func _buy_ingredient(id: String) -> void:
 		return
 	var message: String = tr("已购买 1 份%s，花费 %d 铜币。") % [tr(ingredient["name"]), int(ingredient["buy_price"])]
 	GameState.chime("pick")
+	purchased.emit()
 	show_notice(message)
 	_refresh_rows()
 	changed.emit(message)

@@ -1,0 +1,70 @@
+{
+  "street": {
+    "width": 20,
+    "height": 20,
+    "origin": [10,11],
+    "foot": [10,18],
+    "order": "rows",
+    "span": 6,
+    "dirs": [
+      "down"
+    ],
+    "clips": {
+      "idle": {
+        "when": "idle",
+        "dir": "down",
+        "ms": [1240,980,110,1930]
+      },
+      "greet": {
+        "when": "greet",
+        "dir": "down",
+        "ms": [460,155,100,185,120,95,120],
+        "once": true
+      },
+      "pack": {
+        "when": "pack",
+        "dir": "down",
+        "ms": [120,140,190,235,170,100],
+        "once": true
+      }
+    },
+    "eye_check": {
+      "colors": [
+        "211827"
+      ],
+      "span": 4,
+      "max_closed_ms": 140,
+      "open_end": true
+    },
+    "visible_details": {
+      "idle_down": {
+        "Headband": 12,
+        "Apron": 10,
+        "Face": 12,
+        "Hands": 4
+      },
+      "greet_down": {
+        "Headband": 12,
+        "Apron": 10,
+        "Face": 12,
+        "Hands": 4
+      },
+      "pack_down": {
+        "Headband": 12,
+        "Apron": 10,
+        "Face": 12,
+        "Hands": 4
+      }
+    },
+    "prop_tags": {
+      "Parcel": [
+        "pack_down"
+      ]
+    },
+    "preview": [
+      "idle_down",
+      "greet_down",
+      "pack_down"
+    ]
+  }
+}

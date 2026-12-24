@@ -1,5 +1,28 @@
 extends Node2D
 
+var actor := preload("res://restaurant/street_actor.gd").new("seller",preload("res://assets/characters/seller/street.png"))
+var _purchased := false
+
+func _ready() -> void:
+	actor.scale = Vector2(2,2)
+	$Seller.add_child(actor)
+	visibility_changed.connect(_on_visibility_changed)
+
+func _on_visibility_changed() -> void:
+	_purchased = false
+	if is_visible_in_tree():
+		actor.play("greet")
+
+# The full-screen panel hides the stall. Group successful purchases into one
+# handoff when the last panel closes, including a shortcut from shop to bag.
+func record_purchase() -> void:
+	_purchased = is_visible_in_tree()
+
+func finish_shopping() -> void:
+	if _purchased:
+		actor.play("pack")
+		_purchased = false
+
 # The market is a second small room in the daytime scene. The day owns stock,
 # energy and harvested nodes, so returning through the gate never resets them.
 func _draw() -> void:
@@ -44,11 +67,6 @@ func _draw() -> void:
 	for i in 14:
 		_box(436+i*20,131,20,40,"df5539" if i%2 else "ffda8b")
 		_box(436+i*20,165,20,10,"a83d2e" if i%2 else "e99f62")
-	_box(554,178,44,35,"392736")
-	_box(560,183,32,25,"ffc290")
-	_box(558,180,36,8,"724039")
-	for x in [566, 582]:
-		_box(x,192,4,5,"412535")
 	_box(448,211,256,8,"d18849")
 	_box(456,219,240,28,"754132")
 	_box(486,458,180,44,"472b30")
