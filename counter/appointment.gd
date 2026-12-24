@@ -9,6 +9,7 @@ var replay := false
 var consulted := false
 var meet: Button
 var leave: Button
+var follow: Button
 var result: Panel
 var summary: Label
 var save_error: Label
@@ -49,9 +50,19 @@ func _ready() -> void:
 	result = hud._panel(hud,Rect2(284,536,584,86),"211b28fc")
 	summary = hud._label(result,Rect2(24,10,365,66),18,"ffe6be")
 	summary.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	summary.text = tr("已与林澄见面。委托待续。")
+	summary.text = tr("已与林澄见面。")
 	leave = hud._button(result,Rect2(406,19,158,48),tr("返回主菜单") if replay else tr("返回街区"))
 	leave.pressed.connect(_leave)
+	if not replay:
+		result.position.x = 207
+		result.size.x = 738
+		summary.size.x = 290
+		summary.text = tr("林澄来了。现在谈那枚芯片？")
+		leave.position.x = 540
+		leave.size.x = 176
+		leave.text = tr("回街区  [E]")
+		follow = hud._button(result,Rect2(317,19,207,48),tr("接着谈  ·  主线  [1]"))
+		follow.pressed.connect(_leave.bind(true))
 	result.hide()
 	_resume("opening" if replay else story.run.get("visit_step","opening"))
 
@@ -126,6 +137,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	var viewport := get_viewport()
 	if event.is_action_pressed("ui_cancel"):
 		_title()
+	elif result.visible and not replay and event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_1:
+		_leave(true)
 	elif event.is_action_pressed("interact"):
 		if captions.is_playing:
 			captions._advance_dialogue()
@@ -149,7 +162,7 @@ func _title() -> void:
 			return
 	get_tree().change_scene_to_file("res://main_menu.tscn")
 
-func _leave() -> void:
+func _leave(follow_story := false) -> void:
 	if replay:
 		_title()
 		return
@@ -157,8 +170,12 @@ func _leave() -> void:
 		return
 	GameState.mark_story_event_seen("serial_met")
 	story.run.erase("visit_step")
+	if follow_story:
+		story.run.mainline_open = true
 	if GameState.save_checkpoint("daytime")!=OK:
 		GameState.seen_story_events.erase("serial_met")
+		story.run.erase("mainline_open")
+		story.run.visit_step = step
 		summary.text = tr("暂时无法存档，请检查磁盘。")
 		return
 	GameState.enter_stage()

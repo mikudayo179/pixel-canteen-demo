@@ -2,7 +2,7 @@
 
 **V3.2.1 · 2026-12-19**　[开发报告](docs/V3.2.1.md) · [作者试玩表](docs/Playtest-V3.2.1.md) · [测试规范](docs/TESTING.md) · [归档方法](docs/Build.md)
 
-[路线图](docs/ROADMAP.md) · [待办](docs/TODO.md) · [版本记录](docs/CHANGELOG.md) · [问题跟踪](docs/BUGS.md) · [玩法](docs/GAME_DESIGN.md) · [剧情](docs/STORY.md) · [人物](docs/CHARACTERS.md) · [角色制作档案](docs/character-art/README.md)
+[路线图](docs/ROADMAP.md) · [待办](docs/TODO.md) · [版本记录](docs/CHANGELOG.md) · [问题跟踪](docs/BUGS.md) · [玩法](docs/GAME_DESIGN.md) · [剧情](docs/STORY.md) · [主线试玩与地图核查](docs/Mainline-Maps.md) · [人物](docs/CHARACTERS.md) · [角色制作档案](docs/character-art/README.md)
 
 ![A night at the counter](docs/screenshots/saeki-tuesday.png)
 
@@ -13,7 +13,8 @@ Bar Story is a small narrative restaurant game built in Godot 4.8. Explore a cit
 ## Gameplay
 
 - **Tuesday** — Name the owner, read the journal, take the keys and inspect the fridge, tools, menu and stools. Open the diner. The first evening follows the supplied Chinese script. Choose how to answer guests, season the first bowl, collect each dish at the pot and serve it at the right seat.
-- **After hours** — The apartment terminal keeps excerpts of conversations, the ledger and the Serial Number request. Sleep and go south on Wednesday for a provisional meeting with Lin Cheng at 10:50. You can wait if early. The request remains open after the meeting.
+- **After hours** — The apartment terminal keeps excerpts of conversations, the ledger and the Serial Number request. Sleep and go south on Wednesday for a provisional meeting with Lin Cheng at 10:50. You can wait if early. Choose **接着谈** to handle the chip, or return to the street and press **J** later.
+- **Main story** — The Chinese [R186 adaptation](docs/Mainline-Maps.md) continues through chapter five. Recheck the serial, pack three rib lunches and decide who can hear a message. Four different endings follow the Sunday negotiations. The title's **主线试演** starts on Wednesday without saving.
 - **Free service** — Shop in the north or gather ingredients. Set up to four dishes and enter the diner in the south. Take multiple orders. Three stations can work at once. Guests eat before paying. Extra ingredients change the dish’s tags.
 
 ![The photograph after closing, Chinese interface](docs/screenshots/ch1-photo.png)
@@ -23,6 +24,7 @@ Bar Story is a small narrative restaurant game built in Godot 4.8. Explore a cit
 | Place | Controls |
 | --- | --- |
 | City | WASD or arrows to move, E to interact, or click a destination. B for inventory, R for recipes, M for the menu. Esc backs out. |
+| Main story | E / Enter or click to advance. Use 1–3 or click a choice or object. Esc saves and exits during normal play. Returning to the street resumes the paused business day. |
 | Bar | Click people and tools. E or Enter advances dialogue. Auto read stops at choices and cooking. B opens the pantry, O shows orders. Keys 1–3 select the wok, grill and pot. Key 4 selects the prep board from day three. Space can time the heat. |
 | Apartment | Click an object or walk with A/D and press E. Close the terminal with Esc or ×. Confirm Sleep to start the next day. |
 
@@ -46,7 +48,7 @@ godot --headless --fixed-fps 30 res://tests/saeki.tscn -- --route=A
 
 ## Development Status
 
-The supplied V1.0 script covers Tuesday night. The handover and four checks are a provisional substitute for SC-1-02. Wednesday reuses Tuesday dialogue as memories, pending the author's script. Later days offer free service. The prior [chapter build](docs/Chapter-One.md) and its power module quest remain available for compatibility testing. See the [historical V3.2 test notes](docs/V3.2.md).
+The supplied V1.0 script covers Tuesday night. The handover and four checks are a provisional substitute for SC-1-02. Wednesday opens with Tuesday memories, then offers the R186 story draft. Its calendar runs separately from free service. Existing V3.2.1 packages predate this addition. The prior [chapter build](docs/Chapter-One.md) and its power module quest remain available for compatibility testing. See the [historical V3.2 test notes](docs/V3.2.md).
 
 ### Development workspace
 

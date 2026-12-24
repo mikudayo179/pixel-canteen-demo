@@ -7,6 +7,7 @@ const SITES := {
 	"transit":[Rect2(766,84,225,48), Vector2(878,122), "中层换乘站"]
 }
 var markers := {}
+var story_button: Button
 var story := GameState.story
 
 func _draw_weather() -> void:
@@ -30,6 +31,15 @@ func _ready() -> void:
 		$Map.add_child(wall)
 	super()
 	_draw_weather()
+	if story.mainline_available():
+		var quick := $HUD/QuickBar
+		story_button = quick.get_node("BagButton").duplicate(0)
+		story_button.name = "Mainline"
+		story_button.text = tr("J · 主线故事")
+		story_button.visible = not market.visible
+		quick.add_child(story_button)
+		quick.move_child(story_button,0)
+		story_button.pressed.connect(_follow_story)
 	$Map/CollectionPlots/PlotBLabel.text = tr("生鲜货箱")
 	$Map/Block.add_child(preload("res://counter/sites.gd").new())
 	for key: String in SITES:
@@ -52,6 +62,8 @@ func _ready() -> void:
 
 func _show_map(id: String, restoring := false) -> void:
 	super(id,restoring)
+	if story_button:
+		story_button.visible = not market.visible
 	if id=="street":
 		if story.visit_pending():
 			$Map/CanteenEntrance/EntranceLabel.text = tr("见林澄")
@@ -66,7 +78,19 @@ func _populate_collection_spots() -> void:
 		var x := (206 if i<3 else 718) + 112*(i%3)
 		_add_collection_spot(key,GameState.catalog.ingredients[key],Vector2(x,228))
 
+func _follow_story() -> void:
+	if _transitioning or market.visible or choice.visible or letter.visible or prep_panel.visible or not story.mainline_available():
+		return
+	player.cancel_walk()
+	if _save():
+		_transitioning = story.toggle_mainline(true) == OK
+		if not _transitioning:
+			status_label.text = tr("无法进入食堂，请重试。")
+
 func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_J:
+		_follow_story()
+		return
 	if not (_transitioning or market.visible or choice.visible or letter.visible or prep_panel.visible) and event.is_action_pressed("interact"):
 		for key: String in markers:
 			if _is_near(markers[key],52):

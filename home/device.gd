@@ -72,8 +72,8 @@ func show_page(id: String) -> void:
 				heading.text = "《"+tr(task.name)+"》"
 				details.text = tr("林澄  /  第一周  周三")+"   "+task.time+"   ·   "+tr(task.place)
 				details.text += "\n\n"+tr("先读出编号就行。不用修。")+"  "+tr("先放你这儿。别联网。")
-				if GameState.has_seen_story_event("serial_met"):
-					details.text += "\n\n"+tr("已与林澄见面。委托待续。")
+				if GameState.has_seen_story_event("serial_met") or not story.run.get("mainline",{}).is_empty():
+					details.text += "\n\n"+story.serial_note()
 				elif story.can_revisit(GameState.read_progress()):
 					details.text += "\n\n"+tr("可在主菜单回看这次约见。")
 				else:

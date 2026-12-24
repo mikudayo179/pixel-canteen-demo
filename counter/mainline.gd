@@ -1,0 +1,308 @@
+extends Node2D
+
+# The title preview has its own in-memory cursor. In particular, it must never
+# reuse GameState.story from a shift that just returned to the main menu.
+const Story = preload("res://restaurant/mainline.gd")
+@onready var ui := $HUD
+@onready var bar := $Stage/Bar
+@onready var home := $Stage/Home
+var story := GameState.story
+var flow := Story.new()
+var preview := false
+var player_name := "陆闻"
+var chapter: Label
+var heading: Label
+var place: Label
+var speaker: Label
+var words: Label
+var progress: Label
+var hint: Label
+var error: Label
+var street: Button
+var title: Button
+var previous: Button
+var forward: Button
+var buttons: Array[Button] = []
+var leaving := false
+var work: Panel
+var instruction: Label
+var objects: Array[Button] = []
+var item_order: Array[int] = []
+
+func _ready() -> void:
+	# The R186 adaptation is authored in Chinese. An English shell should not
+	# partially translate individual speaker names or one-word replies.
+	ui.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	preview = not GameState.saving_enabled
+	if preview:
+		flow.open({},{"drawer":true})
+	else:
+		if not story.in_mainline():
+			GameState.enter_stage.call_deferred()
+			return
+		player_name = story.run.name
+		if not story.run.get("mainline") is Dictionary:
+			story.run.mainline = {}
+		flow.open(story.run.mainline,story.run.flags)
+	_setup_stage()
+	_build_ui()
+	_show_scene()
+
+func _setup_stage() -> void:
+	var cast: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/counter.json")).cast
+	cast.violet.id = story.tuesday.quest.contact
+	cast.owner.id = "saeki"
+	bar.get_node("Cook").setup("cook",cast.cook,Vector2(200,56))
+	bar.get_node("Cook").look = -1
+	bar.get_node("Lin").setup("violet",cast.violet,Vector2(165,88),true,"visit")
+	bar.get_node("Lin").standing = true
+	bar.get_node("Lin").look = 1
+	# In the guest aisle use the uncropped sprite. The staff view stops at y=109.
+	bar.get_node("Owner").setup("owner",cast.owner,Vector2(248,87),true,"portrait")
+	bar.get_node("Owner").look = -1
+	home.get_node("Resident").setup("cook",cast.cook,Vector2(215,90),false,"home")
+	home.get_node("Resident").look = 1
+
+func _build_ui() -> void:
+	var top: Panel = ui._panel(ui,Rect2(0,0,1152,62),"151628f9",0)
+	ui._panel(top,Rect2(0,60,1152,2),"b37753",0)
+	chapter = ui._label(top,Rect2(30,0,228,60),19,"f0b26f")
+	heading = ui._label(top,Rect2(262,0,296,60),23,"ffeaca")
+	place = ui._label(top,Rect2(540,0,362,60),16,"abdad3")
+	place.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	street = ui._button(top,Rect2(918,11,96,38),"回街区")
+	street.visible = not preview
+	street.tooltip_text = "继续第 %d 天  %s 的经营，保留当前故事进度" % [GameState.day_number,GameState.time_text()]
+	street.pressed.connect(_street)
+	title = ui._button(top,Rect2(1021,11,110,38),"退出试演" if preview else "存档退出")
+	title.pressed.connect(_title)
+	if preview:
+		ui._label(top,Rect2(922,0,92,60),16,"edb497").text = "试演免存"
+
+	var text_box: Panel = ui._panel(ui,Rect2(34,406,1084,222),"161626fa")
+	text_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ui._panel(text_box,Rect2(2,2,6,218),"b87850",0)
+	speaker = ui._label(text_box,Rect2(38,12,570,42),23,"ffc887")
+	progress = ui._label(text_box,Rect2(800,12,240,42),17,"b6a2a0")
+	progress.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	words = ui._label(text_box,Rect2(38,54,1008,86),23,"fff1da")
+	words.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	words.vertical_alignment = VERTICAL_ALIGNMENT_TOP
+	words.add_theme_constant_override("line_spacing",6)
+	previous = ui._button(text_box,Rect2(38,154,104,47),"上一句")
+	previous.pressed.connect(_previous)
+	hint = ui._label(text_box,Rect2(165,154,655,47),16,"baa9a5")
+	forward = ui._button(text_box,Rect2(823,151,218,53),"继续   [E]")
+	forward.pressed.connect(_forward)
+	for i in 3:
+		var b: Button = ui._button(text_box,Rect2(),"")
+		b.add_theme_font_size_override("font_size",18)
+		b.pressed.connect(_select.bind(i))
+		buttons.append(b)
+	work = ui._panel(ui,Rect2(836,91,279,202),"161827f7")
+	instruction = ui._label(work,Rect2(15,6,249,40),18,"93ddce")
+	for i in 3:
+		var object: Button = ui._button(work,Rect2(15,49+48*i,249,41),"")
+		object.pressed.connect(_inspect.bind(i))
+		objects.append(object)
+	error = ui._label(ui,Rect2(35,69,770,35),20,"fff1cf")
+	error.add_theme_constant_override("outline_size",7)
+	error.add_theme_color_override("font_outline_color",Color("40181c"))
+
+func _show_scene() -> void:
+	var page := flow.page
+	var number := int(page.chapter)
+	chapter.text = "第%s章   /   %s" % ["一二三四五"[number-1],Story.CHAPTERS[number-1]]
+	heading.text = page.title
+	place.text = page.place
+	if flow.state.id=="noodles" and not preview and GameState.day_number==int(story.tuesday.quest.day):
+		place.text = "到店  " + GameState.time_text() + "　·　佐伯食堂"
+	var shot: String = page.shot
+	if flow.state.id == "reader" and flow.matches("consult_owner"):
+		shot = "awning"
+		place.text = "侧门外　·　只读原号"
+	bar.visible = shot in ["lin","owner","bar","day","dark"]
+	bar.get_node("Counter").daytime_visit = shot in ["day","lin"]
+	bar.get_node("Lin").visible = shot == "lin"
+	bar.get_node("Owner").visible = shot == "owner"
+	bar.get_node("Cook").look = 1 if shot=="owner" else -1
+	bar.modulate = Color("d4e0f8") if shot == "dark" else Color.WHITE
+	home.visible = shot == "home"
+	home.modulate = Color("938dbe") if flow.state.id == "dream" else Color.WHITE
+	$Stage/View.visible = not bar.visible and not home.visible
+	$Stage/View.show_view(shot)
+	var prop := $Stage/Prop
+	prop.position = Vector2(245,111) if bar.visible else Vector2(279,121)
+	if shot == "owner":
+		prop.position.x = 156
+	_render()
+
+func _render() -> void:
+	var text := flow.lines[flow.state.line]
+	var who := text.get_slice("|",0) if text.contains("|") else ""
+	var detail: bool = flow.at_last_line() and not flow.state.seen.is_empty()
+	if detail:
+		var item: Dictionary = flow.page.items[flow.state.seen.back()]
+		who = item.name
+		text = item.detail
+	elif not who.is_empty():
+		text = text.get_slice("|",1)
+	speaker.text = flow.page.title if who.is_empty() else who.replace("陆闻",player_name)
+	speaker.add_theme_color_override("font_color",Color("96d8cf" if who.is_empty() or detail else "ffc887"))
+	words.text = text.replace("陆闻",player_name)
+	progress.text = "%02d    /    %02d" % [flow.state.line+1,flow.lines.size()]
+	bar.get_node("Cook").speaking = who == "陆闻"
+	bar.get_node("Lin").speaking = who == "林澄"
+	bar.get_node("Owner").speaking = who == "修一"
+	home.get_node("Resident").speaking = who == "陆闻"
+	if flow.state.id == "last":
+		bar.modulate = Color("393953") if flow.at_last_line() else Color("d4e0f8")
+	var captions: Array[String] = []
+	hint.text = "点击画面或按 E 继续　·　Esc 退出试演" if preview else "点击画面或按 E 继续　·　Esc 保存并退出"
+	if not preview and flow.state.id=="noodles" and flow.state.line==0:
+		hint.text = "按 E 继续　·　主线期间经营暂停，回街区后从 %s 接着玩" % GameState.time_text()
+	work.visible = flow.inspecting()
+	if work.visible:
+		_show_objects()
+	elif flow.at_last_line() and flow.page.has("end"):
+		var ending: String = flow.page.end
+		progress.text = "本段暂歇" if ending=="暂歇" else "终   /   " + ending
+		captions = ["回到周日，重新谈","回主菜单" if preview else "返回经营存档　·　第 %d 天" % GameState.day_number]
+	elif flow.at_last_line() and not flow.actions.is_empty():
+		for action in flow.actions:
+			captions.append(action.text)
+	else:
+		forward.text = "下一幕   [E]" if flow.at_last_line() else "继续   [E]"
+	previous.visible = captions.is_empty() and flow.state.line > 0
+	forward.visible = captions.is_empty()
+	hint.visible = captions.is_empty()
+	for i in 3:
+		var b := buttons[i]
+		b.visible = i < captions.size()
+		if b.visible:
+			var span := 1016.0/captions.size()
+			b.position = Vector2(38+span*i,151)
+			b.size = Vector2(span-12,53)
+			b.text = "%d   %s" % [i+1,captions[i]]
+	$Stage/Prop.present(flow.page.get("prop",""),flow.state.seen.size() if flow.at_last_line() else 0)
+
+# Entries can be compared in either order. The chip must be level before
+# re-reading it. Packing food uses the same saved cursor and no shop stock.
+func _show_objects() -> void:
+	var page := flow.page
+	var index := flow.pending_item()
+	var packing: bool = page.get("packing",false)
+	item_order.assign([1,2,0] if packing else [0,1])
+	work.size.y = 59+48*item_order.size()
+	instruction.text = "第 %d 盒   /   %s" % [index+1,page.items[index]["for"]] if packing else "查看   /   " + page.title
+	for i in objects.size():
+		var b := objects[i]
+		b.visible = i < item_order.size()
+		if not b.visible:
+			continue
+		var id := item_order[i]
+		b.text = "%d   %s" % [i+1,page.items[id].name]
+		b.disabled = id in flow.state.seen or (not packing and not page.get("free_order",false) and index!=id)
+		b.modulate = Color("837e84") if b.disabled else Color.WHITE
+	if packing:
+		hint.text = "按客人的口味装三盒排骨　·　点击右侧或按 1 / 2 / 3"
+		forward.text = "再听一遍   [E]"
+	else:
+		hint.text = "点击右侧或按数字键　·　已查看  %d / %d" % [flow.state.seen.size(),page.items.size()]
+		forward.text = page.items[index].name + "   [E]"
+
+func _inspect(slot: int) -> void:
+	if leaving or not work.visible or slot >= item_order.size() or objects[slot].disabled:
+		return
+	if not flow.inspect(item_order[slot]):
+		speaker.text = "再想想"
+		words.text = "高个的要脆的，魏师傅那份浇汁，老搭档要了个空碟。"
+		return
+	_render()
+	_save()
+
+func _save() -> bool:
+	if preview:
+		return true
+	if GameState.save_checkpoint("daytime") == OK:
+		error.text = ""
+		return true
+	error.text = tr("暂时无法存档，请检查磁盘。")
+	return false
+
+func _previous() -> void:
+	if leaving or not previous.visible:
+		return
+	if flow.at_last_line() and not flow.state.seen.is_empty():
+		flow.state.seen.pop_back()
+	else:
+		flow.state.line -= 1
+	_render()
+
+func _forward() -> void:
+	if leaving or not forward.visible:
+		return
+	if flow.inspecting():
+		if flow.page.get("packing",false):
+			speaker.text = "三份排骨"
+			words.text = "高个的要脆的，魏师傅那份浇汁，老搭档要了个空碟，叫我多舀一点汁。"
+		else:
+			_inspect(item_order.find(flow.pending_item()))
+	elif flow.at_last_line():
+		if flow.next():
+			_show_scene()
+			_save()
+	elif flow.next():
+		_render()
+
+func _select(index: int) -> void:
+	if leaving or not buttons[index].visible:
+		return
+	if flow.page.has("end"):
+		if index == 1:
+			if preview:
+				_title()
+			else:
+				_street()
+			return
+		flow.revisit_sunday()
+	elif not flow.next(index):
+		return
+	_show_scene()
+	_save()
+
+func _street() -> void:
+	if leaving or preview:
+		return
+	leaving = story.toggle_mainline(false) == OK
+	if not leaving:
+		error.text = tr("暂时无法存档，请检查磁盘。")
+
+func _title() -> void:
+	if not leaving and _save():
+		leaving = get_tree().change_scene_to_file("res://main_menu.tscn") == OK
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and is_node_ready() and not leaving:
+		_save()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if leaving:
+		return
+	var viewport := get_viewport()
+	if event.is_action_pressed("ui_cancel"):
+		_title()
+	elif event.is_action_pressed("interact") or event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_right"):
+		_forward()
+	elif event.is_action_pressed("ui_left"):
+		_previous()
+	elif event is InputEventKey and event.pressed and not event.echo and event.keycode in [KEY_1,KEY_2,KEY_3]:
+		if work.visible:
+			_inspect(event.keycode - KEY_1)
+		else:
+			_select(event.keycode - KEY_1)
+	elif event is InputEventMouseButton and event.is_action_pressed("point_move"):
+		_forward()
+	else:
+		return
+	viewport.set_input_as_handled()

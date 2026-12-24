@@ -23,7 +23,42 @@ func can_play() -> bool:
 		and GameState.has_seen_story_event("bar_handover") and checked.size()==CHECKS.size() \
 		and not GameState.has_seen_story_event("tuesday_end")
 
-# Only the meeting is recorded here. Reading the chip is a separate, unwritten event.
+const Mainline = preload("res://restaurant/mainline.gd")
+
+func serial_note() -> String:
+	var state: Dictionary = run.get("mainline",{})
+	match state.get("serial",""):
+		"reported":
+			return tr("核过十位原号，原件已交还。是否通过验手，以本人回话为准。")
+		"returned":
+			return tr("原件已交还林澄。店里没有读号。")
+	return tr("已与林澄见面。回街区按 J 继续谈芯片。")
+
+# Keep the player's street clock, purchases and active tickets separate
+# from dates inside the narrative, including for saves past Wednesday.
+func mainline_available() -> bool:
+	return GameState.stage == "daytime" and not morning_home and not run.is_empty() \
+		and run.tasks.has("serial") and GameState.has_seen_story_event("tuesday_end") \
+		and GameState.has_seen_story_event("serial_unlocked") \
+		and (GameState.has_seen_story_event("serial_met") or GameState.day_number > int(tuesday.quest.day))
+
+func in_mainline() -> bool:
+	return mainline_available() and run.get("mainline_open",false) == true
+
+func toggle_mainline(enabled: bool) -> Error:
+	if not mainline_available() or not GameState.saving_enabled:
+		return ERR_UNAVAILABLE
+	var before: bool = in_mainline()
+	run.mainline_open = enabled
+	var error := GameState.save_checkpoint("daytime")
+	if error == OK:
+		error = GameState.enter_stage()
+	if error != OK:
+		run.mainline_open = before
+		GameState.save_checkpoint("daytime")
+	return error
+
+# The meeting and the decision to read the chip are separate events.
 const VISIT_SCENE := "res://counter/appointment.tscn"
 
 func visit_pending() -> bool:
@@ -135,6 +170,10 @@ func restore(data: Dictionary) -> void:
 	active = not data.is_empty()
 	if active:
 		run = data.get("run",{})
+		# A damaged optional bookmark must not strand the rest of a V4 save.
+		if not run.get("mainline",{}) is Dictionary:
+			run.erase("mainline")
+			run.erase("mainline_open")
 		checked.assign(data.checked)
 		mail_read.assign(data.mail_read)
 		for key in ["quest","accepted_day","delivered_day","items","rewarded","trust","morning_home","radio"]:
@@ -176,6 +215,8 @@ func objective() -> String:
 	if not run.is_empty():
 		if visit_pending():
 			return tr("《序列号》  周三 %s  ·  去南边食堂见林澄。") % tuesday.quest.time
+		if mainline_available():
+			return tr("按 J 继续主线，或进店营业。")
 		return tr("备好食材，回食堂营业。")
 	return tr(book.quest.hints[quest])
 

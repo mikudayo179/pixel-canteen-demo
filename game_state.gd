@@ -24,6 +24,8 @@ var current_scene: String:
 			if not story.run.is_empty():
 				if not has_seen_story_event("prologue"):
 					return "res://counter/prologue.tscn"
+				if story.in_mainline():
+					return Chapter.Mainline.SCENE
 				if story.visiting():
 					return Chapter.VISIT_SCENE
 				if stage=="night":
@@ -238,6 +240,8 @@ func enter_stage() -> Error:
 		var where := place_name(stage,current_map)
 		if story.morning_home:
 			where = tr("清晨住所")
+		elif story.in_mainline():
+			where = tr("吧台故事")
 		elif story.visiting():
 			where = tr("佐伯食堂")
 		elif day_number==1 and stage=="daytime":

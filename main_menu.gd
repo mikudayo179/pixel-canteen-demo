@@ -6,6 +6,7 @@ extends Control
 @onready var status_label: Label = content.get_node("StatusLabel")
 @onready var new_game_confirm: ConfirmationDialog = $NewGameConfirm
 var revisit: Button
+var preview: Button
 var naming := VBoxContainer.new()
 var field := LineEdit.new()
 var accept := Button.new()
@@ -29,6 +30,14 @@ func _ready() -> void:
 	content.add_child(revisit)
 	content.move_child(revisit,continue_button.get_index()+1)
 	revisit.pressed.connect(_revisit)
+	preview = continue_button.duplicate(0)
+	preview.name = "StoryPreview"
+	preview.add_theme_font_size_override("font_size",18)
+	preview.disabled = false
+	content.add_child(preview)
+	content.move_child(preview,revisit.get_index()+1)
+	content.add_theme_constant_override("separation",10)
+	preview.pressed.connect(func(): get_tree().change_scene_to_file(GameState.Chapter.Mainline.SCENE))
 	new_game_confirm.confirmed.connect(_start_new_game)
 	content.get_node("SettingsButton").pressed.connect(_show_settings.bind(true))
 	var quit_button := content.get_node("QuitButton") as Button
@@ -109,6 +118,7 @@ func _switch_language() -> void:
 
 func _refresh_save_state() -> void:
 	var progress := GameState.read_progress()
+	preview.text = tr("主线试演  ·  周三起  ·  不存档")
 	continue_button.disabled = progress.is_empty()
 	revisit.visible = GameState.story.can_revisit(progress)
 	revisit.text = tr("回看  ·  林澄 %s") % GameState.story.tuesday.quest.time
@@ -117,7 +127,10 @@ func _refresh_save_state() -> void:
 	if not progress.is_empty():
 		var place := GameState.place_name(progress.get("stage","daytime"), progress.get("map","street"))
 		var chapter: Dictionary = progress.get("chapter",{})
-		if "serial_entered" in progress.get("seen",[]) and "serial_met" not in progress.seen and progress.stage=="daytime":
+		if chapter.get("run",{}).get("mainline_open",false):
+			status_label.text = tr("主线故事") + "    /    " + tr("经营暂停于第 %d 天") % progress.day
+			return
+		elif "serial_entered" in progress.get("seen",[]) and "serial_met" not in progress.seen and progress.stage=="daytime":
 			place = tr("佐伯食堂")
 		elif chapter.get("morning_home",false):
 			place = tr("清晨住所")

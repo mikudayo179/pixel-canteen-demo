@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://counter/mainline.gd" id="director"]
+[ext_resource type="Script" path="res://counter/panel_ui.gd" id="ui"]
+[ext_resource type="Script" path="res://counter/interior.gd" id="back"]
+[ext_resource type="Script" path="res://counter/countertop.gd" id="bar"]
+[ext_resource type="PackedScene" path="res://counter/person.tscn" id="actor"]
+[ext_resource type="Script" path="res://home/interior.gd" id="home"]
+[ext_resource type="Script" path="res://counter/story_views.gd" id="views"]
+[ext_resource type="Script" path="res://counter/story_props.gd" id="props"]
+
+[node name="Mainline" type="Node2D"]
+script = ExtResource("director")
+
+[node name="Stage" type="Node2D" parent="."]
+scale = Vector2(3, 3)
+
+[node name="Bar" type="Node2D" parent="Stage"]
+script = ExtResource("back")
+
+[node name="Cook" parent="Stage/Bar" instance=ExtResource("actor")]
+
+[node name="Counter" type="Node2D" parent="Stage/Bar"]
+script = ExtResource("bar")
+
+[node name="Lin" parent="Stage/Bar" instance=ExtResource("actor")]
+
+[node name="Owner" parent="Stage/Bar" instance=ExtResource("actor")]
+
+[node name="Home" type="Node2D" parent="Stage"]
+script = ExtResource("home")
+
+[node name="Resident" parent="Stage/Home" instance=ExtResource("actor")]
+
+[node name="View" type="Node2D" parent="Stage"]
+script = ExtResource("views")
+
+[node name="Prop" type="Node2D" parent="Stage"]
+script = ExtResource("props")
+
+[node name="HUD" type="Control" parent="."]
+offset_right = 1152.0
+offset_bottom = 648.0
+mouse_filter = 2
+script = ExtResource("ui")
