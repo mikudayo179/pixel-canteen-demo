@@ -196,7 +196,7 @@ func _service() -> bool:
 		var id: String = _keys[key]
 		if not _check(actor.delivery.transferring(actor.get_instance_id()) and art.track.name=="wait_right","transferring "+id):return false
 		await _frames(13)
-		var event := "warm_right" if id=="regular_blue" and actor.dish.ends_with("_soup") else "eat_right"
+		var event := "warm_right" if art.track.view.events.has("warm") and actor.dish.ends_with("_soup") else "eat_right"
 		if not _check(art.track.name==event and not actor.delivery.transferring(actor.get_instance_id()),"meal "+id+" "+actor.dish):return false
 		await _frames(28 if event=="eat_right" else 58)
 		await _capture(id+"-meal")

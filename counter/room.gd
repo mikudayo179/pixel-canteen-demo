@@ -421,6 +421,7 @@ func _line_started(row: Dictionary) -> void:
 	voice.look = signi(int(listener.position.x-voice.position.x))
 	for person: Person in cast.values():
 		person.speaking = person == voice
+		if person.diner_art:person.diner_art.line_started(row,person.speaking)
 		if person != voice:
 			person.look = signi(int(voice.position.x-person.position.x))
 	if voice == cast.owner and voice.pose == Person.Pose.TURN_AWAY:

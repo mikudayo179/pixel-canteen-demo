@@ -1,6 +1,6 @@
 # 《层间食堂》角色制作档案
 
-第 1.9 版 · 2026-12-24 · 工程名 Bar Story /《吧台故事》
+第 1.10 版 · 2026-12-25 · 工程名 Bar Story /《吧台故事》
 
 **接手新角色时，先确认这个人站在吧台后还看得见什么。** 用一句话写出远看能认出的身份，以及走近才会注意到的一处生活痕迹。先看原尺寸，再用放大图核对细节。
 
@@ -33,10 +33,13 @@
 
 先识别人物，再选素材。下表的身份取自[主线人物配置](../../counter/house.gd)和[首夜身份表](../../counter/saeki.gd)。席位会在[日常营业](../../counter/daily.gd)重新分配。优先核对 `profile.id`，再根据场景处理缺少 ID 的情况。显示名可变，`appearance` 用于外观模板。
 
-| 人物 | 主线 ID | 首夜场景键 | 当前可用的资料 |
+| 人物 | 身份 ID | 出场或场景键 | 当前可用的资料 |
 |---|---|---|---|
 | 陆闻 | `player` | `cook` | [已接入的源稿、动作和测试](../LuWen.md)，资源目录为 `luwen` |
 | 佐伯修一 | `saeki` | `owner` | [前任老板，角色卡与验收](shuichi.md) · [全身四姿](../shuichi/side-lineup.png) · [表情试演](expressions.html#saeki) · [终端头像](../shuichi/scenes/saeki-device.png) |
+| 韩启明 | `han` | 通话、工位、会议室 | [四人档案](chapter-cast.md) · [转椅和递橘子](../chapter-cast/office.gif) · [动作试演](../chapter-cast/preview.html) |
+| 魏师傅 | `wei` | 师徒桌、验件场次 | [亮封条](../chapter-cast/seal.gif) · [端碗](../chapter-cast/wei-meal.png) |
+| 高个徒弟、小个徒弟 | `apprentice_tall`、`apprentice_short` | 进店、门口、师徒桌 | [同看一块腕屏](../chapter-cast/screen.gif) · [挡脸和咬鱼尾](../chapter-cast/table.gif) |
 | 地下市场摊主 | `seller` | 白天地下市场 | [角色档案](street-people.md) · [递货](../street-people/market-parcel.png) |
 | 街坊 | `neighbor` | 白天街区 | [招手和接米](street-people.md) · [两人实录](../street-people/exchange.gif) |
 | 普通营业的五位食客 | `guest_green`、`guest_red`、`guest_grey`、`regular_blue`、`regular_brown` | 按名单换座 | [五人档案与复用](diners.md) · [站坐对照](../diners/lineup.png) · [完整动作](../diners/service.gif) · [端碗修正](../diners/soup.png) |

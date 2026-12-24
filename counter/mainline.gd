@@ -185,6 +185,7 @@ func _render() -> void:
 			b.size = Vector2(span-12,53)
 			b.text = "%d   %s" % [i+1,captions[i]]
 	$Stage/Prop.present(flow.page.get("prop",""),flow.state.seen.size() if flow.at_last_line() else 0)
+	$Stage/ChapterCast.show_line(flow,$Stage/Prop,detail)
 
 # Entries can be compared in either order. The chip must be level before
 # re-reading it. Packing food uses the same saved cursor and no shop stock.

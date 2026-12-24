@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://home/interior.gd" id="home"]
 [ext_resource type="Script" path="res://counter/story_views.gd" id="views"]
 [ext_resource type="Script" path="res://counter/story_props.gd" id="props"]
+[ext_resource type="Script" path="res://counter/chapter_cast.gd" id="chapter_cast"]
 
 [node name="Mainline" type="Node2D"]
 script = ExtResource("director")
@@ -37,6 +38,9 @@ script = ExtResource("views")
 
 [node name="Prop" type="Node2D" parent="Stage"]
 script = ExtResource("props")
+
+[node name="ChapterCast" type="Node2D" parent="Stage"]
+script = ExtResource("chapter_cast")
 
 [node name="HUD" type="Control" parent="."]
 offset_right = 1152.0

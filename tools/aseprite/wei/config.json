@@ -1,0 +1,66 @@
+{
+  "side": {
+    "order": "rows",
+    "span": 12,
+    "diner": {
+      "settle": 0.96,
+      "wait": 0.98,
+      "talk": 0.87,
+      "bite": 0.96,
+      "soup": true
+    },
+    "cues": [
+      {
+        "name": "seal",
+        "ms": [135,130,130,150,155,700,175,170,145,150],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "two",
+        "ms": [140,130,140,175,520,240,170,140,155],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "press",
+        "ms": [130,130,145,200,180,170,165,150],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "bargain",
+        "ms": [165,170,195,230,630],
+        "pose": "seat"
+      },
+      {
+        "name": "tease",
+        "ms": [165,170,195,230,630],
+        "pose": "seat"
+      },
+      {
+        "name": "measure",
+        "ms": [165,170,90,230,630],
+        "pose": "seat"
+      },
+      {
+        "name": "soften",
+        "ms": [165,170,90,230,630],
+        "pose": "seat"
+      }
+    ],
+    "visible_details": {
+      "idle_right": {
+        "Right hand": 25,
+        "Hair": 68
+      },
+      "seal_right": {
+        "Right hand": 28
+      },
+      "two_right": {
+        "Right hand": 26
+      }
+    },
+    "prop_tags": {}
+  }
+}

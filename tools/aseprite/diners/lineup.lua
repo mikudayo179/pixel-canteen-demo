@@ -73,5 +73,5 @@ for i,g in ipairs(guests) do
 end
 local out=Image(width*3,board.height*3,ColorMode.RGB)
 for px in out:pixels() do px(board:getPixel(px.x//3,px.y//3)) end
-out:saveAs("../../docs/diners/lineup.png")
+out:saveAs(app.params.output or "../../docs/diners/lineup.png")
 print("LINEUP "..#guests)

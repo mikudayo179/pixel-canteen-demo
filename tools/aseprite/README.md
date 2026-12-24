@@ -159,3 +159,15 @@ python tools/check_expressions.py --refresh
 ```
 
 `generate.lua` 负责建画布、分层、时长和标签。角色目录提供 `palette.lua` 中的单字符与 RGB 对照，以及每个视角的绘制模块。模块返回图层列表 `layers`、动作次序 `order` 和 `draw(p, action, dir, step, spec)`。帧序号 `step` 从 1 开始，可用 `p.layer`、`p.dot`、`p.stamp`、`p.line`、`p.rows` 和 `p.box` 在目标像素格绘制。`space=origin` 采用相对原点的左向造型，俯视小格可用 `mirror_grid`。用 `p.right` 另画非对称配件，参考 [工作装](luwen/side.lua) 和 [共用身体的便装](luwen/home.lua)。同一工具支持后续人物的配置、建稿、导出与校验，造型与动作设计仍需逐人绘制。
+
+## 韩启明和魏师傅三人组
+
+在主工程根目录运行。第一条从四份现有源稿重导，最后两条更新并检查[可逐帧播放的动作页](../../docs/chapter-cast/preview.html)。Python 脚本只用标准库。
+
+```powershell
+.\tools\aseprite\export-chapter-cast.ps1
+python tools/preview_chapter_cast.py --refresh
+python tools/preview_chapter_cast.py
+```
+
+新增角色时可复用 `diners/rig.lua` 的行走、落座和端碗。人物的 `side.lua` 提供身体比例、手部结构、面部与衣着，`d.cue` 控制专属动作。五拍表情在 `diners/reactions.lua` 读取眼神、口型、点头与侧倾。`config.json` 的 `cues` 逐个登记动作名、毫秒表和支点类型。可选 `pose` 为 `seat`、`stand`、`desk`，对应脚踏 70、地面 79、低办公椅地面 79。临时道具用 `prop_tags` 限定，永久识别点用 `visible_details` 检查。按[四人档案](../../docs/character-art/chapter-cast.md)核对现场接触和剧情触发。

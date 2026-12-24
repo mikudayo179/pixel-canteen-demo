@@ -67,6 +67,9 @@ func setup(key: String, data: Dictionary, at: Vector2, customer := false, outfit
 	elif data.get("id","") == Shuichi.ID:
 		owner_art = Shuichi.new(outfit)
 		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	elif data.get("id","")=="han" and outfit in ["portrait","desk"]:
+		diner_art = Diner.new("han",outfit)
+		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	elif guest and data.get("id","") in Diner.SHEETS:
 		diner_art = Diner.new(data.id)
 		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST

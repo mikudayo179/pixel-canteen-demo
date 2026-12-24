@@ -78,7 +78,7 @@ for _,tag in ipairs(data.meta.frameTags) do
   assert(not result.events[key],"Ambiguous event "..key)
   result.events[key]=tag.name
   expected[tag.name]=nil
-  local clip={ms={},cells={},loop=not spec.once,dir=dir,stride=spec.stride,contact=xy(spec.contact),
+  local clip={ms={},cells={},loop=not spec.once,pose=spec.pose,dir=dir,stride=spec.stride,contact=xy(spec.contact),
               release=spec.release,entry=spec.entry}
   if clip.contact then check_offset(clip.contact) end
   if spec.bowl then

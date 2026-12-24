@@ -3,7 +3,12 @@ extends RefCounted
 # Daily customers share the original roster, delivery and service clocks.
 # The slot controls a chair only. Only a registered identity owns artwork.
 const Track = preload("res://restaurant/pixel_track.gd")
+const Expressions = preload("res://restaurant/expressions.gd")
 const SHEETS := {
+	"han":preload("res://assets/characters/han/side.png"),
+	"wei":preload("res://assets/characters/wei/side.png"),
+	"apprentice_tall":preload("res://assets/characters/apprentice_tall/side.png"),
+	"apprentice_short":preload("res://assets/characters/apprentice_short/side.png"),
 	"regular_blue":preload("res://assets/characters/regular_blue/side.png"),
 	"regular_brown":preload("res://assets/characters/regular_brown/side.png"),
 	"guest_green":preload("res://assets/characters/guest_green/side.png"),
@@ -28,7 +33,15 @@ var _wait_time := 0.0
 var _window := 5.0
 var _bites := 0.0
 
-func _init(id: String) -> void:
+var _identity: String
+var _context: String
+var _pending := ""
+var _from_line := false
+var _restart := false
+
+func _init(id: String, context := "side") -> void:
+	_identity = id
+	_context = context
 	if not _atlases.has(id):
 		_atlases[id] = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/%s.json" % id))
 	_sheet = SHEETS[id]
@@ -104,7 +117,42 @@ func _waiting(actor,delta: float) -> void:
 	if track.advance(delta) and event=="glance":
 		_wait_time = -4.0
 
+# Only authored gestures can be requested. Service actions and props from
+# other roles cannot be selected by entering their atlas keys in a line.
+func perform(label: String) -> bool:
+	var event: String = Expressions.catalog.get(_identity,{}).get("gestures",{}).get(label,"")
+	if event.is_empty() or not track.view.events.has(event):return false
+	_pending = event
+	_restart = true
+	_from_line = false
+	return true
+
+func line_started(row: Dictionary, speaking: bool) -> void:
+	_pending = Expressions.resolve(row,_identity,speaking,track.view)
+	perform(Expressions.cue(row,"gestures",_identity))
+	_from_line = true
+	_restart = true
+
+func _perform(pose: String, delta: float) -> bool:
+	if _pending.is_empty():return false
+	var name: String = track.view.events[_pending]
+	if track.view.clips[name].get("pose")!=pose or (_from_line and _dialogue and not _dialogue.visible):
+		_pending = ""
+		return false
+	track.select(_pending,_restart)
+	_restart = false
+	if track.advance(delta):_pending = ""
+	return true
+
 func update(actor, delta: float, dx: float, walking: bool, eating: bool) -> void:
+	if actor.leaving or walking or eating or _states.get(actor.role)=="rated":
+		_pending = ""
+	if _context in ["portrait","desk"]:
+		_draw_y = 0
+		if _context=="desk" and _perform("desk",delta):return
+		track.select("desk" if _context=="desk" else "call")
+		track.advance(delta)
+		return
 	_draw_y = 88-roundi(actor.position.y)
 	if actor.position.y==86:
 		_draw_y = roundi(clampf((actor.position.x-28.0)/14.0,0,2))
@@ -115,6 +163,7 @@ func update(actor, delta: float, dx: float, walking: bool, eating: bool) -> void
 		if not is_zero_approx(dx):_walk("walk_right" if dx>0 else "walk_left",absf(dx))
 		return
 	if actor.standing:
+		if _perform("stand",delta):return
 		track.select("idle")
 		track.advance(delta)
 		return
@@ -142,7 +191,7 @@ func update(actor, delta: float, dx: float, walking: bool, eating: bool) -> void
 			track.select("brim")
 			return
 	if track.name=="brim_right" and not actor.speaking and not track.advance(delta):return
-	_waiting(actor,delta)
+	if not _perform("seat",delta):_waiting(actor,delta)
 
 func bowl_position() -> Vector2:
 	if not track.clip.has("bowl"):return BOWL

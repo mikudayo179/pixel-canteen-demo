@@ -1,0 +1,75 @@
+{
+  "side": {
+    "order": "rows",
+    "span": 12,
+    "diner": {
+      "settle": 1.06,
+      "wait": 1.1,
+      "talk": 1.08,
+      "bite": 1.03
+    },
+    "cues": [
+      {
+        "name": "menu",
+        "ms": [115,130,130,155,200,690,205,155,165,145],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "box",
+        "ms": [155,165,135,160,720,190,170,150],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "wrist",
+        "ms": [135,125,145,185,260,670,215,185,140,145],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "explain",
+        "ms": [165,170,195,230,630],
+        "pose": "seat"
+      },
+      {
+        "name": "rush",
+        "ms": [165,170,195,230,630],
+        "pose": "seat"
+      },
+      {
+        "name": "duck",
+        "ms": [165,170,90,230,630],
+        "pose": "seat"
+      },
+      {
+        "name": "uneasy",
+        "ms": [165,170,90,230,630],
+        "pose": "seat"
+      }
+    ],
+    "visible_details": {
+      "idle_right": {
+        "Cap": 24,
+        "Hair": 38
+      },
+      "menu_right": {
+        "Cap": 26
+      },
+      "wrist_right": {
+        "Screen": 8
+      }
+    },
+    "prop_tags": {
+      "Menu": [
+        "menu_right"
+      ],
+      "Parcel": [
+        "box_right"
+      ],
+      "Screen": [
+        "wrist_right"
+      ]
+    }
+  }
+}

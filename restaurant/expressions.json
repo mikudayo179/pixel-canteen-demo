@@ -182,5 +182,65 @@
       "留意芯片": "chip",
       "默送": "see_off"
     }
+  },
+  "han": {
+    "speaker": {
+      "斟酌": "weigh",
+      "打趣": "wry"
+    },
+    "listener": {
+      "存疑": "doubt",
+      "沉默": "quiet"
+    },
+    "gestures": {
+      "滑椅": "roll",
+      "递橘子": "offer",
+      "指屏": "review"
+    }
+  },
+  "wei": {
+    "speaker": {
+      "讲价": "bargain",
+      "揶揄": "tease"
+    },
+    "listener": {
+      "掂量": "measure",
+      "缓和": "soften"
+    },
+    "gestures": {
+      "亮封条": "seal",
+      "比二": "two",
+      "按菜单": "press"
+    }
+  },
+  "apprentice_tall": {
+    "speaker": {
+      "解释": "explain",
+      "催促": "rush"
+    },
+    "listener": {
+      "躲闪": "duck",
+      "不安": "uneasy"
+    },
+    "gestures": {
+      "挡脸": "menu",
+      "提饭": "box",
+      "看腕屏": "wrist"
+    }
+  },
+  "apprentice_short": {
+    "speaker": {
+      "顶嘴": "retort",
+      "乐了": "delight"
+    },
+    "listener": {
+      "纳闷": "puzzled",
+      "赌气": "sulk"
+    },
+    "gestures": {
+      "咬鱼尾": "fish",
+      "凑近": "peer",
+      "摸封条": "reach"
+    }
   }
 }

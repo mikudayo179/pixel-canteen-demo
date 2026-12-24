@@ -1,0 +1,87 @@
+{
+  "side": {
+    "order": "rows",
+    "span": 12,
+    "diner": {
+      "settle": 1.04,
+      "wait": 1.14,
+      "talk": 1.05,
+      "bite": 1.02
+    },
+    "cues": [
+      {
+        "name": "call",
+        "ms": [780,135,145,90,420,940],
+        "pose": "stand",
+        "preview": true,
+        "loop": true
+      },
+      {
+        "name": "desk",
+        "ms": [980,590,90,1100],
+        "pose": "desk",
+        "preview": true,
+        "loop": true
+      },
+      {
+        "name": "roll",
+        "ms": [90,90,110,140,145,125,130],
+        "pose": "desk",
+        "preview": true
+      },
+      {
+        "name": "offer",
+        "ms": [110,130,135,130,140,155,640,175,160,140,120],
+        "pose": "desk",
+        "preview": true
+      },
+      {
+        "name": "review",
+        "ms": [150,135,135,200,470,160,160],
+        "pose": "desk",
+        "preview": true
+      },
+      {
+        "name": "weigh",
+        "pose": "desk",
+        "ms": [125,160,230,120,720]
+      },
+      {
+        "name": "wry",
+        "pose": "desk",
+        "ms": [140,120,155,160,650]
+      },
+      {
+        "name": "doubt",
+        "pose": "desk",
+        "ms": [110,170,100,210,660]
+      },
+      {
+        "name": "quiet",
+        "pose": "desk",
+        "ms": [230,170,90,380,800]
+      }
+    ],
+    "visible_details": {
+      "idle_right": {
+        "Glasses": 12,
+        "Hair": 58,
+        "Collar": 14
+      },
+      "wait_right": {
+        "Glasses": 12
+      },
+      "offer_right": {
+        "Glasses": 12
+      },
+      "call_right": {
+        "Glasses": 12
+      }
+    },
+    "prop_tags": {
+      "Citrus": [
+        "offer_right"
+      ]
+    }
+  }
+}

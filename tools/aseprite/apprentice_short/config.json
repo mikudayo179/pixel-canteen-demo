@@ -1,0 +1,69 @@
+{
+  "side": {
+    "order": "rows",
+    "span": 12,
+    "diner": {
+      "settle": 0.9,
+      "wait": 0.84,
+      "talk": 0.85,
+      "bite": 0.87
+    },
+    "cues": [
+      {
+        "name": "fish",
+        "ms": [125,130,125,110,150,230,140,160,145,160,200,260],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "peer",
+        "ms": [150,145,165,215,640,220,175,165,150],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "reach",
+        "ms": [125,135,125,150,165,710,150,125,155],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "retort",
+        "ms": [165,170,195,230,630],
+        "pose": "seat"
+      },
+      {
+        "name": "delight",
+        "ms": [165,170,195,230,630],
+        "pose": "seat"
+      },
+      {
+        "name": "puzzled",
+        "ms": [165,170,90,230,630],
+        "pose": "seat"
+      },
+      {
+        "name": "sulk",
+        "ms": [165,170,90,230,630],
+        "pose": "seat"
+      }
+    ],
+    "visible_details": {
+      "idle_right": {
+        "Hair": 93,
+        "Collar": 40
+      },
+      "fish_right": {
+        "Fish": 24
+      },
+      "peer_right": {
+        "Collar": 39
+      }
+    },
+    "prop_tags": {
+      "Fish": [
+        "fish_right"
+      ]
+    }
+  }
+}

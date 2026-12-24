@@ -54,4 +54,17 @@ return function(s)
     add("glance",{145,105,95,290,145,115,165},{support=70,once=true})
     table.insert(s.preview,"glance_right")
   end
+  -- Append story gestures after the locomotion clips. Existing atlas offsets
+  -- and ordinary diners are unaffected. Only order and timing live here.
+  if s.cues then
+    s.extra={}
+    for _,cue in ipairs(s.cues) do
+      assert(not clips[cue.name],"Duplicate gesture "..cue.name)
+      local support=70
+      if cue.pose=="desk" or cue.pose=="stand" then support=79 end
+      add(cue.name,cue.ms,{once=not cue.loop,support=support,pose=cue.pose or "seat"})
+      table.insert(s.extra,cue.name)
+      if cue.preview then table.insert(s.preview,cue.name.."_right") end
+    end
+  end
 end

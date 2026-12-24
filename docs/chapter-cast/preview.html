@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>层间食堂 · 角色动作试演</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:5vh 5vw;background:#171724;color:#ffeaca;font:16px/1.6 "Microsoft YaHei",sans-serif}
+main{max-width:930px;margin:auto}h1{margin:0 0 .6em;font-size:clamp(23px,4vw,36px)}
+h2{font-size:15px;letter-spacing:.13em;color:#9dd6cc;font-weight:500;margin:.6rem 0}
+button{border:1px solid #67535b;background:#302834;color:#ffe1b2;cursor:pointer;font:inherit;padding:.34em .86em;border-radius:4px}
+button:hover{border-color:#ffd390}button[aria-pressed=true]{background:#ffbc70;color:#271827;border-color:#ffbc70;font-weight:bold}
+nav,.row{display:flex;flex-wrap:wrap;gap:7px}section{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:28px;margin-top:22px}
+article{background:#242232;border:1px solid #423849;padding:0 18px 16px;border-radius:6px}
+canvas{display:block;width:min(100%,320px);margin:auto;image-rendering:pixelated}
+input{width:100%;accent-color:#f0aa63}small,p{font-size:14px;color:#cab6af}code{color:#9dd6cc;word-break:break-all;user-select:all}
+#time{font:14px monospace;color:#ffdb9a;text-align:center;display:block;padding:8px}
+#actions{justify-content:center}footer{margin:22px 0;border-top:1px solid #584451}
+@media(max-width:700px){section{grid-template-columns:1fr}canvas{width:205px}}
+</style>
+<main>
+<h2>层间食堂　 / 　美术档案</h2><h1>韩启明与师徒三人　·　动作试演</h1>
+<nav id="people" aria-label="选择角色"></nav>
+<section>
+<article>
+<canvas id="canvas" width="80" height="92" aria-label="像素角色预览"></canvas>
+<input type="range" min="0" value="0" id="frame" aria-label="逐帧查看">
+<output id="time"></output>
+<div id="actions" class="row"><button id="pause">暂停</button><button id="replay">重播</button><button id="slow">半速</button></div>
+</article>
+<div><div id="list"></div><h2>当前动作</h2><code id="cue"></code><p id="usage"></p></div>
+</section>
+<footer><p>使用游戏图集和原帧时长。此页循环试演单个动作，拖动进度条可停在任意一帧。桌椅、餐具和其他角色由场景绘制，用餐效果见实机录像与截图。</p></footer>
+</main>
+<script src="preview-data.js"></script>
+<script>
+const get=id=>document.getElementById(id), ctx=get("canvas").getContext("2d");
+const labels={speaker:"本人说话",listener:"无声反应",gestures:"专属动作",basic:"基础动作"};
+const atlas=new Image();
+let actor, item, clip, index=0, timer, paused=false, speed=1;
+function button(parent, text, action){
+  const b=document.createElement("button");
+  b.textContent=text;b.onclick=action;parent.appendChild(b);return b;
+}
+function draw(){
+  clearTimeout(timer);
+  if(!atlas.complete || !atlas.naturalWidth)return;
+  const [w,h]=item.cell, n=clip.frames[index];
+  ctx.fillStyle="#302d40";ctx.fillRect(0,0,w,h);
+  ctx.fillStyle="#473542";ctx.fillRect(0,85,w,7);
+  ctx.fillStyle="#815963";ctx.fillRect(0,85,w,1);
+  ctx.drawImage(atlas,(n%item.columns)*w,Math.floor(n/item.columns)*h,w,h,0,0,w,h);
+  get("frame").value=index;
+  get("time").textContent=(index+1)+" / "+clip.frames.length+"  ·  "+clip.ms[index]+" ms";
+  get("pause").textContent=paused?"播放":"暂停";
+  if(!paused)timer=setTimeout(()=>{index=(index+1)%clip.frames.length;draw()},clip.ms[index]/speed);
+}
+function choose(c){
+  clip=c;index=0;paused=false;get("frame").max=clip.frames.length-1;
+  for(const b of get("list").querySelectorAll("button"))b.setAttribute("aria-pressed",b.dataset.tag===clip.tag);
+  const field=clip.group==="gestures"?"gestures":"expressions";
+  get("cue").textContent=clip.group==="basic"?actor+" / "+clip.tag:JSON.stringify({[field]:{[actor]:clip.label}});
+  get("usage").textContent=clip.group==="basic"?"基础动作由相应的角色状态驱动。":"选中上方字段后按 Ctrl+C 复制。仅在对应角色和姿势下使用。";
+  draw();
+}
+function select(id){
+  clearTimeout(timer);actor=id;item=cast[id];
+  for(const b of get("people").children)b.setAttribute("aria-pressed",b.dataset.id===id);
+  get("list").replaceChildren();
+  for(const [group,title] of Object.entries(labels)){
+    const h=document.createElement("h2");h.textContent=title;get("list").appendChild(h);
+    const row=document.createElement("div");row.className="row";get("list").appendChild(row);
+    for(const c of item.clips.filter(c=>c.group===group))button(row,c.label,()=>choose(c)).dataset.tag=c.tag;
+  }
+  atlas.src=item.src;choose(item.clips.find(c=>c.group==="gestures"));
+}
+atlas.onload=draw;atlas.onerror=()=>get("time").textContent="请检查图集文件";
+get("frame").oninput=e=>{paused=true;index=Number(e.target.value);draw()};
+get("pause").onclick=()=>{paused=!paused;draw()};
+get("replay").onclick=()=>choose(clip);
+get("slow").onclick=()=>{speed=speed===1 ? 0.5 : 1;get("slow").textContent=speed===1?"半速":"原速";draw()};
+for(const id in cast)button(get("people"),cast[id].name,()=>select(id)).dataset.id=id;
+select("han");
+</script>
+</html>

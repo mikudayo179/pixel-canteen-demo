@@ -115,6 +115,7 @@ local function arm(p,d,near,sx,sy,ex,ey,hx,hy,back,hold)
   p.line("e",hx-2,hand-1,hx+1,hand-1)
   if d.sleeve then d.sleeve(p,near,sx,sy,ex,ey,hx,hand,back,layer) end
   p.layer(layer)
+  if d.hand and d.hand(p,near,hx,hy,back,layer,false) then return end
   if hold then
     p.stamp(hx-3,hy-2,{"..krrkk",".kttusrk","ktssttrk","ksrtsrqk",".krrqqk","..kkk"})
   else
@@ -231,7 +232,9 @@ local function meal(p,d,act,i,spec)
   sleeve(true,x+d.width-2,y+24,ex,ey,hx+3,hy+3)
   head(q,d,cx,cy,gaze,mouth,false,0)
   p.layer("Fingers")
-  q.stamp(fx-3,fy-2,{"..krrk","kstsrrk","ksttssrk","krssrrqk",".krrqqk","..kkk"})
+  if not (d.hand and d.hand(q,false,fx,fy,false,"Fingers",true)) then
+    q.stamp(fx-3,fy-2,{"..krrk","kstsrrk","ksttssrk","krssrrqk",".krrqqk","..kkk"})
+  end
   if hot then
     q.stamp(hx-4,hy-2,{"....krk","..krturk","ktttsstrk","krssrsrqk",".krrrqqk","...kkk"})
   else
@@ -333,8 +336,14 @@ return function(d)
     "Collar","Fastener","Face","Hair","Expression","Glasses","Cap","Fingers","Utensils"},
     order={"idle","walk","sit","wait","speak","listen","watch","eat","happy","calm","rise"}}
   if d.special then table.insert(art.order,d.special) end
+  local perform
+  if d.cue then
+    perform=dofile("diners/gesture.lua")(leg,lower,torso,arm,head,stool)
+    for _,name in ipairs(d.layers or {}) do table.insert(art.layers,name) end
+  end
   function art.draw(p,act,dir,i,spec)
-    if act=="idle" or act=="walk" then upright(p,d,i,act=="walk")
+    if spec.pose then perform(p,d,act,i,spec.pose)
+    elseif act=="idle" or act=="walk" then upright(p,d,i,act=="walk")
     elseif act=="sit" or act=="rise" then transition(p,d,act,i)
     else seated(p,d,act,i,spec) end
   end

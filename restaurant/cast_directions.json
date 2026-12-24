@@ -1,0 +1,159 @@
+{
+  "boxes": [
+    {"stage":"pair","voice":"","gestures":{"apprentice_short":"咬鱼尾"}},
+    {"stage":"takeaway","voice":"apprentice_tall","gestures":{"apprentice_tall":"提饭"}},
+    {"stage":"pair","voice":"apprentice_short","expressions":{"apprentice_short":"顶嘴","apprentice_tall":"不安"}},
+    {"stage":"door","voice":"","gestures":{"apprentice_tall":"看腕屏","apprentice_short":"凑近"}},
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "eleven": [
+    {"stage":"sides","voice":"apprentice_short","expressions":{"apprentice_short":"顶嘴"}},
+    {"stage":"sides","voice":""},
+    {"stage":"sides","voice":"apprentice_short","gestures":{"apprentice_tall":"挡脸"},"expressions":{"apprentice_short":"乐了"}},
+    {"stage":"crew","voice":"","expressions":{"apprentice_tall":"躲闪"}},
+    {"stage":"crew","voice":"wei","gate":"read","expressions":{"wei":"揶揄"}},
+    {"stage":"crew","voice":"wei","gestures":{"wei":"亮封条","apprentice_short":"摸封条"}},
+    {"stage":"crew","voice":"wei","expressions":{"wei":"讲价"}},
+    {"stage":"crew","voice":"","expressions":{"apprentice_short":"赌气"}},
+    {"stage":"crew","voice":"apprentice_short","expressions":{"apprentice_short":"顶嘴","wei":"掂量"}},
+    {"stage":"crew","voice":"wei","expressions":{"apprentice_tall":"不安"}},
+    {"stage":"crew","voice":"apprentice_short","expressions":{"apprentice_short":"顶嘴"}},
+    {"stage":"crew","voice":"","expressions":{"apprentice_tall":"躲闪","wei":"缓和"}}
+  ],
+  "leaflet": [
+    {"stage":"crew","voice":"","expressions":{"apprentice_short":"赌气"}},
+    {"stage":"crew","voice":"wei","expressions":{"wei":"揶揄"}},
+    {"stage":"crew","voice":"","expressions":{"apprentice_short":"纳闷"}},
+    {"stage":"crew","voice":""},
+    {"stage":"crew","voice":"wei","expressions":{"wei":"讲价"}},
+    {"stage":"crew","voice":"","expressions":{"wei":"缓和"}},
+    {"stage":"crew","voice":""},
+    {"stage":"crew","voice":""},
+    {"stage":"crew","voice":"wei","expressions":{"wei":"揶揄"}}
+  ],
+  "home": [
+    {"stage":"terminal","voice":"han"},
+    {"stage":"terminal","voice":""},
+    {"stage":"terminal","voice":"han"},
+    null,
+    null
+  ],
+  "blanket": [
+    null,
+    null,
+    {"stage":"desk","voice":"","gestures":{"han":"滑椅"}},
+    {"stage":"desk","voice":"","expressions":{"han":"沉默"}},
+    {"stage":"desk","voice":"","expressions":{"han":"沉默"}}
+  ],
+  "partner": [
+    {"stage":"master","voice":"","gate":"checked","expressions":{"wei":"掂量"}},
+    {"stage":"master","voice":"","gate":"checked","expressions":{"wei":"掂量"}},
+    {"stage":"master","voice":"wei","gate":"checked","expressions":{"wei":"讲价"}},
+    {"stage":"master","voice":"","gate":"checked","expressions":{"wei":"掂量"}},
+    {"stage":"master","voice":"","gate":"!checked","expressions":{"wei":"掂量"}},
+    {"stage":"master","voice":"wei","expressions":{"wei":"讲价"}},
+    {"stage":"master","voice":"wei","expressions":{"wei":"讲价"}},
+    {"stage":"master","voice":"","gestures":{"wei":"比二"}}
+  ],
+  "oldbill": [
+    {"stage":"master","voice":"wei","expressions":{"wei":"讲价"}},
+    {"stage":"master","voice":"","expressions":{"wei":"掂量"}},
+    {"stage":"master","voice":"","expressions":{"wei":"掂量"}},
+    {"stage":"master","voice":"","expressions":{"wei":"掂量"}},
+    {"stage":"master","voice":"wei","expressions":{"wei":"讲价"}},
+    {"stage":"master","voice":"","expressions":{"wei":"掂量"}},
+    {"stage":"master","voice":"wei","expressions":{"wei":"讲价"}},
+    {"stage":"master","voice":"","expressions":{"wei":"掂量"}},
+    {"stage":"master","voice":"","expressions":{"wei":"掂量"}},
+    {"stage":"master","voice":"wei","expressions":{"wei":"讲价"}},
+    {"stage":"master","voice":"","expressions":{"wei":"掂量"}},
+    {"stage":"master","voice":"wei","expressions":{"wei":"讲价"}}
+  ],
+  "curtain": [
+    {"stage":"next_to_owner","voice":"wei","expressions":{"wei":"揶揄"}},
+    {"stage":"next_to_owner","voice":"","expressions":{"wei":"掂量"}},
+    {"stage":"next_to_owner","voice":"wei","expressions":{"wei":"揶揄"}},
+    {"stage":"next_to_owner","voice":"","expressions":{"wei":"掂量"}},
+    {"stage":"next_to_owner","voice":"","expressions":{"wei":"掂量"}},
+    null,
+    null,
+    null,
+    null
+  ],
+  "report": [
+    null,
+    null,
+    null,
+    {"stage":"desk","voice":"","gestures":{"han":"指屏"}},
+    {"stage":"desk","voice":"han","expressions":{"han":"斟酌"}},
+    {"stage":"desk","voice":"","expressions":{"han":"沉默"}},
+    {"stage":"desk","voice":"han","expressions":{"han":"打趣"}},
+    {"stage":"desk","voice":"","expressions":{"han":"沉默"}},
+    {"stage":"desk","voice":"han","expressions":{"han":"斟酌"}},
+    {"stage":"desk","voice":"","expressions":{"han":"沉默"}},
+    null
+  ],
+  "lend": [
+    {"stage":"master","voice":"","expressions":{"wei":"掂量"}},
+    {"stage":"master","voice":"wei","expressions":{"wei":"讲价"}}
+  ],
+  "uniform": [
+    {"stage":"master","voice":"","gestures":{"wei":"亮封条"}},
+    null,
+    null,
+    null,
+    null,
+    null
+  ],
+  "football": [
+    null,
+    {"stage":"master","voice":"","expressions":{"wei":"掂量"}}
+  ],
+  "sign": [
+    {"stage":"desk","voice":"","expressions":{"han":"存疑"}},
+    {"stage":"desk","voice":"han","expressions":{"han":"斟酌"}},
+    {"stage":"desk","voice":"","expressions":{"han":"存疑"}},
+    {"stage":"desk","voice":"","expressions":{"han":"存疑"}},
+    {"stage":"desk","voice":"han","expressions":{"han":"斟酌"}}
+  ],
+  "call": [
+    {"stage":"terminal","voice":"han"},
+    {"stage":"terminal","voice":""},
+    {"stage":"terminal","voice":"han"},
+    {"stage":"terminal","voice":""},
+    {"stage":"terminal","voice":"han"},
+    {"stage":"terminal","voice":""},
+    {"stage":"terminal","voice":"han"},
+    null
+  ],
+  "terms": [
+    {"stage":"terminal","voice":"han"},
+    {"stage":"terminal","voice":""},
+    {"stage":"terminal","voice":"han"},
+    {"stage":"terminal","voice":"han"},
+    {"stage":"terminal","voice":""},
+    null
+  ],
+  "agent": [
+    null,
+    null,
+    {"stage":"desk","voice":"","screen":"slide","gestures":{"han":"指屏"}}
+  ],
+  "after_a": [
+    {"stage":"master","voice":"","expressions":{"wei":"掂量"}},
+    {"stage":"master","voice":"","expressions":{"wei":"掂量"}},
+    {"stage":"master","voice":"wei","expressions":{"wei":"揶揄"}},
+    {"stage":"master","voice":"","expressions":{"wei":"掂量"}},
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ]
+}
