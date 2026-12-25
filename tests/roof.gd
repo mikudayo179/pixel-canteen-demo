@@ -21,12 +21,16 @@ func _run() -> void:
 	get_tree().current_scene = stage
 	roof = stage.get_node("Stage/View/Roof")
 	_open("expand")
+	var cook = stage.map_actors.Cook
+	if not _check(cook.visual and cook.standing and cook.position.x+17<114,"existing cook clear of test box"):return
+	cook.hide()
 	stage.ui.hide()
 	await _frames(4)
 	await _capture("01-composition")
 	stage.ui.show()
 	_open("cargo",4)
 	await _frames(3)
+	if not _check(cook.is_visible_in_tree() and cook.get_index()<roof.get_node("Cart").get_index() and cook.position.x+17<278,"cook behind cart and clear of inspection panel"):return
 	await _capture("02-overlay")
 	if not _check(roof.visible and stage.work.visible and stage.get_node("Stage/Prop").kind=="","real inspection panel replaces generic meals"):return
 	if not _check(stage.work.get_global_rect().position==Vector2(836,91),"panel anchor"):return
@@ -59,9 +63,12 @@ func _branches() -> bool:
 	if not _check(stage.flow.matches("called,sorry") and roof.visible and tag.visible and not cart.visible and not roof.get_node("First").visible and stage.get_node("Stage/Prop").kind=="","personal apology / no night meals"):return false
 	var start: int = window.number
 	stage._forward()
+	var cook = stage.map_actors.Cook
+	if not _check(cook.standing and cook.look==-1 and cook.position.x-17>93 and not cook.speaking,"watch call window without covering tag"):return false
 	if not await _until(func():return window.number==start+1,"first call"):return false
 	if not await _until(func():return window.number==start+2,"second call"):return false
 	stage._forward()
+	if not _check(cook.speaking,"cook answers on the roof"):return false
 	await _capture("03-day")
 	for i in 5:stage._forward()
 	if not _check(tag.fastened and window.number==start+2,"tag refastened only at end"):return false
@@ -100,13 +107,14 @@ func _inspection() -> bool:
 	await _press(stage.previous)
 	if not _check(stage.flow.state.seen==[] and not second.active,"back resets focus"):return false
 	_open("cargo",cursor.line,cursor.flags,cursor.seen)
+	if not _check(stage.map_actors.Cook.visible and not stage.map_actors.Cook.speaking,"inspection restore keeps silent cook"):return false
 	if not _check(second.active and stage.objects[1].disabled and not stage.objects[0].disabled,"restore second-only cursor"):return false
 	await _press(stage.objects[0])
 	if not _check(stage.flow.state.seen==[1,0] and first.active and not stage.work.visible,"free order completed"):return false
 	await _press(stage.buttons[1])
 	if not _check(stage.flow.state.id=="short" and not cart.visible and phone.message=="pending" and first.visible and second.visible and stage.flow.matches("!sent"),"short is reversible"):return false
 	stage._forward()
-	await _capture("09-short")
+	await _pending("09-short")
 	await _press(stage.buttons[0])
 	if not _check(stage.flow.state.id=="refund" and phone.message=="separate" and stage.flow.matches("!sent"),"short may refund"):return false
 	await _capture("10-refund")
@@ -134,11 +142,20 @@ func _inspection() -> bool:
 	await _press(stage.forward)
 	await _press(stage.buttons[0])
 	if not _check(stage.flow.state.id=="ask" and phone.message=="pending" and first.visible and second.visible and not cart.visible and stage.flow.matches("!sent"),"ask after lost clears every remote state"):return false
-	await _capture("16-ask")
+	await _pending("16-ask")
 	for i in 3:stage._forward()
 	if not _check(stage.flow.state.id=="refund" and phone.message=="separate","ask sends separately"):return false
 	_open("close")
+	if not _check(not stage.map_actors.Cook.visible and stage.bar.visible,"back to original bar actor"):return false
 	return _check(not roof.visible and stage.get_node("Stage/Prop").kind=="meals","outside the roof generic prop resumes")
+
+func _pending(file: String) -> void:
+	if _capture_dir.is_empty():return
+	await _capture(file)
+	# Check the complete environment independently of the idle animation.
+	stage.map_actors.Cook.hide()
+	await _capture(file+"-empty")
+	stage.map_actors.Cook.show()
 
 # Export a fresh 1:1 viewport. Keeping the original canvas origin makes all PNG
 # layers stack directly, including the front riser and the independently held stubs.
@@ -218,8 +235,8 @@ func _check_images() -> bool:
 			if dark and not inside:count += 1
 			inside = dark
 		if not _check(count==row[3],"monochrome grooves "+str(row)):return false
-	var pending := Image.load_from_file(_capture_dir.path_join("09-short.png"))
-	var asking := Image.load_from_file(_capture_dir.path_join("16-ask.png"))
+	var pending := Image.load_from_file(_capture_dir.path_join("09-short-empty.png"))
+	var asking := Image.load_from_file(_capture_dir.path_join("16-ask-empty.png"))
 	var band := Rect2i(0,62,1152,344)
 	return _check(pending.get_region(band).get_data()==asking.get_region(band).get_data(),"no remote record leaked between short and ask")
 

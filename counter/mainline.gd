@@ -7,6 +7,7 @@ const Story = preload("res://restaurant/mainline.gd")
 @onready var bar := $Stage/Bar
 @onready var home := $Stage/Home
 @onready var entrance := $Stage/Entrance
+var map_actors := {}
 var indoor := false
 var story := GameState.story
 var flow := Story.new()
@@ -194,7 +195,66 @@ func _render() -> void:
 		$Stage/View.roof.present(flow)
 	else:
 		$Stage/Prop.present(flow.page.get("prop",""),flow.state.seen.size() if flow.at_last_line() else 0)
+	_stage_map_actors()
 	$Stage/ChapterCast.show_line(flow,$Stage/Prop,detail)
+
+# Use the same identity and speaker state as the bar. Keep the original nodes
+# in their seats so a cut back to the interior restores its exact draw order.
+func _place(source, before: Node2D, at: Vector2, facing: int, size := 1.0) -> void:
+	var actor = map_actors.get(source.name)
+	var room := before.get_parent()
+	if actor == null:
+		actor = preload("res://counter/person.tscn").instantiate()
+		actor.setup(source.role,source.profile,at,source.guest,"portrait" if source.owner_art else "side")
+		actor.standing = true
+		map_actors[source.name] = actor
+		room.add_child(actor)
+	elif actor.get_parent()!=room:
+		actor.reparent(room,false)
+	if actor.get_index()>before.get_index():
+		room.move_child(actor,before.get_index())
+	actor.position = at
+	actor.scale = Vector2.ONE*size
+	actor.look = facing
+	actor.speaking = source.speaking
+	actor.set_process(true)
+	actor.show()
+
+func _stage_map_actors() -> void:
+	# Rebuild from the current camera even on Previous and checkpoint resume.
+	for actor in map_actors.values():
+		actor.hide()
+		actor.set_process(false)
+	if bar.visible:return
+	var cook = $Stage/Bar/Cook
+	var lin = $Stage/Bar/Lin
+	if flow.page.shot=="roof":
+		var cart := $Stage/View/Roof/Cart
+		match flow.state.id:
+			"roof": _place(cook,cart,Vector2(111,48),-1)
+			"expand": _place(cook,cart,Vector2(94,48),1)
+			"cargo": _place(cook,cart,Vector2(259,48),1)
+			"cart","short","ask","refund","lost": _place(cook,cart,Vector2(324,48),-1)
+		return
+	var front := $Stage/Entrance/Furniture
+	match entrance.camera:
+		"side":
+			if entrance.page=="reader":
+				_place(lin,front,Vector2(132,51),1)
+				_place(cook,front,Vector2(204,51),-1)
+			elif entrance.page=="outside":
+				_place(lin,front,Vector2(274,51),1)
+		"front":
+			if entrance.angle:
+				_place($Stage/Bar/Owner,$Stage/Entrance/Door,Vector2(282,62),-1,2.0/3.0)
+			elif entrance.page=="outside":
+				_place(lin,front,Vector2(151,50),1)
+				_place(cook,front,Vector2(198,50),-1)
+			elif entrance.page in entrance.FRONT:
+				var x := 147 if entrance.page in ["delivery","own"] else 196
+				_place(cook,front,Vector2(x,50),-1 if entrance.page in ["call","terms"] else 1)
+		"seat":
+			if entrance.second:_place(cook,front,Vector2(54,58),1)
 
 # Entries can be compared in either order. The chip must be level before
 # re-reading it. Packing food uses the same saved cursor and no shop stock.

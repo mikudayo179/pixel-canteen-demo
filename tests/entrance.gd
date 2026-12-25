@@ -24,10 +24,15 @@ func _run() -> void:
 	view = stage.entrance
 	prop = stage.get_node("Stage/Prop")
 	_open("last",5)
+	stage.map_actors.Cook.hide()
 	stage.ui.hide()
 	await _frames(6)
 	await _capture("01-seat")
 	_open("reader",99,{"consult_owner":true,"read":true},[0])
+	var lin = stage.map_actors.Lin
+	var cook = stage.map_actors.Cook
+	if not _check(lin.lin_art and lin.standing and lin.profile.id=="lin" and cook.visual and lin.position.x<prop.position.x and prop.position.x<cook.position.x,"Lin and cook flank reader"):return
+	if not _check(lin.get_index()<view.get_node("Furniture").get_index() and not lin.speaking,"reader in front, no speaking on inspection"):return
 	stage.ui.show()
 	await _frames(4)
 	await _capture("02-reader")
@@ -54,6 +59,7 @@ func _reader() -> bool:
 		if not _check(prop.kind=="cloth" and view.raised,"still wrapped before decision"):return false
 		await _press(stage.buttons[0])
 		var side: bool = flags.has("consult_owner")
+		if not _check(stage.map_actors.Lin.visible==side and stage.map_actors.Cook.visible==side,"one cast on the selected side of the door"):return false
 		if not _check(stage.flow.state.id=="reader" and prop.kind=="offline" and (view.camera=="side")==side and stage.bar.visible!=side,"machine selected only on reading route"):return false
 		if not _check((stage.get_node("Stage/View").view=="awning")==side and not view.rain,"dry awning only after advice"):return false
 		if side:await _capture("05-offline")
@@ -79,10 +85,15 @@ func _reader() -> bool:
 		if not await _readout(10):return false
 		if side:await _capture("08-ten-again")
 		stage._forward()
+		if not _check(stage.map_actors.Lin.position.x>241 and not stage.map_actors.Cook.visible,"Lin alone beyond eave"):return false
 		if not _check(stage.flow.state.id=="outside" and prop.kind=="" and view.camera=="side","step past the eave without exposing a code"):return false
 		if side:await _capture("09-beyond")
+		stage._forward()
+		stage._forward()
+		if not _check(stage.map_actors.Lin.speaking and stage.map_actors.Cook.visible and not stage.map_actors.Cook.speaking,"return to door with correct speaker"):return false
 		_open("wrist",99,flags.duplicate())
 		await _press(stage.buttons[1])
+		if not _check(not stage.map_actors.Lin.visible and not stage.map_actors.Cook.visible,"unread route clears exterior actors"):return false
 		if not _check(stage.flow.state.id=="giveback" and prop.kind=="cloth" and stage.bar.visible and not stage.work.visible,"unread branch returns cloth inside"):return false
 		await _capture("10-unread")
 		for i in 7:
@@ -109,8 +120,11 @@ func _front() -> bool:
 	await _capture("11-reflection")
 	stage._forward()
 	if not _check(view.sign and view.angle,"shift sightline on lit glass"):return false
+	var owner = stage.map_actors.Owner
+	if not _check(owner.owner_art and owner.speaking and owner.get_index()<view.get_node("Door").get_index(),"owner behind glass at a diagonal"):return false
 	await _capture("12-diagonal")
 	stage._previous()
+	if not _check(not owner.visible,"window post hides owner on return"):return false
 	if not _check(not view.angle,"previous line restores parallax"):return false
 	_open("lend",1)
 	await _press(stage.buttons[1])
@@ -174,6 +188,7 @@ func _closing() -> bool:
 	await _capture("23-supper")
 	for i in 3:stage._forward()
 	if not _check(view.washed and not view.wedged and view.opened and view.lit,"clean table, bucket inside on second service"):return false
+	if not _check(not stage.map_actors.Cook.visible,"no lingering figure at washed table"):return false
 	await _capture("24-clean")
 	stage._forward()
 	if not _check(not view.opened and view.departing and view.lit,"turning lights through the closed door"):return false

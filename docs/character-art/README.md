@@ -8,6 +8,8 @@
 
 ## 当前采用的参考
 
+**地图人物复用 · 2026-12-25**　作者要求所有地图尽量复用、最小改动。陆闻沿用工作装，改为[站着候位](../screenshots/mainline-roof.png)。林澄沿用空手站姿，在[干台旁与陆闻复读](../screenshots/mainline-reader.png)。修一沿用原形象，放在[玻璃后](../entrance/12-diagonal.png)。三人共用[主线站位逻辑](../../counter/mainline.gd)，没有重导图集。具体位置待作者审阅。
+
 | 街区原尺寸 | 营业中 · 4 倍 | 回家后 · 4 倍 |
 |---|---|---|
 | ![街区原始帧](../luwen/street-1.png) | ![陆闻工作装](../luwen/side-4.png) | ![陆闻居家服](../luwen/home-4.png) |
