@@ -82,9 +82,10 @@ func _draw() -> void:
 
 	if lower_block:
 		_utility_line()
+		_rain_screen()
 
 func _utility_line() -> void:
-	# Old utility mains and a flickering arrow frame the approach to the shop.
+	# The diary and handover share the same worn frontage.
 	for x in [4,12,278]:
 		_box(x,3,7,148,"151628")
 		_box(x+1,4,4,145,"383649")
@@ -104,14 +105,50 @@ func _utility_line() -> void:
 	_box(27,75,45,20,"191828")
 	_box(28,76,43,18,"734455")
 	_box(29,77,41,16,"2b2238")
-	var ink := "f29a71" if tick%19 else "864858"
-	for x in [34,45,56]:
-		for i in 6:
-			_box(x+i,79+i,4,2,ink)
-			_box(x+i,89-i,4,2,ink)
-	_box(48,78,2,9,"2b2238")
+	for i in 5:
+		_box(31,79+i*3,37,2,"3e3546")
+		_box(32,79+i*3,23+i%3,1,"5f4653")
 	for i in 50:
 		_box(2*i,10+roundi(sin(i*0.063)*12),2,1,"211a30")
+
+func _rain_screen() -> void:
+	# Projected light is broken up by the rain. No copy or identity in the glass.
+	_box(0,0,288,162,"19244038")
+	for y in range(13,109):
+		var x := 20+y/5
+		var w := 100-y/4
+		_box(x,y,w,1,"80d9f52e" if y%4 else "addff82a")
+		if y%6==0:_box(x+7,y,w-19,1,"c3f6fa39")
+	for i in 19:
+		var x := 39+(i*5+tick*2)%75
+		_box(x,25+(i%3)*3,4,1,"c5fbff76")
+	# Water under the eave and its broken blue reflection on the paving.
+	for i in 23:
+		_box(30+(i*19)%56,118+i*2,6+(i*17)%27,1,"81c4d057")
+	for i in 173:
+		var x := (i*59+5)%288
+		var y := (i*31+tick*(7+i%5))%156
+		if x>124 and x<263 and y>40 and y<122:continue
+		var h := 2+i%5
+		_box(x,y,1,h,"b3eaff99" if x<117 and y<95 else "9ed4f353")
+		if y>119 and i%3==0:_box(x-2,y+h,5,1,"b4e7fe78")
+	for x in [123,127,260,264]:
+		_box(x,76,1,5+(tick+x)%4,"96cce5ba")
+		_box(x,84+(tick*5+x)%34,1,3,"add6e6cc")
+	for x in [142,212]:
+		_box(x,81,31,23,"ffc47934")
+		for i in 12:_box(x+17-i,84+i,2,1,"fff4ca87")
+	# Door hardware stays on the 4x grid above the step.
+	_box(180,88,26,11,"53415466")
+	_box(203,91,3,10,"311e30")
+	_box(203,92,1,8,"ffca71")
+	_box(199,87,1,3,"382237")
+	_box(198,89,3,3,"fdb159")
+	_box(197,91,5,1,"ffda80")
+	_box(199,92,1,2,"422230")
+	for i in 12:_box(177,89+i*2,1,1,"df8251")
+	_box(176,117,34,1,"ffbf6e")
+	_box(172,120,42,1,"bf6844")
 
 func _shop() -> void:
 	_box(151, 38, 12, 22, "322237")

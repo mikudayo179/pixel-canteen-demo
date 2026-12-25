@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://counter/person.tscn" id="actor"]
 [ext_resource type="Script" path="res://home/interior.gd" id="home"]
 [ext_resource type="Script" path="res://counter/story_views.gd" id="views"]
+[ext_resource type="Script" path="res://counter/entrance.gd" id="entrance"]
 [ext_resource type="Script" path="res://counter/story_props.gd" id="props"]
 [ext_resource type="Script" path="res://counter/chapter_cast.gd" id="chapter_cast"]
 
@@ -35,6 +36,9 @@ script = ExtResource("home")
 
 [node name="View" type="Node2D" parent="Stage"]
 script = ExtResource("views")
+
+[node name="Entrance" type="Node2D" parent="Stage"]
+script = ExtResource("entrance")
 
 [node name="Prop" type="Node2D" parent="Stage"]
 script = ExtResource("props")

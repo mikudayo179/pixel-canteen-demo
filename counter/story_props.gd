@@ -20,14 +20,23 @@ func _draw() -> void:
 		return
 	cut(-23,-1,46,4,"24182b9f",2)
 	match kind:
-		"chip":
+		"cloth":
+			cut(-17,-11,34,13,"291d2e",3)
+			cut(-16,-10,32,10,"b18c73",3)
+			box(-13,-10,25,2,"f5cf9b")
+			for j in 6:
+				box(-14+j*2,-9+j,16,1,"e9c79c")
+				box(-13+j*2,-9+j,2,1,"8a635c")
+			box(6,-10,2,10,"965c50")
+		"chip","offline":
 			cut(-19,-18,38,19,DARK,2)
 			box(-17,-16,34,13,"584452")
 			box(-15,-14,30,7,"202e3b")
-			for i in (10 if inspected else 8):
+			for i in (0 if kind=="offline" else 10 if inspected else 8):
 				box(-14+3*i,-13,2,4,"7de6c5")
 			for i in 4:
 				box(-13+4*i,-5,3,1,"d89462")
+			if kind=="offline":return
 			cut(6,-5,9,6,"241829")
 			box(8,-4,5,3,"e49a4f")
 			glow(0,-11,29,11,"7eeabf58")
@@ -40,6 +49,17 @@ func _draw() -> void:
 				for j in 3:
 					box(x+2,y+1+3*j,9+j*3,1,"a56a53")
 				box(x+16,y+2,4,4,"cb5344")
+		"pickup":
+			for i in 2:
+				var x := -25+26*i
+				cut(x,-12,25,13,"291c29",2)
+				box(x+2,-9,21,8,"ae5940")
+				box(x+1,-11,23,3,"ffdc91")
+				box(x+2,-7,21,2,"6e3834")
+				for a in [x+4,x+19]:box(a,-11,2,10,"663134")
+				cut(x+7,-17,11,5,"663134")
+				box(x+8,-17,9,1,"ecaa73")
+				box(x+9,-15,7,3,"32202c")
 		"meals":
 			for i in 3:
 				var x := -19+5*(i%2)

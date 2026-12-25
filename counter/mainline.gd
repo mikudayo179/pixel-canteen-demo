@@ -6,6 +6,8 @@ const Story = preload("res://restaurant/mainline.gd")
 @onready var ui := $HUD
 @onready var bar := $Stage/Bar
 @onready var home := $Stage/Home
+@onready var entrance := $Stage/Entrance
+var indoor := false
 var story := GameState.story
 var flow := Story.new()
 var preview := false
@@ -121,7 +123,8 @@ func _show_scene() -> void:
 	if flow.state.id == "reader" and flow.matches("consult_owner"):
 		shot = "awning"
 		place.text = "侧门外　·　只读原号"
-	bar.visible = shot in ["lin","owner","bar","day","dark"]
+	indoor = shot in ["lin","owner","bar","day","dark"]
+	bar.visible = indoor
 	bar.get_node("Counter").daytime_visit = shot in ["day","lin"]
 	bar.get_node("Lin").visible = shot == "lin"
 	bar.get_node("Owner").visible = shot == "owner"
@@ -155,8 +158,6 @@ func _render() -> void:
 	bar.get_node("Lin").speaking = who == "林澄"
 	bar.get_node("Owner").speaking = who == "修一"
 	home.get_node("Resident").speaking = who == "陆闻"
-	if flow.state.id == "last":
-		bar.modulate = Color("393953") if flow.at_last_line() else Color("d4e0f8")
 	var captions: Array[String] = []
 	hint.text = "点击画面或按 E 继续　·　Esc 退出试演" if preview else "点击画面或按 E 继续　·　Esc 保存并退出"
 	if not preview and flow.state.id=="noodles" and flow.state.line==0:
@@ -184,7 +185,15 @@ func _render() -> void:
 			b.position = Vector2(38+span*i,151)
 			b.size = Vector2(span-12,53)
 			b.text = "%d   %s" % [i+1,captions[i]]
-	$Stage/Prop.present(flow.page.get("prop",""),flow.state.seen.size() if flow.at_last_line() else 0)
+	entrance.present(flow)
+	bar.visible = indoor and entrance.camera in ["","bar"]
+	if entrance.visible:
+		entrance.props(flow,$Stage/Prop)
+	elif flow.page.shot=="roof":
+		$Stage/Prop.present("",0)
+		$Stage/View.roof.present(flow)
+	else:
+		$Stage/Prop.present(flow.page.get("prop",""),flow.state.seen.size() if flow.at_last_line() else 0)
 	$Stage/ChapterCast.show_line(flow,$Stage/Prop,detail)
 
 # Entries can be compared in either order. The chip must be level before

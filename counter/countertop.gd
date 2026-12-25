@@ -21,6 +21,15 @@ func _draw() -> void:
 		box(15,52,33,86,"b6e4f579" if daytime_visit else "94c1ed22")
 	elif sky=="overcast":
 		box(15,52,33,86,"40335766")
+	if sky=="rain":
+		# Cool scrolling light on the rain beyond the pull. Keep the dry
+		# morning appointment and the counter clear of all projection.
+		for i in 3:
+			var y := 63+4*i
+			box(17,y,26,2,"7fdfff35")
+			for j in 4:
+				var x := 17+(j*6+i*3+int(clock*9))%23
+				box(x,y,3,1,"b8f1ff8a")
 	for i in (37 if sky=="rain" else 0):
 		var x := 16+(i*19)%31
 		var y := 53+(i*23+int(clock*(58+i%4*11)))%88

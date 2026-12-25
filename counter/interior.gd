@@ -89,6 +89,18 @@ func _city() -> void:
 		box(7,y+4,6,1,"ffa3b4")
 	glow(10,71,23,46,"fc4e9344")
 	glow(33,134,51,59,"48cbee3f")
+	# Mechanical bell and pull, outside the actors' strip in the glass.
+	box(39,47,1,7,"382336")
+	cut(36,52,7,6,"633438",2)
+	box(38,53,3,4,"d88551")
+	box(35,57,9,1,"ffcd72")
+	box(39,58,1,3,"ffae5e")
+	box(44,83,4,29,"2e2232")
+	box(45,84,2,27,"ad6848")
+	box(45,88,1,19,"ffcc80")
+	for j in range(49,131,3):
+		box(49,j,2,1,"ac694a")
+		box(50,j+1,1,1,"7a4740")
 	for i in 3:
 		box(53,151+i*3,10,1,"13192b")
 

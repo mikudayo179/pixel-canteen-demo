@@ -5,19 +5,27 @@ extends "res://counter/pixels.gd"
 var view := ""
 var seconds := 0.0
 var rng := RandomNumberGenerator.new()
+var roof := preload("res://counter/roof.gd").new()
+
+func _ready() -> void:
+	roof.name = "Roof"
+	add_child(roof)
+	roof.hide()
 
 func show_view(shot: String) -> void:
 	view = shot
+	roof.visible = shot=="roof"
 	queue_redraw()
 
 func _process(delta: float) -> void:
-	if visible:
+	if visible and view not in ["roof","awning"]:
 		seconds += delta
 		queue_redraw()
 
 func _draw() -> void:
+	if view in ["roof","awning"]:return
 	rng.seed = 681
-	var sun := view in ["east","port","awning"]
+	var sun := view in ["east","port"]
 	box(0,0,384,216,"252538")
 	for i in 16:
 		var top := Color("496478" if sun else "24203e")
@@ -53,7 +61,6 @@ func _draw() -> void:
 		for x in 384:
 			box(x,24+i*4+sin(x*0.014)*13,1,1,"171926")
 	match view:
-		"roof","awning": _loading(view=="awning")
 		"east": _market()
 		"office": _office()
 		"port": _port()
@@ -77,42 +84,6 @@ func _crate(x: int,y: int,ink: String) -> void:
 		box(x+4+k*8,y+6,5,10,ink)
 	box(x+21,y+6,12,7,"e5bd86")
 	box(x+23,y+8,8,1,"5e4445")
-
-func _loading(awning: bool) -> void:
-	box(0,109,384,12,"463144")
-	for x in range(0,384,14):
-		box(x,111,8,2,"dc9951")
-	for y in [88,101]:
-		pipe(0,y,384,4)
-	for x in range(0,384,46):
-		pipe(x,87,5,27)
-	box(14,19,88,101,DARK)
-	box(18,22,79,85,"484251")
-	box(24,35,63,76,"27243a")
-	for x in [27,57]:
-		box(x,37,28,72,"67525a")
-		box(x+2,40,1,68,"98716c")
-		for i in 4:
-			box(x+5,50+i*3,18,1,"3a3041")
-	cut(41,24,30,8,"191a2d")
-	box(46,27,18,2,"8fe7c8")
-	glow(57,28,38,13,"69e4cf5f")
-	pipe(103,0,9,114)
-	pipe(338,0,7,114)
-	if awning:
-		box(0,14,384,27,"241e31")
-		for x in range(0,384,18):
-			cut(x,22,17,16,"c26547" if x%36 else "8e403a",2)
-		glow(165,41,84,41,"f28e534c")
-	else:
-		_crate(78,90,"88453e")
-		_crate(115,90,"6a5354")
-		_crate(91,68,"825c43")
-		_crate(311,91,"714b45")
-		for j in 2:
-			cut(169+46*j,94,44,22,"252538",2)
-			box(172+46*j,96,38,5,"766879")
-			box(175+46*j,97,6,2,"92efc6")
 
 func _market() -> void:
 	for x in [0,120,350]:
