@@ -5,6 +5,9 @@ extends RefCounted
 const Track = preload("res://restaurant/pixel_track.gd")
 const Expressions = preload("res://restaurant/expressions.gd")
 const SHEETS := {
+	"luoxiao":preload("res://assets/characters/luoxiao/side.png"),
+	"jiyuan":preload("res://assets/characters/jiyuan/side.png"),
+	"m08":preload("res://assets/characters/m08/side.png"),
 	"minato":preload("res://assets/characters/minato/side.png"),
 	"mei":preload("res://assets/characters/mei/side.png"),
 	"qiu":preload("res://assets/characters/qiu/side.png"),
@@ -35,6 +38,7 @@ var _clock := 0.0
 var _wait_time := 0.0
 var _window := 5.0
 var _bites := 0.0
+var _can_eat: bool
 
 var _identity: String
 var _context: String
@@ -50,6 +54,11 @@ func _init(id: String, context := "side") -> void:
 	_sheet = SHEETS[id]
 	track = Track.new("side",_atlases[id])
 	_offset = -Vector2(track.view.origin[0],track.view.origin[1])
+	# A visitor can use the same stool and dialogue path without a meal.
+	_can_eat = track.view.events.has("eat")
+	if not _can_eat:
+		track.select("idle")
+		return
 	# Use the same release frame as the cook, even after Continue.
 	var chef: Dictionary = Track.atlas.side
 	var handoff: Dictionary = chef.clips[chef.events.served]
@@ -148,7 +157,9 @@ func _perform(pose: String, delta: float) -> bool:
 	return true
 
 func update(actor, delta: float, dx: float, walking: bool, eating: bool) -> void:
-	if actor.leaving or walking or eating or _states.get(actor.role)=="rated":
+	var rated: bool = _can_eat and _states.get(actor.role)=="rated"
+	eating = _can_eat and eating
+	if actor.leaving or walking or eating or rated:
 		_pending = ""
 	if _context in ["portrait","desk"]:
 		_draw_y = 0
@@ -170,7 +181,6 @@ func update(actor, delta: float, dx: float, walking: bool, eating: bool) -> void
 		track.select("idle")
 		track.advance(delta)
 		return
-	var state: String = _states.get(actor.role,"waiting")
 	if eating and actor.dish!="":
 		if actor.delivery and actor.delivery.transferring(actor.get_instance_id()):
 			track.select("wait")
@@ -182,7 +192,7 @@ func update(actor, delta: float, dx: float, walking: bool, eating: bool) -> void
 			elapsed = minf(elapsed*maxf(1.0,_bites/_window),_bites-0.001)
 		_timed("warm" if hot else "eat",elapsed)
 		return
-	if state=="rated":
+	if rated:
 		_timed("happy" if actor.smiling else "calm",2.4-float(_runtime.meal[actor.role]))
 		return
 	if track.name=="walk_right":
@@ -205,7 +215,7 @@ func draw(actor: Node2D, show_meal: bool) -> void:
 	actor.draw_set_transform(Vector2(roundf(_draw_x),_draw_y))
 	if not track.clip.has("support") or track.clip.support[track.index]==79:
 		actor.cut(-16,79,32,4,"19132088")
-	if show_meal:actor._draw_meal(bowl_position())
+	if _can_eat and show_meal:actor._draw_meal(bowl_position())
 	var region := track.region()
 	actor.draw_texture_rect_region(_sheet,Rect2(_offset,region.size),region)
 	actor.draw_set_transform(Vector2.ZERO)

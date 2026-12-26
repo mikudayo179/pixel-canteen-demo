@@ -58,7 +58,7 @@ for i,g in ipairs(guests) do
   rect(x-32,174,64,17,0x382c3b)
   rect(x-32,176,64,1,0x735253)
   local u=x-(row[1]=="split_right" and 5 or 0)
-  if row[1]=="wait_right" or row[1]=="split_right" then
+  if app.params.stools=="all" or row[1]=="wait_right" or row[1]=="split_right" then
     rect(u-12,161,24,5,0x321f2a)
     rect(u-11,161,22,3,0xa44d3f)
     rect(u-10,160,20,1,0xde7251)

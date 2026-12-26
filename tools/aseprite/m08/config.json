@@ -1,0 +1,151 @@
+{
+  "side": {
+    "order": "rows",
+    "span": 12,
+    "distinct_expressions": {
+      "report_right": 4,
+      "confirm_right": 4,
+      "deadpan_right": 4,
+      "retry_right": 4,
+      "listenin_right": 4,
+      "busy_right": 4,
+      "expect_right": 4,
+      "puzzle_right": 4
+    },
+    "visible_details": {
+      "idle_right": {
+        "Shell": 126,
+        "Seams": 23
+      },
+      "wait_right": {
+        "Shell": 126
+      }
+    },
+    "prop_tags": {
+      "Slip": [
+        "ticket_right"
+      ]
+    },
+    "visitor": {
+      "settle": 1.19,
+      "wait": 1.31,
+      "talk": 1.06
+    },
+    "crown_layer": "Shell",
+    "eye_check": {
+      "colors": [
+        "82edce",
+        "c5ffe4"
+      ],
+      "span": 5,
+      "max_closed_ms": 145,
+      "open_end": true
+    },
+    "cues": [
+      {
+        "name": "ticket",
+        "ms": [140,110,93,96,140,360,140,100,110,155,205],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "scan",
+        "ms": [160,135,120,178,245,390,140,140,120,280],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "bow",
+        "ms": [160,115,90,90,375,110,110,135,225],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "invite",
+        "ms": [150,100,95,110,160,380,95,120,140,230],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "report",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_report",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "confirm",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_confirm",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "deadpan",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_deadpan",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "retry",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_retry",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "listenin",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_listenin",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      },
+      {
+        "name": "busy",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_busy",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      },
+      {
+        "name": "expect",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_expect",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      },
+      {
+        "name": "puzzle",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_puzzle",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      }
+    ]
+  }
+}

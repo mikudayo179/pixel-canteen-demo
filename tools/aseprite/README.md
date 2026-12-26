@@ -186,3 +186,16 @@ python tools/preview_chapter_cast.py --story
 - 成人沿用 `diners/rig.lua`、`gesture.lua` 和原有座位检查。`acting.lua` 按同一表情的五拍选择站立、吧台或折凳的手脚位置。给新角色加表情先检查口型、眉眼和动作末帧。
 - 儿童的 `diners/children.lua` 使用 36 像素一轮的十二帧步态，人物自带脸型、衣着、身高和道具。新动作写入各自 `config.json` 和 `side.lua` 的顺序表。两个年龄共用脸部辨识点，分别维护身体比例和步幅。
 - 通过 `restaurant/expressions.json` 登记表情和手势，在 `restaurant/story_directions.json` 选择场次。详见[实机验收与示例](../../docs/character-art/story-cast.md)。
+
+## 吧台来访者和非用餐角色
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/aseprite/export-story-cast.ps1 -Trio
+python tools/preview_chapter_cast.py --trio
+```
+
+复用上一组脚本。加 `-Trio` 只重导罗骁、纪原、M-08。见[动作、源稿、提示与试演](../../docs/character-art/trio.md)。不加开关仍处理之前六份源稿。
+
+- 用餐角色沿用 `diner`。新体型遮住碗沿时，先核对合成后的远侧袖子。若只需略收远肩，可在角色定义指定 `meal_width`，保留站姿和步态。随身物件应在手指、筷子之后方。
+- 等候型来客参考 [M-08](m08/config.json) 的 `visitor`。保留坐凳动作、站坐表情和移动检查，无需捏造用餐或评价。机械头用 `crown_layer` 标记最高层，`eye_check.colors` 只选屏幕眼灯使用的颜色。
+- [M-08 的画法](m08/side.lua)通过 `parts`、`leg`、`torso`、`armature`、`head` 定制结构，沿用步幅、肘腕轨迹与脚踏位置。明暗面换向时检查编号和文字的可读性。实际走动要同时看近侧与远侧的接地帧。

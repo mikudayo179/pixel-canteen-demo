@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>层间食堂 · 吧台三人动作试演</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:5vh 5vw;background:#171724;color:#ffeaca;font:16px/1.6 "Microsoft YaHei",sans-serif}
+main{max-width:930px;margin:auto}h1{margin:0 0 .6em;font-size:clamp(23px,4vw,36px)}
+h2{font-size:15px;letter-spacing:.13em;color:#9dd6cc;font-weight:500;margin:.6rem 0}
+button{border:1px solid #67535b;background:#302834;color:#ffe1b2;cursor:pointer;font:inherit;padding:.34em .86em;border-radius:4px}
+button:hover{border-color:#ffd390}button[aria-pressed=true]{background:#ffbc70;color:#271827;border-color:#ffbc70;font-weight:bold}
+nav,.row{display:flex;flex-wrap:wrap;gap:7px}section{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:28px;margin-top:22px}
+article{background:#242232;border:1px solid #423849;padding:0 18px 16px;border-radius:6px}
+canvas{display:block;width:min(100%,320px);margin:auto;image-rendering:pixelated}
+input{width:100%;accent-color:#f0aa63}small,p{font-size:14px;color:#cab6af}code{color:#9dd6cc;word-break:break-all;user-select:all}
+#time{font:14px monospace;color:#ffdb9a;text-align:center;display:block;padding:8px}
+#actions,#poses{justify-content:center}#poses:not(:empty){margin:12px auto 0}
+#film{display:block;margin:14px auto;max-width:100%;image-rendering:pixelated}
+#films{margin:20px auto;padding:12px 18px;background:#242232;border:1px solid #423849;border-radius:6px}footer{margin:22px 0;border-top:1px solid #584451}
+@media(max-width:700px){section{grid-template-columns:1fr}canvas{width:205px}}
+</style>
+<main>
+<h2>层间食堂　 / 　美术档案</h2><h1>罗骁、纪原与 M-08　·　动作试演</h1>
+<nav id="people" aria-label="选择角色"></nav>
+<section>
+<article>
+<canvas id="canvas" width="80" height="92" aria-label="像素角色预览"></canvas>
+<input type="range" min="0" value="0" id="frame" aria-label="逐帧查看">
+<output id="time"></output>
+<div id="actions" class="row"><button id="pause">暂停</button><button id="replay">重播</button><button id="slow">半速</button></div>
+<div id="poses" class="row" aria-label="动作姿势"></div>
+</article>
+<div><div id="list"></div><h2>当前动作</h2><code id="cue"></code><p id="usage"></p></div>
+</section>
+<div id="films">
+<h2>Godot 试演  /  吧台实录</h2>
+<div id="takes" class="row"></div>
+<img id="film" alt="游戏画面">
+</div>
+<footer><p>拖动进度条逐帧查看。表情可切换站姿与坐姿。用餐片段含真实递菜和餐具，M-08 只来等候。三人同场为独立试演，未写入正式剧情。</p></footer>
+</main>
+<script src="preview-data.js"></script>
+<script>
+const get=id=>document.getElementById(id), ctx=get("canvas").getContext("2d");
+const labels={speaker:"本人说话",listener:"无声反应",gestures:"专属动作",basic:"基础动作"};
+const posture={seat:"高凳",stand:"站立",desk:"折凳",haul:"背带",bench:"矮凳"};
+const visits={"吧台小动作":"counter.gif","迎面招呼":"greet.gif","走入落座":"arrive.gif","起身离开":"depart.gif"};
+const movies={
+  luoxiao:{...visits,"夹菜":"luoxiao-meal.gif","评价":"luoxiao-rated.gif"},
+  jiyuan:{...visits,"喝汤":"jiyuan-meal.gif","评价":"jiyuan-rated.gif"},
+  m08:visits
+};
+function showFilm(title){
+  for(const b of get("takes").children)b.setAttribute("aria-pressed",b.textContent===title);
+  get("film").alt=item.name+" · "+title;
+  get("film").src=movies[actor][title];
+}
+const atlas=new Image();
+let actor, item, clip, index=0, timer, paused=false, speed=1;
+function button(parent, text, action){
+  const b=document.createElement("button");
+  b.textContent=text;b.onclick=action;parent.appendChild(b);return b;
+}
+function draw(){
+  clearTimeout(timer);
+  if(!atlas.complete || !atlas.naturalWidth)return;
+  const [w,h]=item.cell, n=clip.frames[index];
+  ctx.fillStyle="#302d40";ctx.fillRect(0,0,w,h);
+  ctx.fillStyle="#473542";ctx.fillRect(0,85,w,7);
+  ctx.fillStyle="#815963";ctx.fillRect(0,85,w,1);
+  ctx.drawImage(atlas,(n%item.columns)*w,Math.floor(n/item.columns)*h,w,h,0,0,w,h);
+  get("frame").value=index;
+  get("time").textContent=(index+1)+" / "+clip.frames.length+"  ·  "+clip.ms[index]+" ms";
+  get("pause").textContent=paused?"播放":"暂停";
+  if(!paused)timer=setTimeout(()=>{index=(index+1)%clip.frames.length;draw()},clip.ms[index]/speed);
+}
+function choose(c){
+  clip=c;index=0;paused=false;get("frame").max=clip.frames.length-1;
+  for(const b of get("list").querySelectorAll("button"))b.setAttribute("aria-pressed",b.dataset.tag===clip.base);
+  const poses=get("poses"), options=item.clips.filter(v=>v.base===clip.base);
+  poses.replaceChildren();
+  if(options.length>1)for(const v of options){
+    const b=button(poses,posture[v.pose],()=>choose(v));
+    b.setAttribute("aria-pressed",v.tag===clip.tag);
+  }
+  const field=clip.group==="gestures"?"gestures":"expressions";
+  get("cue").textContent=clip.group==="basic"?actor+" / "+clip.tag:JSON.stringify({[field]:{[actor]:clip.label}});
+  const pose=posture[clip.pose]?"当前姿势为"+posture[clip.pose]+"。":"";
+  get("usage").textContent=clip.group==="basic"?"基础动作由相应的角色状态驱动。":pose+"选中上方字段后按 Ctrl+C 复制。";
+  draw();
+}
+function select(id){
+  clearTimeout(timer);actor=id;item=cast[id];
+  for(const b of get("people").children)b.setAttribute("aria-pressed",b.dataset.id===id);
+  get("list").replaceChildren();
+  for(const [group,title] of Object.entries(labels)){
+    const h=document.createElement("h2");h.textContent=title;get("list").appendChild(h);
+    const row=document.createElement("div");row.className="row";get("list").appendChild(row);
+    for(const c of item.clips.filter(c=>c.group===group&&c.base===c.tag))button(row,c.label,()=>choose(c)).dataset.tag=c.tag;
+  }
+  get("takes").replaceChildren();
+  for(const title of Object.keys(movies[id]))button(get("takes"),title,()=>showFilm(title));
+  showFilm(Object.keys(movies[id])[0]);
+  atlas.src=item.src;choose(item.clips.find(c=>c.group==="gestures"));
+}
+atlas.onload=draw;atlas.onerror=()=>get("time").textContent="请检查图集文件";
+get("frame").oninput=e=>{paused=true;index=Number(e.target.value);draw()};
+get("pause").onclick=()=>{paused=!paused;draw()};
+get("replay").onclick=()=>choose(clip);
+get("slow").onclick=()=>{speed=speed===1 ? 0.5 : 1;get("slow").textContent=speed===1?"半速":"原速";draw()};
+for(const id in cast)button(get("people"),cast[id].name,()=>select(id)).dataset.id=id;
+select("luoxiao");
+</script>
+</html>

@@ -1,15 +1,20 @@
 -- One motion vocabulary for the existing three stools. All positions in the
 -- atlas use the actor origin. Scene dishes are screen-facing, never mirrored.
 return function(s)
-  local d=s.diner
+  local d=s.diner or s.visitor
   s.width,s.height,s.space=80,92,"origin"
   s.origin,s.foot,s.seat={40,6},{40,85},{40,57}
   s.dirs={"right","left"}
-  s.eye_check={colors={"fff4db","ffe6c5"},span=4,max_closed_ms=145,open_end=true}
+  s.eye_check=s.eye_check or {colors={"fff4db","ffe6c5"},span=4,max_closed_ms=145,open_end=true}
   s.stool={sit="sit_right",rise="rise_right",rest="wait_right",rail=70,
     head_step=1,foot_step=2,approach={action="walk",tag="walk_right",distances={106,164,222},speed=85}}
   s.preview={"walk_right","sit_right","wait_right","speak_right","eat_right",
              "happy_right","calm_right","rise_right","walk_left"}
+  if s.visitor then
+    -- A companion may sit and talk without having an order or a rating.
+    assert(not s.diner and not d.soup)
+    s.preview={"walk_right","sit_right","wait_right","speak_right","rise_right","walk_left"}
+  end
   local clips={}
   s.clips=clips
   local function add(key,times,extra,scale)
@@ -33,10 +38,12 @@ return function(s)
   add("speak",{95,95,150,120,130,210},{support=70},d.talk)
   add("listen",{850,400,95,1180},{support=70})
   add("watch",{760,520,95,1260},{support=70})
-  add("eat",{190,165,120,140,100,120,150,160,145,145,230,310,260},
-      {support=70,contact={-20,20}},d.bite)
-  add("happy",{165,140,110,90,180,210,1350},{support=70,once=true})
-  add("calm",{210,160,140,90,240,190,1250},{support=70,once=true})
+  if s.diner then
+    add("eat",{190,165,120,140,100,120,150,160,145,145,230,310,260},
+        {support=70,contact={-20,20}},d.bite)
+    add("happy",{165,140,110,90,180,210,1350},{support=70,once=true})
+    add("calm",{210,160,140,90,240,190,1250},{support=70,once=true})
+  end
   if d.soup then
     s.sip_check={tag="warm_right",action="warm",first=5,last=15,sip=11,
       far="Fingers",near="Fingers",arm="Back swing"}

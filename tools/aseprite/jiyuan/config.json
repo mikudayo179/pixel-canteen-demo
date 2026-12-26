@@ -1,0 +1,147 @@
+{
+  "side": {
+    "order": "rows",
+    "span": 12,
+    "distinct_expressions": {
+      "idea_right": 4,
+      "explain_right": 4,
+      "fumble_right": 4,
+      "laugh_right": 4,
+      "curious_right": 4,
+      "tune_right": 4,
+      "lost_right": 4,
+      "focus_right": 4
+    },
+    "visible_details": {
+      "idle_right": {
+        "Hair": 94,
+        "Headphones": 28,
+        "Seams": 35
+      },
+      "wait_right": {
+        "Headphones": 20
+      }
+    },
+    "prop_tags": {
+      "Connector": [
+        "checkplug_right"
+      ],
+      "Cable": [
+        "checkplug_right"
+      ]
+    },
+    "diner": {
+      "settle": 0.96,
+      "wait": 0.91,
+      "talk": 0.93,
+      "bite": 0.96,
+      "soup": true
+    },
+    "cues": [
+      {
+        "name": "pulse",
+        "ms": [131,123,146,170,112,162,170,114,141,135,170,200],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "checkplug",
+        "ms": [170,155,143,197,142,235,147,213,160,180,199],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "earcup",
+        "ms": [120,97,110,127,138,260,152,120,119,164],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "wave",
+        "ms": [112,113,111,100,123,136,145,118,122,128,135],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "idea",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_idea",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "explain",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_explain",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "fumble",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_fumble",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "laugh",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_laugh",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "curious",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_curious",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      },
+      {
+        "name": "tune",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_tune",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      },
+      {
+        "name": "lost",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_lost",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      },
+      {
+        "name": "focus",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_focus",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      }
+    ]
+  }
+}

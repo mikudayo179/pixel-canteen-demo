@@ -21,13 +21,22 @@ STORY = {"minato": "佐伯湊", "mei": "梅姐", "qiu": "邱文海", "ahe": "阿
          "minato_child": "小湊", "luwen_child": "童年陆闻"}
 
 
-def build(story=False):
+TRIO = {"luoxiao": "罗骁", "jiyuan": "纪原", "m08": "M-08"}
+
+
+def build(story=False, trio=False):
     book = read("expressions")
     data = {}
-    for actor, title in (STORY if story else NAMES).items():
+    names = TRIO if trio else STORY if story else NAMES
+    story = story or trio
+    for actor, title in names.items():
         atlas = read(actor)["side"]
         clips = []
         basics = BASICS.copy()
+        if actor == "m08":
+            basics["wait"] = "等候"
+            if {"eat", "warm", "happy", "calm"} & atlas["events"].keys():
+                raise ValueError("M-08 不参与餐饮和评价")
         if story:
             basics.pop("call")
             basics.update(fold="折凳", hook="勾指", bench="矮凳", haul="背带", haul_walk="背带行走")
@@ -68,22 +77,26 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refresh", action="store_true")
     parser.add_argument("--standalone", type=Path)
-    parser.add_argument("--story", action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--story", action="store_true")
+    group.add_argument("--trio", action="store_true")
     args = parser.parse_args()
     output = ROOT / "docs" / "story-cast" if args.story else OUTPUT
+    if args.trio:
+        output = ROOT / "docs" / "trio"
     index = output / INDEX.name
-    js, data = build(args.story)
+    js, data = build(args.story, args.trio)
     if args.refresh:
         index.write_text(js, encoding="utf-8", newline="\n")
     if not index.exists() or index.read_text(encoding="utf-8") != js:
-        flag = " --story" if args.story else ""
+        flag = " --trio" if args.trio else " --story" if args.story else ""
         raise ValueError(f"请先运行 python tools/preview_chapter_cast.py{flag} --refresh")
     if args.standalone:
         for entry in data.values():
             raw = base64.b64encode((output / entry["src"]).read_bytes()).decode("ascii")
             js = js.replace(entry["src"], "data:image/png;base64," + raw)
         html = (output / "preview.html").read_text(encoding="utf-8")
-        if args.story:
+        if args.story or args.trio:
             for film in output.glob("*.gif"):
                 if f'"{film.name}"' in html:
                     raw = base64.b64encode(film.read_bytes()).decode("ascii")

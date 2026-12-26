@@ -348,5 +348,65 @@
       "招手": "wave",
       "夹芋头": "taro"
     }
+  },
+  "luoxiao": {
+    "speaker": {
+      "说定": "plain",
+      "探口风": "ask",
+      "劝缓": "settle",
+      "打趣": "amused"
+    },
+    "listener": {
+      "打量": "gauge",
+      "认账": "accept",
+      "留心": "uneasy",
+      "听完": "respect"
+    },
+    "gestures": {
+      "欠身致意": "salute",
+      "理袖": "cuff",
+      "压掌": "palm",
+      "轻点桌沿": "knuckle"
+    }
+  },
+  "jiyuan": {
+    "speaker": {
+      "有主意": "idea",
+      "解释": "explain",
+      "改口": "fumble",
+      "说笑": "laugh"
+    },
+    "listener": {
+      "听见了": "curious",
+      "跟上": "tune",
+      "走神": "lost",
+      "琢磨": "focus"
+    },
+    "gestures": {
+      "敲拍子": "pulse",
+      "查接头": "checkplug",
+      "扶耳机": "earcup",
+      "招呼": "wave"
+    }
+  },
+  "m08": {
+    "speaker": {
+      "报数": "report",
+      "确认": "confirm",
+      "一本正经": "deadpan",
+      "重述": "retry"
+    },
+    "listener": {
+      "接收": "listenin",
+      "处理": "busy",
+      "等候": "expect",
+      "没听清": "puzzle"
+    },
+    "gestures": {
+      "理票根": "ticket",
+      "望门口": "scan",
+      "行礼": "bow",
+      "摊手示意": "invite"
+    }
   }
 }

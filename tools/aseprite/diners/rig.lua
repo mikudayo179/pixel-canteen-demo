@@ -22,6 +22,7 @@ local soles={
   toe={"....kghhk","...khiihk","..khihhgk","..khhgggk",".khgglhk",".khglhk","khglhk","kllk","kkk"}
 }
 local function leg(p,d,near,hx,hy,kx,ky,x,y,shape)
+  if d.leg then return d.leg(p,near,hx,hy,kx,ky,x,y,shape) end
   p.layer(near and "Near leg" or "Far leg")
   local c,light=near and "h" or "g",near and "i" or "h"
   local r=d.thigh
@@ -44,6 +45,7 @@ local function leg(p,d,near,hx,hy,kx,ky,x,y,shape)
   if d.boot then d.boot(p,x,y,near,shape) end
 end
 local function torso(p,d,x,y,sit,tilt)
+  if d.torso then return d.torso(p,x,y,sit,tilt) end
   local shoulder=y+d.neck
   local hem=sit and 49 or d.hem+math.min(3,y-d.height)
   local bottom=math.min(51,hem)
@@ -69,6 +71,7 @@ local function torso(p,d,x,y,sit,tilt)
   d.front(p,x,y,bottom,sit)
 end
 local function arm(p,d,near,sx,sy,ex,ey,hx,hy,back,hold)
+  if d.armature then return d.armature(p,near,sx,sy,ex,ey,hx,hy,back) end
   local layer=back and "Back swing" or near and "Near arm" or "Far arm"
   p.layer(layer)
   local r=d.arm
@@ -201,7 +204,7 @@ local function meal(p,d,act,i,spec)
     q.line("a",px-2,py+1,px+2,py-2)
     if d.sleeve then d.sleeve(q,near,sx,sy,elx,ely,px,py,not near,layer) end
   end
-  sleeve(false,x-d.width+2,y+25,math.min(-14,fx+6),36,fx+1,fy+4)
+  sleeve(false,x-(d.meal_width or d.width)+2,y+25,math.min(-14,fx+6),36,fx+1,fy+4)
   torso(q,d,x,y,true)
   sleeve(true,x+d.width-2,y+24,ex,ey,hx+3,hy+3)
   head(q,d,cx,cy,gaze,mouth,false,0)
@@ -309,6 +312,8 @@ return function(d)
   local art={layers={"Back swing","Far leg","Near leg","Coat","Shirt","Seams","Far arm","Near arm","Patch",
     "Collar","Fastener","Face","Hair","Expression","Glasses","Cap","Fingers","Utensils"},
     order={"idle","walk","sit","wait","speak","listen","watch","eat","happy","calm","rise"}}
+  if d.parts then art.layers=d.parts end
+  if d.visitor then art.order={"idle","walk","sit","wait","speak","listen","watch","rise"} end
   if d.special then table.insert(art.order,d.special) end
   local perform
   if d.cue then

@@ -52,7 +52,8 @@ return function(sprite,cfg,tag,clip,kind)
 
   check(kind=="walk" or kind=="carry" or kind=="luggage" or kind=="umbrella" or kind=="tow","Unknown gait")
   local floor=cfg.foot[2]
-  local height=floor-sample("Hair",1).top+1
+  local crown=cfg.crown_layer or "Hair"
+  local height=floor-sample(crown,1).top+1
   local contacts={}
   for _,name in ipairs({"Near leg","Far leg"}) do
     local feet,flat={},0
@@ -85,7 +86,7 @@ return function(sprite,cfg,tag,clip,kind)
   check(math.abs(a-b)==n/2,"Feet do not alternate by half a stride")
   for k=1,n do
     local next=k%n+1
-    check(math.abs(sample("Hair",k).top-sample("Hair",next).top)<=math.ceil(height/80),"Head jumps",k)
+    check(math.abs(sample(crown,k).top-sample(crown,next).top)<=math.ceil(height/80),"Head jumps",k)
     if kind=="carry" then
       local tool=sample("Tools",k)
       local base=sample("Tools",1)

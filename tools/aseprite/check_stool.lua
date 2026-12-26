@@ -1,6 +1,7 @@
 -- Check the reopened artwork, including manual edits. Do not import the pose keys.
 return function(sprite,cfg,clips)
   local entry=cfg.stool
+  local crown=cfg.crown_layer or "Hair"
   local layers={}
   for _,layer in ipairs(sprite.layers) do layers[layer.name]=layer end
   local function cell(name,i)
@@ -53,8 +54,8 @@ return function(sprite,cfg,clips)
           elapsed=elapsed-sprite.frames[i].duration
           i=i==stop and start or i+1
         end
-        local _,head=limits("Hair",i)
-        local _,next_head=limits("Hair",first)
+        local _,head=limits(crown,i)
+        local _,next_head=limits(crown,first)
         assert(math.abs(head-next_head)<=entry.head_step,"Head jump into seat at "..hz.." Hz / "..distance.." px")
         for _,leg in ipairs({"Near leg","Far leg"}) do
           local a,b=limits(leg,i),limits(leg,first)
@@ -74,7 +75,7 @@ return function(sprite,cfg,clips)
     for i=sitting and start or stop,sitting and stop or start,sitting and 1 or -1 do
       local a=limits("Near leg",i)
       local b=limits("Far leg",i)
-      local _,head=limits("Hair",i)
+      local _,head=limits(crown,i)
       local where=name.." frame "..(i-start+1)
       if rail==floor then
         assert(math.max(a,b)==floor,"No support on low stool "..where)
