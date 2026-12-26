@@ -17,22 +17,47 @@ def read(name):
     return json.loads((ROOT / "restaurant" / (name + ".json")).read_text(encoding="utf-8-sig"))
 
 
-def build():
+STORY = {"minato": "佐伯湊", "mei": "梅姐", "qiu": "邱文海", "ahe": "阿禾",
+         "minato_child": "小湊", "luwen_child": "童年陆闻"}
+
+
+def build(story=False):
     book = read("expressions")
     data = {}
-    for actor, title in NAMES.items():
+    for actor, title in (STORY if story else NAMES).items():
         atlas = read(actor)["side"]
         clips = []
-        groups = book[actor] | {"basic": {v: k for k, v in BASICS.items() if k in atlas["events"]}}
+        basics = BASICS.copy()
+        if story:
+            basics.pop("call")
+            basics.update(fold="折凳", hook="勾指", bench="矮凳", haul="背带", haul_walk="背带行走")
+        groups = book[actor] | {"basic": {v: k for k, v in basics.items() if k in atlas["events"]}}
         for group, labels in groups.items():
             for label, event in labels.items():
-                clip = atlas["clips"][atlas["events"][event]]
-                if len(clip["cells"]) != len(clip["ms"]) or min(clip["ms"]) <= 0:
-                    raise ValueError(f"{actor}/{event} 时长有误")
-                if group != "basic":
-                    if clip["loop"] or set(clip["support"]) != {70 if clip["pose"] == "seat" else 79}:
-                        raise ValueError(f"{actor}/{event} 请检查循环和支点")
-                clips.append(dict(label=label, group=group, tag=event, frames=clip["cells"], ms=clip["ms"]))
+                variants = [event]
+                if story and group in ("speaker", "listener"):
+                    variants.extend(f"{pose}_{event}" for pose in ("stand", "desk", "haul")
+                                    if f"{pose}_{event}" in atlas["events"])
+                for key in variants:
+                    clip = atlas["clips"][atlas["events"][key]]
+                    if len(clip["cells"]) != len(clip["ms"]) or min(clip["ms"]) <= 0:
+                        raise ValueError(f"{actor}/{key} 时长有误")
+                    if group != "basic":
+                        if clip["loop"]:
+                            raise ValueError(f"{actor}/{key} 请检查循环")
+                        if actor in ("ahe", "minato_child", "luwen_child"):
+                            if clip["pose"] not in ("stand", "bench"):
+                                raise ValueError(f"{actor}/{key} 儿童支点有误")
+                        elif set(clip["support"]) != {70 if clip["pose"] == "seat" else 79}:
+                            raise ValueError(f"{actor}/{key} 请检查支点")
+                    entry = dict(label=label, group=group, tag=key, frames=clip["cells"], ms=clip["ms"])
+                    if story:
+                        entry.update(base=event, pose=clip.get("pose", ""))
+                    clips.append(entry)
+        if story:
+            expected = set(atlas["events"]) - {"warm", "eat"}
+            if {clip["tag"] for clip in clips} != expected:
+                raise ValueError(f"{actor} 有未登记的动作，请更新标签或基础动作列表")
         data[actor] = dict(name=title, cell=atlas["cell"], columns=atlas["columns"], clips=clips,
                            src=f"../../assets/characters/{actor}/side.png")
     body = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
@@ -43,17 +68,26 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refresh", action="store_true")
     parser.add_argument("--standalone", type=Path)
+    parser.add_argument("--story", action="store_true")
     args = parser.parse_args()
-    js, data = build()
+    output = ROOT / "docs" / "story-cast" if args.story else OUTPUT
+    index = output / INDEX.name
+    js, data = build(args.story)
     if args.refresh:
-        INDEX.write_text(js, encoding="utf-8", newline="\n")
-    if not INDEX.exists() or INDEX.read_text(encoding="utf-8") != js:
-        raise ValueError("请先运行 python tools/preview_chapter_cast.py --refresh")
+        index.write_text(js, encoding="utf-8", newline="\n")
+    if not index.exists() or index.read_text(encoding="utf-8") != js:
+        flag = " --story" if args.story else ""
+        raise ValueError(f"请先运行 python tools/preview_chapter_cast.py{flag} --refresh")
     if args.standalone:
         for entry in data.values():
-            raw = base64.b64encode((OUTPUT / entry["src"]).read_bytes()).decode("ascii")
+            raw = base64.b64encode((output / entry["src"]).read_bytes()).decode("ascii")
             js = js.replace(entry["src"], "data:image/png;base64," + raw)
-        html = (OUTPUT / "preview.html").read_text(encoding="utf-8")
+        html = (output / "preview.html").read_text(encoding="utf-8")
+        if args.story:
+            for film in output.glob("*.gif"):
+                if f'"{film.name}"' in html:
+                    raw = base64.b64encode(film.read_bytes()).decode("ascii")
+                    html = html.replace(f'"{film.name}"', f'"data:image/gif;base64,{raw}"')
         with args.standalone.open("x", encoding="utf-8") as out:
             out.write(html.replace('<script src="preview-data.js"></script>', f"<script>{js}</script>"))
     print("CHAPTER_PREVIEW_PASS", len(data), "actors", sum(len(a["clips"]) for a in data.values()), "clips")

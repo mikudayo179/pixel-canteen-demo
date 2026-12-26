@@ -4,6 +4,10 @@ local guests={}
 for id,color in app.params.guests:gmatch("([%w_]+)=(%x+)") do
   table.insert(guests,{id=id,coat=tonumber(color,16)})
 end
+local poses={}
+for name,n in (app.params.poses or ""):gmatch("([%w_]+):(%d+)") do
+  table.insert(poses,{name.."_right",tonumber(n)})
+end
 local width=68*#guests+8
 local board=Image(width,242,ColorMode.RGB)
 local function rgb(c)
@@ -23,18 +27,19 @@ end
 rect(0,0,width,242,0x171724)
 for i,g in ipairs(guests) do
   local s=assert(app.open(g.id.."/side.aseprite"))
-  local function pose(name)
+  local function pose(name,step)
     for _,tag in ipairs(s.tags) do
       if tag.name==name then
         local image=Image(s.spec)
-        image:drawSprite(s,tag.fromFrame.frameNumber)
+        image:drawSprite(s,tag.fromFrame.frameNumber+(step or 1)-1)
         return image
       end
     end
     error(name)
   end
   local x=38+(i-1)*68
-  local full,seat=pose("idle_right"),pose("wait_right")
+  local row=poses[i] or {"wait_right",1}
+  local full,seat=pose("idle_right"),pose(row[1],row[2])
   rect(x-32,5,64,98,0x353345)
   rect(x-32,5,64,2,g.coat)
   number(x-28,11,i//10)
@@ -52,17 +57,30 @@ for i,g in ipairs(guests) do
   rect(x-32,132,64,2,0x934635)
   rect(x-32,174,64,17,0x382c3b)
   rect(x-32,176,64,1,0x735253)
-  rect(x-12,161,24,5,0x321f2a)
-  rect(x-11,161,22,3,0xa44d3f)
-  rect(x-10,160,20,1,0xde7251)
-  rect(x-2,166,4,21,0x191927)
-  rect(x-1,167,1,19,0x917261)
-  rect(x-10,186,20,2,0x191927)
-  rect(x-10,179,22,1,0xc18d6c)
-  board:drawImage(seat,Point(x-40,103))
+  local u=x-(row[1]=="split_right" and 5 or 0)
+  if row[1]=="wait_right" or row[1]=="split_right" then
+    rect(u-12,161,24,5,0x321f2a)
+    rect(u-11,161,22,3,0xa44d3f)
+    rect(u-10,160,20,1,0xde7251)
+    rect(u-2,166,4,21,0x191927)
+    rect(u-1,167,1,19,0x917261)
+    rect(u-10,186,20,2,0x191927)
+    rect(u-10,179,22,1,0xc18d6c)
+  end
+  if row[1]=="split_right" then
+    rect(u+15,147,21,8,0x1f1920)
+    rect(u+16,148,20,5,0xbb764e)
+    rect(u+16,148,20,1,0xffd58b)
+    rect(u+24,155,4,33,0x2b2030)
+  elseif row[1]=="note_right" then
+    rect(x-13,155,26,5,0x955450)
+    rect(x-12,160,3,27,0x232334)
+    rect(x+9,160,3,27,0x232334)
+  end
+  board:drawImage(seat,Point(u-40,103))
   rect(x-32,194,64,43,0x414151)
   for v=0,37 do for u=10,70 do
-    local z=seat:getPixel(u,v+6)
+    local z=seat:getPixel(u,v+(i>=4 and #poses>0 and 21 or 6))
     if app.pixelColor.rgbaA(z)>0 then
       local l=(app.pixelColor.rgbaR(z)*3+app.pixelColor.rgbaG(z)*6+app.pixelColor.rgbaB(z))//10
       board:drawPixel(x+u-40,196+v,app.pixelColor.rgba(l,l,l,255))

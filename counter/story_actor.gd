@@ -1,0 +1,95 @@
+extends Node2D
+
+# Chapter close-ups use the same exported timebase and pixels as real service.
+const Track = preload("res://restaurant/pixel_track.gd")
+const Expressions = preload("res://restaurant/expressions.gd")
+const Diner = preload("res://counter/diner.gd")
+const YOUNG := {
+	"ahe":preload("res://assets/characters/ahe/side.png"),
+	"minato_child":preload("res://assets/characters/minato_child/side.png"),
+	"luwen_child":preload("res://assets/characters/luwen_child/side.png"),
+}
+const REST := {"seat":"wait","desk":"fold","bench":"bench","hook":"hook","haul":"haul","stand":"idle"}
+static var atlases := {}
+var track: Track
+var identity: String
+var pose: String
+var event: String
+var _sheet: Texture2D
+var _offset: Vector2
+var _target := 0.0
+var _walking := false
+var _travel := 0.0
+var _left := false
+var _hold := false
+
+func _init(id: String) -> void:
+	identity = id
+	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	_sheet = YOUNG.get(id,Diner.SHEETS.get(id))
+	if not atlases.has(id):
+		atlases[id] = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/%s.json" % id))
+	track = Track.new("side",atlases[id])
+	_offset = -Vector2(track.view.origin[0],track.view.origin[1])
+
+func _fits(label: String) -> bool:
+	if not track.view.events.has(label):return false
+	# The atlas owns the support, including low benches and shoulder gear.
+	var clip: Dictionary = track.view.clips[track.view.events[label]]
+	return clip.get("pose","seat")==pose
+
+func _event(row: Dictionary) -> String:
+	var gesture := Expressions.cue(row,"gestures",identity)
+	var label: String = Expressions.catalog[identity].gestures.get(gesture,"")
+	if not label.is_empty() and _fits(label):return label
+	var speaking: bool = row.get("voice","")==identity
+	var face := Expressions.resolve(row,identity,speaking,track.view)
+	if not face.is_empty():
+		var variant := pose+"_"+face
+		if _fits(variant):return variant
+		if _fits(face):return face
+	if speaking and (pose=="seat" or (identity in YOUNG and pose=="stand")):return "speak"
+	return REST[pose]
+
+func play(row: Dictionary, at: Vector2, body: String, left: bool) -> void:
+	position = at
+	_left = left
+	scale.x = -1 if left else 1
+	pose = body
+	event = _event(row)
+	_hold = event in ["horn","announce","offer","square","slide","split","gather","note","ready","pass"]
+	_target = at.x
+	var steps: int = row.get("steps",{}).get(identity,0)
+	_walking = steps!=0
+	if _walking:
+		scale.x = signi(steps)
+		position.x -= steps
+		_travel = position.x
+	var stride := pose+"_walk"
+	if not track.view.events.has(stride):stride = "walk_right"
+	track.select(stride if _walking else event,true)
+	queue_redraw()
+
+func _process(delta: float) -> void:
+	var before := track.cell
+	if _walking:
+		var last := position.x
+		_travel = move_toward(_travel,_target,delta*track.clip.stride*1000.0/track.period)
+		position.x = roundf(_travel)
+		track.advance(delta,absf(position.x-last))
+		if is_equal_approx(position.x,_target):
+			_walking = false
+			scale.x = -1 if _left else 1
+			track.select(event,true)
+	elif track.advance(delta):
+		if _hold:
+			set_process(false)
+		else:
+			track.select("haul" if event=="fasten" else REST[pose])
+	if before!=track.cell:queue_redraw()
+
+func _draw() -> void:
+	if pose in ["stand","haul","desk","bench","hook"]:
+		draw_rect(Rect2(-12,78,24,2),Color("160f2780"))
+	var region := track.region()
+	draw_texture_rect_region(_sheet,Rect2(_offset,region.size),region)

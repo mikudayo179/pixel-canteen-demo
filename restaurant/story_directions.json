@@ -1,0 +1,426 @@
+{
+  "layouts": {
+    "street": {"ahe":[64,49],"minato_child":[106,49],"luwen_child":[150,49,"stand",-1]},
+    "east": {"ahe":[62,49],"minato_child":[108,49],"luwen_child":[149,49]},
+    "wave": {"ahe":[62,49],"minato_child":[108,49],"luwen_child":[185,49]},
+    "hook": {"ahe":[61,49],"minato_child":[106,49,"hook"],"luwen_child":[148,49,"hook",-1]},
+    "train": {"ahe":[149,49],"minato_child":[105,49],"luwen_child":[62,49]},
+    "share": {"ahe":[143,49,"bench",-1],"minato_child":[93,49,"bench"],"luwen_child":[53,49,"bench"]},
+    "supper": {"ahe":[143,49,"bench",-1],"minato_child":[53,49,"bench"],"luwen_child":[93,49,"bench"]},
+    "arrival": {"minato":[134,69]},
+    "bar": {"minato":[134,88,"seat"]},
+    "supply": {"minato":[307,50,"stand",-1]},
+    "doorstep": {"minato":[242,50,"stand",-1]},
+    "loaded": {"minato":[134,69,"haul"]},
+    "dispatch": {"minato":[242,50,"haul",-1]},
+    "away": {"minato":[406,50,"haul"]},
+    "port": {"minato":[141,43]},
+    "port_pair": {"minato":[138,43],"mei":[210,43,"stand",-1]},
+    "together": {"minato":[145,43],"saeki":[210,43,"stand",-1]},
+    "screen": {"minato":[131,45],"saeki":[189,45,"stand",-1]},
+    "bridge": {"minato":[114,45],"saeki":[252,45,"stand",-1]},
+    "leaving": {"minato":[114,45,"stand",-1],"saeki":[252,45,"stand",-1]},
+    "fold": {"mei":[269,49,"desk",-1]},
+    "front": {"mei":[259,50,"stand",-1]},
+    "seated": {"mei":[134,88,"seat"]},
+    "paperwork": {"mei":[151,46]},
+    "route": {"qiu":[134,69]},
+    "aside": {"qiu":[321,50,"stand",-1]},
+    "window": {"minato":[134,88,"seat"],"qiu":[250,88,"seat",-1]},
+    "quote": {"qiu":[134,88,"seat"]}
+  },
+  "pages": {
+    "fish": [
+      {"stage":"street"},
+      {"stage":"street","cue":"阿禾拿筷子","gestures":{"ahe":"吆喝"},"expressions":{"minato_child":"盯紧"}},
+      {"stage":"street","speaker":"阿禾","voice":"ahe","expressions":{"ahe":"叫好","luwen_child":"回望"}},
+      {"stage":"street","speaker":"阿禾","voice":"ahe","expressions":{"ahe":"叫好"}},
+      {"stage":"street"},
+      {"stage":"street","cue":"年纪不够，","expressions":{"ahe":"愣住","luwen_child":"担心"}},
+      {"stage":"street","speaker":"小湊","voice":"minato_child","expressions":{"minato_child":"出主意","ahe":"等着看"}},
+      {"stage":"street","speaker":"阿禾","voice":"ahe","expressions":{"ahe":"嘴硬"}},
+      {"stage":"share","cue":"阿禾往他碗","gestures":{"ahe":"分芋头"}}
+    ],
+    "heads": [
+      {"stage":"east"},
+      {"stage":"east","speaker":"阿禾","voice":"ahe","expressions":{"ahe":"叫好","minato_child":"盯紧"}},
+      {"stage":"east","cue":"试车停稳，","gestures":{"minato_child":"举手"},"expressions":{"luwen_child":"回望"}},
+      {"stage":"east","cue":"隔着第二扇","expressions":{"minato_child":"摇头"}},
+      {"stage":"east","cue":"陆闻想，待","expressions":{"luwen_child":"担心"}},
+      {"stage":"wave","cue":"他往前挪了","gestures":{"luwen_child":"招手","minato_child":"举手"},"steps":{"luwen_child":36}},
+      {"stage":"wave","speaker":"阿禾","voice":"ahe","gestures":{"ahe":"吆喝"}},
+      {"stage":"wave","cue":"两个人都转","gestures":{"ahe":"数人"},"expressions":{"minato_child":"盯紧"}}
+    ],
+    "first": [
+      {"stage":"hook"},
+      {"stage":"train","cue":"第一辆车进","gestures":{"ahe":"举喇叭"}},
+      {"stage":"train","speaker":"阿禾","voice":"ahe","gestures":{"ahe":"开口"}},
+      {"stage":"train","cue":"一排空货架","expressions":{"ahe":"愣住","luwen_child":"担心"}},
+      {"stage":"train","cue":"阿禾等那辆","gestures":{"ahe":"递喇叭"}},
+      {"stage":"supper","cue":"晚上三个人","gestures":{"ahe":"抢回","luwen_child":"夹芋头"}}
+    ],
+    "dumpling": [
+      {"stage":"arrival","cue":"进来两个人","gestures":{"minato":"卸肩带"}},
+      {"stage":"arrival","speaker":"敞领口的","expressions":{"minato":"收声"}},
+      {"stage":"arrival","speaker":"陆闻"},
+      {"stage":"bar","cue":"陆闻端出来","expressions":{"minato":"等下文"}},
+      {"stage":"bar","speaker":"陆闻","expressions":{"minato":"认出"}},
+      {"stage":"bar","cue":"瘦了。眉毛","expressions":{"minato":"收声"}},
+      {"stage":"bar","speaker":"敞领口的","expressions":{"minato":"等下文"}},
+      {"stage":"bar","cue":"那人望着陆","expressions":{"minato":"摇头"}}
+    ],
+    "wait": [
+      {"stage":"bar","speaker":"敞领口的","expressions":{"minato":"等下文"}},
+      {"stage":"bar","speaker":"陆闻","expressions":{"minato":"收声"}},
+      {"stage":"bar","speaker":"敞领口的"},
+      {"stage":"bar","speaker":"许平","voice":"minato","expressions":{"minato":"回敬"}},
+      {"stage":"bar","speaker":"敞领口的","expressions":{"minato":"摇头"}},
+      null
+    ],
+    "name": [
+      {"stage":"bar","speaker":"陆闻","expressions":{"minato":"认出"}},
+      {"stage":"bar","speaker":"敞领口的","expressions":{"minato":"收声"}},
+      {"stage":"arrival","cue":"旁边的人把","gestures":{"minato":"搭肩带"}},
+      {"stage":"loaded","speaker":"拎肩带的人","voice":"minato","expressions":{"minato":"直说"}},
+      null
+    ],
+    "delivery": [
+      {"stage":"supply","cue":"上回拎肩带","gestures":{"minato":"卸肩带"}},
+      {"stage":"supply","speaker":"许平","voice":"minato","expressions":{"minato":"试问"}},
+      {"stage":"supply","speaker":"陆闻","expressions":{"minato":"等下文"}},
+      {"stage":"supply","speaker":"许平","voice":"minato","expressions":{"minato":"直说"}},
+      {"stage":"supply","cue":"最底下一箱","gestures":{"minato":"指明"}},
+      {"stage":"supply","speaker":"陆闻","expressions":{"minato":"收声"}},
+      {"stage":"supply","speaker":"许平","voice":"minato","expressions":{"minato":"试问"}}
+    ],
+    "distant": [
+      {"stage":"dispatch","speaker":"许平","voice":"minato","expressions":{"minato":"直说"}},
+      {"stage":"dispatch","speaker":"陆闻","expressions":{"minato":"收声"}},
+      {"stage":"away","steps":{"minato":164}}
+    ],
+    "ten": [
+      {"stage":"bar","speaker":"许平","voice":"minato","expressions":{"minato":"直说"}},
+      {"stage":"bar","cue":"陆闻把手从","expressions":{"minato":"等下文"}},
+      {"stage":"bar","speaker":"许平","voice":"minato","expressions":{"minato":"回敬"}},
+      {"stage":"bar","cue":"陆闻挨着案","gestures":{"minato":"埋头笑"}},
+      {"stage":"bar","speaker":"许平","voice":"minato","expressions":{"minato":"回敬"}},
+      {"stage":"bar"},
+      {"stage":"bar","speaker":"许平","voice":"minato","expressions":{"minato":"宽慰"}},
+      {"stage":"bar","speaker":"许平","voice":"minato","expressions":{"minato":"试问"}},
+      {"stage":"bar","speaker":"陆闻","expressions":{"minato":"收声"}},
+      {"stage":"bar","cue":"许平把肉让","gestures":{"minato":"剥蛋"}}
+    ],
+    "child": [
+      {"stage":"bar","speaker":"陆闻","expressions":{"minato":"认出"}},
+      {"stage":"bar","speaker":"陆闻","expressions":{"minato":"等下文"}},
+      {"stage":"bar","speaker":"许平","voice":"minato","expressions":{"minato":"宽慰"}},
+      {"stage":"bar","speaker":"陆闻","expressions":{"minato":"摇头"}},
+      {"stage":"bar","speaker":"许平","voice":"minato","expressions":{"minato":"回敬"}},
+      {"stage":"bar","speaker":"陆闻","expressions":{"minato":"收声"}},
+      {"stage":"bar","speaker":"许平","voice":"minato","expressions":{"minato":"试问"}},
+      {"stage":"bar","cue":"陆闻的脚跟","expressions":{"minato":"等下文"}},
+      {"stage":"bar","speaker":"许平","voice":"minato","expressions":{"minato":"直说"}},
+      {"stage":"bar","speaker":"陆闻","expressions":{"minato":"收声"}},
+      {"stage":"bar","speaker":"许平","voice":"minato","expressions":{"minato":"宽慰"}}
+    ],
+    "father_msg": [
+      {"stage":"doorstep","cue":"许平快走到","expressions":{"minato":"收声"}},
+      {"stage":"doorstep","speaker":"许平","voice":"minato","expressions":{"minato":"试问"}},
+      {"stage":"doorstep","speaker":"许平","voice":"minato","expressions":{"minato":"直说"}},
+      {"stage":"doorstep","cue":"冰柜上贴着","gestures":{"minato":"指明"}},
+      {"stage":"doorstep","speaker":"许平","voice":"minato","expressions":{"minato":"宽慰"}}
+    ],
+    "invite": [
+      {"stage":"doorstep","speaker":"许平","voice":"minato","expressions":{"minato":"试问"}},
+      {"stage":"doorstep","speaker":"陆闻","expressions":{"minato":"等下文"}},
+      {"stage":"doorstep","speaker":"许平","voice":"minato","expressions":{"minato":"直说"}},
+      {"stage":"doorstep","cue":"许平走到门","expressions":{"minato":"认出"}},
+      {"stage":"doorstep","speaker":"许平","voice":"minato","expressions":{"minato":"宽慰"}},
+      {"stage":"doorstep","speaker":"陆闻","expressions":{"minato":"摇头"}},
+      {"stage":"doorstep","speaker":"许平","voice":"minato","expressions":{"minato":"回敬"}}
+    ],
+    "safe": [
+      {"stage":"doorstep","speaker":"许平","voice":"minato","expressions":{"minato":"宽慰"}},
+      {"stage":"doorstep","speaker":"陆闻","expressions":{"minato":"收声"}},
+      {"stage":"doorstep","cue":"许平弯腰去","gestures":{"minato":"指明"}}
+    ],
+    "flat": [
+      {"stage":"port"},
+      {"stage":"port","cue":"带看的人把","gestures":{"minato":"指明"}},
+      {"stage":"port","speaker":"湊","voice":"minato","expressions":{"minato":"直说"}},
+      {"stage":"port","cue":"他想留下来","expressions":{"minato":"等下文"}},
+      {"stage":"port","speaker":"湊","voice":"minato","expressions":{"minato":"试问"}},
+      {"stage":"port","cue":"屏幕右边，","expressions":{"minato":"收声"}},
+      {"stage":"port","cue":"他跟人说好","expressions":{"minato":"摇头"}}
+    ],
+    "shoes": [
+      null,
+      {"stage":"port_pair","cue":"下午，梅姐","expressions":{"mei":"看出"}},
+      {"stage":"port_pair","speaker":"梅姐","voice":"mei","expressions":{"mei":"追问","minato":"等下文"}},
+      {"stage":"port_pair","cue":"轮到她退鞋","expressions":{"mei":"掂量"}},
+      {"stage":"port_pair","speaker":"湊","voice":"minato","expressions":{"minato":"直说","mei":"听清"}},
+      {"stage":"port_pair","speaker":"梅姐","voice":"mei","expressions":{"mei":"打趣","minato":"认出"}}
+    ],
+    "ladder": [
+      {"stage":"together"},
+      {"stage":"together","speaker":"修一","voice":"saeki","expressions":{"minato":"等下文"}},
+      {"stage":"together","cue":"湊朝办事厅","expressions":{"minato":"收声"}},
+      {"stage":"together","speaker":"湊","voice":"minato","expressions":{"minato":"宽慰"}},
+      {"stage":"port"},
+      {"stage":"port","cue":"屏上最后问","expressions":{"minato":"等下文"}},
+      {"stage":"port","cue":"他按了确定","gestures":{"minato":"指明"}}
+    ],
+    "mei": [
+      {"stage":"fold","gate":"private"},
+      {"stage":"fold","gate":"!private"},
+      {"stage":"fold","cue":"屏上有条新","expressions":{"mei":"看出"}},
+      {"stage":"fold","speaker":"广告"},
+      {"stage":"fold","speaker":"陆闻","expressions":{"mei":"听清"}},
+      {"stage":"fold","speaker":"梅姐","voice":"mei","expressions":{"mei":"打趣"}},
+      {"stage":"fold","speaker":"梅姐","voice":"mei","expressions":{"mei":"报数"}},
+      {"stage":"fold","speaker":"陆闻","expressions":{"mei":"掂量"}},
+      {"stage":"fold","speaker":"梅姐","voice":"mei","expressions":{"mei":"打趣"}},
+      {"stage":"fold","speaker":"陆闻","expressions":{"mei":"听清"}},
+      {"stage":"fold","speaker":"梅姐","voice":"mei","expressions":{"mei":"报数"}}
+    ],
+    "page": [
+      {"stage":"fold","speaker":"陆闻","expressions":{"mei":"听清"}},
+      {"stage":"fold","speaker":"梅姐","voice":"mei","expressions":{"mei":"追问"}},
+      {"stage":"fold","cue":"她等到一份","expressions":{"mei":"掂量"}},
+      {"stage":"fold","speaker":"梅姐","voice":"mei","expressions":{"mei":"报数"}},
+      {"stage":"fold","cue":"折页上有她","gestures":{"mei":"圈月份"}},
+      {"stage":"fold","speaker":"梅姐","voice":"mei","expressions":{"mei":"追问"}}
+    ],
+    "call": [
+      {"stage":"fold","speaker":"韩启明","expressions":{"mei":"听清"}},
+      {"stage":"fold","speaker":"梅姐","voice":"mei","expressions":{"mei":"追问"}},
+      {"stage":"fold","speaker":"韩启明","expressions":{"mei":"掂量"}},
+      {"stage":"fold","speaker":"梅姐","voice":"mei","expressions":{"mei":"追问"}},
+      {"stage":"fold","speaker":"韩启明","expressions":{"mei":"看出"}},
+      {"stage":"fold","speaker":"梅姐","voice":"mei","expressions":{"mei":"报数"}},
+      {"stage":"fold","speaker":"韩启明","expressions":{"mei":"听清"}},
+      {"stage":"fold","cue":"她把折页翻","expressions":{"mei":"掂量"}}
+    ],
+    "own": [
+      {"stage":"fold","cue":"梅姐自己到","expressions":{"mei":"看出"}},
+      {"stage":"fold","speaker":"梅姐","voice":"mei","expressions":{"mei":"报数"}},
+      {"stage":"fold","speaker":"梅姐","voice":"mei","expressions":{"mei":"追问"}},
+      {"stage":"fold","cue":"她把折页夹","expressions":{"mei":"掂量"}}
+    ],
+    "qiu": [
+      {"stage":"route"},
+      {"stage":"route","cue":"邱文海伸手","gestures":{"qiu":"转正"}},
+      {"stage":"route","speaker":"邱文海","voice":"qiu","expressions":{"qiu":"开价"}},
+      {"stage":"route","cue":"他把线路图","gestures":{"qiu":"推图"}},
+      {"stage":"route","speaker":"邱文海","voice":"qiu","expressions":{"qiu":"还价"}},
+      {"stage":"route","speaker":"邱文海","voice":"qiu","expressions":{"qiu":"笑问"}},
+      {"stage":"route","cue":"陆闻没答。","expressions":{"qiu":"估量"}}
+    ],
+    "handoff": [
+      null,
+      null,
+      {"stage":"aside","cue":"他把两份饭","expressions":{"qiu":"留步"},"steps":{"qiu":18}}
+    ],
+    "leave_msg": [
+      {"stage":"front","cue":"梅姐再来问","expressions":{"mei":"掂量"}},
+      {"stage":"front","speaker":"梅姐","voice":"mei","expressions":{"mei":"报数"}}
+    ],
+    "no_wash": [
+      {"stage":"arrival","cue":"许平看完邱","expressions":{"minato":"摇头"}},
+      {"stage":"arrival","speaker":"许平","voice":"minato","expressions":{"minato":"直说"}},
+      {"stage":"arrival","speaker":"陆闻","expressions":{"minato":"等下文"}}
+    ],
+    "wash": [
+      {"stage":"arrival","gate":"movie","speaker":"许平","voice":"minato","expressions":{"minato":"试问"}},
+      {"stage":"arrival","speaker":"许平","voice":"minato","expressions":{"minato":"直说"}},
+      {"stage":"arrival","speaker":"许平","voice":"minato","expressions":{"minato":"回敬"}},
+      {"stage":"arrival","gate":"lent","speaker":"许平","voice":"minato","expressions":{"minato":"试问"}},
+      {"stage":"arrival","cue":"水槽边，许","gestures":{"minato":"洗盘"}}
+    ],
+    "water": [
+      {"stage":"arrival","speaker":"陆闻","expressions":{"minato":"等下文"}},
+      {"stage":"arrival","speaker":"许平","voice":"minato","expressions":{"minato":"试问"}},
+      {"stage":"arrival","speaker":"陆闻","gestures":{"minato":"洗盘"}},
+      {"stage":"arrival","cue":"许平握着龙","expressions":{"minato":"收声"}},
+      {"stage":"arrival","speaker":"陆闻","expressions":{"minato":"等下文"}},
+      {"stage":"arrival","speaker":"许平","voice":"minato","expressions":{"minato":"直说"}},
+      {"stage":"arrival","speaker":"陆闻","expressions":{"minato":"收声"}},
+      {"stage":"arrival","gate":"signed","speaker":"陆闻","expressions":{"minato":"认出"}},
+      {"stage":"arrival","gate":"!signed","speaker":"陆闻","expressions":{"minato":"摇头"}},
+      {"stage":"arrival","speaker":"许平","voice":"minato","expressions":{"minato":"试问"}},
+      {"stage":"arrival","speaker":"陆闻","expressions":{"minato":"等下文"}},
+      {"stage":"arrival","speaker":"许平","voice":"minato","expressions":{"minato":"直说"}},
+      {"stage":"arrival","speaker":"陆闻","expressions":{"minato":"收声"}}
+    ],
+    "plate": [
+      {"stage":"arrival","speaker":"许平","voice":"minato","expressions":{"minato":"直说"}},
+      {"stage":"arrival","cue":"陆闻伸手去","gestures":{"minato":"递盘"}},
+      {"stage":"arrival","speaker":"陆闻","expressions":{"minato":"等下文"}},
+      {"stage":"arrival","cue":"盘子还在两","gestures":{"minato":"递盘"}},
+      {"stage":"arrival","speaker":"许平","voice":"minato","expressions":{"minato":"试问"}},
+      {"stage":"arrival","cue":"盘子一歪，","expressions":{"minato":"收声"}},
+      {"stage":"arrival","speaker":"许平","voice":"minato","expressions":{"minato":"直说"}},
+      null
+    ],
+    "price": [
+      {"stage":"arrival","speaker":"许平","voice":"minato","expressions":{"minato":"直说"}},
+      {"stage":"arrival","cue":"他把盘子倒","gestures":{"minato":"递盘"}},
+      null
+    ],
+    "return_plate": [
+      {"stage":"arrival","cue":"许平真把盘","gestures":{"minato":"递盘"}},
+      {"stage":"bar","speaker":"陆闻","expressions":{"minato":"等下文"}},
+      {"stage":"bar","speaker":"许平","voice":"minato","expressions":{"minato":"直说"}},
+      {"stage":"bar","speaker":"许平","voice":"minato","expressions":{"minato":"宽慰"}},
+      {"stage":"bar","cue":"他把左手腕","gestures":{"minato":"搭腕"}},
+      {"stage":"bar","speaker":"许平","voice":"minato","expressions":{"minato":"回敬"}},
+      {"stage":"bar","speaker":"陆闻","expressions":{"minato":"收声"}},
+      {"stage":"bar","speaker":"许平","voice":"minato","expressions":{"minato":"试问"}}
+    ],
+    "noodle": [
+      {"stage":"seated","speaker":"梅姐","voice":"mei","expressions":{"mei":"打趣"}},
+      {"stage":"seated","speaker":"陆闻","expressions":{"mei":"听清"}},
+      {"stage":"seated","speaker":"梅姐","voice":"mei","expressions":{"mei":"报数"}},
+      {"stage":"seated","cue":"旧约上有她","expressions":{"mei":"掂量"}},
+      {"stage":"seated","speaker":"陆闻","expressions":{"mei":"看出"}},
+      {"stage":"seated","speaker":"梅姐","voice":"mei","expressions":{"mei":"报数"}},
+      {"stage":"seated","speaker":"梅姐","voice":"mei","expressions":{"mei":"打趣"}},
+      {"stage":"seated","cue":"陆闻伸手去","gestures":{"mei":"停筷"}},
+      {"stage":"seated","speaker":"梅姐","voice":"mei","expressions":{"mei":"追问"}}
+    ],
+    "number": [
+      {"stage":"seated","speaker":"梅姐","voice":"mei","expressions":{"mei":"追问"}},
+      {"stage":"seated","cue":"她等到陆闻","expressions":{"mei":"掂量"}},
+      {"stage":"seated","speaker":"梅姐","voice":"mei","expressions":{"mei":"报数"}},
+      {"stage":"seated","speaker":"陆闻","expressions":{"mei":"听清"}},
+      {"stage":"seated","cue":"梅姐不念了","expressions":{"mei":"看出"}},
+      {"stage":"seated","speaker":"陆闻","expressions":{"mei":"听清"}},
+      {"stage":"seated","speaker":"梅姐","voice":"mei","expressions":{"mei":"打趣"}},
+      {"stage":"seated","speaker":"梅姐","voice":"mei","expressions":{"mei":"报数"}},
+      {"stage":"seated","speaker":"梅姐","voice":"mei","expressions":{"mei":"追问"}},
+      {"stage":"seated","speaker":"陆闻","expressions":{"mei":"听清"}}
+    ],
+    "terms": [
+      null,
+      null,
+      null,
+      null,
+      {"stage":"front","cue":"陆闻摸着门","expressions":{"mei":"听清"}},
+      {"stage":"front","speaker":"梅姐","voice":"mei","expressions":{"mei":"打趣"}}
+    ],
+    "limit": [
+      {"stage":"seated","speaker":"陆闻","expressions":{"mei":"听清"}},
+      {"stage":"seated","speaker":"梅姐","voice":"mei","expressions":{"mei":"报数"}},
+      {"stage":"seated","speaker":"陆闻","expressions":{"mei":"掂量"}},
+      {"stage":"seated","speaker":"梅姐","voice":"mei","expressions":{"mei":"追问"}},
+      {"stage":"seated","cue":"她把纸摊开","gestures":{"mei":"备笔"}}
+    ],
+    "shoe": [
+      null,
+      {"stage":"seated","cue":"梅姐坐下吃","gestures":{"mei":"看扣"}},
+      {"stage":"seated","speaker":"梅姐","voice":"mei","expressions":{"mei":"打趣"}},
+      {"stage":"seated","cue":"她停了筷子","gestures":{"mei":"停筷"}},
+      {"stage":"seated","speaker":"梅姐","voice":"mei","expressions":{"mei":"报数"}}
+    ],
+    "sunday": [
+      {"stage":"arrival","gate":"truth","speaker":"许平","voice":"minato","expressions":{"minato":"回敬"}},
+      {"stage":"arrival","gate":"truth","cue":"陆闻这才把","expressions":{"minato":"等下文"}},
+      {"stage":"window"},
+      {"stage":"window","cue":"邱文海正拿","gestures":{"qiu":"分瓜子"},"expressions":{"minato":"等下文"}},
+      {"stage":"window","speaker":"邱文海","voice":"qiu","expressions":{"qiu":"开价","minato":"收声"}},
+      {"stage":"window","speaker":"许平","voice":"minato","expressions":{"minato":"试问","qiu":"试探"}},
+      {"stage":"window","cue":"邱文海把两","gestures":{"qiu":"拢回"},"expressions":{"minato":"摇头"}},
+      {"stage":"window","speaker":"许平","voice":"minato","expressions":{"minato":"直说","qiu":"估量"}},
+      {"stage":"window","speaker":"邱文海","voice":"qiu","expressions":{"qiu":"还价"}},
+      {"stage":"window","cue":"卖光一锅饭","expressions":{"qiu":"留步"}},
+      {"stage":"window","speaker":"陆闻","expressions":{"qiu":"试探","minato":"等下文"}},
+      {"stage":"window","speaker":"邱文海","voice":"qiu","expressions":{"qiu":"笑问"}}
+    ],
+    "hour": [
+      {"stage":"window","speaker":"邱文海","voice":"qiu","expressions":{"qiu":"笑问","minato":"收声"}},
+      {"stage":"window","speaker":"陆闻","expressions":{"minato":"认出","qiu":"估量"}},
+      {"stage":"window","speaker":"邱文海","voice":"qiu","expressions":{"qiu":"还价"}},
+      {"stage":"window","gate":"promised","cue":"梅姐在等回","expressions":{"qiu":"留步"}},
+      {"stage":"window","gate":"!promised","cue":"梅姐已经去","expressions":{"qiu":"试探"}}
+    ],
+    "refuse": [
+      {"stage":"window","speaker":"许平","voice":"minato","expressions":{"minato":"直说","qiu":"试探"}},
+      {"stage":"window","cue":"邱文海笑了","expressions":{"qiu":"留步"}},
+      {"stage":"window","speaker":"陆闻","expressions":{"minato":"等下文","qiu":"估量"}},
+      {"stage":"window","speaker":"邱文海","voice":"qiu","expressions":{"qiu":"还价"}}
+    ],
+    "sit": [
+      {"stage":"window","speaker":"邱文海","voice":"qiu","expressions":{"qiu":"笑问"}},
+      {"stage":"window","speaker":"许平","voice":"minato","expressions":{"minato":"直说","qiu":"估量"}},
+      {"stage":"window","speaker":"邱文海","voice":"qiu","expressions":{"qiu":"开价","minato":"等下文"}}
+    ],
+    "clock": [
+      {"stage":"window","speaker":"陆闻","expressions":{"minato":"认出","qiu":"估量"}},
+      {"stage":"window","speaker":"许平","voice":"minato","expressions":{"minato":"直说","qiu":"试探"}},
+      {"stage":"window","cue":"邱文海报了","expressions":{"minato":"收声","qiu":"留步"}},
+      null,
+      null
+    ],
+    "kitchen": [
+      {"stage":"quote"},
+      {"stage":"quote","speaker":"陆闻","expressions":{"qiu":"试探"}},
+      {"stage":"quote","speaker":"邱文海","voice":"qiu","expressions":{"qiu":"还价"}},
+      {"stage":"quote","cue":"眼下只一班","expressions":{"qiu":"留步"}}
+    ],
+    "depot": [
+      {"stage":"paperwork","cue":"前两晚食堂","expressions":{"mei":"掂量"}},
+      null,
+      {"stage":"paperwork","speaker":"梅姐","voice":"mei","expressions":{"mei":"追问"}},
+      {"stage":"paperwork","speaker":"陆闻","expressions":{"mei":"听清"}},
+      null,
+      null,
+      null
+    ],
+    "after_c": [
+      {"stage":"paperwork","cue":"陆闻拎着两","expressions":{"mei":"听清"}},
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "cinema": [
+      {"stage":"screen","cue":"窗口的姑娘","expressions":{"minato":"认出"}},
+      {"stage":"screen","speaker":"许平","voice":"minato","expressions":{"minato":"回敬"}},
+      {"stage":"screen","cue":"滑道出口垫","gestures":{"minato":"指明"}},
+      {"stage":"screen","cue":"放到半道，","expressions":{"minato":"等下文"}},
+      {"stage":"screen","cue":"等灯亮起来","expressions":{"minato":"收声"}},
+      {"stage":"screen","speaker":"许平","voice":"minato","expressions":{"minato":"试问"}},
+      {"stage":"screen","speaker":"修一","voice":"saeki","expressions":{"minato":"摇头"}},
+      {"stage":"screen","speaker":"许平","voice":"minato","expressions":{"minato":"直说"}},
+      {"stage":"screen","speaker":"许平","voice":"minato","expressions":{"minato":"宽慰"}}
+    ],
+    "bridge": [
+      {"stage":"screen","speaker":"修一","voice":"saeki","expressions":{"minato":"收声"}},
+      {"stage":"screen","cue":"儿子把手里","gestures":{"minato":"指明"}},
+      {"stage":"screen","speaker":"许平","voice":"minato","expressions":{"minato":"直说"}},
+      {"stage":"screen","speaker":"修一","voice":"saeki","expressions":{"minato":"认出"}},
+      {"stage":"screen"},
+      {"stage":"screen","speaker":"许平","voice":"minato","expressions":{"minato":"试问"}},
+      {"stage":"screen","speaker":"修一","voice":"saeki","expressions":{"minato":"认出"}},
+      {"stage":"screen","speaker":"许平","voice":"minato","expressions":{"minato":"回敬"}},
+      {"stage":"leaving"},
+      {"stage":"leaving","speaker":"修一","voice":"saeki"},
+      {"stage":"bridge","cue":"已经快走到","expressions":{"minato":"认出"}},
+      {"stage":"bridge","speaker":"许平","voice":"minato","expressions":{"minato":"试问"}},
+      {"stage":"bridge","speaker":"修一","voice":"saeki","expressions":{"minato":"等下文"}},
+      {"stage":"bridge","speaker":"许平","voice":"minato","expressions":{"minato":"回敬"}}
+    ],
+    "tang": [
+      {"stage":"bar","speaker":"许平","voice":"minato","expressions":{"minato":"直说"}},
+      {"stage":"bar","speaker":"许平","voice":"minato","expressions":{"minato":"宽慰"}},
+      {"stage":"bar","cue":"他伸手从陆","gestures":{"minato":"剥蛋"}},
+      {"stage":"bar","speaker":"许平","voice":"minato","expressions":{"minato":"直说"}},
+      {"stage":"bar","speaker":"陆闻","expressions":{"minato":"等下文"}},
+      {"stage":"bar","speaker":"许平","voice":"minato","expressions":{"minato":"回敬"}},
+      {"stage":"bar","speaker":"许平","voice":"minato","expressions":{"minato":"直说"}},
+      {"stage":"bar","cue":"他拿指甲刮","gestures":{"minato":"剥蛋"}},
+      {"stage":"bar","speaker":"许平","voice":"minato","expressions":{"minato":"宽慰"}}
+    ]
+  }
+}

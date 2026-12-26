@@ -3,7 +3,7 @@
 return function(leg,lower,torso,arm,head,stool)
   return function(p,d,act,i,pose)
     local desk,stand=pose=="desk",pose=="stand"
-    local v=assert(d.cue(act,i),act)
+    local v=assert(d.cue(act,i,pose),act)
     local x=(stand and -1 or d.forward or 0)+(v.shift or 0)
     local y=d.height+(stand and 0 or 3)+(v.bob or 0)
     if stand then
@@ -22,6 +22,7 @@ return function(leg,lower,torso,arm,head,stool)
       local sx=x+(near and w or -w)
       local ex=t[3] or (near and math.min(w+3,math.max(0,t[1]+10)) or math.min(-w-2,t[1]+6))
       local ey=t[4] or math.min(38,math.max(31,t[2]+10))
+      if stand and d.emotions and t[2]>40 and not t[3] then ex=sx+(near and 2 or -2);ey=36 end
       arm(p,d,near,sx,y+25,ex,ey,t[1],t[2],false,false)
     end
     reach(false,a)

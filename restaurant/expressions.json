@@ -242,5 +242,111 @@
       "凑近": "peer",
       "摸封条": "reach"
     }
+  },
+  "minato": {
+    "speaker": {
+      "试问": "probe",
+      "回敬": "dry",
+      "直说": "firm",
+      "宽慰": "ease"
+    },
+    "listener": {
+      "认出": "recognise",
+      "收声": "withhold",
+      "摇头": "decline",
+      "等下文": "waitword"
+    },
+    "gestures": {
+      "卸肩带": "release",
+      "搭肩带": "fasten",
+      "洗盘": "rinse",
+      "递盘": "carry",
+      "指明": "point",
+      "埋头笑": "laugh",
+      "剥蛋": "peel",
+      "搭腕": "pass"
+    }
+  },
+  "mei": {
+    "speaker": {
+      "追问": "press",
+      "报数": "dictate",
+      "打趣": "tease"
+    },
+    "listener": {
+      "掂量": "weigh",
+      "看出": "spot",
+      "听清": "listenhard"
+    },
+    "gestures": {
+      "圈月份": "note",
+      "停筷": "halt",
+      "备笔": "ready",
+      "看扣": "clasp"
+    }
+  },
+  "qiu": {
+    "speaker": {
+      "开价": "quote",
+      "还价": "bargain",
+      "笑问": "amuse"
+    },
+    "listener": {
+      "估量": "consider",
+      "试探": "test",
+      "留步": "reserve"
+    },
+    "gestures": {
+      "转正": "square",
+      "推图": "slide",
+      "分瓜子": "split",
+      "拢回": "gather"
+    }
+  },
+  "ahe": {
+    "speaker": {
+      "叫好": "cheer",
+      "嘴硬": "retort"
+    },
+    "listener": {
+      "愣住": "freeze",
+      "等着看": "counting"
+    },
+    "gestures": {
+      "吆喝": "call",
+      "数人": "count",
+      "举喇叭": "horn",
+      "开口": "announce",
+      "递喇叭": "offer",
+      "分芋头": "share",
+      "抢回": "snatch"
+    }
+  },
+  "minato_child": {
+    "speaker": {
+      "出主意": "suggest",
+      "问起": "ask"
+    },
+    "listener": {
+      "摇头": "shake",
+      "盯紧": "watching"
+    },
+    "gestures": {
+      "举手": "signal"
+    }
+  },
+  "luwen_child": {
+    "speaker": {
+      "迟疑": "hesitate",
+      "接话": "answer"
+    },
+    "listener": {
+      "担心": "worry",
+      "回望": "lookback"
+    },
+    "gestures": {
+      "招手": "wave",
+      "夹芋头": "taro"
+    }
   }
 }

@@ -202,6 +202,7 @@ func _render(advancing := false) -> void:
 		$Stage/Prop.present(flow.page.get("prop",""),flow.state.seen.size() if flow.at_last_line() else 0)
 	_stage_map_actors()
 	$Stage/ChapterCast.show_line(flow,$Stage/Prop,detail)
+	$Stage/StoryCast.show_line(flow,$Stage/Prop,detail)
 
 # Use the same identity and speaker state as the bar. Keep the original nodes
 # in their seats so a cut back to the interior restores its exact draw order.

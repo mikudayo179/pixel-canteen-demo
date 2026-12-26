@@ -1,0 +1,194 @@
+{
+  "side": {
+    "order": "rows",
+    "span": 12,
+    "distinct_expressions": {
+      "probe_right": 4,
+      "dry_right": 4,
+      "firm_right": 4,
+      "ease_right": 4,
+      "recognise_right": 4,
+      "withhold_right": 4,
+      "decline_right": 4,
+      "waitword_right": 4
+    },
+    "visible_details": {
+      "idle_right": {
+        "Hair": 65,
+        "Collar": 18
+      },
+      "haul_walk_right": {"Harness": 64},
+      "haul_firm_right": {"Harness": 64},
+      "haul_withhold_right": {"Harness": 64},
+      "haul_right": {
+        "Harness": 64
+      },
+      "wait_right": {
+        "Hair": 57
+      }
+    },
+    "prop_tags": {
+      "Harness": [
+        "haul_right",
+        "release_right",
+        "fasten_right",
+        "haul_walk_right",
+        "haul_firm_right",
+        "haul_withhold_right"
+      ],
+      "Dish": [
+        "rinse_right",
+        "carry_right"
+      ],
+      "Egg": [
+        "peel_right"
+      ]
+    },
+    "diner": {
+      "settle": 1.03,
+      "wait": 1.1,
+      "talk": 1.04,
+      "bite": 0.99,
+      "soup": true
+    },
+    "cues": [
+      {
+        "name": "haul",
+        "ms": [1280,90,1170,920],
+        "pose": "stand",
+        "loop": true
+      },
+      {
+        "name": "release",
+        "ms": [130,115,120,130,150,225,135,155,210],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "fasten",
+        "ms": [125,130,120,150,165,120,150,145,135],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "rinse",
+        "ms": [180,165,150,145,160,180,260,360,190,210],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "carry",
+        "ms": [130,150,180,290,460,175,140],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "point",
+        "ms": [125,120,135,130,510,170,155,145],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "laugh",
+        "ms": [135,115,140,110,130,260,165,185,140,210],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "peel",
+        "ms": [145,155,165,155,185,190,210,250],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "pass",
+        "ms": [200,145,165,175,670,265,150,160],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "probe",
+        "ms": [125,142,138,190,440],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_probe",
+        "ms": [125,142,138,190,440],
+        "pose": "stand"
+      },
+      {
+        "name": "dry",
+        "ms": [125,142,138,190,440],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_dry",
+        "ms": [125,142,138,190,440],
+        "pose": "stand"
+      },
+      {
+        "name": "firm",
+        "ms": [125,142,138,190,440],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_firm",
+        "ms": [125,142,138,190,440],
+        "pose": "stand"
+      },
+      {
+        "name": "ease",
+        "ms": [125,142,138,190,440],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_ease",
+        "ms": [125,142,138,190,440],
+        "pose": "stand"
+      },
+      {
+        "name": "recognise",
+        "ms": [190,165,90,290,690],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_recognise",
+        "ms": [190,165,90,290,690],
+        "pose": "stand"
+      },
+      {
+        "name": "withhold",
+        "ms": [190,165,90,290,690],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_withhold",
+        "ms": [190,165,90,290,690],
+        "pose": "stand"
+      },
+      {
+        "name": "decline",
+        "ms": [190,165,90,290,690],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_decline",
+        "ms": [190,165,90,290,690],
+        "pose": "stand"
+      },
+      {
+        "name": "waitword",
+        "ms": [190,165,90,290,690],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_waitword",
+        "ms": [190,165,90,290,690],
+        "pose": "stand"
+      },
+      {"name":"haul_walk","inherit":"walk","pose":"haul","preview":true},
+      {"name":"haul_firm","inherit":"stand_firm","pose":"haul"},
+      {"name":"haul_withhold","inherit":"stand_withhold","pose":"haul"}
+    ]
+  }
+}

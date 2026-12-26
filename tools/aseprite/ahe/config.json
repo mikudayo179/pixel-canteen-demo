@@ -1,0 +1,161 @@
+{
+  "side": {
+    "order": "rows",
+    "span": 12,
+    "distinct_expressions": {
+      "cheer_right": 4,
+      "retort_right": 4,
+      "freeze_right": 4,
+      "counting_right": 4
+    },
+    "visible_details": {
+      "idle_right": {
+        "Hair": 70,
+        "Trim": 22
+      }
+    },
+    "prop_tags": {
+      "Prop": [
+        "call_right",
+        "horn_right",
+        "announce_right",
+        "offer_right",
+        "share_right",
+        "snatch_right"
+      ]
+    },
+    "width": 80,
+    "height": 92,
+    "space": "origin",
+    "origin": [40,6],
+    "foot": [40,85],
+    "dirs": [
+      "right",
+      "left"
+    ],
+    "eye_check": {
+      "colors": [
+        "fff4db",
+        "ffe6c5"
+      ],
+      "span": 4,
+      "max_closed_ms": 145,
+      "open_end": true
+    },
+    "clips": {
+      "idle": {
+        "when": "idle",
+        "dir": "right",
+        "ms": [1100,95,1480,810]
+      },
+      "walk": {
+        "when": "walk",
+        "ms": [41,41,41,41,41,41,41,41,41,41,41,41],
+        "stride": 36,
+        "entry": 10,
+        "gait": "walk"
+      },
+      "speak": {
+        "when": "speak",
+        "dir": "right",
+        "ms": [130,105,140,120,165,215]
+      },
+      "call": {
+        "when": "call",
+        "dir": "right",
+        "pose": "stand",
+        "ms": [120,110,107,165,135,135,310,152,145],
+        "once": true
+      },
+      "count": {
+        "when": "count",
+        "dir": "right",
+        "pose": "stand",
+        "ms": [110,107,196,140,197,230,235],
+        "once": true
+      },
+      "horn": {
+        "when": "horn",
+        "dir": "right",
+        "pose": "stand",
+        "ms": [158,152,138,130,236,125,186],
+        "once": true
+      },
+      "announce": {
+        "when": "announce",
+        "dir": "right",
+        "pose": "stand",
+        "ms": [195,108,170,136,244],
+        "once": true
+      },
+      "offer": {
+        "when": "offer",
+        "dir": "right",
+        "pose": "stand",
+        "ms": [154,167,144,148,162,170,361],
+        "once": true
+      },
+      "share": {
+        "when": "share",
+        "dir": "right",
+        "pose": "bench",
+        "ms": [152,138,145,136,167,135,138,240],
+        "once": true
+      },
+      "snatch": {
+        "when": "snatch",
+        "dir": "right",
+        "pose": "bench",
+        "ms": [150,135,127,172,117,145,203,301],
+        "once": true
+      },
+      "bench": {
+        "when": "bench",
+        "dir": "right",
+        "pose": "bench",
+        "ms": [1050,95,1200,700],
+        "once": false
+      },
+      "cheer": {
+        "when": "cheer",
+        "dir": "right",
+        "pose": "stand",
+        "ms": [125,142,138,190,440],
+        "once": true
+      },
+      "retort": {
+        "when": "retort",
+        "dir": "right",
+        "pose": "stand",
+        "ms": [125,142,138,190,440],
+        "once": true
+      },
+      "freeze": {
+        "when": "freeze",
+        "dir": "right",
+        "pose": "stand",
+        "ms": [190,165,90,290,690],
+        "once": true
+      },
+      "counting": {
+        "when": "counting",
+        "dir": "right",
+        "pose": "stand",
+        "ms": [190,165,90,290,690],
+        "once": true
+      }
+    },
+    "preview": [
+      "walk_right",
+      "speak_right",
+      "walk_left",
+      "call_right",
+      "count_right",
+      "horn_right",
+      "announce_right",
+      "offer_right",
+      "share_right",
+      "snatch_right"
+    ]
+  }
+}

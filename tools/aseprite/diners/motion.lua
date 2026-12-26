@@ -60,9 +60,18 @@ return function(s)
     s.extra={}
     for _,cue in ipairs(s.cues) do
       assert(not clips[cue.name],"Duplicate gesture "..cue.name)
-      local support=70
-      if cue.pose=="desk" or cue.pose=="stand" then support=79 end
-      add(cue.name,cue.ms,{once=not cue.loop,support=support,pose=cue.pose or "seat"})
+      if cue.inherit then
+        -- A garment follows the same head, elbows and stride. Keep the base
+        -- timing and gait checks, including the starting foot.
+        local src=assert(clips[cue.inherit],"Missing base "..cue.inherit)
+        assert(src.gait=="walk" or src.pose=="stand","Only upright variants")
+        add(cue.name,src.ms,{once=src.once,pose=cue.pose,support=79,inherit=cue.inherit,source=src,
+            gait=src.gait,stride=src.stride,entry=src.entry})
+      else
+        local support=70
+        if cue.pose=="desk" or cue.pose=="stand" then support=79 end
+        add(cue.name,cue.ms,{once=not cue.loop,support=support,pose=cue.pose or "seat"})
+      end
       table.insert(s.extra,cue.name)
       if cue.preview then table.insert(s.preview,cue.name.."_right") end
     end

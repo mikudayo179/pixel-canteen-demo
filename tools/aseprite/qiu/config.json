@@ -1,0 +1,125 @@
+{
+  "side": {
+    "order": "rows",
+    "span": 12,
+    "distinct_expressions": {
+      "quote_right": 4,
+      "bargain_right": 4,
+      "amuse_right": 4,
+      "consider_right": 4,
+      "test_right": 4,
+      "reserve_right": 4
+    },
+    "visible_details": {
+      "idle_right": {
+        "Hair": 84,
+        "Fastener": 10
+      }
+    },
+    "prop_tags": {
+      "Stack": [
+        "square_right"
+      ],
+      "Chart": [
+        "slide_right"
+      ],
+      "Seeds": [
+        "split_right",
+        "gather_right"
+      ]
+    },
+    "diner": {
+      "settle": 1.14,
+      "wait": 0.93,
+      "talk": 1.04,
+      "bite": 1.15,
+      "soup": true
+    },
+    "cues": [
+      {
+        "name": "square",
+        "ms": [175,135,105,130,275,140,185,235],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "slide",
+        "ms": [150,140,140,210,250,180,260],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "split",
+        "ms": [200,155,128,140,216,130,154,168,292],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "gather",
+        "ms": [170,140,138,185,168,145,228,245,360],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "quote",
+        "ms": [125,142,138,190,440],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_quote",
+        "ms": [125,142,138,190,440],
+        "pose": "stand"
+      },
+      {
+        "name": "bargain",
+        "ms": [125,142,138,190,440],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_bargain",
+        "ms": [125,142,138,190,440],
+        "pose": "stand"
+      },
+      {
+        "name": "amuse",
+        "ms": [125,142,138,190,440],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_amuse",
+        "ms": [125,142,138,190,440],
+        "pose": "stand"
+      },
+      {
+        "name": "consider",
+        "ms": [190,165,90,290,690],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_consider",
+        "ms": [190,165,90,290,690],
+        "pose": "stand"
+      },
+      {
+        "name": "test",
+        "ms": [190,165,90,290,690],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_test",
+        "ms": [190,165,90,290,690],
+        "pose": "stand"
+      },
+      {
+        "name": "reserve",
+        "ms": [190,165,90,290,690],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_reserve",
+        "ms": [190,165,90,290,690],
+        "pose": "stand"
+      }
+    ]
+  }
+}

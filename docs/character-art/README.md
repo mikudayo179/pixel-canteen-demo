@@ -1,6 +1,6 @@
 # 《层间食堂》角色制作档案
 
-第 1.10 版 · 2026-12-25 · 工程名 Bar Story /《吧台故事》
+第 1.11 版 · 2026-12-26 · 工程名 Bar Story /《吧台故事》
 
 **接手新角色时，先确认这个人站在吧台后还看得见什么。** 用一句话写出远看能认出的身份，以及走近才会注意到的一处生活痕迹。先看原尺寸，再用放大图核对细节。
 
@@ -8,9 +8,11 @@
 
 ## 当前采用的参考
 
+**东口三人、成年湊、梅姐和邱文海 · 2026-12-26**　[六套形象](../story-cast/lineup.png) · [逐帧查看](../story-cast/preview.html) · [实机、源稿与接入说明](story-cast.md)。核对同一人的年龄和别名，先量折凳支点。两个人夹同一块食物要按毫秒核对交接。
+
 **公司工位 · 2026-12-26**　[韩启明推屏](../office/14-push.png)沿用原有动作和提示表。陆闻暂用居家服的素色上衣，桌沿挡住腰以下。[站位与权限核对](../office/README.md)记录了滑椅、通话窗和未出镜人物。服装与构图待作者审阅。
 
-**旧港货栈 · 2026-12-26**　沿用陆闻工作装与站姿，放在[叫号位和近桌之间](../screenshots/mainline-depot.png)。桌沿挡住下半身，切换到单据特写时隐藏角色。梅姐、旧经手人和另一位申请人仍由对白和物件交代。没有重导角色资产，站位待作者审阅。
+**旧港货栈 · 2026-12-26**　沿用陆闻工作装与站姿，放在[叫号位和近桌之间](../screenshots/mainline-depot.png)。桌沿挡住下半身，切换到单据特写时隐藏角色。这批角色接入后，[梅姐出现在货栈全景](../story-cast/depot-2.png)。旧经手人和另一位申请人仍由对白和物件交代，站位待作者审阅。
 
 **地图人物复用 · 2026-12-25**　作者要求所有地图尽量复用、最小改动。陆闻沿用工作装，改为[站着候位](../screenshots/mainline-roof.png)。林澄沿用空手站姿，在[干台旁与陆闻复读](../screenshots/mainline-reader.png)。修一沿用原形象，放在[玻璃后](../entrance/12-diagonal.png)。三人共用[主线站位逻辑](../../counter/mainline.gd)，没有重导图集。具体位置待作者审阅。
 
@@ -43,6 +45,10 @@
 |---|---|---|---|
 | 陆闻 | `player` | `cook` | [已接入的源稿、动作和测试](../LuWen.md)，资源目录为 `luwen` |
 | 佐伯修一 | `saeki` | `owner` | [前任老板，角色卡与验收](shuichi.md) · [全身四姿](../shuichi/side-lineup.png) · [表情试演](expressions.html#saeki) · [终端头像](../shuichi/scenes/saeki-device.png) |
+| 佐伯湊、童年湊 | `minato`、`minato_child` | 东口、食堂、门口、旧港、影院 | [两套年龄与称呼](story-cast.md) · [肩带离店](../story-cast/away.gif) · [父子同场](../story-cast/cinema-6.png) |
+| 梅姐 | `mei` | 门口、食堂、旧港、货栈 | [折凳上圈月份](../story-cast/note.gif) · [端碗实录](../story-cast/mei-meal.gif) |
+| 邱文海 | `qiu` | 店内、门口 | [摆正饭盒](../story-cast/boxes.gif) · [分瓜子](../story-cast/seeds.gif) |
+| 阿禾、童年陆闻 | `ahe`、`luwen_child` | 东口 | [抢芋头](../story-cast/taro.gif) · [六套动作和表情](../story-cast/preview.html) |
 | 韩启明 | `han` | 通话、工位、会议室 | [四人档案](chapter-cast.md) · [转椅和递橘子](../chapter-cast/office.gif) · [动作试演](../chapter-cast/preview.html) |
 | 魏师傅 | `wei` | 师徒桌、验件场次 | [亮封条](../chapter-cast/seal.gif) · [端碗](../chapter-cast/wei-meal.png) |
 | 高个徒弟、小个徒弟 | `apprentice_tall`、`apprentice_short` | 进店、门口、师徒桌 | [同看一块腕屏](../chapter-cast/screen.gif) · [挡脸和咬鱼尾](../chapter-cast/table.gif) |

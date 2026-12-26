@@ -1,0 +1,128 @@
+extends "res://counter/pixels.gd"
+
+# A layout contains [x, y, optional body, optional facing]. A missing row
+# clears this cast only. Remote portraits and map actors keep their own stage.
+const Actor = preload("res://counter/story_actor.gd")
+const Person = preload("res://counter/person.tscn")
+const DIRECTIONS := "res://restaurant/story_directions.json"
+static var book: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DIRECTIONS))
+var actors := {}
+var _layout := ""
+
+# The low table physically supports the food in these shots. Its position
+# follows the cast if the camera places them further along the platform.
+func _draw() -> void:
+	if _layout=="window":
+		_table(148,124,88)
+		_bowl(162,127)
+		_bowl(196,127)
+		if actors.qiu.event not in ["split","gather"]:
+			for x in [217,229]:
+				for j in 6:
+					var u: int = x+j%3*3
+					box(u,126+j%2*2,3,2,DARK)
+					box(u,126+j%2*2,2,1,"f7c890")
+	elif _layout in ["supper","share"]:
+		var x := int(actors.ahe.position.x)-25
+		_table(x-12,109,24)
+		box(x-2,115,5,13,DARK)
+		box(x-1,116,2,11,"9d654c")
+		cut(x-9,126,19,3,DARK)
+		_bowl(x,111)
+
+func _table(x: int, y: int, width: int) -> void:
+	cut(x-1,y-1,width+2,13,DARK,2)
+	box(x,y,width,7,"bc774a")
+	box(x+1,y,width-2,1,"ffd283")
+	box(x,y+7,width,3,"733737")
+	box(x,y+7,width,1,"ef9b57")
+
+func _bowl(x: int, y: int) -> void:
+	cut(x-9,y-1,19,3,"704335")
+	cut(x-8,y-6,17,7,DARK,2)
+	box(x-7,y-5,15,3,"d8e6ce")
+	box(x-5,y-2,11,2,"82a1a4")
+	box(x-5,y-5,11,1,"b86831")
+	box(x-2,y-6,5,2,"fdd17e")
+
+# Check unfiltered lines first. A new optional line must not silently send
+# the following gesture to the previous speaker or to a different branch.
+static func aligned(lines: Array, sheet: Array) -> bool:
+	if lines.size()!=sheet.size():return false
+	for i in lines.size():
+		var row = sheet[i]
+		if row==null:continue
+		if not row is Dictionary or not book.layouts.has(row.get("stage","")):return false
+		var text: String = lines[i]
+		var gate := ""
+		if text.begins_with("?"):
+			gate = text.get_slice("|",0).substr(1)
+			text = text.substr(gate.length()+2)
+		var speaker := text.get_slice("|",0) if text.contains("|") else ""
+		if gate!=row.get("gate","") or speaker!=row.get("speaker",""):return false
+		if not text.begins_with(row.get("cue","")):return false
+	return true
+
+static func direction(flow) -> Dictionary:
+	var sheet: Array = flow.page.get("story_directions",book.pages.get(flow.state.id,[]))
+	if sheet.is_empty() or not aligned(flow.page.lines,sheet):return {}
+	var cursor: int = flow.state.line
+	for i in sheet.size():
+		var raw: String = flow.page.lines[i]
+		if raw.begins_with("?") and not flow.matches(raw.get_slice("|",0).substr(1)):continue
+		if cursor==0:return sheet[i] if sheet[i]!=null else {}
+		cursor -= 1
+	return {}
+
+func show_line(flow, prop: Node2D, detail: bool) -> void:
+	for actor in actors.values():
+		actor.hide()
+		actor.queue_free()
+	actors.clear()
+	var row := direction(flow)
+	_layout = row.get("stage","")
+	queue_redraw()
+	if row.is_empty():return
+	var layout: Dictionary = book.layouts[row.stage]
+	var beat := {} if detail else row
+	var table := get_node_or_null("../View/Depot/Table") if row.stage=="paperwork" else null
+	for id in layout:
+		var mark: Array = layout[id]
+		var at := Vector2(mark[0],mark[1])
+		var pose: String = mark[2] if mark.size()>2 else "stand"
+		var left: bool = mark.size()>3 and mark[3]<0
+		if id=="saeki":
+			# The father's existing portrait sheet is full height, with no
+			# countertop crop. Select his own talking clip for a close-up.
+			var father = Person.instantiate()
+			father.setup("owner",{"id":id},at,true,"portrait")
+			father.look = -1
+			father.speaking = beat.get("voice","")==id
+			father.owner_art.track.select("speak_left" if father.speaking else "idle_left")
+			add_child(father)
+			actors[id] = father
+			continue
+		var actor := Actor.new(id)
+		if table:
+			table.get_parent().add_child(actor)
+			table.get_parent().move_child(actor,table.get_index())
+		else:
+			add_child(actor)
+		actor.play(beat,at,pose,left)
+		actors[id] = actor
+	# Props and hands must never both supply a second copy of the object.
+	match row.stage:
+		"window":
+			prop.present("",0)
+		"quote":
+			prop.position.x = 191
+		"fold":
+			prop.position = Vector2(241,97)
+		"doorstep":
+			prop.position.x = 290
+		"arrival","loaded","route","seated","bar":
+			prop.position.x = 176
+	for id in actors:
+		if id=="saeki":continue
+		if actors[id].event in ["note","square","slide","rinse","carry","split","gather","ready"]:
+			prop.present("",0)

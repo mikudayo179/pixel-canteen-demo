@@ -171,3 +171,18 @@ python tools/preview_chapter_cast.py
 ```
 
 新增角色时可复用 `diners/rig.lua` 的行走、落座和端碗。人物的 `side.lua` 提供身体比例、手部结构、面部与衣着，`d.cue` 控制专属动作。五拍表情在 `diners/reactions.lua` 读取眼神、口型、点头与侧倾。`config.json` 的 `cues` 逐个登记动作名、毫秒表和支点类型。可选 `pose` 为 `seat`、`stand`、`desk`，对应脚踏 70、地面 79、低办公椅地面 79。临时道具用 `prop_tags` 限定，永久识别点用 `visible_details` 检查。按[四人档案](../../docs/character-art/chapter-cast.md)核对现场接触和剧情触发。
+
+## 东口三人、成年湊、梅姐与邱文海
+
+从已有的六份分层源稿重导，在工程根目录运行以下命令。需要 Aseprite 和 Python 3。第一条同步更新拼图和离线页数据，第二条只校验数据。
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/aseprite/export-story-cast.ps1
+python tools/preview_chapter_cast.py --story
+```
+
+需要独立文件时加 `--standalone <新文件路径.html>`。默认导出保留手修。重建单人源稿的 `-RebuildSource` 会覆盖同名文件，先检查本地修改。
+
+- 成人沿用 `diners/rig.lua`、`gesture.lua` 和原有座位检查。`acting.lua` 按同一表情的五拍选择站立、吧台或折凳的手脚位置。给新角色加表情先检查口型、眉眼和动作末帧。
+- 儿童的 `diners/children.lua` 使用 36 像素一轮的十二帧步态，人物自带脸型、衣着、身高和道具。新动作写入各自 `config.json` 和 `side.lua` 的顺序表。两个年龄共用脸部辨识点，分别维护身体比例和步幅。
+- 通过 `restaurant/expressions.json` 登记表情和手势，在 `restaurant/story_directions.json` 选择场次。详见[实机验收与示例](../../docs/character-art/story-cast.md)。

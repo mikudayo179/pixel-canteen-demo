@@ -1,0 +1,159 @@
+{
+  "side": {
+    "order": "rows",
+    "span": 12,
+    "distinct_expressions": {
+      "press_right": 4,
+      "dictate_right": 4,
+      "tease_right": 4,
+      "weigh_right": 4,
+      "spot_right": 4,
+      "listenhard_right": 4
+    },
+    "visible_details": {
+      "idle_right": {
+        "Hair": 72,
+        "Collar": 28
+      }
+    },
+    "prop_tags": {
+      "Pencil": [
+        "note_right",
+        "ready_right"
+      ],
+      "Sticks": [
+        "halt_right"
+      ]
+    },
+    "diner": {
+      "settle": 1.02,
+      "wait": 1.09,
+      "talk": 0.94,
+      "bite": 1.03,
+      "soup": true
+    },
+    "cues": [
+      {
+        "name": "fold",
+        "ms": [1250,95,1420,855],
+        "pose": "desk",
+        "preview": true,
+        "loop": true
+      },
+      {
+        "name": "note",
+        "ms": [130,160,185,145,168,125,135,150,285,415],
+        "pose": "desk",
+        "preview": true
+      },
+      {
+        "name": "halt",
+        "ms": [145,125,114,260,505,115,180,226],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "ready",
+        "ms": [110,135,130,260,380,160,230],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "clasp",
+        "ms": [180,125,150,270,425,130,190],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "press",
+        "ms": [125,142,138,190,440],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_press",
+        "ms": [125,142,138,190,440],
+        "pose": "stand"
+      },
+      {
+        "name": "desk_press",
+        "ms": [125,142,138,190,440],
+        "pose": "desk"
+      },
+      {
+        "name": "dictate",
+        "ms": [125,142,138,190,440],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_dictate",
+        "ms": [125,142,138,190,440],
+        "pose": "stand"
+      },
+      {
+        "name": "desk_dictate",
+        "ms": [125,142,138,190,440],
+        "pose": "desk"
+      },
+      {
+        "name": "tease",
+        "ms": [125,142,138,190,440],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_tease",
+        "ms": [125,142,138,190,440],
+        "pose": "stand"
+      },
+      {
+        "name": "desk_tease",
+        "ms": [125,142,138,190,440],
+        "pose": "desk"
+      },
+      {
+        "name": "weigh",
+        "ms": [190,165,90,290,690],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_weigh",
+        "ms": [190,165,90,290,690],
+        "pose": "stand"
+      },
+      {
+        "name": "desk_weigh",
+        "ms": [190,165,90,290,690],
+        "pose": "desk"
+      },
+      {
+        "name": "spot",
+        "ms": [190,165,90,290,690],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_spot",
+        "ms": [190,165,90,290,690],
+        "pose": "stand"
+      },
+      {
+        "name": "desk_spot",
+        "ms": [190,165,90,290,690],
+        "pose": "desk"
+      },
+      {
+        "name": "listenhard",
+        "ms": [190,165,90,290,690],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_listenhard",
+        "ms": [190,165,90,290,690],
+        "pose": "stand"
+      },
+      {
+        "name": "desk_listenhard",
+        "ms": [190,165,90,290,690],
+        "pose": "desk"
+      }
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "side": {
+    "order": "rows",
+    "span": 12,
+    "distinct_expressions": {
+      "suggest_right": 4,
+      "ask_right": 4,
+      "shake_right": 4,
+      "watching_right": 4
+    },
+    "visible_details": {
+      "idle_right": {
+        "Hair": 70,
+        "Trim": 22
+      }
+    },
+    "prop_tags": {},
+    "width": 80,
+    "height": 92,
+    "space": "origin",
+    "origin": [40,6],
+    "foot": [40,85],
+    "dirs": [
+      "right",
+      "left"
+    ],
+    "eye_check": {
+      "colors": [
+        "fff4db",
+        "ffe6c5"
+      ],
+      "span": 4,
+      "max_closed_ms": 145,
+      "open_end": true
+    },
+    "clips": {
+      "idle": {
+        "when": "idle",
+        "dir": "right",
+        "ms": [1100,95,1480,810]
+      },
+      "walk": {
+        "when": "walk",
+        "ms": [43,43,43,43,43,43,43,43,43,43,43,43],
+        "stride": 36,
+        "entry": 10,
+        "gait": "walk"
+      },
+      "speak": {
+        "when": "speak",
+        "dir": "right",
+        "ms": [130,105,140,120,165,215]
+      },
+      "signal": {
+        "when": "signal",
+        "dir": "right",
+        "pose": "stand",
+        "ms": [95,95,90,88,95,100,138,114,160,115,105,136],
+        "once": true
+      },
+      "hook": {
+        "when": "hook",
+        "dir": "right",
+        "pose": "stand",
+        "ms": [1050,95,1200,700],
+        "once": false
+      },
+      "bench": {
+        "when": "bench",
+        "dir": "right",
+        "pose": "bench",
+        "ms": [1050,95,1200,700],
+        "once": false
+      },
+      "suggest": {
+        "when": "suggest",
+        "dir": "right",
+        "pose": "stand",
+        "ms": [125,142,138,190,440],
+        "once": true
+      },
+      "ask": {
+        "when": "ask",
+        "dir": "right",
+        "pose": "stand",
+        "ms": [125,142,138,190,440],
+        "once": true
+      },
+      "shake": {
+        "when": "shake",
+        "dir": "right",
+        "pose": "stand",
+        "ms": [190,165,90,290,690],
+        "once": true
+      },
+      "watching": {
+        "when": "watching",
+        "dir": "right",
+        "pose": "stand",
+        "ms": [190,165,90,290,690],
+        "once": true
+      }
+    },
+    "preview": [
+      "walk_right",
+      "speak_right",
+      "walk_left",
+      "signal_right"
+    ]
+  }
+}
