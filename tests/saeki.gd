@@ -9,6 +9,11 @@ var served := []
 var resumed := false
 
 var current_edition := false
+var continuous := false
+var ask_box := false
+
+func _ordinary(_key: String) -> bool:
+	return false
 
 func _early_table() -> bool:
 	return false
@@ -71,6 +76,7 @@ func _run() -> void:
 	# Exercise the original full V4 event sequence, including its art cues.
 	# New saves and the shorter service are covered by immersion.tscn.
 	if not current_edition:GameState.story.run.erase("paced")
+	if not continuous:GameState.story.run.erase("continuous")
 	await _press(get_tree().current_scene.enter)
 	first = get_tree().current_scene
 	room = first
@@ -117,8 +123,9 @@ func _run() -> void:
 		_key(KEY_ESCAPE)
 		await _frames(4)
 	await _press(first.open_button)
-	if current_edition and not await _early_table():return
-	if not _check(GameState.story.can_play() and GameState.minute==1180 and GameState.story.weather()=="rain","gated Tuesday rain"):return
+	if continuous and not _check(get_tree().current_scene==first and not GameState.story.early(),"open without a second room"):return
+	if current_edition and not continuous and not await _early_table():return
+	if not _check(GameState.story.can_play() and GameState.minute==(1080 if continuous else 1180) and GameState.story.weather()=="rain","gated Tuesday rain"):return
 	await _press(first.auto_button)
 	if not _check(first.autoplay,"enable auto reading"):return
 	var opening_cursor: int = GameState.story.run.cursor
@@ -142,6 +149,7 @@ func _run() -> void:
 		var row: Dictionary = first.script_rows[GameState.story.run.cursor]
 		var n := int(row.n)
 		if first.prompt.visible:
+			if continuous and not _check(first.decision not in ["last_call","window"],"only a real choice or closing"):return
 			if first.decision in ["last_call","close_shop"]:
 				await _capture(first.decision)
 				if route=="B":
@@ -153,7 +161,8 @@ func _run() -> void:
 				continue
 			if first.decision in ["window","parcel"]:
 				await _capture(first.decision)
-				await _press(first.prompt.buttons["A" if route=="A" or (route=="C" and first.decision=="parcel") else "B"])
+				var ask := route=="B" or (route=="C" and first.decision=="window") or (first.decision=="parcel" and ask_box)
+				await _press(first.prompt.buttons["B" if ask else "A"])
 				continue
 			if first.decision=="order":
 				await _frames(180)
@@ -195,9 +204,13 @@ func _run() -> void:
 				if not await _resume_first(n):return
 				if not _check(GameState.sound.theme=="jiang","resume Jiang music"):return
 			reached.append(n)
-			await _press(room.captions.next_button)
+			if room.captions.visible:await _press(room.captions.next_button)
 		elif first.target!="":
 			var key := first.target
+			if key in ["green","red"]:
+				if not await _ordinary(key):return
+				served.append(key)
+				continue
 			if room.shift.assigned.is_empty():
 				if key=="mint":
 					await _frames(180)
@@ -242,9 +255,13 @@ func _run() -> void:
 	var run := GameState.story.run
 	if current_edition:
 		if not _check(GameState.stage=="home" and GameState.has_seen_story_event("tuesday_end"),"new close"):return
-		if not _check(served==(["mint","violet"] if route=="A" else ["mint","amber","violet"]),"only invited customers served"):return
-		if not _check(run.ledger.has("jiang")== (route!="A") and run.choices.has("cache")== (route=="B"),"optional threads do not leak"):return
-		if not _check(GameState.completed_order_count==served.size()+int(run.get("served_first",false)) and run.tasks.has("serial"),"cash and task survive both seatings"):return
+		if continuous:
+			if not _check(served==["mint","green","amber","red","violet"],"three guests separated by two walk-ins"):return
+			if not _check(GameState.inventory.noodles==2 and GameState.inventory.tofu==2 and GameState.inventory.egg==3 and GameState.inventory.salt==4,"five plates exact ingredients"):return
+			if not _check(not run.choices.has("window") and run.get("served_first",false),"walk in without invitation"):return
+		elif not _check(served==(["mint","violet"] if route=="A" else ["mint","amber","violet"]),"only invited customers served"):return
+		if not _check(run.ledger.has("jiang")== (continuous or route!="A") and run.choices.has("cache")== (route=="B" or ask_box),"optional threads do not leak"):return
+		if not _check(GameState.completed_order_count==served.size()+(0 if continuous else int(run.get("served_first",false))) and run.tasks.has("serial"),"cash and task survive service"):return
 		await _new_later()
 		return
 	if not _check(GameState.stage=="home" and served==["mint","amber","violet"] and GameState.has_seen_story_event("tuesday_end"),"first night complete"):return
@@ -284,7 +301,7 @@ func _resume_first(n: int) -> bool:
 	if not _check(GameState.story.run.name==display and GameState.day_number==1,"name and date after Continue"):return false
 	first = get_tree().current_scene
 	room = first
-	return _check(first.captions.visible and int(first.script_rows[GameState.story.run.cursor].n)==n and before==GameState.inventory and flags==GameState.story.run.flags and room.shift.dining.size()==2,"resume both meals and branch")
+	return _check(first.captions.visible and int(first.script_rows[GameState.story.run.cursor].n)==n and before==GameState.inventory and flags==GameState.story.run.flags and room.shift.dining.size()==(1 if continuous else 2),"resume exact meals and branch")
 
 func _tao_line(_row: Dictionary) -> bool:
 	return true

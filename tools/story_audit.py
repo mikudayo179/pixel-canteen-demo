@@ -22,15 +22,50 @@ def visible(row, choices):
     return True
 
 
-def check_supper(rows, legacy=False):
+def check_supper(rows, version):
     keys = "order salt cache nutrition payment chip parcel window".split()
     sizes = []
-    for values in product(*(["ABC"] * 6 + ["AB"] * 2)):
+    if version == "supper":
+        keys.remove("window")
+    for values in product(*(["ABC"] * 6 + ["AB"] * (len(keys) - 6))):
         answers = dict(zip(keys, values))
         scene = [x for x in rows if visible(x, answers)]
         actions = [x["act"] for x in scene if "act" in x]
         assert actions.count("unlock") == 1 and actions[-1] == "end", answers
-        if not legacy:
+        if version == "supper":
+            assert all(row.get("choice") not in ("window", "last_call") for row in scene)
+            assert "last_call" not in actions
+            assert ("box" in actions) == (answers["parcel"] == "B")
+            turns = ["mint", "green", "amber", "red", "violet"]
+            expected = [(verb, guest) for guest in turns for verb in
+                        ("enter", "seat", "serve", "finish", "credit" if guest == "amber" else "cash", "exit")]
+            sequence = [tuple(a.split()[:2]) for a in actions if a.split()[0] in {v for v, _ in expected}]
+            assert sequence == expected, (answers, sequence)
+            assert "serve mint tofu" in actions and "serve amber egg" in actions
+            speaker = None
+            seen = set()
+            for row in scene:
+                act = row.get("act", "")
+                if act.startswith("enter "):
+                    speaker = act.split()[1]
+                elif act.startswith("exit "):
+                    speaker = None
+                if speaker in ("green", "red"):
+                    assert "text" not in row and "choice" not in row
+                if "text" in row:
+                    assert row["en"] and row.get("who") in (None, "owner", "cook", speaker), row
+                if "choice" in row:
+                    assert all(o.get("en") for o in row["options"])
+                for guest, name in (("amber", "江岚"), ("violet", "林澄")):
+                    if row.get("who") == guest and guest not in seen:
+                        assert row.get("alias"), row
+                        if name in row["text"]:
+                            seen.add(guest)
+                    if act.startswith("serve " + guest):
+                        assert row.get("alias") and guest not in seen
+            assert seen == {"amber", "violet"}
+            assert actions.index("exit violet") < actions.index("unlock") < actions.index("close_shop")
+        if version == "supper_v1":
             invited = answers["window"] == "B"
             assert actions.index("exit mint") < actions.index("enter violet")
             assert ("credit amber" in actions) == invited
@@ -48,7 +83,7 @@ def check_supper(rows, legacy=False):
             print("A text / before first serve", sum("text" in x for x in scene),
                   sum("text" in x for x in scene[:first]))
         sizes.append(sum("text" in x for x in scene))
-    print("legacy" if legacy else "supper", len(rows), "events,", min(sizes), "to", max(sizes), "text rows")
+    print(version, len(rows), "events,", min(sizes), "to", max(sizes), "text rows")
 
 
 def exits(scene):
@@ -119,8 +154,9 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if not __debug__:
         parser.error("Run without -O to enable assertions")
-    check_supper(read("tuesday")["events"], legacy=True)
-    check_supper(read("supper"))
+    check_supper(read("tuesday")["events"], "tuesday")
+    for version in ("supper_v1", "supper"):
+        check_supper(read(version), version)
     data = read("mainline")
     check_mainline(data)
     path = DOCS / "flow.md"

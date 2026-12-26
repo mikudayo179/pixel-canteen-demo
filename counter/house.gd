@@ -76,7 +76,7 @@ func _enter_guest(key: String, sit: bool) -> void:
 func _seat(key: String) -> void:
 	states[key] = "walking"
 	cast[key].standing = false
-	cast[key].move_to(bar.seats[shift.people.find(key)])
+	cast[key].move_to(bar.seats[shift.seat_index(key)])
 
 func _exit_guest(key: String) -> void:
 	if not cast.has(key):
@@ -205,7 +205,7 @@ func _restore_seats() -> void:
 		if states[key]=="gone":
 			continue
 		var at_door: bool = states[key]=="door"
-		var x: float = 38 if at_door else bar.seats[shift.people.find(key)]
+		var x: float = 38 if at_door else bar.seats[shift.seat_index(key)]
 		_add_person(key,Vector2(x,90 if key=="amber" else 88),true)
 		cast[key].standing = at_door
 		if states[key]=="walking":

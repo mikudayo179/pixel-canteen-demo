@@ -481,11 +481,14 @@ func read_progress() -> Dictionary:
 	if not Chapter.valid(data.get("chapter",{}),data.get("stage","daytime"),data.day):
 		return {}
 	var edition: Dictionary = data.get("chapter",{}).get("run",{})
+	var slots := ["mint","amber","violet"]
+	if data.day==1 and edition.get("paced",false)==true and edition.get("continuous",false)==true:
+		slots.append_array(["green","red"])
 	var saved_catalog := Catalog.new()
 	if not edition.is_empty():
 		saved_catalog.add_house(story.edition)
 		var paced: bool = edition.get("paced",false)==true
-		var limit: int = story.supper.size() if paced else story.tuesday.events.size()
+		var limit: int = story.night_rows(edition).size()
 		if edition.cursor < 0 or edition.cursor >= limit or edition.page<0 or edition.page>(story.edition.prologue.size() if paced else 5):
 			return {}
 		if data.day>1 and "tuesday_end" not in data.seen:
@@ -494,7 +497,7 @@ func read_progress() -> Dictionary:
 			if not data.sitting.get("states") is Dictionary or not data.sitting.get("runtime") is Dictionary or not data.sitting.get("seconds") is float:
 				return {}
 			for slot in data.sitting.states:
-				if slot not in ["mint","amber","violet"]:
+				if slot not in slots:
 					return {}
 			if data.day==1 and (not data.seen.has("SC-1-02") or not data.seen.has("prologue") or not data.seen.has("bar_handover") or (not paced and data.chapter.checked.size()!=4)):
 				return {}
@@ -506,7 +509,7 @@ func read_progress() -> Dictionary:
 			if dialogue!="" and not story.book.scenes.has(dialogue):
 				return {}
 			for key in data.sitting.orders:
-				if key not in ["mint","amber","violet"] and not (key=="colleague" and data.day==2):
+				if key not in slots and not (key=="colleague" and data.day==2):
 					return {}
 			if data.day!=2 and dialogue in ["access","visit","colleague"]:
 				return {}

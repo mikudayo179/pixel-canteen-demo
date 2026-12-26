@@ -30,7 +30,7 @@ func build() -> Panel:
 	feed.size = Vector2(950,344)
 	feed.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	shell.add_child(feed)
-	for row in (story.supper if story.paced() else story.tuesday.events):
+	for row in story.night_rows(story.run):
 		if row.has("who"):
 			transcripts[int(row.n)] = [row.who,row.text,row.en]
 	shell.hide()

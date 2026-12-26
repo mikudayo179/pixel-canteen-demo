@@ -13,6 +13,8 @@
 
 ## 实装基线 · 排期、台词和道具仍可调
 
-- 周二看 `restaurant/saeki.json` 序章 → `counter/saeki.gd` 交钥匙 → `counter/daily.gd` 绿衣客 → `restaurant/supper.json` 陶叔、可选江岚、林澄。`run.paced` 只给新档。旧档按 `tuesday.json` 原游标。座位会换人，用身份和实际接触判断。未招呼不记人、不记账。次日回头客和周五还款见 daily。
+- 作者最新要求是简化操作，优先保留自然的对白和过渡。不要靠「等到某人」「继续接下一位」来推进。上一版删减幅度仍待作者试玩，补删前先核上下句、在场者和道具。
+- 周二见 restaurant/saeki.json 序章、counter/saeki.gd 接店、restaurant/supper.json 同一晚连续营业。陶叔 → 绿夹克 → 江岚 → 红围巾 → 林澄。普通单一键开火，做好点上菜。不加人物介绍。次日拌面、周五旧账看 counter/daily.gd。用身份记账，座位可复用。
+- 读档用 chapter.night_rows。paced 和 continuous 都有才用本版。只有 paced 用 supper_v1.json，无 paced 用 tuesday.json。旧表行序冻结。
 - 周三看 `counter/block.gd`。会面可延后。街区 J 续谈。`restaurant/mainline.json` 写分支，`counter/mainline.gd` 管停点。故事日期与经营时钟分开。离开再回来要保留选择、查物、钱和库存。
-- [首夜和跨日](night.md) · [按场查前置](flow.md) · [运行与回归](README.md#复测) · [本轮取舍](README.md)。改分场后运行 `python tools/story_audit.py --write`。新档测 immersion，旧档测 saeki。作者原话仅有争议时查本机 `D:\Orca\食堂经营-demo\剧情创作\story_lab` 下的 `02-handover/CANON.md`、`09-playread/KNOWLEDGE.md`。
+- [首夜和跨日](night.md) · [按场查前置](flow.md) · [运行与回归](README.md#复测) · [本轮取舍](supper-review.md) · [本版试读](supper-read.md)。改分场后运行 `python tools/story_audit.py --write`。新档测 immersion，旧档测 saeki。作者原话仅有争议时查本机 `D:\Orca\食堂经营-demo\剧情创作\story_lab` 下的 `02-handover/CANON.md`、`09-playread/KNOWLEDGE.md`。

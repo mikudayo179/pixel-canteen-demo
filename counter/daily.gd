@@ -190,7 +190,7 @@ func _talk() -> void:
 	elif profile.id=="jiang" and runtime.has("repaid"):
 		words = "这回我带了两份钱。今天那份，等吃完再给你。"
 	elif profile.id=="guest_green" and GameState.day_number==2 and story.run.get("served_first",false):
-		words = "昨天我第一个来的。今天还是头一个？"
+		words = "昨儿那碗，葱都沉底了。今天我先拌两下。" if story.continuous() else "昨天我第一个来的。今天还是头一个？"
 	elif not memory.met:
 		words = profile.first
 	elif GameState.relationships.get(profile.id,0)>=2 and "bond" not in memory.seen:

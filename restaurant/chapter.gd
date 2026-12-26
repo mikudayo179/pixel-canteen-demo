@@ -14,6 +14,16 @@ var run: Dictionary = {}
 # V4 saves without this marker keep their original event indices.
 var supper: Array = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/supper.json"))
 
+# Never reinterpret an in-progress first night against a reordered event list.
+var supper_v1: Array = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/supper_v1.json"))
+
+func continuous() -> bool:
+	return paced() and run.get("continuous",false)==true
+
+func night_rows(state: Dictionary) -> Array:
+	if not state.get("paced",false):return tuesday.events
+	return supper if state.get("continuous",false)==true else supper_v1
+
 func paced() -> bool:
 	return run.get("paced",false) == true
 
@@ -34,7 +44,7 @@ func contacts() -> Dictionary:
 func begin() -> void:
 	active = true
 	radio = true
-	run = {"paced":true,"name":tr("陆闻"), "page":0,
+	run = {"paced":true,"continuous":true,"name":tr("陆闻"), "page":0,
 		"cursor":0,"flags":{},"choices":{},"tasks":{},"memory":{},"ledger":{},"log":{}}
 
 func can_play() -> bool:

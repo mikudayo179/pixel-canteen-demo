@@ -1,8 +1,113 @@
 extends "res://tests/saeki.gd"
 
+var checkpoint_line := -1
+var checked_line := false
+
 func _run() -> void:
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--line="):
+			checkpoint_line = int(arg.trim_prefix("--line="))
+	ask_box = "--ask" in OS.get_cmdline_user_args()
 	current_edition = true
+	continuous = "--v1" not in OS.get_cmdline_user_args()
 	await super()
+
+# Replay a specific line from disk. Check the actor, what the player has
+# learned, the physical table and the ledger independently of display text.
+func _owner_line(row: Dictionary) -> bool:
+	var n := int(row.n)
+	if not continuous:return true
+	if not _check(not first.prompt.visible and room.shift.assigned.is_empty() and room.shift.tray.is_empty(),"clear stove at "+str(n)):return false
+	if not row.get("who","") in ["","owner","cook"]:
+		if not _check(room.cast.has(row.who),"speaker in room at "+str(n)):return false
+	match n:
+		60:
+			if not _check(room.cast.mint.tao_art!=null and GameState.completed_order_count==0,"Tao first at opening"):return false
+		143:
+			if not _check(room.shift.payments.has_all(["mint","green"]) and not room.cast.has("green") and not first.runtime.has("outside"),"umbrella enters after first walk-in"):return false
+		155:
+			if not _check(first.runtime.has("bucket") and first.runtime.has("umbrella"),"bucket before umbrella"):return false
+		263:
+			if not _check(room.shift.dining.has("amber") and room.cast.amber.dish=="noodle_soup","soup still present for question"):return false
+		266:
+			if not _check(room.shift.dining.has("amber") and first.states.amber=="finished" and room.cast.amber.dish=="" and not GameState.story.run.ledger.has("jiang"),"clear bowl before credit"):return false
+		314:
+			if not _check(GameState.story.run.ledger.due==16 and room.shift.payments.amber==0,"return promised after tab"):return false
+		336:
+			if not _check(room.shift.payments.size()==4 and room.cast.size()==3 and not room.cast.has("red"),"Lin after four settlements"):return false
+		375:
+			if not _check(first.runtime.has("chip") and not first.runtime.has("return_chip"),"first handoff"):return false
+		391:
+			if not _check(first.runtime.has("return_chip") and not GameState.has_seen_story_event("serial_unlocked"),"not a completed task"):return false
+		410:
+			if not _check(not room.cast.has("violet") and not first.runtime.has("cooler") and first.runtime.has("chip"),"case leaves and chip stays"):return false
+	if checkpoint_line<0 and n in [51,57,84,153,164,263,341,391,408] and route=="B":
+		await _frames(30)
+		await _capture("beat-"+str(n))
+	if n!=checkpoint_line or checked_line:return true
+	checked_line = true
+	var auto := first.autoplay
+	var before := _table_state()
+	var label: String = first.captions.speaker_label.text
+	if not await _resume_order("line "+str(n)):return false
+	if not _check(first.captions.visible and first.captions.speaker_label.text==label and first.script_rows[GameState.story.run.cursor]==row,"same dialogue "+str(n)):return false
+	if not _check(before==_table_state(),"same knowledge, dish and receipt "+str(n)):return false
+	if auto:await _press(first.auto_button)
+	return true
+
+func _table_state() -> Array:
+	var guests := {}
+	for key in first.states:
+		if room.cast.has(key):guests[key] = [room.cast[key].profile.id,room.cast[key].dish]
+	var run := GameState.story.run
+	return [guests,first.states,run.log,run.flags,run.choices,run.ledger,run.tasks,run.memory,
+		GameState.minute,GameState.completed_order_count,room.shift.payments,first.runtime,GameState.sound.theme].duplicate(true)
+
+func _resume_order(key: String) -> bool:
+	var stock := GameState.inventory.duplicate()
+	var cash := GameState.money
+	var at := int(GameState.story.run.cursor)
+	if not _check(GameState.load_checkpoint()=="night","load "+key):return false
+	GameState.enter_stage()
+	await get_tree().scene_changed
+	await _frames(7)
+	first = get_tree().current_scene as First
+	room = first
+	return _check(first!=null and GameState.story.run.cursor==at and GameState.money==cash and GameState.inventory==stock,"exact checkpoint "+key)
+
+func _ordinary(key: String) -> bool:
+	var tool := "wok" if key=="green" else "grill"
+	var identity := "guest_"+key
+	var dish := "scallion" if key=="green" else "pan_tofu"
+	var index := 1 if key=="green" else 3
+	if not _check(first.states[key]=="waiting" and room.cast[key].profile.id==identity and room.cast[key].diner_art!=null,"seated "+identity):return false
+	if not _check(room.cast.size()==3 and room.shift.orders[key].recipe_id==dish and GameState.completed_order_count==index,"only one guest "+dish):return false
+	if not _check(not room.captions.visible and not first.prompt.visible and first.ticket.visible and room.hud.kitchen[tool].is_visible_in_tree(),"uninterrupted ticket "+key):return false
+	if not _check(room.cast[key].diner_art.track.name!="sit_right" and room.cast[key].diner_art.track.name!="walk_right","settled before ticket "+key):return false
+	if not _check(room.hud.kitchen[tool].is_visible_in_tree() and not room.hud.kitchen.pot.is_visible_in_tree() and not room.hud.action.is_visible_in_tree(),"exactly the requested station "+key):return false
+	await _capture("ticket-"+key)
+	if route=="C":
+		await _press(room.hud.finish)
+		if not _check(room.pause.visible and room.pause.title_button.disabled,"no early close "+key):return false
+		await _press(room.pause.resume_button)
+	await _press(room.hud.kitchen[tool])
+	if not await _until(func():return room.shift.assigned.get(tool)==key,"single click starts "+tool):return false
+	if not _check(not room.recipes.visible and not room.captions.visible and not first.prompt.visible,"no extra menu "+key):return false
+	if route=="B" and not await _resume_order(key+" cooking"):return false
+	if not await _until(func():return room.shift.carrying==key,"ready to serve "+key):return false
+	if route=="C" and not await _resume_order(key+" tray"):return false
+	if not _check(room.hud.action.is_visible_in_tree() and room.shift.carrying==key,"serve button "+key):return false
+	await _press(room.hud.action)
+	if not await _until(func():return room.shift.dining.has(key),"eating "+key):return false
+	if route=="A" and not await _resume_order(key+" eating"):return false
+	await _frames(55)
+	if not _check(room.cast[key].dish==dish and not room.captions.visible and not first.prompt.visible,"meal uninterrupted "+key):return false
+	await _capture("eat-"+key)
+	if not await _until(func():return room.shift.payments.has(key),"automatic settlement "+key):return false
+	if not _check(room.shift.payments[key]>0 and GameState.completed_order_count==index+1,"payment once "+key):return false
+	if not _check(room.shift.dining.is_empty() and room.cast[key].dish.is_empty(),"clear bowl after "+key):return false
+	await _capture("paid-"+key)
+	return true
 
 func _early_table() -> bool:
 	await _frames(125)
@@ -47,11 +152,17 @@ func _early_table() -> bool:
 	return _check(first!=null and not GameState.story.early(),"manual late shift")
 
 func _new_later() -> void:
+	if checkpoint_line>=0:
+		if not _check(checked_line,"requested line visited"):return
+		if not _check(GameState.story.run.log.has_all(["tao","jiang","lin"]) and GameState.story.run.ledger.jiang!="paid","all contacts and one unpaid meal"):return
+		print("SUPPER_PASS ",checkpoint_line," ",route," ",_assertions)
+		_exit(0)
+		return
 	var home = get_tree().current_scene
 	await _frames(20)
 	await _press(home.links.pc)
 	if not await _until(func():return home.terminal.visible,"new device"):return
-	if not _check(home.device.contacts.has("jiang")== (route!="A"),"only met contacts"):return
+	if not _check(home.device.contacts.has("jiang")== (continuous or route!="A"),"only met contacts"):return
 	for key in home.device.contacts:
 		await _press(home.device.contacts[key])
 	_key(KEY_ESCAPE)
@@ -90,7 +201,7 @@ func _wednesday() -> void:
 		if not _check(room.data.cast.mint.id=="guest_green" and not GameState.has_seen_story_event("serial_met"),"green returns before meeting"):return
 		await _select("mint")
 		await _press(room.hud.chat)
-		if not _check(room.captions.visible and room.captions.body_label.text==tr("昨天我第一个来的。今天还是头一个？"),"remembers first evening"):return
+		if not _check(room.captions.visible and room.captions.body_label.text==tr("昨儿那碗，葱都沉底了。今天我先拌两下。" if continuous else "昨天我第一个来的。今天还是头一个？"),"remembers first evening"):return
 		await _capture("returning")
 		await _read()
 		await _close_daily()
@@ -204,7 +315,7 @@ func _friday() -> bool:
 		if GameState.day_number==4:
 			await _frames(560)
 			if not _check(room.cast.violet.jiang_art!=null and not room.captions.visible,"Friday at the end stool, no forced dialogue"):return false
-			var paid := 0 if route=="A" else 16
+			var paid := 0 if route=="A" and not continuous else 16
 			if not _check(GameState.money==before+paid and GameState.completed_order_count==0,"only outstanding credit collected"):return false
 			if not _check(GameState.load_checkpoint()=="night","Friday checkpoint"):return false
 			GameState.enter_stage()
@@ -216,7 +327,7 @@ func _friday() -> bool:
 			await _press(room.hud.chat)
 			await _frames(45)
 			await _capture("friday")
-			if not _check(room.states.violet=="waiting" and room.captions.visible and room.captions.body_label.text==tr("上回站在外头，菜单没看清，倒看中了这张凳子。" if route=="A" else "这回我带了两份钱。今天那份，等吃完再给你。"),"Friday remembers the invitation"):return false
+			if not _check(room.states.violet=="waiting" and room.captions.visible and room.captions.body_label.text==tr("上回站在外头，菜单没看清，倒看中了这张凳子。" if route=="A" and not continuous else "这回我带了两份钱。今天那份，等吃完再给你。"),"Friday remembers the invitation"):return false
 			return true
 		await _frames(40)
 		await _close_daily()

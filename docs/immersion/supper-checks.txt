@@ -1,0 +1,74 @@
+last-immersion,A,line=41 | SUPPER_PASS 41 A 303
+last-immersion,B,line=42 | SUPPER_PASS 42 B 319
+last-immersion,C,line=51 | SUPPER_PASS 51 C 318
+last-immersion,A,line=54 | SUPPER_PASS 54 A 303
+last-immersion,B,line=57 | SUPPER_PASS 57 B 319
+last-immersion,C,line=60 | SUPPER_PASS 60 C 318
+last-immersion,A,line=63 | SUPPER_PASS 63 A 303
+last-immersion,B,line=66 | SUPPER_PASS 66 B 319
+last-immersion,A,line=69 | SUPPER_PASS 69 A 303
+last-immersion,B,line=71 | SUPPER_PASS 71 B 319
+last-immersion,C,line=73 | SUPPER_PASS 73 C 318
+last-immersion,C,line=84 | SUPPER_PASS 84 C 318
+last-immersion,A,line=85 | SUPPER_PASS 85 A 303
+last-immersion,C,line=91 | SUPPER_PASS 91 C 318
+last-immersion,C,line=95,ask | SUPPER_PASS 95 C 327
+last-immersion,A,line=109,ask | SUPPER_PASS 109 A 315
+last-immersion,A,line=117,ask | SUPPER_PASS 117 A 315
+last-immersion,B,line=124,ask | SUPPER_PASS 124 B 319
+last-immersion,C,line=129,ask | SUPPER_PASS 129 C 327
+last-immersion,B,line=130 | SUPPER_PASS 130 B 319
+last-immersion,C,line=350 | SUPPER_PASS 350 C 318
+last-immersion,A,line=356 | SUPPER_PASS 356 A 303
+last-immersion,B,line=143 | SUPPER_PASS 143 B 319
+last-immersion,C,line=145 | SUPPER_PASS 145 C 318
+last-immersion,A,line=153 | SUPPER_PASS 153 A 303
+last-immersion,B,line=155 | SUPPER_PASS 155 B 319
+last-immersion,C,line=162 | SUPPER_PASS 162 C 318
+last-immersion,A,line=164 | SUPPER_PASS 164 A 303
+last-immersion,B,line=167 | SUPPER_PASS 167 B 319
+last-immersion,C,line=169 | SUPPER_PASS 169 C 318
+last-immersion,A,line=178 | SUPPER_PASS 178 A 303
+last-immersion,B,line=182 | SUPPER_PASS 182 B 319
+last-immersion,C,line=190 | SUPPER_PASS 190 C 318
+last-immersion,A,line=204 | SUPPER_PASS 204 A 303
+last-immersion,B,line=208 | SUPPER_PASS 208 B 319
+last-immersion,C,line=215 | SUPPER_PASS 215 C 318
+last-immersion,A,line=218 | SUPPER_PASS 218 A 303
+last-immersion,B,line=227 | SUPPER_PASS 227 B 319
+last-immersion,C,line=263 | SUPPER_PASS 263 C 318
+last-immersion,A,line=266 | SUPPER_PASS 266 A 303
+last-immersion,B,line=272 | SUPPER_PASS 272 B 319
+last-immersion,A,line=281 | SUPPER_PASS 281 A 303
+last-immersion,B,line=290 | SUPPER_PASS 290 B 319
+last-immersion,C,line=302 | SUPPER_PASS 302 C 318
+last-immersion,C,line=314 | SUPPER_PASS 314 C 318
+last-immersion,A,line=306 | SUPPER_PASS 306 A 303
+last-immersion,B,line=317 | SUPPER_PASS 317 B 319
+last-immersion,C,line=323 | SUPPER_PASS 323 C 318
+last-immersion,A,line=336 | SUPPER_PASS 336 A 303
+last-immersion,B,line=341 | SUPPER_PASS 341 B 319
+last-immersion,C,line=347 | SUPPER_PASS 347 C 318
+last-immersion,A,line=365 | SUPPER_PASS 365 A 303
+last-immersion,B,line=368 | SUPPER_PASS 368 B 319
+last-immersion,C,line=375 | SUPPER_PASS 375 C 318
+last-immersion,A,line=391 | SUPPER_PASS 391 A 303
+last-immersion,B,line=394 | SUPPER_PASS 394 B 319
+last-immersion,C,line=408 | SUPPER_PASS 408 C 318
+last-immersion,A,line=415 | SUPPER_PASS 415 A 303
+last-immersion,B,line=421 | SUPPER_PASS 421 B 319
+last-immersion,C,line=428 | SUPPER_PASS 428 C 318
+full-continuity | CONTINUITY_PASS 101 scenes / 795 lines including variants
+full-diners | DINERS_PASS 607 checks
+full-immersion,B,gui | ENDING 自己的名字 / 66 scenes / 13 intervals | IMMERSION_PASS B 337
+full-immersion,C,en | ENDING 最后一晚 / 71 scenes / 12 intervals | IMMERSION_PASS C 334
+full-immersion,gui | ENDING 灯火依旧 / 63 scenes / 10 intervals | IMMERSION_PASS A 320
+full-immersion,trade | ENDING 没有招牌的交易所 / 65 scenes / 10 intervals | IMMERSION_PASS A 325
+full-immersion,v1,B,en | ENDING 自己的名字 / 66 scenes / 13 intervals | IMMERSION_PASS B 134
+full-immersion,v1,C | ENDING 最后一晚 / 71 scenes / 12 intervals | IMMERSION_PASS C 121
+full-immersion,v1 | ENDING 灯火依旧 / 63 scenes / 10 intervals | IMMERSION_PASS A 106
+full-mainline | MAINLINE_PASS 101 scenes / 68 assertions
+full-night_cast | NIGHT_CAST_PASS 650 checks
+full-saeki,B,en | SAEKI_PASS B 200
+full-saeki,C | SAEKI_PASS C 202
+full-saeki | SAEKI_PASS A 202

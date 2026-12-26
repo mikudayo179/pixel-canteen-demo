@@ -13,6 +13,7 @@ var ticket: Panel
 var diner_name: Label
 var dish_title: Label
 var timing: ProgressBar
+var meal_icon := TextureRect.new()
 
 const THRESHOLD := Vector2(31,85)
 const COUNTER_END := Vector2(53,56)
@@ -26,6 +27,12 @@ func _profiles() -> Dictionary:
 	for key in identities:
 		var values: Array = identities[key]
 		profiles.cast[key].merge({"id":values[0],"name":values[1],"kind":"story","likes":[values[2]],"dish":"noodle_soup"},true)
+	if story.continuous():
+		for i in 2:
+			var guest: Dictionary = story.edition.guests[i]
+			var key: String = ["green","red"][i]
+			profiles.cast[key] = profiles.cast[guest.appearance].duplicate(true)
+			profiles.cast[key].merge(guest,true)
 	return profiles
 
 func _add_person(key: String, at: Vector2, guest := false) -> void:
@@ -36,6 +43,8 @@ func _add_person(key: String, at: Vector2, guest := false) -> void:
 	elif arrival and key=="owner":
 		at = HANDOVER_OWNER
 	super(key,at,guest)
+	if cast[key].diner_art:
+		cast[key].diner_art.bind(states,runtime,captions)
 	if arrival and key in ["cook","owner"]:
 		cast[key].look = 1 if key=="cook" else -1
 		if at==THRESHOLD:
@@ -95,7 +104,7 @@ func _service_music() -> void:
 	GameState.sound.change_theme("night")
 
 func _ready() -> void:
-	script_rows = story.supper if story.paced() else story.tuesday.events
+	script_rows = story.night_rows(story.run)
 	super()
 	$Stage.add_child(props)
 	$Stage.move_child(props,$Stage/Diners.get_index())
@@ -163,7 +172,7 @@ func _open_bar() -> void:
 	tour.hide()
 	preparing = false
 	GameState.mark_story_event_seen("first_open")
-	if story.paced():
+	if story.paced() and not story.continuous():
 		GameState.chime("open")
 		if GameState.change_seating(true)!=OK:
 			GameState.seen_story_events.erase("first_open")
@@ -173,8 +182,13 @@ func _open_bar() -> void:
 		return
 	GameState.sound.change_theme("night")
 	GameState.chime("open")
-	GameState.minute = int(story.tuesday.at)
-	# Time passes while setting up. Rejoin the authored night blocking.
+	GameState.minute = 1080 if story.continuous() else int(story.tuesday.at)
+	if story.continuous():
+		opened = true
+		cast.owner.move_to(94)
+		cast.cook.move_to(217)
+		_run_script()
+		return
 	GameState.transition(tr("佐伯食堂"))
 	cast.owner.position = Vector2(94,58)
 	cast.owner.destination = 94
@@ -260,6 +274,7 @@ func _run_script() -> void:
 		if action[0] in ["serve","cook"]:
 			target = action[1]
 			shift.take(target)
+			meal_icon.texture = GameState.catalog.icon(shift.orders[target].recipe_id)
 			recipes.fixed_extra = action[2] if action.size()>2 else ""
 			recipes.choose_salt = target=="mint"
 			recipes.guest_name = tr(row.alias) if row.has("alias") else _name_of(target)
@@ -271,6 +286,13 @@ func _run_script() -> void:
 			_update_edge()
 			_save()
 			return
+		# Keep the cursor on the bowl until the diner has finished. On reload
+		# replay only the meal animation, never delivery, stock or settlement.
+		if action[0]=="finish" and action[1] in ["green","red"]:
+			locked = true
+			_save()
+			await get_tree().create_timer(5.0,false).timeout
+			locked = false
 		if action[0]=="end":
 			_end_night()
 			return
@@ -401,15 +423,13 @@ func _build_orders() -> void:
 	recipes.visibility_changed.connect(func():
 		if recipes.visible:
 			ticket.hide())
-	var icon := TextureRect.new()
-	icon.texture = GameState.catalog.icon("noodle_soup")
-	icon.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	icon.position = Vector2(20,19)
-	icon.size = Vector2(48,48)
-	ticket.add_child(icon)
+	meal_icon.texture_filter = Control.TEXTURE_FILTER_NEAREST
+	meal_icon.position = Vector2(20,19)
+	meal_icon.size = Vector2(48,48)
+	ticket.add_child(meal_icon)
 	diner_name = hud._label(ticket,Rect2(86,10,264,28),17,"ffc47e")
 	dish_title = hud._label(ticket,Rect2(86,36,264,37),21,"fff0d8")
-	for button: Button in [hud.kitchen.pot,hud.action]:
+	for button: Button in [hud.kitchen.pot,hud.kitchen.wok,hud.kitchen.grill,hud.action]:
 		button.reparent(ticket,false)
 		button.position = Vector2(358,19)
 		button.size = Vector2(158,48)
@@ -434,16 +454,20 @@ func _update_orders() -> void:
 		return
 	hud.hint.hide()
 	ticket.visible = not locked and not captions.visible and not prompt.visible and not recipes.visible
-	var pot: Button = hud.kitchen.pot
-	var stove = bar.jobs.pot
+	var station := shift.tool_for(target)
+	var pot: Button = hud.kitchen[station]
+	var stove = bar.jobs[station]
 	var carrying := shift.carrying==target
-	pot.visible = not carrying
+	for key in ["pot","wok","grill"]:
+		hud.kitchen[key].visible = not carrying and key==station
 	hud.action.visible = carrying
 	hud.action.disabled = _pending==target
 	timing.visible = not stove.job.is_empty()
 	timing.value = 100.0*stove.progress_ratio()
-	pot.disabled = _pending=="pot" or (timing.visible and not stove.can_time_heat())
-	if stove.is_idle():
+	pot.disabled = not _pending.is_empty() or (timing.visible and not stove.can_time_heat())
+	if stove.is_idle() and station!="pot":
+		pot.text = tr(GameState.Catalog.STATION_NAMES[station]) + " · " + tr("开火")
+	elif stove.is_idle():
 		pot.text = tr("汤锅 · 选盐量") if recipes.choose_salt else tr("汤锅 · 烹饪")
 	elif stove.can_time_heat():
 		pot.text = tr("把握火候")
@@ -468,12 +492,30 @@ func _hint() -> String:
 	return ""
 
 func _ready_dish(tool: Node) -> void:
+	# The two walk-ins have a single fixed order. The ticket changes directly
+	# from heat to serve, without opening a menu or asking for a second pickup.
+	if target in ["green","red"] and shift.assigned.get(tool.station_id)==target:
+		if shift.collect(tool.station_id):
+			cast.cook.visual.perform("collect")
 	super(tool)
 	_update_orders()
 
 func _use_tool(key: String) -> void:
-	if key=="pot" and not target.is_empty() and shift.tray.is_empty() and not locked:
+	if not target.is_empty() and key==shift.tool_for(target) and shift.tray.is_empty() and not locked and _pending.is_empty():
 		super(key)
+
+func _at_tool(key: String) -> void:
+	if target in ["green","red"] and bar.jobs[key].is_idle() and shift.tray.is_empty():
+		var error := shift.start(key,shift.orders[target].recipe_id,"")
+		if not error.is_empty():
+			hud.hint.show()
+			_notice(error)
+			return
+		cast.cook.visual.perform("start")
+		GameState.spend_minutes(15)
+		_save()
+		return
+	super(key)
 
 func _start(id: String, extra: String) -> void:
 	if target.is_empty() or extra!=recipes.fixed_extra or id!="noodle_soup":
@@ -517,6 +559,7 @@ func _stage(action: PackedStringArray) -> float:
 	match action[0]:
 		"enter":
 			runtime.erase("outside")
+			if story.continuous():props.window_caption({})
 			if key=="violet":
 				runtime.cooler = true
 			_enter_guest(key,false)
@@ -526,7 +569,11 @@ func _stage(action: PackedStringArray) -> float:
 			return 0.38
 		"seat":
 			_seat(key)
-			return absf(cast[key].position.x-bar.seats[shift.people.find(key)])/85.0+0.12
+			# An order appears after the diner sits, not halfway down to the stool.
+			var settle := 0.12
+			if story.continuous():
+				settle = 1.1 if key in ["mint","amber"] else 0.95
+			return absf(cast[key].position.x-bar.seats[shift.seat_index(key)])/85.0+settle
 		"bell":
 			GameState.chime("open")
 		"water":
@@ -549,10 +596,16 @@ func _stage(action: PackedStringArray) -> float:
 		"outside":
 			cast.owner.alert = false
 			runtime.outside = true
+			if story.continuous():
+				props.window_caption({})
+				return 1.35
+		"lull":
+			return 1.25
 		"bucket":
 			cast.owner.move_to(77)
 			runtime.bucket = true
 			runtime.umbrella = true
+			if story.continuous():return 0.2
 		"pause":
 			cast.owner.alert = true
 			cast.owner.look = 1
@@ -579,6 +632,14 @@ func _stage(action: PackedStringArray) -> float:
 			cast[key].alert = false
 			shift.settle(key,action[0]=="credit")
 			states[key] = "paid"
+			if key in ["green","red"]:
+				story.note(data.cast[key].id).met = true
+				if key=="green":story.run.served_first = true
+				cast[key].smiling = shift.ratings[key]>=4
+				hud.hint.text = _name_of(key) + "   ·   " + tr("谢谢招待。") + "   +$%d" % shift.payments[key]
+				_notice_until = _seconds+1.4
+				hud.hint.show()
+				return 1.25
 			if key=="mint":
 				runtime.erase("kit")
 				runtime.erase("water")
@@ -601,12 +662,13 @@ func _stage(action: PackedStringArray) -> float:
 			cast[key].move_to(55)
 			return absf(cast[key].position.x-55)/85.0+0.1
 		"exit":
+			hud.hint.hide()
 			if key=="mint" and story.paced():runtime.erase("box")
 			if key=="violet":
 				runtime.erase("cooler")
 			var seconds := absf(cast[key].position.x-18)/85.0
 			_exit_guest(key)
-			return seconds+0.05
+			return seconds + (0.55 if story.continuous() else 0.05)
 		"wipe":
 			if props.owner_art:cast.cook.look = -1
 			cast.owner.move_to(134)

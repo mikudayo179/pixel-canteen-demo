@@ -23,6 +23,8 @@ func setup(profiles: Dictionary, kitchen: Dictionary) -> void:
 	house = not GameState.story.run.is_empty()
 	if house and GameState.day_number==1 and not GameState.story.early():
 		people = ["mint","violet","amber"]
+	if GameState.story.continuous() and GameState.day_number==1:
+		people.append_array(["green","red"])
 	if GameState.story.early():people = ["mint"]
 	stations = kitchen
 	guests = profiles
@@ -58,6 +60,12 @@ func _reserve(stock: Dictionary, cost: Dictionary) -> bool:
 		stock[item] -= int(cost[item])
 	return true
 
+# A second customer may use a vacated stool, never its order or payment.
+func seat_index(key: String) -> int:
+	if key=="green":return 0
+	if key=="red":return 1
+	return people.find(key)
+
 func take(key: String) -> void:
 	if orders.has(key) and not accepted.has(key):
 		accepted[key] = true
@@ -70,7 +78,7 @@ func tickets() -> Dictionary:
 	var result := {}
 	for key: String in people:
 		if pending(key):
-			result[people.find(key)+1] = orders[key]
+			result[seat_index(key)+1] = orders[key]
 	return result
 
 func tool_for(key: String) -> String:

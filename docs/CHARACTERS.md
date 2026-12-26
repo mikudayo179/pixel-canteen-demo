@@ -2,7 +2,7 @@
 
 制作下一位角色时，先读[角色制作档案](character-art/README.md)，再填写[角色卡](character-art/card-template.md)。[陆闻的实机动作](LuWen.md)与[步态案例](character-art/cases.md)提供已采用和已替换的动作对照。
 
-新档先遇普通食客，再遇陶叔。江岚首夜可错过，周五再见时按实际接触和欠账显示。陶叔离店后才轮到林澄。见[当前触发](immersion/flow.md)和[新档事件](../restaurant/supper.json)。
+新档依次遇到陶叔、绿夹克、江岚、红围巾和林澄。绿夹克、红围巾沿用各自的食客身份和动作。江岚自报名字前称撑伞的客人，周五按实还款。旧档可保留首夜未见的支路。见[当前触发](immersion/night.md)和[新档事件](../restaurant/supper.json)。
 
 ## 旧版首夜人物与编号对照
 
