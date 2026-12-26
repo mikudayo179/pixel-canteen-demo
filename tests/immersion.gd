@@ -216,7 +216,7 @@ func _friday() -> bool:
 			await _press(room.hud.chat)
 			await _frames(45)
 			await _capture("friday")
-			if not _check(room.captions.visible and room.captions.body_label.text==tr("上回在外面看了半天。今天能坐靠墙那儿吗？" if route=="A" else "这回我带了两份钱。今天那份，等吃完再给你。"),"Friday remembers the invitation"):return false
+			if not _check(room.states.violet=="waiting" and room.captions.visible and room.captions.body_label.text==tr("上回站在外头，菜单没看清，倒看中了这张凳子。" if route=="A" else "这回我带了两份钱。今天那份，等吃完再给你。"),"Friday remembers the invitation"):return false
 			return true
 		await _frames(40)
 		await _close_daily()

@@ -54,3 +54,10 @@ isolated-import | import | ERROR/WARNING/FAIL=0
 isolated-mainline | MAINLINE_PASS 101 scenes / 68 assertions | ERROR/WARNING/FAIL=0
 isolated-night_cast | VISIT_PASS 0 mint fan_four eat_right calm_right | VISIT_PASS 0 amber fan_box warm_right happy_right | VISIT_PASS 0 violet fan_roll eat_right happy_right | VISIT_PASS 0 mint fan_cap eat_right calm_right | VISIT_PASS 0 amber wei_partner warm_right happy_right | VISIT_PASS 0 violet regular_blue warm_right happy_right | NIGHT_CAST_PASS 605 checks | ERROR/WARNING/FAIL=0
 isolated-saeki | TUESDAY_PASS A 102 | SAEKI_PASS A 202 | ERROR/WARNING/FAIL=0
+
+第 33 轮 · 周五落座对白
+stool-immersion,B,gui | ENDING 自己的名字 / 66 scenes / 13 intervals | IMMERSION_PASS B 134 | ERROR/WARNING/FAIL=0
+stool-immersion,C | ENDING 最后一晚 / 71 scenes / 12 intervals | IMMERSION_PASS C 121 | ERROR/WARNING/FAIL=0
+stool-immersion,en,gui | ENDING 灯火依旧 / 63 scenes / 10 intervals | IMMERSION_PASS A 106 | ERROR/WARNING/FAIL=0
+stool-immersion,gui | ENDING 灯火依旧 / 63 scenes / 10 intervals | IMMERSION_PASS A 106 | ERROR/WARNING/FAIL=0
+stool-immersion,trade | ENDING 没有招牌的交易所 / 65 scenes / 10 intervals | IMMERSION_PASS A 111 | ERROR/WARNING/FAIL=0
