@@ -6,24 +6,34 @@ var view := ""
 var seconds := 0.0
 var rng := RandomNumberGenerator.new()
 var roof := preload("res://counter/roof.gd").new()
+var depot := preload("res://counter/depot.gd").new()
+var office := preload("res://counter/office.gd").new()
 
 func _ready() -> void:
 	roof.name = "Roof"
 	add_child(roof)
 	roof.hide()
+	depot.name = "Depot"
+	add_child(depot)
+	depot.hide()
+	office.name = "Office"
+	add_child(office)
+	office.hide()
 
 func show_view(shot: String) -> void:
 	view = shot
 	roof.visible = shot=="roof"
+	depot.visible = shot=="depot"
+	office.visible = shot=="office"
 	queue_redraw()
 
 func _process(delta: float) -> void:
-	if visible and view not in ["roof","awning"]:
+	if visible and view not in ["roof","awning","depot","office"]:
 		seconds += delta
 		queue_redraw()
 
 func _draw() -> void:
-	if view in ["roof","awning"]:return
+	if view in ["roof","awning","depot","office"]:return
 	rng.seed = 681
 	var sun := view in ["east","port"]
 	box(0,0,384,216,"252538")
@@ -62,10 +72,8 @@ func _draw() -> void:
 			box(x,24+i*4+sin(x*0.014)*13,1,1,"171926")
 	match view:
 		"east": _market()
-		"office": _office()
 		"port": _port()
 		"cinema": _cinema()
-		"depot": _depot()
 	# A foreground ledge for the player's slips, boxes and ticket stubs.
 	box(0,121,384,25,"271f32")
 	box(0,121,384,2,"ba7654")
@@ -118,27 +126,6 @@ func _market() -> void:
 	_crate(94,92,"945341")
 	_crate(132,92,"745055")
 
-func _office() -> void:
-	box(0,0,384,216,"1b243667")
-	for x in [0,108,225,350]:
-		pipe(x,14,6,96)
-	for y in [28,34,40]:
-		box(0,y,384,2,"252c42")
-	box(0,91,384,25,"262135")
-	for i in 3:
-		var x := 25+i*104
-		cut(x,48,93,58,DARK,3)
-		box(x+3,51,87,52,"214254")
-		box(x+4,53,85,6,"4c9c9e")
-		for j in 6:
-			var y := 64+j*6
-			box(x+9,y,9,2,"60caca")
-			box(x+21,y,rng.randi_range(18,46),2,"ed9563" if j==i+1 else "54819a")
-			box(x+76,y,7,2,"83dcb0")
-		box(x+36,106,18,11,"342a39")
-		glow(x+46,79,84,49,"64d3d42b")
-	pipe(0,116,384,6)
-
 func _port() -> void:
 	box(0,85,384,36,"3c5a72")
 	for j in 75:
@@ -179,15 +166,3 @@ func _cinema() -> void:
 			cut(x,95+j*10,25,17,"24182b",4)
 			cut(x+2,96+j*10,21,15,"89404a" if j==0 else "5c2d43",3)
 			box(x+6,97+j*10,12,1,"b35c53")
-
-func _depot() -> void:
-	box(0,0,384,215,"282235")
-	for x in [0,126,251]:
-		for y in [28,59,90]:
-			for j in 3:
-				_crate(x+3+j*39,y,"84443e" if (x+j+y)%2 else "4f5a60")
-			pipe(x,y+22,123,5)
-		pipe(x,16,7,106)
-	for x in [61,189,313]:
-		cut(x-27,24,54,5,"e6c289",1)
-		glow(x,30,78,55,"ffd18045")

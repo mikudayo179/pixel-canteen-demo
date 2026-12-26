@@ -50,6 +50,7 @@ func _ready() -> void:
 	_show_scene()
 
 func _setup_stage() -> void:
+	$Stage/ChapterCast.screen_moved.connect($Stage/View.office.move_screen)
 	var cast: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/counter.json")).cast
 	cast.violet.id = story.tuesday.quest.contact
 	cast.owner.id = "saeki"
@@ -139,7 +140,7 @@ func _show_scene() -> void:
 		prop.position.x = 156
 	_render()
 
-func _render() -> void:
+func _render(advancing := false) -> void:
 	var text := flow.lines[flow.state.line]
 	var who := text.get_slice("|",0) if text.contains("|") else ""
 	var detail: bool = flow.at_last_line() and not flow.state.seen.is_empty()
@@ -188,6 +189,12 @@ func _render() -> void:
 	bar.visible = indoor and entrance.camera in ["","bar"]
 	if entrance.visible:
 		entrance.props(flow,$Stage/Prop)
+	elif flow.page.shot=="office":
+		$Stage/Prop.present("",0)
+		$Stage/View.office.present(flow)
+	elif flow.page.shot=="depot":
+		$Stage/Prop.present("",0)
+		$Stage/View.depot.present(flow,advancing)
 	elif flow.page.shot=="roof":
 		$Stage/Prop.present("",0)
 		$Stage/View.roof.present(flow)
@@ -203,7 +210,8 @@ func _place(source, before: Node2D, at: Vector2, facing: int, size := 1.0) -> vo
 	var room := before.get_parent()
 	if actor == null:
 		actor = preload("res://counter/person.tscn").instantiate()
-		actor.setup(source.role,source.profile,at,source.guest,"portrait" if source.owner_art else "side")
+		var outfit := "home" if source==$Stage/Home/Resident else "side"
+		actor.setup(source.role,source.profile,at,source.guest,"portrait" if source.owner_art else outfit)
 		actor.standing = true
 		map_actors[source.name] = actor
 		room.add_child(actor)
@@ -226,6 +234,13 @@ func _stage_map_actors() -> void:
 	if bar.visible:return
 	var cook = $Stage/Bar/Cook
 	var lin = $Stage/Bar/Lin
+	if flow.page.shot=="office":
+		_place($Stage/Home/Resident,$Stage/View/Office/Desk,Vector2(256,47),-1)
+		return
+	if flow.page.shot=="depot":
+		if $Stage/View.depot.wide:
+			_place(cook,$Stage/View/Depot/Table,Vector2(215,46),1)
+		return
 	if flow.page.shot=="roof":
 		var cart := $Stage/View/Roof/Cart
 		match flow.state.id:
@@ -321,7 +336,7 @@ func _forward() -> void:
 			_show_scene()
 			_save()
 	elif flow.next():
-		_render()
+		_render(true)
 
 func _select(index: int) -> void:
 	if leaving or not buttons[index].visible:

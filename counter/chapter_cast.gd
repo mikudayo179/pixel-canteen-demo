@@ -1,5 +1,7 @@
 extends "res://counter/pixels.gd"
 
+signal screen_moved(x: int)
+
 # Stage only on pages where the cast is physically present. In particular a
 # receipt, a mention in someone else's story or a takeaway is not a visit.
 const Person = preload("res://counter/person.tscn")
@@ -11,7 +13,10 @@ static var directions: Dictionary = JSON.parse_string(FileAccess.get_file_as_str
 var _layout := ""
 var actors := {}
 var chair := 0
-var _screen := 0
+var _screen := 202:
+	set(value):
+		_screen = value
+		screen_moved.emit(value)
 var _portrait: Control
 var _motion: Tween
 var _detail := false
@@ -47,26 +52,9 @@ func _draw() -> void:
 		box(chair-14,123,29,3,"1a1a28")
 		for x in [chair-13,chair+13]:cut(x-3,125,6,5,"141421")
 
-		# The shared screen is on the desk, never baked into Han's hand.
-		cut(184,127,59,4,"10132380")
-		box(186,87,4,41,"131928")
-		box(187,88,1,38,"747380")
-		box(231,87,8,41,"242335")
-		cut(180,82,63,6,"1a1b28")
-		box(181,83,61,2,"c69268")
-		box(181,85,61,1,"76494a")
-		box(_screen+13,73,4,9,"161825")
-		box(_screen+8,81,15,1,"535773")
-		cut(_screen,59,32,19,"161825",2)
-		box(_screen+1,60,30,17,"6e7485")
-		box(_screen+2,61,28,15,"15354c")
-		for j in 4:
-			box(_screen+4,63+3*j,3,1,"e9b77f")
-			box(_screen+8,63+3*j,11+2*j,1,"86dcca")
-		if _screen<192:box(_screen+3,74,26,1,"f3ae66")
-
 func _reset_cast() -> void:
 	if _motion:_motion.kill()
+	_screen = 202
 	chair = 0
 	for actor in actors.values():
 		actor.hide()
@@ -168,7 +156,7 @@ func present(row: Dictionary, prop: Node2D) -> void:
 	if layout=="desk":
 		if _motion:_motion.kill()
 		_slide(158)
-		_screen = 202
+		_screen = 206 if _detail else 202
 		if row.get("gestures",{}).get("han")=="滑椅":
 			_slide(176)
 			_motion = create_tween().set_trans(Tween.TRANS_SINE)
