@@ -4,6 +4,8 @@ var enter: Button
 
 func _ready() -> void:
 	GameState.sound.change_theme("day")
+	modulate.a = 0.0
+	create_tween().tween_property(self,"modulate:a",1.0,0.48)
 	var actor := preload("res://counter/person.tscn").instantiate()
 	var profiles: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/counter.json"))
 	actor.setup("cook",profiles.cast.cook,Vector2(405,368))
@@ -29,7 +31,7 @@ func _enter() -> void:
 		return
 	enter.disabled = true
 	GameState.begin_service()
-	GameState.minute = 1065
+	GameState.minute = 1065 if GameState.story.run.is_empty() else 1050
 	GameState.chime("open")
 	if GameState.enter_stage() != OK:
 		GameState.load_checkpoint()

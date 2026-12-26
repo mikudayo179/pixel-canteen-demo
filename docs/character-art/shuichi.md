@@ -2,6 +2,10 @@
 
 [角色索引](README.md#人物索引) · [原尺寸](../shuichi/side-1.png) · [四倍站姿](../shuichi/side-4.png) · [透明全身四姿](../shuichi/side-transparent.png) · [表情试演](expressions.html#saeki) · [实机片段](../shuichi/scenes)
 
+## 首次交钥匙
+
+按作者反馈，进门先让陆闻站在门边。修一在台后[朝左招呼他](../luwen/scenes/opening-handover.png)，等他走近再聊明早开门的事。[「我来吃早饭。」](../luwen/scenes/opening-breakfast.png)是本次试写，留给玩家判断修一是惦记店还是单纯想吃饭。旧版朝右招呼会背对来人，现仅调整交接时的朝向，19:40 仍从原位开始。沿用原动作与表情资源，三条首夜路线已做动作回归，停顿和语气待作者试玩。
+
 ![佐伯修一站在柜台后、坐着翻账、叠布和走向门边的全身展示](../shuichi/side-lineup.png)
 
 听到尽头那把椅子响，佐伯手里的布停了一下。等客人走了，他一手撑着吧台，先擦椅面，再转回台面，把布沿原来的折痕叠好。看[停手与放下](../shuichi/scenes/cloth.gif)和[擦椅与收布](../shuichi/scenes/wipe.gif)。

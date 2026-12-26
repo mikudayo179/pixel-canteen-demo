@@ -184,7 +184,7 @@ func _later() -> void:
 				if GameState.story.run.choices.get(pair[0])!=pair[1]:continue
 			expected+=1
 	if not _check(_cues==expected and expected>0,"all selected owner cues"):return
-	for tag in ["welcome_right","settle_right","rise_right","page_right","serve_right","walk_left","pail_left","open_right","still_right","place_right","bring_right","wipe_right","return_left","tuck_right","dishes_right","close_right","away_left"]:
+	for tag in ["welcome_left","settle_right","rise_right","page_right","serve_right","walk_left","pail_left","open_right","still_right","place_right","bring_right","wipe_right","return_left","tuck_right","dishes_right","close_right","away_left"]:
 		if not _check(_seen.has(tag),"real playback "+tag):return
 	print("SHUICHI_SCENE_PASS ",_cues," cues ",_counts)
 	await super()

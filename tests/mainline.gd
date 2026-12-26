@@ -83,7 +83,7 @@ func _run() -> void:
 		if arg.begins_with("--capture="):
 			_capture_dir = arg.trim_prefix("--capture=")
 	if not _branches():return
-	GameState.start_edition("阿陆")
+	GameState.start_edition()
 	GameState.advance_day()
 	GameState.minute = 650
 	GameState.story.morning_home = false
@@ -94,6 +94,11 @@ func _run() -> void:
 	for event in ["prologue","bar_handover","SC-1-02","tuesday_end","serial_unlocked","serial_entered"]:
 		GameState.mark_story_event_seen(event)
 	GameState.saving_enabled = true
+	# Load an older save with a chosen name. Its appointment and flags must survive.
+	chapter.run.name = "旧昵称"
+	GameState.save_checkpoint("daytime")
+	if not _check(not GameState.load_checkpoint().is_empty() and GameState.story.run.name=="陆闻","legacy save retains progress but resets the name"):return
+	chapter = GameState.story
 	GameState.enter_stage()
 	await _frames(22)
 	var visit := get_tree().current_scene as Visit
@@ -104,11 +109,11 @@ func _run() -> void:
 	await _press(visit.follow)
 	await _frames(20)
 	var stage := get_tree().current_scene as Mainline
-	if not _check(stage and not stage.preview and stage.flow.matches("consult_owner") and stage.player_name=="阿陆","start inside main save"):return
+	if not _check(stage and not stage.preview and stage.flow.matches("consult_owner"),"start inside main save"):return
 	await _capture("noodles")
 	_key(KEY_E)
 	await _frames(3)
-	if not _check(stage.speaker.text=="阿陆","custom player name"):return
+	if not _check(stage.speaker.text=="陆闻","fixed mainline name"):return
 	await _press(stage.previous)
 	if not _check(stage.flow.state.line==0,"previous line"):return
 	await _press(stage.forward)

@@ -12,9 +12,9 @@ var tuesday: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res:/
 # Empty on legacy saves. Keys in flags and memory never depend on a display name.
 var run: Dictionary = {}
 
-func begin(display_name: String) -> void:
+func begin() -> void:
 	active = true
-	run = {"name":display_name if display_name!="" else tr("陆闻"), "page":0,
+	run = {"name":tr("陆闻"), "page":0,
 		"cursor":0,"flags":{},"choices":{},"tasks":{},"memory":{},"ledger":{},"log":{}}
 
 func can_play() -> bool:
@@ -170,6 +170,9 @@ func restore(data: Dictionary) -> void:
 	active = not data.is_empty()
 	if active:
 		run = data.get("run",{})
+		# Keep the V4 field for older readers, never reuse a custom name.
+		if not run.is_empty():
+			run.name = tr("陆闻")
 		# A damaged optional bookmark must not strand the rest of a V4 save.
 		if not run.get("mainline",{}) is Dictionary:
 			run.erase("mainline")

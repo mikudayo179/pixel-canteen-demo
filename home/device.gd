@@ -136,7 +136,7 @@ func _conversation(id: String) -> void:
 	contacts[id].text = "       "+tr(entry.name)
 	var stamp: String = story.run.log.get(id,"17:45")
 	_label(feed,Rect2(251,0,676,37),17,"82d8d1").text = tr(entry.name)+"     /     "+tr("周二")+"    "+stamp+"    ·    "+tr("离线摘记")
-	var lines: Array = story.book.scenes.handover.slice(1,5) if id=="saeki" else []
+	var lines: Array = story.edition.handover.slice(-4) if id=="saeki" else []
 	for n in entry.lines:
 		lines.append(transcripts[int(n)])
 	for i in lines.size():
@@ -147,5 +147,5 @@ func _conversation(id: String) -> void:
 		var bubble := _panel(feed,Rect2(385 if mine else 313,y,482,56),"245459" if mine else "27384a",0)
 		var text := _label(bubble,Rect2(15,2,450,52),16,"e4f1ea")
 		text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		text.text = (row[2] if row.size()>2 and GameState.language=="en" else tr(row[1])).replace("{name}" if GameState.language=="en" else "陆闻",story.run.name)
+		text.text = (row[2] if row.size()>2 and GameState.language=="en" else tr(row[1])).replace("{name}",tr("陆闻"))
 	read_changed.emit()

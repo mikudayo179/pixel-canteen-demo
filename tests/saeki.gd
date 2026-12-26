@@ -30,16 +30,33 @@ func _run() -> void:
 	if not _check(label.visible and label.text.contains(version_text)
 			and label.text.ends_with(ProjectSettings.get_setting("application/config/build_date"))
 			and not label.get_global_rect().intersects(menu.content.get_global_rect()),"menu build and date clear of buttons"):return
+	if not _check(menu.find_children("*","LineEdit",true,false).is_empty(),"no name field"):return
 	await _press(menu.new_game_button)
-	if not _check(menu.naming.visible,"name entry"): return
-	menu.field.text = ("Iris" if GameState.language=="en" else "小原") if route!="C" else ""
-	await _capture("name")
-	await _press(menu.accept)
-	await _frames(23)
-	await _capture("prologue")
-	if not _check(not GameState.story.can_play() and not GameState.has_seen_story_event("prologue"),"not eligible during diary"): return
-	for i in 3:
-		await _press(get_tree().current_scene.forward)
+	if not _check(get_tree().current_scene.scene_file_path=="res://counter/prologue.tscn" and GameState.story.run.name==tr("陆闻"),"fixed protagonist straight to prologue"): return
+	if not _check(not GameState.story.can_play() and not GameState.has_seen_story_event("prologue"),"not eligible during prologue"): return
+	for i in GameState.story.edition.prologue.size():
+		var intro := get_tree().current_scene
+		await _frames(35)
+		if not _check(i==GameState.story.run.page and intro.lines[0].visible and intro.lines[0].text!="","opening page %d" % i):return
+		for line in intro.lines:
+			if line.visible and not _check(line.get_minimum_size().x<=1080,"opening line fits"):return
+		await _capture("prologue-%d" % i)
+		if i==1:
+			_key(KEY_ESCAPE)
+			await _frames(7)
+			menu = get_tree().current_scene as Menu
+			if not _check(menu!=null and not menu.continue_button.disabled,"can resume the monologue"):return
+			await _press(menu.continue_button)
+			intro = get_tree().current_scene
+			if not _check(GameState.story.run.page==i and intro.lines[0].visible,"resume same thought"):return
+		if i==0:
+			_click(Vector2(464,320))
+			await _frames(4)
+		elif i==2:
+			_key(KEY_E)
+			await _frames(4)
+		else:
+			await _press(intro.forward)
 	await _frames(22)
 	await _capture("door")
 	await _press(get_tree().current_scene.enter)
@@ -47,8 +64,37 @@ func _run() -> void:
 	room = first
 	await _frames(23)
 	await _capture("handover")
-	await _read()
+	var cook := room.cast.cook
+	if not _check(cook.position==First.THRESHOLD and cook.look==1 and room.cast.owner.look==-1 and not first.tour.visible,"meet at the door before the counter"):return
+	await _press(room.captions.next_button)
+	if not _check(cook.position==First.THRESHOLD,"answer from the door"):return
+	await _press(room.captions.next_button)
+	_key(KEY_E)
+	await _frames(3)
+	if not _check(first.locked and cook.position.x>First.THRESHOLD.x and cook.position.x<First.COUNTER_END.x and not first.tour.visible,"round the open end before service"):return
+	await _capture("round-end")
+	await _frames(15)
+	if not _check(room.captions.current_line==2 and cook.position.y==First.KEYS.y and cook.position.x>65 and cook.position.x<First.KEYS.x,"no crossing the counter or skipping ahead"):return
+	await _capture("approach")
+	if not await _until(func():return not first.locked,"walk ends"):return
+	if not _check(cook.position==First.KEYS and not room.captions.next_button.disabled,"stop at keys"):return
+	await _capture("keys")
+	for i in range(2,GameState.story.edition.handover.size()):
+		if i==GameState.story.edition.handover.size()-1:
+			await _frames(30)
+			await _capture("breakfast")
+		await _press(room.captions.next_button)
+	if not _check(GameState.minute==1065 and first.tour.visible and GameState.has_seen_story_event("bar_handover"),"keys before prep"):return
 	await _capture("tour")
+	if route=="C":
+		get_tree().change_scene_to_file("res://main_menu.tscn")
+		await get_tree().scene_changed
+		await _frames(5)
+		menu = get_tree().current_scene as Menu
+		await _press(menu.continue_button)
+		first = get_tree().current_scene
+		room = first
+		if not _check(first.tour.visible and not room.captions.visible and room.cast.cook.position==First.KEYS,"resume at prep without replaying door"):return
 	if not _check(first.preparing and not GameState.story.can_play() and room.cast.size()==2,"handover alone cannot run chapter"): return
 	for id: String in first.inspect_buttons:
 		await _press(first.inspect_buttons[id])
@@ -111,7 +157,7 @@ func _run() -> void:
 			if n in [42,145,169,222,347,375,428]:
 				await _frames(35)
 				await _capture("n"+str(n))
-			if n==47 and not _check(room.captions.body_label.text==GameState.story.run.name+("." if GameState.language=="en" else "。"),"custom name in script"):return
+			if n==47 and not _check(room.captions.body_label.text==GameState.story.run.name+("." if GameState.language=="en" else "。"),"fixed name in script"):return
 			if n==145 and not _check(first.states.mint=="eating" and first.cast.mint.dish!="" and GameState.money==25,"bowl stays on bar until finished"):return
 			if n==347 and not _check(first.states.amber=="gone" and first.states.violet=="waiting" and first.states.mint=="finished" and first.cast.mint.dish.is_empty(),"Jiang leaves before Lin and Tao finishes"):return
 			if n==222 and not resumed:

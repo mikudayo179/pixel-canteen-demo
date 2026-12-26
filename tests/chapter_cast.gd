@@ -15,7 +15,7 @@ func _run() -> void:
 	get_tree().current_scene = null
 	_checkpoint_path = "user://cast_%d.cfg" % Time.get_ticks_usec()
 	GameState.checkpoint_path = _checkpoint_path
-	GameState.start_edition("陆闻")
+	GameState.start_edition()
 	GameState.mark_story_event_seen("prologue")
 	GameState.mark_story_event_seen("tuesday_end")
 	GameState.set_language("zh")

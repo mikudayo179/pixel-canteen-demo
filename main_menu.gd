@@ -7,9 +7,6 @@ extends Control
 @onready var new_game_confirm: ConfirmationDialog = $NewGameConfirm
 var revisit: Button
 var preview: Button
-var naming := VBoxContainer.new()
-var field := LineEdit.new()
-var accept := Button.new()
 var settings := VBoxContainer.new()
 var fullscreen := CheckButton.new()
 
@@ -60,32 +57,6 @@ func _ready() -> void:
 	done.pressed.connect(_show_settings.bind(false))
 	settings.add_child(done)
 	_show_settings(false)
-	naming.alignment = BoxContainer.ALIGNMENT_CENTER
-	naming.add_theme_constant_override("separation",18)
-	content.get_parent().add_child(naming)
-	naming.hide()
-	var title := Label.new()
-	title.text = tr("店主的名字")
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	naming.add_child(title)
-	field.max_length = 10
-	field.placeholder_text = tr("陆闻")
-	field.alignment = HORIZONTAL_ALIGNMENT_CENTER
-	field.custom_minimum_size.y = 48
-	field.text_submitted.connect(func(_s): _confirm_name())
-	naming.add_child(field)
-	accept.text = tr("翻开日记")
-	accept.custom_minimum_size.y = 46
-	accept.pressed.connect(_confirm_name)
-	naming.add_child(accept)
-	var back := Button.new()
-	back.text = tr("返回")
-	back.pressed.connect(_cancel_name)
-	naming.add_child(back)
-
-func _cancel_name() -> void:
-	naming.hide()
-	_show_settings(false)
 
 func _toggle_display(enabled: bool) -> void:
 	get_window().mode = Window.MODE_FULLSCREEN if enabled else Window.MODE_WINDOWED
@@ -107,9 +78,7 @@ func _show_settings(showing: bool) -> void:
 			continue_button.grab_focus()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if naming.visible and event.is_action_pressed("ui_cancel"):
-		_cancel_name()
-	elif settings.visible and event.is_action_pressed("ui_cancel"):
+	if settings.visible and event.is_action_pressed("ui_cancel"):
 		_show_settings(false)
 
 func _switch_language() -> void:
@@ -135,7 +104,11 @@ func _refresh_save_state() -> void:
 		elif chapter.get("morning_home",false):
 			place = tr("清晨住所")
 		elif not chapter.is_empty() and progress.day==1 and progress.stage=="daytime":
-			place = tr("餐馆门口")
+			var run: Dictionary = chapter.get("run",{})
+			if not run.is_empty() and "prologue" not in progress.get("seen",[]):
+				place = tr("序章 %d") % (run.page+1)
+			else:
+				place = tr("餐馆门口")
 		status_label.text = tr("第 %d 天") % progress.day + "    /    " + place
 
 func _on_new_game_pressed() -> void:
@@ -145,16 +118,10 @@ func _on_new_game_pressed() -> void:
 		_start_new_game()
 
 func _start_new_game() -> void:
-	content.hide()
-	$Language.hide()
-	naming.show()
-	field.grab_focus()
-
-func _confirm_name() -> void:
-	if not naming.visible or accept.disabled:
+	if new_game_button.disabled:
 		return
-	accept.disabled = true
-	GameState.start_edition(field.text)
+	new_game_button.disabled = true
+	GameState.start_edition()
 	GameState.saving_enabled = true
 	_enter_game()
 
@@ -172,4 +139,5 @@ func _on_continue_pressed() -> void:
 func _enter_game() -> void:
 	var result := GameState.enter_stage()
 	if result != OK:
+		new_game_button.disabled = false
 		status_label.text = tr("无法切换场景：%s") % error_string(result)

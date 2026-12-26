@@ -69,7 +69,7 @@ Select-String -Path "$qa\*.log" -Pattern 'SCRIPT ERROR|ERROR:|WARNING:|FAIL|_PAS
 
 |场景|复核内容|成功标记|
 |---|---|---|
-|saeki|三条同字母选择和盐量路线，命名、交接、首夜、电脑、约见、再营业至周五。A 08:00 取消再等，B 11:05，C 10:50。检查回看只读。|`SAEKI_PASS`，仅 `TUESDAY_PASS` 不算通关|
+|saeki|三条同字母选择和盐量路线，独白、进门、交接、首夜、电脑、约见、再营业至周五。A 08:00 取消再等，B 11:05，C 10:50。检查回看只读。|`SAEKI_PASS`，仅 `TUESDAY_PASS` 不算通关|
 |lin|[对白标记检查和试演](character-art/expressions.md)。专项检查发言、听者、缺省、重复和动作优先级。完整路线另查当前首夜演出与续玩|专项 `EXPRESSIONS_PASS`，完整路线还要有 `LIN_PASS` 及 `SAEKI_PASS`|
 |jiang|[三种姿势、步态、收取伞和读档](character-art/jiang.md)。专项测 108 组、快速翻页和 30/60/120 Hz 过渡。完整路线按实际选择逐句核对，再从终端走到跨日换客与回看|专项 `JIANG_LIBRARY_PASS`，另查 240 次翻页和 120 Hz 检查。完整路线还要有 `JIANG_SCENE_PASS` 与 `SAEKI_PASS`|
 |tao|[四种姿势、拖箱转身与交接](character-art/tao.md)。专项检查 144 组表演、180 个翻页时刻以及 30/60/120 Hz 的入座与起身。三条完整路线覆盖三种盐量、取餐盒、喝汤、续玩和跨日换客|专项查 `TAO_LIBRARY_PASS` 和最后的 120 Hz 检查。完整路线还要有 `TAO_SCENE_PASS` 与 `SAEKI_PASS`|
@@ -93,7 +93,7 @@ New-Item -ItemType Directory -Path "$qa\shots-A"
 & $g --path "$qa\project" --resolution 1152x648 --disable-vsync --fixed-fps 30 --quit-after 30000 res://tests/saeki.tscn -- --route=A "--capture=$qa\shots-A" 2>&1 | Tee-Object "$qa\gui-A.log"
 ```
 
-B 使用独立截图目录、1280×720 与 `--route=B --en`。C 改用 `--fullscreen` 替换 resolution 参数，记录实际像素尺寸。依次看标题与命名、日记、交接和四检查、19:40 雨夜、三位顾客、选项、盐量和火候、取餐上菜、暂停续玩、收店与住所、电脑三页、街区、林澄进店和会面结果、三席订单、周五及回看。检查点击、键盘、文字边界、遮挡、异常黑屏与转场。
+B 使用独立截图目录、1280×720 与 `--route=B --en`。C 改用 `--fullscreen` 替换 resolution 参数，记录实际像素尺寸。依次看标题、黑屏独白、门口站位、交接和四检查、19:40 雨夜、三位顾客、选项、盐量和火候、取餐上菜、暂停续玩、收店与住所、电脑三页、街区、林澄进店和会面结果、三席订单、周五及回看。检查点击、键盘、文字边界、遮挡、异常黑屏与转场。
 
 ### 采集日常食客
 
@@ -111,5 +111,5 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\aseprite\diners\
 
 1. 主线与兼容断言全部通过，失败或超时须查清。对照日志逐项处理错误和警告，不能仅凭退出码。变更数量要写明原因。
 2. 抽查图形截图，确认中英界面和主要交互。混音测量与作者对音量的判断分别记录。
-3. 按[构建步骤](Build.md)导出，在干净解压目录启动 EXE，核对日期与版本，进入命名。检查包中许可证、哈希、试玩数据目录与玩家原件。
+3. 按[构建步骤](Build.md)导出，在干净解压目录启动 EXE，核对日期与版本，进入黑屏独白。检查包中许可证、哈希、试玩数据目录与玩家原件。
 4. 归档本地提交、结果、已知问题、截图和空白验收表。任何外发和推送都要单独授权。

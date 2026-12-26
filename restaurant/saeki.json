@@ -1,16 +1,72 @@
 {
   "prologue": [
     [
-      "下层城区",
-      "上层的餐饮广告投进雨幕。下层的街道，夜里连降水也有排程。"
+      "从上层公司离职那天，我在换乘口等车。\n手一闲，又点开了下周的值班表。",
+      "The day I left my job up in the city, I was waiting for a tram.\nOut of habit, I pulled up next week’s shift roster."
     ],
     [
-      "{name}  /  日记",
-      "我在上层的企业工作过。现在，我又回到了下层。"
+      "从头翻到尾，没找着我的名字。\n怕看漏了，又倒着找了一遍。",
+      "I scrolled all the way down. My name wasn’t there.\nI went back up, line by line, just in case."
     ],
     [
-      "第一周  /  周二",
-      "今天，我要接过佐伯食堂的钥匙。"
+      "那晚，我去佐伯食堂吃面。临走，老爷子叫住了我。\n“陆闻，明天下午能替我看会儿店吗？”",
+      "I stopped at Saeki’s for noodles that night. He called after me on my way out.\n“Lu Wen, could you mind the place for a bit tomorrow afternoon?”"
+    ],
+    [
+      "说好就一个下午。这一帮，帮了三个礼拜。\n昨天送豆腐的掀开门帘，头一回没喊老佐。\n“陆闻，明天几板？”",
+      "One afternoon turned into three weeks.\nYesterday, for the first time, the tofu man didn’t call out for Saeki.\n“Lu Wen, how many trays tomorrow?”"
+    ],
+    [
+      "昨晚收摊，老爷子问我，愿不愿意把店接下来。\n我把账算到后半夜，给他回了一个字。\n“接。”",
+      "After closing last night, he asked if I’d take over the diner.\nI ran the numbers until the small hours. Then I sent him one word.\n“Yes.”"
+    ]
+  ],
+  "handover": [
+    [
+      "owner",
+      "怎么站门口不动了？",
+      "What are you waiting at the door for?"
+    ],
+    [
+      "cook",
+      "我还等着您问我吃什么呢。",
+      "I was waiting for you to ask what I wanted to eat."
+    ],
+    [
+      "owner",
+      "进来。钥匙搁这儿了。",
+      "Come on in. I left the keys right here.",
+      "approach"
+    ],
+    [
+      "cook",
+      "您不留一把？",
+      "You’re not keeping one?"
+    ],
+    [
+      "owner",
+      "明儿几点开门？",
+      "What time do you open tomorrow?"
+    ],
+    [
+      "cook",
+      "八点半得去拿豆腐。九点吧。",
+      "I’ve got to pick up the tofu at eight thirty. Nine, I’d say."
+    ],
+    [
+      "owner",
+      "那我九点来。",
+      "I’ll be here at nine, then."
+    ],
+    [
+      "cook",
+      "您不用这么早来帮忙。",
+      "You don’t have to come in that early to help."
+    ],
+    [
+      "owner",
+      "我来吃早饭。",
+      "I’m coming for breakfast."
     ]
   ],
   "rain_nights": [

@@ -25,6 +25,7 @@ var guest := false
 var standing := false
 var leaving := false
 var destination := 0.0
+var _corner := Vector2.ZERO
 var look := 0
 var speaking := false
 var smiling := false
@@ -74,18 +75,25 @@ func setup(key: String, data: Dictionary, at: Vector2, customer := false, outfit
 		diner_art = Diner.new(data.id)
 		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
-func move_to(x: float) -> void:
+func move_to(x: float, via := Vector2.ZERO) -> void:
+	_corner = via
 	destination = x
 	pose = Pose.WALK
 
 func _process(delta: float) -> void:
-	var before := position.x
+	var before := position
 	moment += delta
 	if pose == Pose.WALK:
 		_step += delta * 12
 		look = signi(int(destination-position.x))
-		position.x = move_toward(position.x, destination, delta * (85 if guest else 113))
-		if position.x == destination:
+		var step := delta * (85 if guest else 113)
+		if _corner != Vector2.ZERO:
+			position = position.move_toward(_corner,step)
+			if position == _corner:
+				_corner = Vector2.ZERO
+		else:
+			position.x = move_toward(position.x,destination,step)
+		if _corner == Vector2.ZERO and position.x == destination:
 			pose = Pose.IDLE
 			look = 0
 			if guest and not leaving:
@@ -93,18 +101,22 @@ func _process(delta: float) -> void:
 				seated.emit()
 			else:
 				reached.emit()
+	var dx := position.x - before.x
+	# Count the depth of the step around the counter, too.
+	if visual and before.y != position.y:
+		dx = signf(dx) * position.distance_to(before)
 	if visual:
-		visual.update(delta,position,position.x-before,pose==Pose.WALK,look,speaking)
+		visual.update(delta,position,dx,pose==Pose.WALK,look,speaking)
 	elif lin_art:
-		lin_art.update(self,delta,position.x-before,pose==Pose.WALK,pose==Pose.EAT)
+		lin_art.update(self,delta,dx,pose==Pose.WALK,pose==Pose.EAT)
 	elif jiang_art:
-		jiang_art.update(self,delta,position.x-before,pose==Pose.WALK,pose==Pose.EAT)
+		jiang_art.update(self,delta,dx,pose==Pose.WALK,pose==Pose.EAT)
 	elif tao_art:
-		tao_art.update(self,delta,position.x-before,pose==Pose.WALK,pose==Pose.EAT)
+		tao_art.update(self,delta,dx,pose==Pose.WALK,pose==Pose.EAT)
 	elif owner_art:
-		owner_art.update(self,delta,position.x-before,pose==Pose.WALK,pose==Pose.TURN_AWAY)
+		owner_art.update(self,delta,dx,pose==Pose.WALK,pose==Pose.TURN_AWAY)
 	elif diner_art:
-		diner_art.update(self,delta,position.x-before,pose==Pose.WALK,pose==Pose.EAT)
+		diner_art.update(self,delta,dx,pose==Pose.WALK,pose==Pose.EAT)
 	queue_redraw()
 
 func _draw() -> void:

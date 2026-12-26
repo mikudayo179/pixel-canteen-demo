@@ -21,7 +21,7 @@ func _film(label: String, stall := false) -> void:
 	window = Rect2i(504,118,144,144) if stall else Rect2i(350,252,144,144)
 
 func _open_day() -> void:
-	GameState.start_edition("陆闻")
+	GameState.start_edition()
 	GameState.mark_story_event_seen("prologue")
 	GameState.mark_story_event_seen("tuesday_end")
 	GameState.day_number = 2

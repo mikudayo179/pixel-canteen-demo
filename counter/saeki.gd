@@ -14,8 +14,14 @@ var diner_name: Label
 var dish_title: Label
 var timing: ProgressBar
 
+const THRESHOLD := Vector2(31,85)
+const COUNTER_END := Vector2(53,56)
+const KEYS := Vector2(181,56)
+const HANDOVER_OWNER := Vector2(245,58)
+
 func _profiles() -> Dictionary:
 	var profiles := super()
+	profiles.scenes.handover = story.edition.handover
 	var identities := {"mint":["tao","陶叔","清淡"],"amber":["jiang","江岚","鲜美"],"violet":["lin","林澄","鲜美"]}
 	for key in identities:
 		var values: Array = identities[key]
@@ -23,7 +29,17 @@ func _profiles() -> Dictionary:
 	return profiles
 
 func _add_person(key: String, at: Vector2, guest := false) -> void:
+	# The customer aisle and kitchen meet at the open end of the counter.
+	var arrival := not GameState.has_seen_story_event("first_open")
+	if arrival and key=="cook":
+		at = KEYS if _heard("handover") else THRESHOLD
+	elif arrival and key=="owner":
+		at = HANDOVER_OWNER
 	super(key,at,guest)
+	if arrival and key in ["cook","owner"]:
+		cast[key].look = 1 if key=="cook" else -1
+		if at==THRESHOLD:
+			cast[key].z_index = 1
 	if cast[key].tao_art:
 		var art := cast[key].tao_art
 		props.tao_art = art
@@ -95,6 +111,10 @@ func _ready() -> void:
 			cast.amber.standing = runtime.has("till") or states.amber=="door"
 		_run_script()
 
+func _inspect_mode() -> void:
+	hud.show()
+	super()
+
 func _inspect(key: String) -> void:
 	if key in ["fridge","menu"]:
 		super(key)
@@ -120,11 +140,21 @@ func _open_bar() -> void:
 	GameState.mark_story_event_seen("first_open")
 	GameState.chime("open")
 	GameState.minute = int(story.tuesday.at)
+	# Time passes while setting up. Rejoin the authored night blocking.
+	GameState.transition(tr("佐伯食堂"))
+	cast.owner.position = Vector2(94,58)
+	cast.owner.destination = 94
+	cast.cook.position = Vector2(217,56)
+	cast.cook.destination = 217
+	cast.cook.look = -1
+	cast.owner.look = 1
 	opened = true
 	_run_script()
 
 func _process(delta: float) -> void:
 	if preparing or ending:
+		if preparing and cast.cook.position.y <= COUNTER_END.y:
+			cast.cook.z_index = 0
 		return
 	auto_button.visible = captions.visible
 	save_button.visible = captions.visible or prompt.visible
@@ -201,7 +231,7 @@ func _run_script() -> void:
 			locked = false
 
 func _local(text: String) -> String:
-	return text.replace("{name}" if GameState.language=="en" else "陆闻",story.run.name)
+	return text.replace("{name}",tr("陆闻"))
 
 func _answer(id: String) -> void:
 	if decision.is_empty():
@@ -220,13 +250,19 @@ func _answer(id: String) -> void:
 func _line_started(row: Dictionary) -> void:
 	time_on_line = 0
 	if _scene=="handover":
+		hud.hide()
 		super(row)
+		if row.event=="approach":
+			locked = true
+			captions.next_button.disabled = true
+			cast.cook.reached.connect(_at_keys,CONNECT_ONE_SHOT)
+			cast.cook.move_to(KEYS.x,COUNTER_END)
 		if cast.owner.owner_art:
 			var label := "倾听"
 			if row.id=="owner":
 				label = "招呼" if captions.current_line==0 else "交代"
 				if captions.current_line==captions.dialogue_lines.size()-1:label = "淡答"
-			cast.owner.owner_art.caption({"expressions":{"saeki":label}},row.id=="owner",1)
+			cast.owner.owner_art.caption({"expressions":{"saeki":label}},row.id=="owner",cast.owner.look)
 		return
 	var cue: Dictionary = script_rows[story.run.cursor]
 	props.window_caption(cue)
@@ -259,10 +295,17 @@ func _line_started(row: Dictionary) -> void:
 	if props.owner_art:
 		props.owner_art.caption(cue,cast.owner.speaking,cast.owner.look)
 
+func _at_keys() -> void:
+	locked = false
+	cast.cook.look = 1
+	captions.next_button.disabled = false
+	captions.next_button.grab_focus()
+
 func _conversation_ended() -> void:
 	if cast.owner.owner_art:
 		cast.owner.owner_art.end_caption()
 	if _scene=="handover":
+		GameState.minute = 1065
 		super()
 		return
 	for person in cast.values():

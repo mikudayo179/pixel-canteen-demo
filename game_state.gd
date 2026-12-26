@@ -125,9 +125,9 @@ func start_chapter() -> void:
 	story.active = true
 	minute = 1050
 
-func start_edition(display_name: String) -> void:
+func start_edition() -> void:
 	start_chapter()
-	story.begin(display_name.strip_edges())
+	story.begin()
 	catalog.add_house(story.edition)
 	inventory.clear()
 	active_menu.assign(["noodle_soup","scallion","pan_tofu"])
@@ -246,7 +246,12 @@ func enter_stage() -> Error:
 			where = tr("佐伯食堂")
 		elif day_number==1 and stage=="daytime":
 			where = tr("餐馆门口") if has_seen_story_event("prologue") else tr("下层城区")
-		transition(where)
+		# The opening uses its own black screen, then the bell and the doorway.
+		var arriving := story.active and not story.run.is_empty() and day_number == 1 and not has_seen_story_event("first_open")
+		if arriving:
+			sound.set_weather(story.weather())
+		else:
+			transition(where)
 		save_checkpoint(stage)
 	return result
 

@@ -12,7 +12,6 @@ var indoor := false
 var story := GameState.story
 var flow := Story.new()
 var preview := false
-var player_name := "陆闻"
 var chapter: Label
 var heading: Label
 var place: Label
@@ -43,7 +42,6 @@ func _ready() -> void:
 		if not story.in_mainline():
 			GameState.enter_stage.call_deferred()
 			return
-		player_name = story.run.name
 		if not story.run.get("mainline") is Dictionary:
 			story.run.mainline = {}
 		flow.open(story.run.mainline,story.run.flags)
@@ -151,9 +149,9 @@ func _render() -> void:
 		text = item.detail
 	elif not who.is_empty():
 		text = text.get_slice("|",1)
-	speaker.text = flow.page.title if who.is_empty() else who.replace("陆闻",player_name)
+	speaker.text = flow.page.title if who.is_empty() else who
 	speaker.add_theme_color_override("font_color",Color("96d8cf" if who.is_empty() or detail else "ffc887"))
-	words.text = text.replace("陆闻",player_name)
+	words.text = text
 	progress.text = "%02d    /    %02d" % [flow.state.line+1,flow.lines.size()]
 	bar.get_node("Cook").speaking = who == "陆闻"
 	bar.get_node("Lin").speaking = who == "林澄"

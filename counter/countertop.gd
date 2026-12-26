@@ -92,7 +92,7 @@ func _draw() -> void:
 		box(x-1,105,3,5,"e9b068")
 		box(x-1,102,3,2,"cf4e32")
 	_cup(103,115)
-	if GameState.story.active and not GameState.has_seen_story_event("first_open"):
+	if GameState.story.active and not GameState.has_seen_story_event("first_open") and (GameState.story.run.is_empty() or not GameState.has_seen_story_event("bar_handover")):
 		box(174,115,18,2,"954838")
 		cut(174,109,8,7,"ffdf89")
 		box(176,111,4,3,"835038")
