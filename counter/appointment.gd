@@ -28,7 +28,7 @@ func _ready() -> void:
 	else:
 		_title.call_deferred()
 		return
-	GameState.sound.change_theme("day")
+	GameState.sound.change_theme("night")
 	GameState.sound.set_weather("clear")
 	var cast: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/counter.json")).cast
 	cast.violet.id = story.tuesday.quest.contact

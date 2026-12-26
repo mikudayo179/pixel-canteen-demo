@@ -78,6 +78,22 @@ func _add_person(key: String, at: Vector2, guest := false) -> void:
 					props.lin_art.remember_pose(past)
 			props.lin_art.restoring = script_rows[story.run.cursor].has("text")
 
+# Match actions, not translated text or line numbers. A save cursor points at
+# the next unconfirmed row, so only earlier selected actions have taken effect.
+const MUSIC_CUES := {"bucket":"jiang", "exit amber":"night", "chip":"case",
+	"exit violet":"", "unlock":"closing"}
+
+func _service_music() -> void:
+	if not GameState.has_seen_story_event("first_open"):
+		GameState.sound.begin_prep(GameState.day_number)
+		return
+	for i in range(int(story.run.cursor) - 1, -1, -1):
+		var row: Dictionary = script_rows[i]
+		if MUSIC_CUES.has(row.get("act","")) and _selected(row):
+			GameState.sound.change_theme(MUSIC_CUES[row.act])
+			return
+	GameState.sound.change_theme("night")
+
 func _ready() -> void:
 	script_rows = story.tuesday.events
 	super()
@@ -138,6 +154,7 @@ func _open_bar() -> void:
 	tour.hide()
 	preparing = false
 	GameState.mark_story_event_seen("first_open")
+	GameState.sound.change_theme("night")
 	GameState.chime("open")
 	GameState.minute = int(story.tuesday.at)
 	# Time passes while setting up. Rejoin the authored night blocking.
@@ -223,6 +240,8 @@ func _run_script() -> void:
 			_end_night()
 			return
 		run.cursor += 1
+		if MUSIC_CUES.has(row.act):
+			GameState.sound.change_theme(MUSIC_CUES[row.act])
 		var delay := _stage(action)
 		if delay>0:
 			locked = true

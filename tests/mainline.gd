@@ -159,6 +159,7 @@ func _run() -> void:
 	await _frames(22)
 	stage = get_tree().current_scene as Mainline
 	if not _check(stage and stage.flow.state.seen==[0] and stage.flow.state.id=="reader" and stage.flow.matches("read"),"resume between two chip readings"):return
+	if not _check(GameState.sound.theme=="case","restore reader music"):return
 	await _press(stage.forward)
 	var previous_id := ""
 	var plans := [
@@ -170,6 +171,8 @@ func _run() -> void:
 		var id: String = stage.flow.state.id
 		if id!=previous_id:
 			previous_id = id
+			var cues := {"seven":"memory", "depot":"case", "roof":"roof", "fish":"day"}
+			if cues.has(id) and not _check(GameState.sound.theme == cues[id],"score " + id):return
 			if id in KEY_STOPS and not _capture_dir.is_empty():
 				await _frames(6)
 				await _capture(id+"-scene")
@@ -194,6 +197,7 @@ func _run() -> void:
 			await _press(stage.buttons[plans[attempt].get(id,0)])
 		else:
 			var end: String = stage.flow.page.end
+			if not _check(GameState.sound.theme=="campus","ending music " + end):return
 			if not _check(end==endings[attempt],"onscreen ending "+end):return
 			await _frames(4)
 			await _capture(id+"-final")

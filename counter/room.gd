@@ -34,9 +34,12 @@ var _scene := ""
 var _hover := ""
 var _closing := false
 
+func _service_music() -> void:
+	GameState.sound.change_theme("night")
+
 func _ready() -> void:
 	GameState.begin_service()
-	GameState.sound.change_theme("night")
+	_service_music()
 	data = _profiles()
 	for key: String in Bar.TOOLS:
 		if not GameState.is_station_unlocked(key):

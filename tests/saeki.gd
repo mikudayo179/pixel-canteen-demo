@@ -31,6 +31,7 @@ func _run() -> void:
 			and label.text.ends_with(ProjectSettings.get_setting("application/config/build_date"))
 			and not label.get_global_rect().intersects(menu.content.get_global_rect()),"menu build and date clear of buttons"):return
 	if not _check(menu.find_children("*","LineEdit",true,false).is_empty(),"no name field"):return
+	if not _check(menu.settings.get_node("Volume").get_child_count()==6 and not menu.settings.has_node("MusicCredit"),"volume only, no credit overlay"):return
 	await _press(menu.new_game_button)
 	if not _check(get_tree().current_scene.scene_file_path=="res://counter/prologue.tscn" and GameState.story.run.name==tr("陆闻"),"fixed protagonist straight to prologue"): return
 	if not _check(not GameState.story.can_play() and not GameState.has_seen_story_event("prologue"),"not eligible during prologue"): return
@@ -85,6 +86,7 @@ func _run() -> void:
 			await _capture("breakfast")
 		await _press(room.captions.next_button)
 	if not _check(GameState.minute==1065 and first.tour.visible and GameState.has_seen_story_event("bar_handover"),"keys before prep"):return
+	if not _check(GameState.sound.PREP.has(GameState.sound.theme),"prep soundtrack"):return
 	await _capture("tour")
 	if route=="C":
 		get_tree().change_scene_to_file("res://main_menu.tscn")
@@ -134,6 +136,8 @@ func _run() -> void:
 			await _capture(first.decision)
 			await _press(first.prompt.buttons[route])
 		elif room.captions.visible:
+			var expected := {42:"night", 145:"night", 169:"jiang", 222:"jiang", 347:"night", 375:"case", 433:"closing"}
+			if expected.has(n) and not _check(GameState.sound.theme==expected[n],"music at %d" % n):return
 			if not await _owner_line(row):return
 			if n>=38 and n<=359 and not await _tao_line(row):return
 			if row.get("expressions",{}).has("player") and not await _player_line(row):return
@@ -163,6 +167,7 @@ func _run() -> void:
 			if n==222 and not resumed:
 				resumed = true
 				if not await _resume_first(n):return
+				if not _check(GameState.sound.theme=="jiang","resume Jiang music"):return
 			reached.append(n)
 			await _press(room.captions.next_button)
 		elif first.target!="":
@@ -306,7 +311,9 @@ func _later() -> void:
 		room = get_tree().current_scene
 		await _frames(60)
 		if not _check(room.cast.size()==3 and (GameState.story.weather()=="rain")==(day==4),"staggered and scheduled weather %d / %s / cast %d" % [day,GameState.story.weather(),room.cast.size()]):return
+		var service_theme := GameState.sound.theme
 		await _frames(490)
+		if not _check(GameState.sound.PREP.has(service_theme) and GameState.sound.theme==service_theme,"guests keep prep music"):return
 		var house = room
 		var names := []
 		for key in room.shift.people:

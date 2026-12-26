@@ -14,6 +14,7 @@ var run: Dictionary = {}
 
 func begin() -> void:
 	active = true
+	radio = true
 	run = {"name":tr("陆闻"), "page":0,
 		"cursor":0,"flags":{},"choices":{},"tasks":{},"memory":{},"ledger":{},"log":{}}
 

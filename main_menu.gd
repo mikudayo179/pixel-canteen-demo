@@ -15,7 +15,7 @@ func _ready() -> void:
 		ProjectSettings.get_setting("application/config/name"),
 		ProjectSettings.get_setting("application/config/version"),
 		ProjectSettings.get_setting("application/config/build_date")]
-	GameState.sound.change_theme("")
+	GameState.sound.change_theme("title")
 	GameState.sound.set_weather("clear")
 	GameState.saving_enabled = false
 	$Language.pressed.connect(_switch_language)
@@ -40,7 +40,7 @@ func _ready() -> void:
 	var quit_button := content.get_node("QuitButton") as Button
 	# Browsers own their tab. A web build cannot close it.
 	quit_button.visible = not OS.has_feature("web")
-	quit_button.pressed.connect(func(): get_tree().quit())
+	quit_button.pressed.connect(GameState.quit_game)
 	settings.name = "Settings"
 	settings.alignment = BoxContainer.ALIGNMENT_CENTER
 	settings.add_theme_constant_override("separation", 20)

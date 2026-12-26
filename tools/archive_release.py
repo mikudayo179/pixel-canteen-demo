@@ -88,6 +88,7 @@ def main():
         godot(platform, "--export-release", preset, str(stage / entry))
         for name in ("LICENSE.txt", "COPYRIGHT.txt"):
             shutil.copyfile(engine.parent / name, stage / ("Godot-" + name))
+        shutil.copyfile(project / "鸣谢.txt", stage / "鸣谢.txt")
         for file in (entry, *required):
             if not (stage / file).stat().st_size:
                 raise ValueError(f"空文件 {file}")

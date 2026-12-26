@@ -111,6 +111,21 @@ func _build_ui() -> void:
 	error.add_theme_constant_override("outline_size",7)
 	error.add_theme_color_override("font_outline_color",Color("40181c"))
 
+func _scene_music(shot: String) -> String:
+	if flow.page.has("end") and flow.page.end != "暂歇":
+		return "campus"
+	match flow.state.id:
+		"dream", "seven", "report", "flat", "shoes":
+			return "memory"
+		"wrist", "reader", "outside", "giveback":
+			return "case"
+	match shot:
+		"office", "depot": return "case"
+		"roof": return "roof"
+		"home": return "home" if preview or story.radio else ""
+		"port", "east", "cinema": return "day"
+	return "night"
+
 func _show_scene(advancing := false) -> void:
 	var page := flow.page
 	var number := int(page.chapter)
@@ -123,6 +138,7 @@ func _show_scene(advancing := false) -> void:
 	if flow.state.id == "reader" and flow.matches("consult_owner"):
 		shot = "awning"
 		place.text = "侧门外　·　只读原号"
+	GameState.sound.change_theme(_scene_music(shot))
 	indoor = shot in ["lin","owner","bar","day","dark"]
 	bar.visible = indoor
 	bar.get_node("Counter").daytime_visit = shot in ["day","lin"]

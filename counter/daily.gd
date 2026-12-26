@@ -24,6 +24,9 @@ func _add_person(key: String, at: Vector2, guest := false) -> void:
 	if cast[key].diner_art:
 		cast[key].diner_art.bind(states,runtime,captions)
 
+func _service_music() -> void:
+	GameState.sound.begin_prep(GameState.day_number)
+
 func _ready() -> void:
 	super()
 	opened = true

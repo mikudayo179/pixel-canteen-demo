@@ -85,6 +85,8 @@ var last_recorded_day: int = 0
 func _ready() -> void:
 	_load_english()
 	add_child(sound)
+	if OS.get_name() == "Windows":
+		get_tree().auto_accept_quit = false
 	var config := ConfigFile.new()
 	if config.load("user://bar_story_settings.cfg") == OK:
 		for key in ["music","effects"]:
@@ -92,6 +94,25 @@ func _ready() -> void:
 		if OS.get_name() == "Windows" and config.get_value("options","fullscreen",false):
 			get_window().mode = Window.MODE_FULLSCREEN
 	start_new_game()
+
+var _quitting := false
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and is_node_ready() and not get_tree().auto_accept_quit:
+		# Let the current scene handle its existing close-time checkpoint first.
+		quit_game.call_deferred()
+
+func quit_game() -> void:
+	if _quitting:
+		return
+	_quitting = true
+	get_tree().paused = true
+	sound.stop_all()
+	# Wait for the mixer to retire active Ogg playbacks before tearing down.
+	var until := Time.get_ticks_msec() + 180
+	while Time.get_ticks_msec() < until:
+		await get_tree().process_frame
+	get_tree().quit()
 
 func save_options() -> void:
 	if checkpoint_path != Checkpoint.PATH:
