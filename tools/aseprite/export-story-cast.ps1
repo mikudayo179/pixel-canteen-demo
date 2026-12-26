@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([string]$Aseprite = 'E:\SteamLibrary\steamapps\common\Aseprite\Aseprite.exe', [switch]$Trio)
+param([string]$Aseprite = 'E:\SteamLibrary\steamapps\common\Aseprite\Aseprite.exe', [switch]$Trio, [switch]$Night)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 if (-not (Test-Path -LiteralPath $Aseprite -PathType Leaf)) {
@@ -10,6 +10,14 @@ $folder = 'story-cast'
 $poses = 'release:5,note:5,split:6,horn:7,signal:6,taro:4'
 $mode = '--story'
 $stools = 'auto'
+if ($Night -and $Trio) { throw 'Select a single cast' }
+if ($Night) {
+    $folder = 'night-cast'
+    $palette = 'fan_four=42a3a0,fan_box=c86a3d,fan_roll=a4a54b,fan_cap=d67878,wei_partner=de9954'
+    $poses = 'chewstick:7,upstairs:6,hush:6,wavehigh:7,spoon:8'
+    $mode = '--night'
+    $stools = 'all'
+}
 if ($Trio) {
     $folder = 'trio'
     $palette = 'luoxiao=a6535e,jiyuan=429ab7,m08=85bba7'

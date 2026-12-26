@@ -199,3 +199,17 @@ python tools/preview_chapter_cast.py --trio
 - 用餐角色沿用 `diner`。新体型遮住碗沿时，先核对合成后的远侧袖子。若只需略收远肩，可在角色定义指定 `meal_width`，保留站姿和步态。随身物件应在手指、筷子之后方。
 - 等候型来客参考 [M-08](m08/config.json) 的 `visitor`。保留坐凳动作、站坐表情和移动检查，无需捏造用餐或评价。机械头用 `crown_layer` 标记最高层，`eye_check.colors` 只选屏幕眼灯使用的颜色。
 - [M-08 的画法](m08/side.lua)通过 `parts`、`leg`、`torso`、`armature`、`head` 定制结构，沿用步幅、肘腕轨迹与脚踏位置。明暗面换向时检查编号和文字的可读性。实际走动要同时看近侧与远侧的接地帧。
+
+## 夜班球迷和老搭档
+
+在工程根目录运行。最后一条可选，指定一个尚未使用的 HTML 文件名即可带走离线版。
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/aseprite/export-story-cast.ps1 -Night
+python tools/preview_chapter_cast.py --night
+python tools/preview_chapter_cast.py --night --standalone "$env:TEMP/NightCast.html"
+```
+
+- `-Night` 只处理这五位。默认组与 `-Trio` 保持原用途。每个目录的 `config.json`、`side.lua`、`palette.lua` 驱动分层稿与图集。先备份手改过的分层稿，再重导同名角色。
+- [邻桌共用动作](diners/night.lua)负责筷尖、握具和看向老四。第一位与第二位使用不同速度、朝向和表情。[老搭档的配置](wei_partner/config.json)把首个空手帧写入 `release`，从零计数。改时长或增删帧时，同时核对桌上的勺子。
+- 实机录制、主线分支和用餐复测见[本批档案](../../docs/character-art/night-cast.md)。单人导出会更新图集、帧表和预览。多人实录来自 Godot，改过动作后另录一次。

@@ -24,11 +24,15 @@ STORY = {"minato": "佐伯湊", "mei": "梅姐", "qiu": "邱文海", "ahe": "阿
 TRIO = {"luoxiao": "罗骁", "jiyuan": "纪原", "m08": "M-08"}
 
 
-def build(story=False, trio=False):
+NIGHT = {"fan_four": "老四", "fan_box": "不吃葱的熟客", "fan_roll": "卷袖球迷",
+         "fan_cap": "针织帽球迷", "wei_partner": "魏师傅的老搭档"}
+
+
+def build(story=False, trio=False, night=False):
     book = read("expressions")
     data = {}
-    names = TRIO if trio else STORY if story else NAMES
-    story = story or trio
+    names = NIGHT if night else TRIO if trio else STORY if story else NAMES
+    story = story or trio or night
     for actor, title in names.items():
         atlas = read(actor)["side"]
         clips = []
@@ -80,23 +84,26 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--story", action="store_true")
     group.add_argument("--trio", action="store_true")
+    group.add_argument("--night", action="store_true")
     args = parser.parse_args()
     output = ROOT / "docs" / "story-cast" if args.story else OUTPUT
     if args.trio:
         output = ROOT / "docs" / "trio"
+    if args.night:
+        output = ROOT / "docs" / "night-cast"
     index = output / INDEX.name
-    js, data = build(args.story, args.trio)
+    js, data = build(args.story, args.trio, args.night)
     if args.refresh:
         index.write_text(js, encoding="utf-8", newline="\n")
     if not index.exists() or index.read_text(encoding="utf-8") != js:
-        flag = " --trio" if args.trio else " --story" if args.story else ""
+        flag = " --night" if args.night else " --trio" if args.trio else " --story" if args.story else ""
         raise ValueError(f"请先运行 python tools/preview_chapter_cast.py{flag} --refresh")
     if args.standalone:
         for entry in data.values():
             raw = base64.b64encode((output / entry["src"]).read_bytes()).decode("ascii")
             js = js.replace(entry["src"], "data:image/png;base64," + raw)
         html = (output / "preview.html").read_text(encoding="utf-8")
-        if args.story or args.trio:
+        if args.story or args.trio or args.night:
             for film in output.glob("*.gif"):
                 if f'"{film.name}"' in html:
                     raw = base64.b64encode(film.read_bytes()).decode("ascii")

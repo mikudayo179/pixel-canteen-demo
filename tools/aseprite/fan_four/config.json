@@ -1,0 +1,145 @@
+{
+  "side": {
+    "order": "rows",
+    "span": 12,
+    "distinct_expressions": {
+      "waitplay_right": 4,
+      "guess_right": 4,
+      "callout_right": 4,
+      "argue_right": 4,
+      "watchball_right": 4,
+      "grin_right": 4,
+      "sidelong_right": 4,
+      "fading_right": 4
+    },
+    "visible_details": {
+      "idle_right": {
+        "Hair": 88,
+        "Collar": 23
+      },
+      "wait_right": {
+        "Hair": 90
+      }
+    },
+    "prop_tags": {
+      "Sticks": [
+        "chewstick_right",
+        "borrow_right",
+        "liftpair_right"
+      ]
+    },
+    "diner": {
+      "settle": 1.04,
+      "wait": 1.19,
+      "talk": 0.95,
+      "bite": 1.07,
+      "soup": true
+    },
+    "cues": [
+      {
+        "name": "chewstick",
+        "ms": [140,90,90,100,138,165,420,230,110,120,140,200],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "borrow",
+        "ms": [135,103,103,91,92,138,260,152,115,115,121,185],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "liftpair",
+        "ms": [110,100,90,90,100,220,420,120,120,140,220],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "hurry",
+        "ms": [110,95,85,90,108,130,165,110,113,124,125,170],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "waitplay",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_waitplay",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "guess",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_guess",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "callout",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_callout",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "argue",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_argue",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "watchball",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_watchball",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      },
+      {
+        "name": "grin",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_grin",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      },
+      {
+        "name": "sidelong",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_sidelong",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      },
+      {
+        "name": "fading",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_fading",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      }
+    ]
+  }
+}

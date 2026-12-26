@@ -80,7 +80,7 @@ for i,g in ipairs(guests) do
   board:drawImage(seat,Point(u-40,103))
   rect(x-32,194,64,43,0x414151)
   for v=0,37 do for u=10,70 do
-    local z=seat:getPixel(u,v+(i>=4 and #poses>0 and 21 or 6))
+    local z=seat:getPixel(u,v+(i>=4 and #poses>0 and app.params.stools~="all" and 21 or 6))
     if app.pixelColor.rgbaA(z)>0 then
       local l=(app.pixelColor.rgbaR(z)*3+app.pixelColor.rgbaG(z)*6+app.pixelColor.rgbaB(z))//10
       board:drawPixel(x+u-40,196+v,app.pixelColor.rgba(l,l,l,255))

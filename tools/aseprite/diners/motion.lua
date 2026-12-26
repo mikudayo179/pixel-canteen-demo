@@ -77,7 +77,10 @@ return function(s)
       else
         local support=70
         if cue.pose=="desk" or cue.pose=="stand" then support=79 end
-        add(cue.name,cue.ms,{once=not cue.loop,support=support,pose=cue.pose or "seat"})
+        if cue.release then
+          assert(cue.release%1==0 and cue.release>0 and cue.release<#cue.ms,"Release outside "..cue.name)
+        end
+        add(cue.name,cue.ms,{once=not cue.loop,support=support,pose=cue.pose or "seat",release=cue.release})
       end
       table.insert(s.extra,cue.name)
       if cue.preview then table.insert(s.preview,cue.name.."_right") end

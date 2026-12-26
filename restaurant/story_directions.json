@@ -1,5 +1,12 @@
 {
   "layouts": {
+    "matchday": {"fan_cap":[56,85,"seat"],"fan_four":[108,85,"seat"],"fan_box":[160,85,"seat",-1],"fan_roll":[212,85,"seat",-1]},
+    "table_bill": {"fan_cap":[56,85,"seat"],"fan_four":[108,85,"seat"],"fan_box":[160,85,"seat",-1],"fan_roll":[212,85,"seat",-1],"saeki":[258,87]},
+    "knocking": {"fan_box":[30,74]},
+    "last_stool": {"fan_box":[134,88,"seat"]},
+    "peek": {"wei_partner":[54,78]},
+    "old_workmates": {"wei_partner":[192,88,"seat",-1]},
+    "rib_pickup": {"wei_partner":[146,77]},
     "street": {"ahe":[64,49],"minato_child":[106,49],"luwen_child":[150,49,"stand",-1]},
     "east": {"ahe":[62,49],"minato_child":[108,49],"luwen_child":[149,49]},
     "wave": {"ahe":[62,49],"minato_child":[108,49],"luwen_child":[185,49]},
@@ -30,6 +37,66 @@
     "quote": {"qiu":[134,88,"seat"]}
   },
   "pages": {
+    "boxes": [
+      null,
+      null,
+      null,
+      null,
+      {"stage":"matchday","cue":"旁边一桌叫他们","gestures":{"fan_four":"咬筷看人","fan_roll":"嘘一声","fan_cap":"抿嘴忍笑"},"expressions":{"fan_box":"看门里"}},
+      {"stage":"table_bill","cue":"修一过来付自己","expressions":{"fan_four":"看邻座","fan_box":"装没看见","fan_roll":"看局势","fan_cap":"等那一脚"}},
+      {"stage":"table_bill","speaker":"修一","voice":"saeki","expressions":{"fan_four":"盯住","fan_box":"收声","fan_roll":"忍住"},"gestures":{"fan_cap":"侧耳等球"}},
+      {"stage":"table_bill","speaker":"陆闻","expressions":{"fan_four":"犯困","fan_box":"装没看见","fan_roll":"会意","fan_cap":"藏笑"}},
+      {"stage":"table_bill","speaker":"修一","voice":"saeki","expressions":{"fan_four":"看邻座","fan_cap":"藏笑"},"gestures":{"fan_box":"借一筷","fan_roll":"捂嘴"},"inspect":{"扣好放映器":{"gestures":{"fan_four":"举筷示意","fan_box":"转头看老四","fan_roll":"转头看老四","fan_cap":"转头看老四"}}}}
+    ],
+    "partner": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      {"stage":"peek","speaker":"魏师傅","gestures":{"wei_partner":"探头"}},
+      {"stage":"old_workmates","cue":"老搭档一坐下，","gestures":{"wei_partner":"拦筷子"},"sit_first":["wei_partner"]}
+    ],
+    "oldbill": [
+      {"stage":"old_workmates","speaker":"魏师傅","gestures":{"wei_partner":"舀肉"},"hold":["wei_partner"]},
+      {"stage":"old_workmates","speaker":"老搭档","voice":"wei_partner","gestures":{"wei_partner":"勺子停住"},"hold":["wei_partner"]},
+      {"stage":"old_workmates","cue":"排风扇转得有点","gestures":{"wei_partner":"没再笑"},"hold":["wei_partner"]},
+      {"stage":"old_workmates","speaker":"老搭档","voice":"wei_partner","gestures":{"wei_partner":"提三十一天"},"hold":["wei_partner"]},
+      {"stage":"old_workmates","speaker":"魏师傅","gestures":{"wei_partner":"没再笑"},"hold":["wei_partner"]},
+      {"stage":"old_workmates","speaker":"老搭档","voice":"wei_partner","gestures":{"wei_partner":"应一声"},"hold":["wei_partner"]},
+      {"stage":"old_workmates","speaker":"魏师傅","gestures":{"wei_partner":"没再笑"},"hold":["wei_partner"]},
+      {"stage":"old_workmates","cue":"他把勺子递回去","gestures":{"wei_partner":"递回勺子"}},
+      {"stage":"old_workmates","speaker":"老搭档","voice":"wei_partner","expressions":{"wei_partner":"问工钱"},"spoon_down":true},
+      {"stage":"old_workmates","speaker":"魏师傅","expressions":{"wei_partner":"松口气"},"spoon_down":true},
+      {"stage":"old_workmates","speaker":"老搭档","voice":"wei_partner","expressions":{"wei_partner":"加个鱼"},"spoon_down":true},
+      {"stage":"old_workmates","speaker":"魏师傅","expressions":{"wei_partner":"看她怎么说"},"spoon_down":true}
+    ],
+    "uniform": [
+      null,
+      {"stage":"knocking","cue":"陆闻把凳子翻上","gestures":{"fan_box":"提盒敲门"},"hold":["fan_box"]},
+      {"stage":"last_stool","speaker":"熟客","voice":"fan_box","expressions":{"fan_box":"问几分钟"},"sit_first":["fan_box"]},
+      {"stage":"last_stool","speaker":"陆闻","expressions":{"fan_box":"算车程"}},
+      {"stage":"last_stool","speaker":"熟客","voice":"fan_box","expressions":{"fan_box":"商量时间"}},
+      {"stage":"last_stool","speaker":"熟客","voice":"fan_box","expressions":{"fan_box":"问下回"}}
+    ],
+    "football": [
+      {"stage":"matchday","cue":"老四下了班直奔","gestures":{"fan_four":"伸到隔壁","fan_roll":"压手"},"expressions":{"fan_box":"装没看见","fan_cap":"等那一脚"}},
+      null
+    ],
+    "ribs": [
+      {"stage":"rib_pickup","speaker":"老搭档","voice":"wei_partner","expressions":{"wei_partner":"报晚数"}},
+      {"stage":"rib_pickup","speaker":"陆闻","expressions":{"wei_partner":"看她怎么说"}},
+      {"stage":"rib_pickup","speaker":"老搭档","voice":"wei_partner","expressions":{"wei_partner":"加个鱼"}},
+      {"stage":"rib_pickup","cue":"三份排骨。高个","gestures":{"wei_partner":"要只空碟"}},
+      {"stage":"rib_pickup","speaker":"陆闻","expressions":{"wei_partner":"掂量"}},
+      {"stage":"rib_pickup","speaker":"老搭档","voice":"wei_partner","expressions":{"wei_partner":"问工钱"},"inspect":{"另装一碟汁":{"gestures":{"wei_partner":"码好三盒"},"hold":["wei_partner"]}}}
+    ],
+    "together": [
+      {"stage":"matchday","cue":"放映器里还扣着","gestures":{"fan_four":"举筷示意","fan_roll":"捂嘴","fan_cap":"侧耳等球"},"expressions":{"fan_box":"装没看见"}},
+      {"stage":"matchday","speaker":"修一","voice":"saeki","gestures":{"fan_four":"伸到隔壁"},"expressions":{"fan_box":"收声","fan_roll":"忍住","fan_cap":"藏笑"}},
+      {"stage":"matchday","cue":"第四只小碟里最","expressions":{"fan_four":"憋笑","fan_box":"算车程","fan_roll":"会意","fan_cap":"等那一脚"}}
+    ],
     "fish": [
       {"stage":"street"},
       {"stage":"street","cue":"阿禾拿筷子","gestures":{"ahe":"吆喝"},"expressions":{"minato_child":"盯紧"}},

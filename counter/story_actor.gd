@@ -22,6 +22,7 @@ var _walking := false
 var _travel := 0.0
 var _left := false
 var _hold := false
+var _sit_first := false
 
 func _init(id: String) -> void:
 	identity = id
@@ -58,6 +59,8 @@ func play(row: Dictionary, at: Vector2, body: String, left: bool) -> void:
 	pose = body
 	event = _event(row)
 	_hold = event in ["horn","announce","offer","square","slide","split","gather","note","ready","pass"]
+	_hold = _hold or identity in row.get("hold",[])
+	_sit_first = pose=="seat" and identity in row.get("sit_first",[]) and track.view.events.has("sit")
 	_target = at.x
 	var steps: int = row.get("steps",{}).get(identity,0)
 	_walking = steps!=0
@@ -67,7 +70,7 @@ func play(row: Dictionary, at: Vector2, body: String, left: bool) -> void:
 		_travel = position.x
 	var stride := pose+"_walk"
 	if not track.view.events.has(stride):stride = "walk_right"
-	track.select(stride if _walking else event,true)
+	track.select(stride if _walking else ("sit" if _sit_first else event),true)
 	queue_redraw()
 
 func _process(delta: float) -> void:
@@ -80,9 +83,12 @@ func _process(delta: float) -> void:
 		if is_equal_approx(position.x,_target):
 			_walking = false
 			scale.x = -1 if _left else 1
-			track.select(event,true)
+			track.select("sit" if _sit_first else event,true)
 	elif track.advance(delta):
-		if _hold:
+		if _sit_first:
+			_sit_first = false
+			track.select(event,true)
+		elif _hold:
 			set_process(false)
 		else:
 			track.select("haul" if event=="fasten" else REST[pose])

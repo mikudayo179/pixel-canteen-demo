@@ -1,0 +1,146 @@
+{
+  "side": {
+    "order": "rows",
+    "span": 12,
+    "distinct_expressions": {
+      "hint_right": 4,
+      "whistle_right": 4,
+      "dispute_right": 4,
+      "chuckle_right": 4,
+      "waitkick_right": 4,
+      "worry_right": 4,
+      "hide_right": 4,
+      "far_right": 4
+    },
+    "visible_details": {
+      "idle_right": {
+        "Hair": 54,
+        "Cap": 108,
+        "Collar": 30
+      },
+      "wait_right": {
+        "Cap": 104
+      }
+    },
+    "prop_tags": {},
+    "diner": {
+      "settle": 0.94,
+      "wait": 1.05,
+      "talk": 0.89,
+      "bite": 0.97,
+      "soup": true
+    },
+    "cues": [
+      {
+        "name": "wavehigh",
+        "ms": [140,109,105,92,95,165,155,114,118,119,137,240],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "outline",
+        "ms": [129,102,110,109,115,90,91,110,125,191,220],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "restrain",
+        "ms": [120,120,90,145,340,124,109,107,194],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "ear",
+        "ms": [140,121,101,115,210,310,143,141,185],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "follow",
+        "ms": [203,118,86,127,156,182,451],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "hint",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_hint",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "whistle",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_whistle",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "dispute",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_dispute",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "chuckle",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_chuckle",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "waitkick",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_waitkick",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      },
+      {
+        "name": "worry",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_worry",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      },
+      {
+        "name": "hide",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_hide",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      },
+      {
+        "name": "far",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_far",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      }
+    ]
+  }
+}

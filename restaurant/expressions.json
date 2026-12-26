@@ -408,5 +408,114 @@
       "行礼": "bow",
       "摊手示意": "invite"
     }
+  },
+  "fan_four": {
+    "speaker": {
+      "别快进": "waitplay",
+      "猜中": "guess",
+      "叫好": "callout",
+      "争一句": "argue"
+    },
+    "listener": {
+      "盯住": "watchball",
+      "憋笑": "grin",
+      "看邻座": "sidelong",
+      "犯困": "fading"
+    },
+    "gestures": {
+      "咬筷看人": "chewstick",
+      "伸到隔壁": "borrow",
+      "举筷示意": "liftpair",
+      "招手催人": "hurry"
+    }
+  },
+  "fan_box": {
+    "speaker": {
+      "问几分钟": "minutes",
+      "商量时间": "togethernow",
+      "拜托": "beg",
+      "问下回": "askblue"
+    },
+    "listener": {
+      "看门里": "glance",
+      "装没看见": "pretend",
+      "算车程": "clocks",
+      "收声": "quieted"
+    },
+    "gestures": {
+      "提盒敲门": "knock",
+      "借一筷": "steal",
+      "指楼上": "upstairs",
+      "递存片": "chip",
+      "转头看老四": "follow"
+    }
+  },
+  "fan_roll": {
+    "speaker": {
+      "小点声": "nudge",
+      "插话": "join",
+      "打哈哈": "joke",
+      "拦一句": "warn"
+    },
+    "listener": {
+      "忍住": "keep",
+      "差一点": "wince",
+      "看局势": "tense",
+      "会意": "agree"
+    },
+    "gestures": {
+      "嘘一声": "hush",
+      "捂嘴": "cover",
+      "压手": "urge",
+      "招呼同桌": "beckon",
+      "转头看老四": "follow"
+    }
+  },
+  "fan_cap": {
+    "speaker": {
+      "提醒": "hint",
+      "喊一声": "whistle",
+      "有异议": "dispute",
+      "笑场": "chuckle"
+    },
+    "listener": {
+      "等那一脚": "waitkick",
+      "担心": "worry",
+      "藏笑": "hide",
+      "看远处": "far"
+    },
+    "gestures": {
+      "窗边挥手": "wavehigh",
+      "比越位线": "outline",
+      "抿嘴忍笑": "restrain",
+      "侧耳等球": "ear",
+      "转头看老四": "follow"
+    }
+  },
+  "wei_partner": {
+    "speaker": {
+      "问工钱": "sharepay",
+      "提旧账": "remember",
+      "加个鱼": "fishhead",
+      "报晚数": "counted"
+    },
+    "listener": {
+      "掂量": "reckon",
+      "沉下脸": "miss",
+      "松口气": "relieved",
+      "看她怎么说": "looking"
+    },
+    "gestures": {
+      "探头": "peer",
+      "拦筷子": "stophand",
+      "舀肉": "spoon",
+      "勺子停住": "question",
+      "没再笑": "hang",
+      "递回勺子": "returnspoon",
+      "要只空碟": "dish",
+      "码好三盒": "packthree",
+      "提三十一天": "explainbill",
+      "应一声": "murmur"
+    }
   }
 }

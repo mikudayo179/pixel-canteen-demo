@@ -8,6 +8,10 @@ const DIRECTIONS := "res://restaurant/story_directions.json"
 static var book: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DIRECTIONS))
 var actors := {}
 var _layout := ""
+var _night := preload("res://counter/night_table.gd").new()
+
+func _ready() -> void:
+	add_child(_night)
 
 # The low table physically supports the food in these shots. Its position
 # follows the cast if the camera places them further along the platform.
@@ -82,9 +86,13 @@ func show_line(flow, prop: Node2D, detail: bool) -> void:
 	var row := direction(flow)
 	_layout = row.get("stage","")
 	queue_redraw()
+	_night.present(row,flow,prop,actors)
 	if row.is_empty():return
 	var layout: Dictionary = book.layouts[row.stage]
 	var beat := {} if detail else row
+	if detail and row.has("inspect") and not flow.state.seen.is_empty():
+		var item: Dictionary = flow.page.items[flow.state.seen.back()]
+		beat = row.inspect.get(item.name,{})
 	var table := get_node_or_null("../View/Depot/Table") if row.stage=="paperwork" else null
 	for id in layout:
 		var mark: Array = layout[id]

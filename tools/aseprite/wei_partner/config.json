@@ -1,0 +1,189 @@
+{
+  "side": {
+    "order": "rows",
+    "span": 12,
+    "distinct_expressions": {
+      "sharepay_right": 4,
+      "remember_right": 4,
+      "fishhead_right": 4,
+      "counted_right": 4,
+      "reckon_right": 4,
+      "miss_right": 4,
+      "relieved_right": 4,
+      "looking_right": 4
+    },
+    "visible_details": {
+      "idle_right": {
+        "Hair": 53,
+        "Seams": 40
+      },
+      "wait_right": {
+        "Hair": 53
+      }
+    },
+    "prop_tags": {
+      "Spoon": [
+        "spoon_right",
+        "question_right",
+        "explainbill_right",
+        "murmur_right",
+        "hang_right",
+        "returnspoon_right"
+      ],
+      "Saucer": [
+        "dish_right"
+      ],
+      "Stack": [
+        "packthree_right"
+      ]
+    },
+    "diner": {
+      "settle": 1.13,
+      "wait": 1.2,
+      "talk": 1.04,
+      "bite": 1.04,
+      "soup": true
+    },
+    "cues": [
+      {
+        "name": "peer",
+        "ms": [156,110,110,104,135,210,250,160,120,185],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "stophand",
+        "ms": [153,104,95,92,132,228,105,112,110,170],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "spoon",
+        "ms": [135,104,96,105,130,150,115,161,320],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "question",
+        "ms": [135,135,131,205,328],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "hang",
+        "ms": [270,158,100,288,497],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "explainbill",
+        "ms": [114,155,128,204,377],
+        "pose": "seat"
+      },
+      {
+        "name": "murmur",
+        "ms": [155,135,175,173,315],
+        "pose": "seat"
+      },
+      {
+        "name": "returnspoon",
+        "ms": [140,107,110,123,115,150,189,350,125,143,172,264],
+        "pose": "seat",
+        "preview": true,
+        "release": 8
+      },
+      {
+        "name": "dish",
+        "ms": [145,100,90,115,126,330,185,150,113,180],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "packthree",
+        "ms": [180,114,107,103,121,126,141,164,164,211,460],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "sharepay",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_sharepay",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "remember",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_remember",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "fishhead",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_fishhead",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "counted",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_counted",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "reckon",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_reckon",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      },
+      {
+        "name": "miss",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_miss",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      },
+      {
+        "name": "relieved",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_relieved",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      },
+      {
+        "name": "looking",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_looking",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      }
+    ]
+  }
+}
