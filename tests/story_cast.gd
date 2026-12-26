@@ -110,10 +110,15 @@ func _preview() -> bool:
 						if not _check(clip.get("pose","stand")==actor.pose,tag+" support "+event):return false
 						checks += 1
 			await _frames(1)
-	for page in ["roof","confide","reply","father","tickets","safe_msg","meal","sell"]:
+	for page in ["confide","reply","father","tickets","safe_msg","meal","sell"]:
 		flow._enter(page)
 		director._show_scene()
 		if not _check(cast.actors.is_empty(),page+" no cameo"):return false
+	# The freight tag remains at the elevator during his short absence.
+	flow._enter("roof")
+	flow.state.line = 1
+	director._show_scene()
+	if not _check(cast.actors.is_empty(),"roof clear during absence"):return false
 	print("STORY_DIRECTIONS_PASS ",sheets.size()," scenes ",visited.size()," rows ",checks," cues")
 	for stop in [
 		["fish",1,"ahe","call",19],["heads",5,"luwen_child","wave",39,"wave"],

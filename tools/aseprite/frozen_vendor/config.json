@@ -1,0 +1,135 @@
+{
+  "side": {
+    "order": "rows",
+    "span": 12,
+    "distinct_expressions": {
+      "delivery_right": 4,
+      "bargain_right": 4,
+      "south_right": 4,
+      "wall_right": 4,
+      "appraise_right": 4,
+      "reckon_right": 4,
+      "listening_right": 4,
+      "plan_right": 4
+    },
+    "visible_details": {
+      "idle_right": {
+        "Cap": 74,
+        "Collar": 45
+      },
+      "wait_right": {
+        "Cap": 70
+      }
+    },
+    "prop_tags": {
+      "Tape": [
+        "measure_right"
+      ]
+    },
+    "visitor": {
+      "settle": 1.11,
+      "wait": 1.16,
+      "talk": 1.05
+    },
+    "cues": [
+      {
+        "name": "measure",
+        "ms": [105,80,80,72,70,69,67,66,66,70,73,81,100,104,86,87,90,95,147,447],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "estimate",
+        "ms": [115,97,100,94,185,230,111,93,119,233],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "span",
+        "ms": [98,89,92,132,112,149,211,97,106,105,231],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "delivery",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_delivery",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "bargain",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_bargain",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "south",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_south",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "wall",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_wall",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "appraise",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_appraise",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      },
+      {
+        "name": "reckon",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_reckon",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      },
+      {
+        "name": "listening",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_listening",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      },
+      {
+        "name": "plan",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_plan",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      }
+    ]
+  }
+}

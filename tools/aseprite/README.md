@@ -1,5 +1,7 @@
 # Aseprite 角色工具
 
+[角色制作速查](../../docs/character-art/start.md) · [复用主线角色短表](#主线角色短表) · [五人批量导出](#从六个角到末班车)
+
 在项目根目录打开 PowerShell。默认命令保留所有分层手修，从已保存的源稿导出各视角的 PNG、帧数据、运行时映射和预览，并在独立的 Aseprite 进程中重新打开源稿做像素核对。运行游戏只需要 Godot 资源。
 
 ```powershell
@@ -213,3 +215,28 @@ python tools/preview_chapter_cast.py --night --standalone "$env:TEMP/NightCast.h
 - `-Night` 只处理这五位。默认组与 `-Trio` 保持原用途。每个目录的 `config.json`、`side.lua`、`palette.lua` 驱动分层稿与图集。先备份手改过的分层稿，再重导同名角色。
 - [邻桌共用动作](diners/night.lua)负责筷尖、握具和看向老四。第一位与第二位使用不同速度、朝向和表情。[老搭档的配置](wei_partner/config.json)把首个空手帧写入 `release`，从零计数。改时长或增删帧时，同时核对桌上的勺子。
 - 实机录制、主线分支和用餐复测见[本批档案](../../docs/character-art/night-cast.md)。单人导出会更新图集、帧表和预览。多人实录来自 Godot，改过动作后另录一次。
+
+## 主线角色短表
+
+先用 `python tools/character_brief.py 角色名` 取出场与验收入口。按[速查](../../docs/character-art/start.md)定位需要的图层和动作。下列示例从提饭人提取配置，输出文件和目录都需尚未存在。支持这一组侧视成年人物的五拍表情格式。旧版特殊骨架继续走各自生成器。
+
+```powershell
+python tools/aseprite/actor_card.py --sample meal_runner --out "$env:TEMP/actor.json"
+# 写新角色时先修改临时短表中的 id、颜色、动作、表情和时间。
+python tools/aseprite/actor_card.py --build "$env:TEMP/actor.json" --out "$env:TEMP/new-actor"
+python tools/aseprite/actor_card.py --check open_collar meal_runner guarantee_chief frozen_vendor last_rider
+```
+
+1. `palette` 六行依次为外套、头发、肤色、裤鞋、辅色、饰物。选 `visitor` 或 `diner`，后者带用餐。可选 `front` 分离桌前像素。按体型调整时长和 `visible_details`，用 `prop_tags` 约束道具只在哪些动作出现。
+2. `speaker` 与 `listener` 每行填一个标签、事件名、五拍表情。每拍写眼形、口型，可再写点头、前倾与抬手像素。看[五官](diners/features.lua)和[姿势](diners/acting.lua)。`gestures` 每行填事件名、支撑姿势、逐帧毫秒和可选交接帧 `release`，从 0 起。
+3. 取新目录中的 `config.json`、`palette.lua`、`emotions.lua` 放入新角色目录。把 `labels.json` 中单一身份的字段并入 `restaurant/expressions.json`。独立编写 `side.lua` 的头身、服装、习惯动作及道具。设置 `d.emotions=dofile("新ID/emotions.lua")`，最后 `return dofile("diners/acting.lua")(d)`。短表省去站坐重复配置，不生成同一张脸。
+4. 仅新建或确需重建源稿时用 `-RebuildSource`。短表不会改动正式文件。手修以后用普通导出。新增批次沿用 [actor_checks.gd](../../tests/actor_checks.gd)，更新预览名单、场次和接触点。
+
+## 从六个角到末班车
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/aseprite/export-story-cast.ps1 -Supper
+python tools/preview_chapter_cast.py --supper --standalone "$env:TEMP/supper-preview.html"
+```
+
+[实机采集](../../docs/character-art/supper-cast.md)结束后，可在运行单文件导出之前用 `python tools/preview_chapter_cast.py --supper --record 逐帧目录`。FFmpeg 只处理预览页登记的实录，检查每段从第 0 帧起连续，全部成功后才写入 GIF。使用 30 Hz 的输入，动图为 15 帧每秒，保持原速。单文件导出使用新文件名。

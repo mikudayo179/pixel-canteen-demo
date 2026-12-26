@@ -1,12 +1,16 @@
 # 《层间食堂》角色制作档案
 
-第 1.13 版 · 2026-12-26 · 工程名 Bar Story /《吧台故事》
+第 1.14 版 · 2026-12-26 · 工程名 Bar Story /《吧台故事》
+
+[下次制作从这里开始](start.md)　`python tools/character_brief.py 角色名` 按当前工程查身份、源稿、动作、场次和专项。
 
 **接手新角色时，先确认这个人站在吧台后还看得见什么。** 用一句话写出远看能认出的身份，以及走近才会注意到的一处生活痕迹。先看原尺寸，再用放大图核对细节。
 
 [人物与剧情依据](../CHARACTERS.md) · [画前清单](preflight.md) · [复制角色卡](card-template.md) · [错误案例与前后对比](cases.md) · [源稿与导出](../../tools/aseprite/README.md) · [实机验收](../TESTING.md)
 
 ## 当前采用的参考
+
+**从六个角到末班车 · 2026-12-26**　[五人对照](../supper-cast/lineup.png) · [逐帧试演](../supper-cast/preview.html) · [分层稿与实机验收](supper-cast.md)。桌沿和椅背遮挡见[案例 27](cases.md)。配置与站坐表情可用[短表](../../tools/aseprite/README.md#主线角色短表)复用。
 
 **夜班球迷和魏师傅的老搭档 · 2026-12-26**　[五人全身对照](../night-cast/lineup.png) · [动作与表情](../night-cast/preview.html) · [实机分支、源稿与验收](night-cast.md)。两人先后夹邻碗，按场次认手和筷尖。多人分镜、查物反应、坐稳再动和递勺交接见[案例 25](cases.md)。[剩余角色清单](roster.md)按镜头需求排列。
 
@@ -54,6 +58,9 @@
 | 梅姐 | `mei` | 门口、食堂、旧港、货栈 | [折凳上圈月份](../story-cast/note.gif) · [端碗实录](../story-cast/mei-meal.gif) |
 | 邱文海 | `qiu` | 店内、门口 | [摆正饭盒](../story-cast/boxes.gif) · [分瓜子](../story-cast/seeds.gif) |
 | 阿禾、童年陆闻 | `ahe`、`luwen_child` | 东口 | [抢芋头](../story-cast/taro.gif) · [六套动作和表情](../story-cast/preview.html) |
+| 敞领口的同伴、提饭人 | `open_collar`、`meal_runner` | 饺子、屋顶、门口、窗边和结账 | [托盘](../supper-cast/rim.gif) · [取饭](../supper-cast/pick.gif) |
+| 担保部主管、卖冻肉的 | `guarantee_chief`、`frozen_vendor` | 公司签名、量门 | [签名](../supper-cast/sign.gif) · [蹲下](../supper-cast/tape.gif) |
+| 末班车食客 | `last_rider` | 门边窗桌 | [挪座](../supper-cast/seat.gif) · [动筷](../supper-cast/bite.gif) |
 | 韩启明 | `han` | 通话、工位、会议室 | [四人档案](chapter-cast.md) · [转椅和递橘子](../chapter-cast/office.gif) · [动作试演](../chapter-cast/preview.html) |
 | 魏师傅 | `wei` | 师徒桌、验件场次 | [亮封条](../chapter-cast/seal.gif) · [端碗](../chapter-cast/wei-meal.png) |
 | 高个徒弟、小个徒弟 | `apprentice_tall`、`apprentice_short` | 进店、门口、师徒桌 | [同看一块腕屏](../chapter-cast/screen.gif) · [挡脸和咬鱼尾](../chapter-cast/table.gif) |

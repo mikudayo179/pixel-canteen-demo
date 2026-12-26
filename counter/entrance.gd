@@ -13,6 +13,11 @@ var lit := true
 var sign := false
 var angle := false
 var inward := false
+var rider: Node2D
+var sticks_down := true
+# The bevel and the sight line change together. Offsets are indexed by
+# the same seated keys as the knee, after the actual sit clip has ended.
+const SEAT_OFFSETS := [-36,-36,-36,-34,-31,-26,-19,-12,-5,3,12,20,20,17,12,7,4,2,0,0]
 var night := false
 var rain := false
 var food := false
@@ -28,6 +33,7 @@ var clock := 0.0
 var since_cut := 0.0
 
 func _ready() -> void:
+	process_priority = 4
 	for id in ["City","Traffic","Inside","Board","Door","Reflections","Frame","Shutter","Sill","Furniture","Bucket","Rain","Shade"]:
 		var part: Node2D
 		if id in ["City","Traffic"]:part = Street.new()
@@ -61,6 +67,8 @@ func present(flow) -> void:
 	night = camera=="seat" or page in ["curtain","handoff","relay","leave_msg","distant","father_msg","invite","safe"]
 	angle = page=="curtain" and line==6
 	inward = false
+	rider = null
+	sticks_down = true
 	lit = page!="last" or not flow.at_last_line()
 	sign = night and lit
 	food = page=="outside"
@@ -104,8 +112,17 @@ func _process(delta: float) -> void:
 	since_cut += delta
 	if $Traffic.visible:$Traffic.queue_redraw()
 	if $Rain.visible:$Rain.queue_redraw()
+	if page=="last" and is_instance_valid(rider) and rider.event=="mouthful":
+		var down: bool = rider.track.name!="mouthful_right" or rider.track.index>=rider.track.clip.release
+		if down!=sticks_down:
+			sticks_down = down
+			$Furniture.queue_redraw()
 	if page=="last" and line==1:
 		var moved := since_cut>=0.45 and since_cut<1.35
+		if is_instance_valid(rider):
+			var offset: int = SEAT_OFFSETS[rider.track.index] if rider.track.name=="edge_right" else (-36 if rider.track.name=="sit_right" else 0)
+			rider.position.x = rider._target-offset
+			moved = offset>=12
 		if moved!=inward:
 			inward = moved
 			$Frame.queue_redraw()

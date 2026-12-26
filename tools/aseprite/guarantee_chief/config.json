@@ -1,0 +1,135 @@
+{
+  "side": {
+    "order": "rows",
+    "span": 12,
+    "distinct_expressions": {
+      "review_right": 4,
+      "accident_right": 4,
+      "windy_right": 4,
+      "tomorrow_right": 4,
+      "read_right": 4,
+      "consider_right": 4,
+      "holdback_right": 4,
+      "finish_right": 4
+    },
+    "visible_details": {
+      "idle_right": {
+        "Glasses": 17,
+        "Collar": 46
+      },
+      "wait_right": {
+        "Glasses": 17
+      }
+    },
+    "prop_tags": {
+      "Stylus": [
+        "endorse_right"
+      ]
+    },
+    "visitor": {
+      "settle": 1.02,
+      "wait": 1.05,
+      "talk": 1.12
+    },
+    "cues": [
+      {
+        "name": "range",
+        "ms": [90,90,75,89,110,155,162,231,119,98,100,170],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "endorse",
+        "ms": [129,105,100,108,153,85,90,100,76,88,84,175,101,113,220],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "adjust",
+        "ms": [103,91,86,92,88,145,90,110,115,105,120,170],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "review",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_review",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "accident",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_accident",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "windy",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_windy",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "tomorrow",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_tomorrow",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "read",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_read",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      },
+      {
+        "name": "consider",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_consider",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      },
+      {
+        "name": "holdback",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_holdback",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      },
+      {
+        "name": "finish",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_finish",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      }
+    ]
+  }
+}

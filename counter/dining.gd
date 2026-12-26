@@ -77,7 +77,7 @@ func present(stage,flow,cast,chapter,prop) -> void:
 			prop.present("",0)
 			if packed>0:$Packing.show()
 		"dumpling":
-			if layout=="arrival":prop.present("",0)
+			if layout in ["arrival","collars"]:prop.present("",0)
 			elif cue.begins_with("陆闻端出来"):prop.rotation = -0.13
 		"wait","name":
 			if not last:return

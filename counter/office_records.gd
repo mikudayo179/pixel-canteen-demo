@@ -1,6 +1,7 @@
 extends "res://counter/pixels.gd"
 
 var revealed := false
+var strokes := 6
 
 func _draw() -> void:
 	var desk := get_parent()
@@ -146,7 +147,7 @@ func _ink(mode: String) -> void:
 	match mode:
 		"match":
 			for x in [216,292]:_mark(x,116,0)
-		"scope": _mark(317,117,1)
+		"scope": _mark(317,117,1,strokes)
 		"letter": _mark(257,117,0)
 		"group":
 			box(279,115,18,6,"b05d48")
@@ -156,8 +157,8 @@ func _ink(mode: String) -> void:
 		"filled":
 			for x in [237,292]:_mark(x,116,2)
 
-func _mark(x: int,y: int,style: int) -> void:
-	for i in 6:
+func _mark(x: int,y: int,style: int,count := 6) -> void:
+	for i in count:
 		var dy := (i*(style+1)+style)%4
 		box(x+i*2,y+dy,3,1,"473344")
 		if i==style:box(x+i*2+1,y-1,1,5,"473344")

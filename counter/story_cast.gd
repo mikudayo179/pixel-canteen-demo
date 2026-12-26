@@ -9,9 +9,11 @@ static var book: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DI
 var actors := {}
 var _layout := ""
 var _night := preload("res://counter/night_table.gd").new()
+var _supper := preload("res://counter/supper_props.gd").new()
 
 func _ready() -> void:
 	add_child(_night)
+	add_child(_supper)
 
 # The low table physically supports the food in these shots. Its position
 # follows the cast if the camera places them further along the platform.
@@ -78,6 +80,7 @@ func show_line(flow, prop: Node2D, detail: bool, advancing := false) -> void:
 	_layout = row.get("stage","")
 	queue_redraw()
 	_night.present(row,flow,prop,actors)
+	_supper.present(row,prop,actors)
 	if row.is_empty():return
 	var layout: Dictionary = book.layouts[row.stage]
 	var beat := {} if detail else row
@@ -85,6 +88,8 @@ func show_line(flow, prop: Node2D, detail: bool, advancing := false) -> void:
 		var item: Dictionary = flow.page.items[flow.state.seen.back()]
 		beat = row.inspect.get(item.name,{})
 	var table := get_node_or_null("../View/Depot/Table") if row.stage=="paperwork" else null
+	if row.stage=="board_bus":table = get_node("../Entrance/Frame")
+	if row.stage in ["walkin","doorseat"]:table = get_node("../Entrance/Furniture")
 	for id in layout:
 		var mark: Array = layout[id]
 		var at := Vector2(mark[0],mark[1])
@@ -114,6 +119,11 @@ func show_line(flow, prop: Node2D, detail: bool, advancing := false) -> void:
 			add_child(actor)
 		actor.play(beat,at,pose,left,advancing)
 		actors[id] = actor
+		if id=="last_rider" and table:
+			table.get_parent().rider = actor
+			if actor.event=="mouthful":
+				actor.across_table(preload("res://assets/characters/last_rider/side-back.png"),
+					preload("res://assets/characters/last_rider/side-front.png"))
 		# The offer used to start alongside the sit. Keep that timing even
 		# when the partner first has to walk from the door to the stool.
 		if actor._walking and actor.event=="stophand":
@@ -132,7 +142,7 @@ func show_line(flow, prop: Node2D, detail: bool, advancing := false) -> void:
 			prop.position = Vector2(241,97)
 		"doorstep":
 			prop.position.x = 290
-		"arrival","loaded","route","seated","bar":
+		"arrival","loaded","route","seated","bar","collars","twoplates","shoulders":
 			prop.position.x = 176
 	for id in actors:
 		if id=="saeki":continue

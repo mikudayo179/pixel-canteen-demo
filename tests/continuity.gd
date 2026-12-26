@@ -2,6 +2,7 @@ extends "res://tests/counter_story.gd"
 
 # Inventory the actual visible cast (including the bar, room and contact
 # layers) after filtering the story. Never reuse the previous line as a save.
+const StoryActor = preload("res://counter/story_actor.gd")
 const Stage = preload("res://counter/mainline.tscn")
 # Review a new on-screen identity even if both forward and resume agree.
 # Only actual entrances, shot changes and the doorway wave are expected.
@@ -9,7 +10,11 @@ const ARRIVALS := {
 	"boxes":["saeki"], "partner":["wei_partner"], "uniform":["fan_box"],
 	"shoes":["mei"], "last":["Cook"], "heads":["minato_child","luwen_child"],
 	"outside":["Cook"], "curtain":["Owner","Cook"], "depot":["Cook","mei"],
-	"terms":["mei"], "shoe":["mei"], "sunday":["qiu"]
+	"terms":["mei"], "shoe":["mei"], "sunday":["qiu"],
+	# The intervening lines are other rooms, people or days. At the
+	# handoff both people are in frame before the runner lifts the meals.
+	"roof":["open_collar"], "after_a":["meal_runner"], "payment":["meal_runner"],
+	"sell":["meal_runner"], "close":["meal_runner"], "six":["guarantee_chief"]
 }
 var stage
 var flow
@@ -71,6 +76,10 @@ func _page(id: String) -> bool:
 		var before := _visible()
 		for i in flow.lines.size():
 			if i>0:stage._forward()
+			# Count a planned exit once the person has crossed the door.
+			for actor in cast.actors.values():
+				if actor is StoryActor and actor._depart:
+					if not await _until(func():return not actor.visible,"left camera before comparing resume"):return false
 			var current := _visible()
 			if current!=before:
 				print("CAST ",id," ",i," ",before," -> ",current)
@@ -95,6 +104,7 @@ func _examples() -> bool:
 		var id: String = row[0]
 		_open(id,row[1])
 		var before := _visible()
+		if id=="handoff" and not _check("meal_runner" in before,"both parties before the handoff"):return false
 		await _frames(5)
 		await _capture(id+"-before")
 		stage._forward()

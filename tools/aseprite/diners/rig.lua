@@ -44,11 +44,11 @@ local function leg(p,d,near,hx,hy,kx,ky,x,y,shape)
   end
   if d.boot then d.boot(p,x,y,near,shape) end
 end
-local function torso(p,d,x,y,sit,tilt)
+local function torso(p,d,x,y,sit,tilt,drop)
   if d.torso then return d.torso(p,x,y,sit,tilt) end
   local shoulder=y+d.neck
   local hem=sit and 49 or d.hem+math.min(3,y-d.height)
-  local bottom=math.min(51,hem)
+  local bottom=drop and d.hem+drop or math.min(51,hem)
   p.layer("Coat")
   for v=shoulder-4,bottom do
     local n=v-shoulder

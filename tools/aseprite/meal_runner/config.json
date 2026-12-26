@@ -1,0 +1,167 @@
+{
+  "side": {
+    "order": "rows",
+    "span": 12,
+    "distinct_expressions": {
+      "checklid_right": 4,
+      "countdays_right": 4,
+      "paid_right": 4,
+      "supper_right": 4,
+      "glance_right": 4,
+      "note_right": 4,
+      "stillhere_right": 4,
+      "doubt_right": 4
+    },
+    "visible_details": {
+      "idle_right": {
+        "Hair": 65,
+        "Seams": 62
+      },
+      "wait_right": {
+        "Seams": 48
+      }
+    },
+    "prop_tags": {
+      "Carriers": [
+        "collect_right",
+        "promise_right",
+        "carrytalk_right",
+        "loadwait_right"
+      ],
+      "Receipt": [
+        "slip_right"
+      ]
+    },
+    "diner": {
+      "settle": 0.96,
+      "wait": 1.04,
+      "talk": 0.92,
+      "bite": 1.02,
+      "soup": true
+    },
+    "cues": [
+      {
+        "name": "collect",
+        "ms": [90,84,83,158,86,90,88,85,81,90,120,210],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "promise",
+        "ms": [116,91,90,131,167,275],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "carrytalk",
+        "ms": [96,132,90,154,103,132],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "loadwait",
+        "ms": [145,224,92,242,363,462],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "slip",
+        "ms": [119,83,83,95,144,49,50,146,180,139,403],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "clockwise",
+        "ms": [85,70,81,92,110,105,127,90,105,210],
+        "pose": "stand",
+        "preview": true
+      },
+      {
+        "name": "nohurry",
+        "ms": [169,142,93,167,143,139,144,382],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "checklid",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_checklid",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "countdays",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_countdays",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "paid",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_paid",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "supper",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_supper",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "glance",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_glance",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      },
+      {
+        "name": "note",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_note",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      },
+      {
+        "name": "stillhere",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_stillhere",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      },
+      {
+        "name": "doubt",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_doubt",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      }
+    ]
+  }
+}

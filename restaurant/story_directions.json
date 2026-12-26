@@ -1,5 +1,21 @@
 {
   "layouts": {
+    "collars": {"minato":[134,69],"open_collar":[222,69,"stand",-1]},
+    "twoplates": {"minato":[134,88,"seat"],"open_collar":[222,88,"seat",-1]},
+    "shoulders": {"minato":[134,69,"haul"],"open_collar":[222,69,"stand",-1]},
+    "elevator": {"open_collar":[56,49]},
+    "pickup": {"meal_runner":[250,50]},
+    "ledge": {"qiu":[303,50,"stand",-1],"meal_runner":[232,50]},
+    "collect": {"qiu":[321,50,"stand",-1],"meal_runner":[250,50]},
+    "windowsill": {"meal_runner":[36,88,"seat"]},
+    "account": {"meal_runner":[149,75]},
+    "count": {"meal_runner":[149,75]},
+    "frosted": {"guarantee_chief":[156,49,"stand",-1]},
+    "signature": {"guarantee_chief":[349,72,"stand",-1]},
+    "freezer": {"frozen_vendor":[37,53]},
+    "doorseat": {"last_rider":[103,62,"seat",-1]},
+    "board_bus": {"last_rider":[266,47]},
+    "walkin": {"last_rider":[139,62,"stand",-1]},
     "matchday": {"fan_cap":[56,85,"seat"],"fan_four":[108,85,"seat"],"fan_box":[160,85,"seat",-1],"fan_roll":[212,85,"seat",-1]},
     "table_bill": {"fan_cap":[56,85,"seat"],"fan_four":[108,85,"seat"],"fan_box":[160,85,"seat",-1],"fan_roll":[212,85,"seat",-1],"saeki":[49,87,"stand",1]},
     "knocking": {"fan_box":[132,74]},
@@ -38,6 +54,96 @@
     "quote": {"qiu":[134,88,"seat"]}
   },
   "pages": {
+    "roof": [
+      {"stage":"elevator","speaker":"敞领口的","voice":"open_collar","gestures":{"open_collar":"递货牌"}},
+      null,
+      {"stage":"elevator","speaker":"陆闻","expressions":{"open_collar":"看叫号"},"enter_from":{"open_collar":38}},
+      {"stage":"elevator","speaker":"敞领口的","voice":"open_collar","expressions":{"open_collar":"圆回来"}},
+      {"stage":"elevator","speaker":"陆闻","expressions":{"open_collar":"心里有数"}},
+      {"stage":"elevator","speaker":"敞领口的","voice":"open_collar","expressions":{"open_collar":"圆回来"}},
+      {"stage":"elevator","speaker":"陆闻","expressions":{"open_collar":"听玩笑"}},
+      {"stage":"elevator","cue":"那人扣好货牌。","gestures":{"open_collar":"扣回货牌"}}
+    ],
+    "relay": [
+      {"stage":"pickup","speaker":"提饭的人","voice":"meal_runner","gestures":{"meal_runner":"回头追问"},"hold":["meal_runner"]},
+      {"stage":"pickup","speaker":"陆闻","gestures":{"meal_runner":"提着听"},"hold":["meal_runner"]},
+      {"stage":"pickup","speaker":"提饭的人","voice":"meal_runner","gestures":{"meal_runner":"答应捎话"},"hold":["meal_runner"]},
+      {"stage":"pickup","cue":"陆闻没问他要号","gestures":{"meal_runner":"提着听"},"hold":["meal_runner"]}
+    ],
+    "after_a": [
+      null,
+      null,
+      null,
+      null,
+      {"stage":"windowsill","cue":"六点一刻提饭那","expressions":{"meal_runner":"坐着等"}},
+      {"stage":"windowsill","speaker":"提饭的人","voice":"meal_runner","expressions":{"meal_runner":"算账"}},
+      {"stage":"windowsill","cue":"陆闻给客人分了","expressions":{"meal_runner":"坐着等"}},
+      {"stage":"windowsill","speaker":"提饭的人","voice":"meal_runner","expressions":{"meal_runner":"问浇头"}},
+      {"stage":"windowsill","speaker":"陆闻","expressions":{"meal_runner":"记住了"}},
+      {"stage":"windowsill","cue":"他摇摇头。","gestures":{"meal_runner":"摇头不急"}},
+      {"stage":"windowsill","speaker":"提饭的人","voice":"meal_runner","expressions":{"meal_runner":"等你吃饭"}}
+    ],
+    "payment": [
+      null,
+      null,
+      {"stage":"account","speaker":"提饭的人","voice":"meal_runner","expressions":{"meal_runner":"讨说法"}},
+      {"stage":"account","speaker":"陆闻","expressions":{"meal_runner":"记住了"}},
+      {"stage":"account","speaker":"提饭的人","voice":"meal_runner","expressions":{"meal_runner":"算账"}},
+      null,
+      null,
+      {"stage":"account","cue":"今天，提饭的人","gestures":{"meal_runner":"看腕表"}}
+    ],
+    "sell": [
+      null,
+      {"stage":"account","cue":"今天提饭的人把","gestures":{"meal_runner":"拍收条"},"hold":["meal_runner"]},
+      {"stage":"account","speaker":"提饭的人","voice":"meal_runner","expressions":{"meal_runner":"讨说法"},"receipt":true},
+      {"stage":"account","speaker":"陆闻","expressions":{"meal_runner":"不敢信"},"receipt":true},
+      {"stage":"account","speaker":"提饭的人","voice":"meal_runner","expressions":{"meal_runner":"算账"},"receipt":true},
+      {"stage":"account","speaker":"提饭的人","voice":"meal_runner","expressions":{"meal_runner":"讨说法"},"receipt":true},
+      {"stage":"account","speaker":"陆闻","expressions":{"meal_runner":"不敢信"},"receipt":true},
+      {"stage":"account","speaker":"提饭的人","voice":"meal_runner","expressions":{"meal_runner":"问浇头"},"receipt":true},
+      {"stage":"account","cue":"陆闻捏着那沓钱","expressions":{"meal_runner":"记住了"},"receipt":true},
+      {"stage":"account","speaker":"提饭的人","voice":"meal_runner","expressions":{"meal_runner":"算账"},"receipt":true},
+      null
+    ],
+    "close": [
+      null,
+      null,
+      null,
+      {"stage":"count","speaker":"提饭的人","voice":"meal_runner","expressions":{"meal_runner":"算账"}},
+      {"stage":"count","speaker":"陆闻","expressions":{"meal_runner":"记住了"}},
+      null
+    ],
+    "six": [
+      null,
+      null,
+      {"stage":"frosted","speaker":"主管","voice":"guarantee_chief","expressions":{"guarantee_chief":"请复核"}},
+      {"stage":"frosted","cue":"屏上只有六行，","gestures":{"guarantee_chief":"划出六行"}},
+      {"stage":"frosted","speaker":"陆闻","expressions":{"guarantee_chief":"听完"}},
+      {"stage":"frosted","speaker":"主管","voice":"guarantee_chief","expressions":{"guarantee_chief":"问损失"}},
+      {"stage":"frosted","speaker":"陆闻","gestures":{"guarantee_chief":"扶镜架"}},
+      {"stage":"frosted","speaker":"主管","voice":"guarantee_chief","expressions":{"guarantee_chief":"答风刮的"}},
+      {"stage":"signature","cue":"主管把范围改成","gestures":{"guarantee_chief":"扩大范围签字"},"hold":["guarantee_chief"]},
+      {"stage":"signature","speaker":"主管","voice":"guarantee_chief","expressions":{"guarantee_chief":"明早照常"},"hold":["guarantee_chief"]}
+    ],
+    "rent": [
+      {"stage":"freezer","cue":"头一个月的租快","gestures":{"frozen_vendor":"比冷柜宽"}},
+      {"stage":"freezer","speaker":"卖冻肉的","voice":"frozen_vendor","gestures":{"frozen_vendor":"抬手估高"}},
+      {"stage":"freezer","cue":"他蹲下来量门。","gestures":{"frozen_vendor":"蹲下量门"},"hold":["frozen_vendor"]}
+    ],
+    "last": [
+      {"stage":"walkin","speaker":"最后一位","voice":"last_rider","expressions":{"last_rider":"想堂食"}},
+      {"stage":"doorseat","cue":"他在靠门的地方","gestures":{"last_rider":"磕膝换座"},"sit_first":["last_rider"],"settled":["last_rider"]},
+      {"stage":"doorseat","speaker":"最后一位","voice":"last_rider","expressions":{"last_rider":"请开门"}},
+      {"stage":"doorseat","cue":"陆闻把门拉到底","gestures":{"last_rider":"吃一口停筷"},"hold":["last_rider"]},
+      {"stage":"doorseat","speaker":"最后一位","voice":"last_rider","expressions":{"last_rider":"在等我吗"}},
+      {"stage":"doorseat","cue":"陆闻把锅底刮干","expressions":{"last_rider":"看对座"}},
+      {"stage":"doorseat","speaker":"陆闻","expressions":{"last_rider":"放下心"}},
+      {"stage":"doorseat","speaker":"最后一位","voice":"last_rider","gestures":{"last_rider":"够你吃的"},"hold":["last_rider"]},
+      {"stage":"board_bus","cue":"第二班来的时候","enter_from":{"last_rider":129},"depart":["last_rider"],"settled":["last_rider"]},
+      null,
+      null
+    ],
     "boxes": [
       {"stage":"matchday","cue":"来了两个年轻人"},
       {"stage":"matchday","speaker":"高个子"},
@@ -128,28 +234,28 @@
       {"stage":"supper","cue":"晚上三个人","gestures":{"ahe":"抢回","luwen_child":"夹芋头"}}
     ],
     "dumpling": [
-      {"stage":"arrival","cue":"进来两个人","gestures":{"minato":"卸肩带"}},
-      {"stage":"arrival","speaker":"敞领口的","expressions":{"minato":"收声"}},
-      {"stage":"arrival","speaker":"陆闻"},
-      {"stage":"bar","cue":"陆闻端出来","expressions":{"minato":"等下文"}},
-      {"stage":"bar","speaker":"陆闻","expressions":{"minato":"认出"}},
-      {"stage":"bar","cue":"瘦了。眉毛","expressions":{"minato":"收声"}},
-      {"stage":"bar","speaker":"敞领口的","expressions":{"minato":"等下文"}},
-      {"stage":"bar","cue":"那人望着陆","expressions":{"minato":"摇头"}}
+      {"stage":"collars","cue":"进来两个人","gestures":{"minato":"卸肩带"},"expressions":{"open_collar":"心里有数"},"steps":{"open_collar":-28}},
+      {"stage":"collars","speaker":"敞领口的","expressions":{"minato":"收声","open_collar":"问剩菜"},"voice":"open_collar"},
+      {"stage":"collars","speaker":"陆闻","expressions":{"open_collar":"心里有数"}},
+      {"stage":"twoplates","cue":"陆闻端出来","expressions":{"minato":"等下文"},"gestures":{"open_collar":"托住盘沿"}},
+      {"stage":"twoplates","speaker":"陆闻","expressions":{"minato":"认出","open_collar":"没听明白"}},
+      {"stage":"twoplates","cue":"瘦了。眉毛","expressions":{"minato":"收声","open_collar":"心里有数"}},
+      {"stage":"twoplates","speaker":"敞领口的","expressions":{"minato":"等下文"},"voice":"open_collar","gestures":{"open_collar":"分焦边"}},
+      {"stage":"twoplates","cue":"那人望着陆","expressions":{"minato":"摇头","open_collar":"听玩笑"}}
     ],
     "wait": [
-      {"stage":"bar","speaker":"敞领口的","expressions":{"minato":"等下文"}},
-      {"stage":"bar","speaker":"陆闻","expressions":{"minato":"收声"}},
-      {"stage":"bar","speaker":"敞领口的"},
-      {"stage":"bar","speaker":"许平","voice":"minato","expressions":{"minato":"回敬"}},
-      {"stage":"bar","speaker":"敞领口的","expressions":{"minato":"摇头"}},
+      {"stage":"twoplates","speaker":"敞领口的","expressions":{"minato":"等下文","open_collar":"分一半"},"voice":"open_collar"},
+      {"stage":"twoplates","speaker":"陆闻","expressions":{"minato":"收声","open_collar":"听玩笑"}},
+      {"stage":"twoplates","speaker":"敞领口的","voice":"open_collar","gestures":{"open_collar":"分焦边"}},
+      {"stage":"twoplates","speaker":"许平","voice":"minato","expressions":{"minato":"回敬","open_collar":"心里有数"}},
+      {"stage":"twoplates","speaker":"敞领口的","expressions":{"minato":"摇头","open_collar":"讨碗钱"},"voice":"open_collar"},
       null
     ],
     "name": [
-      {"stage":"bar","speaker":"陆闻","expressions":{"minato":"认出"}},
-      {"stage":"bar","speaker":"敞领口的","expressions":{"minato":"收声"}},
-      {"stage":"arrival","cue":"旁边的人把","gestures":{"minato":"搭肩带"}},
-      {"stage":"loaded","speaker":"拎肩带的人","voice":"minato","expressions":{"minato":"直说"}},
+      {"stage":"twoplates","speaker":"陆闻","expressions":{"minato":"认出","open_collar":"没听明白"}},
+      {"stage":"twoplates","speaker":"敞领口的","expressions":{"minato":"收声"},"voice":"open_collar","gestures":{"open_collar":"指自己"}},
+      {"stage":"collars","cue":"旁边的人把","gestures":{"minato":"搭肩带"},"expressions":{"open_collar":"心里有数"}},
+      {"stage":"shoulders","speaker":"拎肩带的人","voice":"minato","expressions":{"minato":"直说","open_collar":"没听明白"}},
       null
     ],
     "delivery": [
@@ -285,9 +391,9 @@
       {"stage":"route","cue":"陆闻没答。","expressions":{"qiu":"估量"}}
     ],
     "handoff": [
-      {"stage":"by_door","speaker":"提饭的人"},
-      {"stage":"by_door","speaker":"陆闻"},
-      {"stage":"aside","cue":"他把两份饭","expressions":{"qiu":"留步"},"enter_from":{"qiu":303}}
+      {"stage":"ledge","speaker":"提饭的人","voice":"meal_runner","expressions":{"meal_runner":"问浇头"}},
+      {"stage":"ledge","speaker":"陆闻","expressions":{"meal_runner":"记住了"}},
+      {"stage":"collect","cue":"他把两份饭","expressions":{"qiu":"留步"},"enter_from":{"qiu":303,"meal_runner":232},"settled":["meal_runner"],"gestures":{"meal_runner":"提起两摞"},"hold":["meal_runner"]}
     ],
     "leave_msg": [
       {"stage":"front","cue":"梅姐再来问","expressions":{"mei":"掂量"}},

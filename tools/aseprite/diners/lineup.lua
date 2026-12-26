@@ -58,7 +58,7 @@ for i,g in ipairs(guests) do
   rect(x-32,174,64,17,0x382c3b)
   rect(x-32,176,64,1,0x735253)
   local u=x-(row[1]=="split_right" and 5 or 0)
-  if app.params.stools=="all" or row[1]=="wait_right" or row[1]=="split_right" then
+  if (app.params.stools=="mixed" and (row[1]=="me_right" or row[1]=="watchbus_right")) or app.params.stools=="all" or row[1]=="wait_right" or row[1]=="split_right" then
     rect(u-12,161,24,5,0x321f2a)
     rect(u-11,161,22,3,0xa44d3f)
     rect(u-10,160,20,1,0xde7251)
@@ -80,7 +80,7 @@ for i,g in ipairs(guests) do
   board:drawImage(seat,Point(u-40,103))
   rect(x-32,194,64,43,0x414151)
   for v=0,37 do for u=10,70 do
-    local z=seat:getPixel(u,v+(i>=4 and #poses>0 and app.params.stools~="all" and 21 or 6))
+    local z=seat:getPixel(u,v+(((app.params.stools=="mixed" and row[1]=="measure_right") or (i>=4 and #poses>0 and app.params.stools~="mixed" and app.params.stools~="all")) and 21 or 6))
     if app.pixelColor.rgbaA(z)>0 then
       local l=(app.pixelColor.rgbaR(z)*3+app.pixelColor.rgbaG(z)*6+app.pixelColor.rgbaB(z))//10
       board:drawPixel(x+u-40,196+v,app.pixelColor.rgba(l,l,l,255))

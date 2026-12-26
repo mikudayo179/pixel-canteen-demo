@@ -6,7 +6,10 @@ return function(leg,lower,torso,arm,head,stool)
     local v=assert(d.cue(act,i,pose),act)
     local x=(stand and -1 or d.forward or 0)+(v.shift or 0)
     local y=d.height+(stand and 0 or 3)+(v.bob or 0)
-    if stand then
+    if v.legs then
+      -- A floor-level task can bend the knees without moving the soles.
+      for j,path in ipairs(v.legs) do leg(p,d,j==2,table.unpack(path)) end
+    elseif stand then
       for _,s in ipairs({-1,1}) do leg(p,d,s==1,s*3,45,s*5,61,s*6,79) end
     elseif desk then
       -- A low rolling chair has no foot rail.
@@ -15,7 +18,7 @@ return function(leg,lower,torso,arm,head,stool)
     else
       lower(p,d,stool("sit",22))
     end
-    torso(p,d,x,y,not stand)
+    torso(p,d,x,y,not stand,nil,v.drop)
     local w=d.width-1
     local a,b=v.far or {d.hands[1],d.hands[2]},v.near or {d.hands[3],d.hands[4]}
     local function reach(near,t)

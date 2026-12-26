@@ -2,6 +2,9 @@
 import argparse
 import base64
 import json
+import re
+import subprocess
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,19 +31,23 @@ NIGHT = {"fan_four": "老四", "fan_box": "不吃葱的熟客", "fan_roll": "卷
          "fan_cap": "针织帽球迷", "wei_partner": "魏师傅的老搭档"}
 
 
-def build(story=False, trio=False, night=False):
+SUPPER = {"open_collar": "敞领口的同伴", "meal_runner": "六点一刻提饭的人", "guarantee_chief": "担保部主管",
+          "frozen_vendor": "卖冻肉的", "last_rider": "等车的最后一位食客"}
+
+
+def build(story=False, trio=False, night=False, supper=False):
     book = read("expressions")
     data = {}
-    names = NIGHT if night else TRIO if trio else STORY if story else NAMES
-    story = story or trio or night
+    names = SUPPER if supper else NIGHT if night else TRIO if trio else STORY if story else NAMES
+    story = story or trio or night or supper
     for actor, title in names.items():
         atlas = read(actor)["side"]
         clips = []
         basics = BASICS.copy()
-        if actor == "m08":
+        if actor in ("m08", "frozen_vendor", "guarantee_chief"):
             basics["wait"] = "等候"
             if {"eat", "warm", "happy", "calm"} & atlas["events"].keys():
-                raise ValueError("M-08 不参与餐饮和评价")
+                raise ValueError(f"{actor} 不参与餐饮和评价")
         if story:
             basics.pop("call")
             basics.update(fold="折凳", hook="勾指", bench="矮凳", haul="背带", haul_walk="背带行走")
@@ -77,33 +84,59 @@ def build(story=False, trio=False, night=False):
     return "const cast = " + body + ";\n", data
 
 
+def record(frames, output):
+    """Export only takes named by the page. Keep old GIFs until all inputs pass."""
+    html = (output / "preview.html").read_text("utf-8")
+    takes = sorted(set(re.findall(r'"([a-z0-9_-]+)\.gif"', html)))
+    if not takes:
+        raise ValueError("试演页没有登记 GIF")
+    with tempfile.TemporaryDirectory() as tmp:
+        for take in takes:
+            files = sorted(p.name for p in frames.glob(f"{take}-[0-9][0-9][0-9].png"))
+            if len(files) < 2 or files != [f"{take}-{i:03}.png" for i in range(len(files))]:
+                raise ValueError(f"{take} 缺帧，请用空目录重新录制")
+            subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error",
+                            "-framerate", "30", "-i", str(frames / f"{take}-%03d.png"),
+                            "-filter_complex", "fps=15,split[a][b];[a]palettegen[p];[b][p]paletteuse=dither=none",
+                            "-loop", "0", str(Path(tmp) / f"{take}.gif")], check=True)
+        for film in Path(tmp).glob("*.gif"):
+            (output / film.name).write_bytes(film.read_bytes())
+    print("CAST_RECORD_PASS", len(takes), "takes")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refresh", action="store_true")
     parser.add_argument("--standalone", type=Path)
+    parser.add_argument("--record", type=Path, help="用 Godot 30 Hz 的 --steps 目录更新试演页中的实录")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--story", action="store_true")
     group.add_argument("--trio", action="store_true")
     group.add_argument("--night", action="store_true")
+    group.add_argument("--supper", action="store_true")
     args = parser.parse_args()
     output = ROOT / "docs" / "story-cast" if args.story else OUTPUT
     if args.trio:
         output = ROOT / "docs" / "trio"
+    if args.supper:
+        output = ROOT / "docs" / "supper-cast"
     if args.night:
         output = ROOT / "docs" / "night-cast"
     index = output / INDEX.name
-    js, data = build(args.story, args.trio, args.night)
+    js, data = build(args.story, args.trio, args.night, args.supper)
     if args.refresh:
         index.write_text(js, encoding="utf-8", newline="\n")
     if not index.exists() or index.read_text(encoding="utf-8") != js:
-        flag = " --night" if args.night else " --trio" if args.trio else " --story" if args.story else ""
+        flag = " --supper" if args.supper else " --night" if args.night else " --trio" if args.trio else " --story" if args.story else ""
         raise ValueError(f"请先运行 python tools/preview_chapter_cast.py{flag} --refresh")
+    if args.record:
+        record(args.record, output)
     if args.standalone:
         for entry in data.values():
             raw = base64.b64encode((output / entry["src"]).read_bytes()).decode("ascii")
             js = js.replace(entry["src"], "data:image/png;base64," + raw)
         html = (output / "preview.html").read_text(encoding="utf-8")
-        if args.story or args.trio or args.night:
+        if args.story or args.trio or args.night or args.supper:
             for film in output.glob("*.gif"):
                 if f'"{film.name}"' in html:
                     raw = base64.b64encode(film.read_bytes()).decode("ascii")

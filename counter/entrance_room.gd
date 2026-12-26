@@ -80,6 +80,11 @@ func _from_table(v) -> void:
 		box(344,y,17,3,"241c29")
 		box(344,y,16,1,"85483f")
 
+	# Seat backs are behind both faces, dishes are in front.
+	if not v.washed:
+		_chair(11,82)
+		if v.second:_chair(101,75)
+
 func _table(v) -> void:
 	# The broad bevel is at knee height. The nearest chair tucks under it.
 	for i in 13:
@@ -94,9 +99,6 @@ func _table(v) -> void:
 		box(x,189,13,7,"271d2b")
 		box(x+1,190,11,1,"a06048")
 		box(x+2,192,2,2,"6e4641")
-	if not v.washed:
-		_chair(11,82)
-		if v.second:_chair(101,75)
 	for i in 31:
 		var w := 102+i
 		box(0,94+i,w,1,"241926")
@@ -122,8 +124,9 @@ func _table(v) -> void:
 		for j in 2:
 			for i in 9:
 				box(67+j*6+sin(i*0.7+j)*2,99-i,1,1,"ffe5a951")
-		for i in 2:
-			for j in 12:box(69+j*3,119-j/3+i*2,4,1,"5a2d32")
+		if v.sticks_down:
+			for i in 2:
+				for j in 9:box(74+j*2,98-j/3+i*2,3,1,"5a2d32")
 		cut(27,107,15,13,CUT,2)
 		box(29,109,11,9,"638783")
 		box(30,109,2,8,"9ab79e")

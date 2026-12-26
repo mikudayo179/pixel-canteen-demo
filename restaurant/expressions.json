@@ -517,5 +517,107 @@
       "提三十一天": "explainbill",
       "应一声": "murmur"
     }
+  },
+  "open_collar": {
+    "speaker": {
+      "问剩菜": "order",
+      "讨碗钱": "tease",
+      "分一半": "askhalf",
+      "圆回来": "cover"
+    },
+    "listener": {
+      "听玩笑": "play",
+      "没听明白": "doubt",
+      "看叫号": "signal",
+      "心里有数": "understood"
+    },
+    "gestures": {
+      "托住盘沿": "catchrim",
+      "分焦边": "sharehalf",
+      "指自己": "me",
+      "递货牌": "leavepass",
+      "扣回货牌": "clipback"
+    }
+  },
+  "meal_runner": {
+    "speaker": {
+      "问浇头": "checklid",
+      "算账": "countdays",
+      "讨说法": "paid",
+      "等你吃饭": "supper"
+    },
+    "listener": {
+      "赶时间": "glance",
+      "记住了": "note",
+      "坐着等": "stillhere",
+      "不敢信": "doubt"
+    },
+    "gestures": {
+      "提起两摞": "collect",
+      "答应捎话": "promise",
+      "回头追问": "carrytalk",
+      "提着听": "loadwait",
+      "拍收条": "slip",
+      "看腕表": "clockwise",
+      "摇头不急": "nohurry"
+    }
+  },
+  "guarantee_chief": {
+    "speaker": {
+      "请复核": "review",
+      "问损失": "accident",
+      "答风刮的": "windy",
+      "明早照常": "tomorrow"
+    },
+    "listener": {
+      "核对笔迹": "read",
+      "听完": "consider",
+      "等答复": "holdback",
+      "已有决定": "finish"
+    },
+    "gestures": {
+      "划出六行": "range",
+      "扩大范围签字": "endorse",
+      "扶镜架": "adjust"
+    }
+  },
+  "frozen_vendor": {
+    "speaker": {
+      "定送货日期": "delivery",
+      "报整箱价": "bargain",
+      "提南边那家": "south",
+      "得拆墙": "wall"
+    },
+    "listener": {
+      "估门宽": "appraise",
+      "算拆装费": "reckon",
+      "听还价": "listening",
+      "看灶口": "plan"
+    },
+    "gestures": {
+      "蹲下量门": "measure",
+      "抬手估高": "estimate",
+      "比冷柜宽": "span"
+    }
+  },
+  "last_rider": {
+    "speaker": {
+      "想堂食": "inside",
+      "请开门": "door",
+      "在等我吗": "worry",
+      "一起吃": "invite"
+    },
+    "listener": {
+      "听车声": "waitlight",
+      "放下心": "ease",
+      "看对座": "across",
+      "再等一班": "decide"
+    },
+    "gestures": {
+      "磕膝换座": "edge",
+      "看换乘口": "watchbus",
+      "吃一口停筷": "mouthful",
+      "够你吃的": "stay"
+    }
   }
 }

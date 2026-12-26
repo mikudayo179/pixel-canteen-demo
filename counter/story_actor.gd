@@ -21,10 +21,12 @@ var _sheet: Texture2D
 var _offset: Vector2
 var _target := 0.0
 var _walking := false
+var _depart := false
 var _travel := 0.0
 var _left := false
 var _hold := false
 var _sit_first := false
+var _front: Sprite2D
 
 func _init(id: String) -> void:
 	identity = id
@@ -55,6 +57,9 @@ func _event(row: Dictionary) -> String:
 	return REST[pose]
 
 func play(row: Dictionary, at: Vector2, body: String, left: bool, advancing := false) -> void:
+	set_process(true)
+	show()
+	_depart = identity in row.get("depart",[])
 	position = at
 	_left = left
 	scale.x = -1 if left else 1
@@ -75,6 +80,11 @@ func play(row: Dictionary, at: Vector2, body: String, left: bool, advancing := f
 	var stride := pose+"_walk"
 	if not track.view.events.has(stride):stride = "walk_right"
 	track.select(stride if _walking else ("sit" if _sit_first else event),true)
+	# On rewind or load, restore a completed transfer or change of seat.
+	if not advancing and identity in row.get("settled",[]):
+		track.index = track.clip.cells.size()-1
+		set_process(false)
+		if _depart:hide()
 	queue_redraw()
 
 func _process(delta: float) -> void:
@@ -86,6 +96,10 @@ func _process(delta: float) -> void:
 		track.advance(delta,absf(position.x-last))
 		if is_equal_approx(position.x,_target):
 			_walking = false
+			if _depart:
+				hide()
+				set_process(false)
+				return
 			scale.x = -1 if _left else 1
 			track.select("sit" if _sit_first else event,true)
 			if _sit_first:reached_seat.emit()
@@ -99,8 +113,21 @@ func _process(delta: float) -> void:
 			track.select("haul" if event=="fasten" else REST[pose])
 	if before!=track.cell:queue_redraw()
 
+# The table occludes the torso. Aseprite exports the grip and sticks
+# separately so only those cels can reach across the tabletop.
+func across_table(back: Texture2D, front: Texture2D) -> void:
+	_sheet = back
+	_front = Sprite2D.new()
+	_front.texture = front
+	_front.region_enabled = true
+	_front.centered = false
+	_front.position = _offset
+	_front.z_index = 1
+	add_child(_front)
+
 func _draw() -> void:
 	if pose in ["stand","haul","desk","bench","hook"]:
 		draw_rect(Rect2(-12,78,24,2),Color("160f2780"))
 	var region := track.region()
+	if _front:_front.region_rect = region
 	draw_texture_rect_region(_sheet,Rect2(_offset,region.size),region)

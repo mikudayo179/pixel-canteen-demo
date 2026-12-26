@@ -1,0 +1,145 @@
+{
+  "side": {
+    "order": "rows",
+    "front": ["Chopsticks","Grip"],
+    "span": 12,
+    "distinct_expressions": {
+      "inside_right": 4,
+      "door_right": 4,
+      "worry_right": 4,
+      "invite_right": 4,
+      "waitlight_right": 4,
+      "ease_right": 4,
+      "across_right": 4,
+      "decide_right": 4
+    },
+    "visible_details": {
+      "idle_right": {
+        "Hair": 70,
+        "Collar": 50
+      },
+      "wait_right": {
+        "Collar": 40
+      }
+    },
+    "prop_tags": {
+      "Chopsticks": [
+        "mouthful_right"
+      ]
+    },
+    "diner": {
+      "settle": 1.06,
+      "wait": 1.09,
+      "talk": 1.05,
+      "bite": 1.09,
+      "soup": true
+    },
+    "cues": [
+      {
+        "name": "edge",
+        "ms": [80,80,90,130,93,78,75,77,80,115,180,258,156,83,77,72,76,86,128,210],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "watchbus",
+        "ms": [117,113,89,86,106,126,149,193,131,141,411],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "mouthful",
+        "release": 16,
+        "ms": [126,137,109,162,108,85,93,99,121,133,112,138,112,117,129,182,132,144,320],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "stay",
+        "ms": [176,120,116,95,170,172,201,180,180,184,395],
+        "pose": "seat",
+        "preview": true
+      },
+      {
+        "name": "inside",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_inside",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "door",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_door",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "worry",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_worry",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "invite",
+        "ms": [130,143,125,192,425],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_invite",
+        "ms": [130,143,125,192,425],
+        "pose": "stand"
+      },
+      {
+        "name": "waitlight",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_waitlight",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      },
+      {
+        "name": "ease",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_ease",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      },
+      {
+        "name": "across",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_across",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      },
+      {
+        "name": "decide",
+        "ms": [173,158,92,320,660],
+        "pose": "seat"
+      },
+      {
+        "name": "stand_decide",
+        "ms": [173,158,92,320,660],
+        "pose": "stand"
+      }
+    ]
+  }
+}
