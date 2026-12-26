@@ -126,7 +126,12 @@ func _walk(actor, delta: float, dx: float) -> void:
 
 func update(actor,delta: float,dx: float,walking: bool,turned := false) -> void:
 	if _portrait:
-		track.advance(delta)
+		if walking:
+			_walk(actor,delta,dx)
+		elif track.clip.has("stride"):
+			track.select("idle_left" if track.clip.dir=="left" else "idle_right")
+		else:
+			track.advance(delta)
 		return
 	_at = actor.position.round()
 	if walking:

@@ -4,7 +4,7 @@
     {"stage":"takeaway","voice":"apprentice_tall","gestures":{"apprentice_tall":"提饭"}},
     {"stage":"pair","voice":"apprentice_short","expressions":{"apprentice_short":"顶嘴","apprentice_tall":"不安"}},
     {"stage":"door","voice":"","gestures":{"apprentice_tall":"看腕屏","apprentice_short":"凑近"}},
-    null,
+    {"stage":"door"},
     null,
     null,
     null,
@@ -14,7 +14,7 @@
     {"stage":"sides","voice":"apprentice_short","expressions":{"apprentice_short":"顶嘴"}},
     {"stage":"sides","voice":""},
     {"stage":"sides","voice":"apprentice_short","gestures":{"apprentice_tall":"挡脸"},"expressions":{"apprentice_short":"乐了"}},
-    {"stage":"crew","voice":"","expressions":{"apprentice_tall":"躲闪"}},
+    {"stage":"crew","settle":"wei","expressions":{"apprentice_tall":"躲闪"}},
     {"stage":"crew","voice":"wei","gate":"read","expressions":{"wei":"揶揄"}},
     {"stage":"crew","voice":"wei","gestures":{"wei":"亮封条","apprentice_short":"摸封条"}},
     {"stage":"crew","voice":"wei","expressions":{"wei":"讲价"}},
@@ -88,9 +88,9 @@
     null
   ],
   "report": [
-    null,
-    null,
-    null,
+    {"stage":"desk"},
+    {"stage":"desk"},
+    {"stage":"desk"},
     {"stage":"desk","voice":"","gestures":{"han":"指屏"}},
     {"stage":"desk","voice":"han","expressions":{"han":"斟酌"}},
     {"stage":"desk","voice":"","expressions":{"han":"沉默"}},
@@ -98,7 +98,7 @@
     {"stage":"desk","voice":"","expressions":{"han":"沉默"}},
     {"stage":"desk","voice":"han","expressions":{"han":"斟酌"}},
     {"stage":"desk","voice":"","expressions":{"han":"沉默"}},
-    null
+    {"stage":"desk"}
   ],
   "lend": [
     {"stage":"master","voice":"","expressions":{"wei":"掂量"}},
@@ -113,8 +113,8 @@
     null
   ],
   "football": [
-    null,
-    {"stage":"master","voice":"","expressions":{"wei":"掂量"}}
+    {"stage":"end_seat"},
+    {"stage":"end_seat","expressions":{"wei":"掂量"}}
   ],
   "sign": [
     {"stage":"desk","voice":"","expressions":{"han":"存疑"}},
@@ -138,12 +138,12 @@
     {"stage":"terminal","voice":""},
     {"stage":"terminal","voice":"han"},
     {"stage":"terminal","voice":"han"},
-    {"stage":"terminal","voice":""},
+    null,
     null
   ],
   "agent": [
-    null,
-    null,
+    {"stage":"desk","screen":"near"},
+    {"stage":"desk","screen":"near"},
     {"stage":"desk","voice":"","screen":"slide","gestures":{"han":"指屏"}}
   ],
   "after_a": [

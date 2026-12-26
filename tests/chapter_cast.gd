@@ -124,7 +124,7 @@ func _pair() -> bool:
 	if not _check(distance<=2.0,"fingertip at yellow seal %.1f px"%distance):return false
 	cast.present(StageCast.directions.boxes[3],prop)
 	await _frames(29)
-	var screen := _sample(cast.actors[TALL],Rect2i(46,109,20,18),"74eee0")
+	var screen := _sample(cast.actors[TALL],Rect2i(30,109,20,18),"74eee0")
 	if not _check(screen.size()>=4 and cast.actors[TALL].get_index()>cast.actors[SHORT].get_index(),"wrist display visible between heads"):return false
 	cast.present({},prop)
 	if not _check(cast.actors.is_empty(),"clear cast when camera changes"):return false

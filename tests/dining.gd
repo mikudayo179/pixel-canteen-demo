@@ -144,7 +144,7 @@ func _service() -> bool:
 	if not _check(stage.bar.visible and stage.bar.get_node("Owner").visible,"owner in guest aisle"):return false
 	await _capture("10-owner")
 	_open("eleven")
-	if not _check(crew.actors.size()==2 and not crew.actors.has("wei"),"middle clear"):return false
+	if not _check(crew.actors.size()==3 and crew.actors.wei.standing,"middle stool remains free while Wei stands"):return false
 	await _capture("11-gap")
 	_open("eleven",3)
 	if not _check(crew.actors.size()==3 and crew.actors.wei.position.x==192,"Wei in the middle"):return false

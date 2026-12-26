@@ -202,6 +202,8 @@ func _render(advancing := false) -> void:
 			b.size = Vector2(span-12,53)
 			b.text = "%d   %s" % [i+1,captions[i]]
 	entrance.present(flow)
+	if flow.state.id=="terms":
+		place.text = "佐伯食堂　·　吧台" if entrance.camera=="bar" else flow.page.place
 	$Stage/Prop.rotation = 0
 	bar.visible = indoor and entrance.camera in ["","bar"]
 	if entrance.visible:
@@ -217,9 +219,9 @@ func _render(advancing := false) -> void:
 		$Stage/View.roof.present(flow)
 	else:
 		$Stage/Prop.present(flow.page.get("prop",""),flow.state.seen.size() if flow.at_last_line() else 0)
-	_stage_map_actors()
-	$Stage/ChapterCast.show_line(flow,$Stage/Prop,detail)
-	$Stage/StoryCast.show_line(flow,$Stage/Prop,detail)
+	_stage_map_actors(advancing)
+	$Stage/ChapterCast.show_line(flow,$Stage/Prop,detail,advancing)
+	$Stage/StoryCast.show_line(flow,$Stage/Prop,detail,advancing)
 	$Stage/Dining.present(self,flow,$Stage/StoryCast,$Stage/ChapterCast,$Stage/Prop)
 	if flow.page.shot=="cinema":
 		$Stage/Prop.present("",0)
@@ -245,13 +247,14 @@ func _place(source, before: Node2D, at: Vector2, facing: int, size := 1.0) -> vo
 	if actor.get_index()>before.get_index():
 		room.move_child(actor,before.get_index())
 	actor.position = at
+	actor.pose = actor.Pose.IDLE
 	actor.scale = Vector2.ONE*size
 	actor.look = facing
 	actor.speaking = source.speaking
 	actor.set_process(true)
 	actor.show()
 
-func _stage_map_actors() -> void:
+func _stage_map_actors(advancing := false) -> void:
 	# Rebuild from the current camera even on Previous and checkpoint resume.
 	for actor in map_actors.values():
 		actor.hide()
@@ -292,7 +295,11 @@ func _stage_map_actors() -> void:
 				var x := 147 if entrance.page in ["delivery","own"] else 196
 				_place(cook,front,Vector2(x,50),-1 if entrance.page in ["call","terms"] else 1)
 		"seat":
-			if entrance.second:_place(cook,front,Vector2(54,58),1)
+			if entrance.second:
+				_place(cook,front,Vector2(54,58),1)
+				if advancing and entrance.line==5:
+					map_actors.Cook.position.x = -20
+					map_actors.Cook.move_to(54)
 
 # Entries can be compared in either order. The chip must be level before
 # re-reading it. Packing food uses the same saved cursor and no shop stock.

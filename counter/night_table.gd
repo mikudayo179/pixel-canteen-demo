@@ -8,6 +8,7 @@ var projecting := false
 var spoon_down := false
 var _actors: Dictionary
 var _third_box := false
+var table_offset := 0
 var _tips := Vector2i.ZERO
 
 # Wei's far hand stays at the table while her other hand quotes the price.
@@ -21,6 +22,9 @@ func _ready() -> void:
 
 func present(row: Dictionary, flow, prop: Node2D, actors: Dictionary) -> void:
 	layout = row.get("stage","")
+	# Leave the doorway clear for the apprentices. Move the bowls and
+	# their guests together, keeping the projector and takeaway at the bar.
+	table_offset = 46 if flow.state.id=="boxes" else 0
 	_actors = actors
 	packed = 0
 	projecting = false
@@ -39,7 +43,7 @@ func present(row: Dictionary, flow, prop: Node2D, actors: Dictionary) -> void:
 					"装好第三盒":third = true
 			_third_box = third
 			prop.present("reel" if projecting else "",0)
-			prop.position = Vector2(24,110)
+			prop.position = Vector2(336,120) if table_offset else Vector2(24,110)
 		"old_workmates":
 			prop.present("",0)
 		"knocking","last_stool":
@@ -55,7 +59,7 @@ func _process(_delta: float) -> void:
 		set_process(false)
 		return
 	if actor.event=="stophand":
-		if actor.track.name=="sit_right":return
+		if actor._walking or actor.track.name=="sit_right":return
 		var chapter = get_node_or_null("../../ChapterCast")
 		if actor.track.name=="stophand_right" and chapter and chapter.actors.has("wei"):
 			_tips = OFFER[actor.track.index]
@@ -117,10 +121,11 @@ func _pitch(x: int, y: int) -> void:
 func _draw() -> void:
 	match layout:
 		"table_bill","matchday":
-			_board(44,121,182)
-			for x in [77,127,141,191]:_noodles(x,122)
+			_board(44+table_offset,121,182)
+			for x in [77,127,141,191]:_noodles(x+table_offset,122)
 			if projecting:
-				_board(4,111,37)
+				if table_offset:_board(316,121,40)
+				else:_board(4,111,37)
 				_pitch(75,41)
 			if _third_box:_box(290,110)
 		"old_workmates":

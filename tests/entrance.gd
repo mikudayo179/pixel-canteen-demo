@@ -149,9 +149,15 @@ func _front() -> bool:
 		if not _check(view.page==("own" if own else "call") and view.opened==own and view.rain and view.stool,"separate callers and wet return"):return false
 		if not _check(stage.get_node("Stage/ChapterCast")._portrait.visible!=own,"remote portrait only in call"):return false
 		await _capture("16-own" if own else "15-call")
-	_open("terms",4)
-	if not _check(not view.stool and view.opened and not view.rain,"Sunday has no Saturday stool"):return false
+	_open("terms",3)
+	var portrait = stage.get_node("Stage/ChapterCast")._portrait
+	var cast = stage.get_node("Stage/StoryCast")
+	if not _check(portrait.visible and not stage.bar.visible and cast.actors.is_empty(),"private call outside"):return false
+	stage._forward()
+	if not _check(stage.bar.visible and not portrait.visible and cast.actors.mei.pose=="seat" and prop.kind=="egg","Mei stays inside until cut back"):return false
 	await _capture("17-terms")
+	stage._previous()
+	if not _check(portrait.visible and cast.actors.is_empty() and prop.kind=="" and stage.place.text==stage.flow.page.place,"return to call"):return false
 	_open("handoff")
 	if not _check(prop.kind=="pickup" and not stage.buttons[0].visible,"two meals before asking for a favor"):return false
 	stage._forward()
@@ -188,6 +194,8 @@ func _closing() -> bool:
 	await _capture("22-first")
 	for i in 2:stage._forward()
 	if not _check(view.second and not view.washed,"second serving"):return false
+	if not _check(stage.map_actors.Cook.position.x<0,"cook enters from the kitchen side"):return false
+	if not await _until(func():return stage.map_actors.Cook.position.x==54,"cook reaches opposite chair"):return false
 	await _capture("23-supper")
 	for i in 3:stage._forward()
 	if not _check(view.washed and not view.wedged and view.opened and view.lit,"clean table, bucket inside on second service"):return false

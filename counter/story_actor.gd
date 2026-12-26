@@ -1,5 +1,7 @@
 extends Node2D
 
+signal reached_seat
+
 # Chapter close-ups use the same exported timebase and pixels as real service.
 const Track = preload("res://restaurant/pixel_track.gd")
 const Expressions = preload("res://restaurant/expressions.gd")
@@ -52,7 +54,7 @@ func _event(row: Dictionary) -> String:
 	if speaking and (pose=="seat" or (identity in YOUNG and pose=="stand")):return "speak"
 	return REST[pose]
 
-func play(row: Dictionary, at: Vector2, body: String, left: bool) -> void:
+func play(row: Dictionary, at: Vector2, body: String, left: bool, advancing := false) -> void:
 	position = at
 	_left = left
 	scale.x = -1 if left else 1
@@ -60,9 +62,11 @@ func play(row: Dictionary, at: Vector2, body: String, left: bool) -> void:
 	event = _event(row)
 	_hold = event in ["horn","announce","offer","square","slide","split","gather","note","ready","pass"]
 	_hold = _hold or identity in row.get("hold",[])
-	_sit_first = pose=="seat" and identity in row.get("sit_first",[]) and track.view.events.has("sit")
+	_sit_first = advancing and pose=="seat" and identity in row.get("sit_first",[]) and track.view.events.has("sit")
 	_target = at.x
 	var steps: int = row.get("steps",{}).get(identity,0)
+	if advancing and identity in row.get("enter_from",{}):
+		steps = int(_target)-row.enter_from[identity]
 	_walking = steps!=0
 	if _walking:
 		scale.x = signi(steps)
@@ -84,6 +88,7 @@ func _process(delta: float) -> void:
 			_walking = false
 			scale.x = -1 if _left else 1
 			track.select("sit" if _sit_first else event,true)
+			if _sit_first:reached_seat.emit()
 	elif track.advance(delta):
 		if _sit_first:
 			_sit_first = false

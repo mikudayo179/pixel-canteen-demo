@@ -130,7 +130,7 @@ func _open_page(page: String, line: int) -> void:
 	director._show_scene()
 
 func _has_group() -> bool:
-	return cast.actors.has_all(FANS) and cast.get_node("../ChapterCast").actors.is_empty()
+	return cast.actors.has_all(FANS)
 
 func _chapter() -> bool:
 	GameState.advance_day()
@@ -162,9 +162,9 @@ func _chapter() -> bool:
 
 func _table() -> bool:
 	_open_page("boxes",3)
-	if not _check(cast.actors.is_empty() and cast.get_node("../ChapterCast").actors.size()==2,"apprentices before cut"):return false
+	if not _check(_has_group() and cast.get_node("../ChapterCast").actors.size()==2,"neighbours already eating beside apprentices"):return false
 	director._forward()
-	if not _check(_has_group() and cast.actors.size()==4,"four separate fans"):return false
+	if not _check(_has_group() and cast.actors.size()==4 and cast.get_node("../ChapterCast").actors.size()==2,"apprentices hear the four fans"):return false
 	await _take_shot("watch",25,62)
 	_open_page("boxes",8)
 	if not _check(_has_group() and cast.actors.has("saeki"),"owner at next table"):return false
@@ -197,6 +197,8 @@ func _partners() -> bool:
 		if not _check(cast.actors[MATE].event=="peer","old friend enters once"):return false
 		if checked:await _take_shot("peer",17,55)
 		director._forward()
+		if not _check(cast.actors[MATE]._walking and cast.actors[MATE].position.x==54,"partner leaves door on foot"):return false
+		if not await _until(func():return not cast.actors[MATE]._walking,"partner reaches seat"):return false
 		if not _check(cast.actors[MATE].track.name=="sit_right" and cast.get_node("../ChapterCast").actors.has("wei"),"sit next to Wei"):return false
 		if checked:await _take_shot("pair",40,86)
 		director._forward()
@@ -237,7 +239,7 @@ func _branch(lent: bool) -> bool:
 		if not _check(director.flow.state.id=="football" and _has_group() and cast.actors.fan_four.event=="borrow","Lao Si reaches across"):return false
 		await _take_shot("borrow",22,57)
 		director._forward()
-		if not _check(cast.actors.is_empty(),"switch to Wei"):return false
+		if not _check(_has_group() and cast.get_node("../ChapterCast").actors.has("wei"),"neighbours stay while Wei listens"):return false
 	director._forward()
 	if not _check(director.flow.state.id=="ribs" and cast.actors.keys()==[MATE],"one person collects the meals"):return false
 	for i in 5:

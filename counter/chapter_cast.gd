@@ -23,9 +23,12 @@ var _portrait: Control
 var _motion: Tween
 var _detail := false
 
-func show_line(flow, prop: Node2D, detail: bool) -> void:
+func show_line(flow, prop: Node2D, detail: bool, advancing := false) -> void:
 	_detail = detail
-	present(direction(flow),prop)
+	var row := direction(flow)
+	present(row,prop)
+	if advancing and not detail and row.has("settle"):
+		actors[row.settle].diner_art.track.select("sit",true)
 
 func _ready() -> void:
 	_portrait = Control.new()
@@ -132,15 +135,19 @@ func _arrange(layout: String) -> void:
 			_screen = 202
 		"door":
 			# Near wrist in front, both faces visible over the same display.
-			_person(SHORT,81,"stand",true)
-			_person(TALL,47,"stand")
+			_person(SHORT,65,"stand",true)
+			_person(TALL,31,"stand")
 		"pair","takeaway":
-			_person(TALL,134,"stand" if layout=="takeaway" else "seat")
-			_person(SHORT,192,"seat",true)
+			_person(TALL,22,"stand" if layout=="takeaway" else "seat")
+			_person(SHORT,65,"seat",true)
+		"end_seat":
+			_person("wei",258)
 		"crew","sides":
-			_person(TALL,134)
-			_person(SHORT,246,"seat",true)
-			if layout=="crew":_person("wei",192)
+			# They make room on either side of Wei. Nobody has to pass
+			# through a seated apprentice to reach the middle stool.
+			_person(TALL,134 if layout=="crew" else 146)
+			_person(SHORT,246 if layout=="crew" else 238,"seat",true)
+			_person("wei",192,"seat" if layout=="crew" else "stand")
 		"master","next_to_owner":
 			_person("wei",192 if layout=="next_to_owner" else 134)
 
@@ -166,6 +173,7 @@ func present(row: Dictionary, prop: Node2D) -> void:
 			_motion.tween_method(_slide,float(NEXT_DESK),float(SHARED_DESK),0.8)
 		else:
 			_slide(SHARED_DESK)
+		if row.get("screen")=="near":_screen = 182
 		if row.get("screen")=="slide":
 			_screen = 182
 			_motion = create_tween().set_trans(Tween.TRANS_SINE)

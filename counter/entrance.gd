@@ -52,6 +52,7 @@ func present(flow) -> void:
 	if changed and not same_bus:since_cut = 0
 	camera = ""
 	if page in FRONT:camera = "front"
+	if page=="terms" and line>=4:camera = "bar"
 	if page in INSIDE:camera = "bar"
 	if page=="curtain" and line in [5,6]:camera = "front"
 	if page=="reader" and flow.matches("consult_owner"):camera = "side"
@@ -68,7 +69,7 @@ func present(flow) -> void:
 	rain = page in ["own","call"]
 	drop = 23 if page in ["distant","father_msg","invite","safe"] else 0
 	if page=="safe" and flow.at_last_line():drop = 11
-	opened = page in ["delivery","handoff","relay","distant","invite","safe","own"] or (page=="terms" and line>=4)
+	opened = page in ["delivery","handoff","relay","distant","invite","safe","own"]
 	wedged = page=="last" and line>=3 and line<8
 	washed = page=="last" and line>=8
 	second = wedged and line>=5
@@ -113,6 +114,9 @@ func props(flow, prop: Node2D) -> void:
 	var remaining: int = flow.lines.size()-1-line
 	var seen: int = flow.state.seen.size()
 	match page:
+		"terms":
+			prop.position = Vector2(178,111)
+			prop.present("egg" if camera=="bar" else "",0)
 		"reader":
 			prop.position = Vector2(175,110) if camera=="side" else Vector2(245,111)
 			prop.present("chip" if remaining<=1 else "offline",seen)

@@ -68,9 +68,10 @@ static func direction(flow) -> Dictionary:
 		cursor -= 1
 	return {}
 
-func show_line(flow, prop: Node2D, detail: bool) -> void:
+func show_line(flow, prop: Node2D, detail: bool, advancing := false) -> void:
 	for actor in actors.values():
 		actor.hide()
+		actor.set_process(false)
 		actor.queue_free()
 	actors.clear()
 	var row := direction(flow)
@@ -87,6 +88,7 @@ func show_line(flow, prop: Node2D, detail: bool) -> void:
 	for id in layout:
 		var mark: Array = layout[id]
 		var at := Vector2(mark[0],mark[1])
+		if id.begins_with("fan_"):at.x += _night.table_offset
 		var pose: String = mark[2] if mark.size()>2 else "stand"
 		var left: bool = mark.size()>3 and mark[3]<0
 		if id=="saeki":
@@ -94,9 +96,13 @@ func show_line(flow, prop: Node2D, detail: bool) -> void:
 			# countertop crop. Select his own talking clip for a close-up.
 			var father = Person.instantiate()
 			father.setup("owner",{"id":id},at,true,"portrait")
-			father.look = -1
+			father.look = mark[3] if mark.size()>3 else -1
 			father.speaking = beat.get("voice","")==id
-			father.owner_art.track.select("speak_left" if father.speaking else "idle_left")
+			var face := "left" if father.look<0 else "right"
+			father.owner_art.track.select(("speak_" if father.speaking else "idle_")+face)
+			if advancing and id in beat.get("enter_from",{}):
+				father.position.x = beat.enter_from[id]
+				father.move_to(at.x)
 			add_child(father)
 			actors[id] = father
 			continue
@@ -106,8 +112,16 @@ func show_line(flow, prop: Node2D, detail: bool) -> void:
 			table.get_parent().move_child(actor,table.get_index())
 		else:
 			add_child(actor)
-		actor.play(beat,at,pose,left)
+		actor.play(beat,at,pose,left,advancing)
 		actors[id] = actor
+		# The offer used to start alongside the sit. Keep that timing even
+		# when the partner first has to walk from the door to the stool.
+		if actor._walking and actor.event=="stophand":
+			var chapter = get_node("../ChapterCast")
+			if chapter.actors.has("wei"):
+				var wei = chapter.actors.wei
+				wei.diner_art.line_started({},false)
+				actor.reached_seat.connect(wei.diner_art.line_started.bind(chapter.direction(flow),false),CONNECT_ONE_SHOT)
 	# Props and hands must never both supply a second copy of the object.
 	match row.stage:
 		"window":

@@ -1,8 +1,8 @@
 {
   "layouts": {
     "matchday": {"fan_cap":[56,85,"seat"],"fan_four":[108,85,"seat"],"fan_box":[160,85,"seat",-1],"fan_roll":[212,85,"seat",-1]},
-    "table_bill": {"fan_cap":[56,85,"seat"],"fan_four":[108,85,"seat"],"fan_box":[160,85,"seat",-1],"fan_roll":[212,85,"seat",-1],"saeki":[258,87]},
-    "knocking": {"fan_box":[30,74]},
+    "table_bill": {"fan_cap":[56,85,"seat"],"fan_four":[108,85,"seat"],"fan_box":[160,85,"seat",-1],"fan_roll":[212,85,"seat",-1],"saeki":[49,87,"stand",1]},
+    "knocking": {"fan_box":[132,74]},
     "last_stool": {"fan_box":[134,88,"seat"]},
     "peek": {"wei_partner":[54,78]},
     "old_workmates": {"wei_partner":[192,88,"seat",-1]},
@@ -32,18 +32,19 @@
     "seated": {"mei":[134,88,"seat"]},
     "paperwork": {"mei":[151,46]},
     "route": {"qiu":[134,69]},
+    "by_door": {"qiu":[303,50,"stand",-1]},
     "aside": {"qiu":[321,50,"stand",-1]},
     "window": {"minato":[134,88,"seat"],"qiu":[250,88,"seat",-1]},
     "quote": {"qiu":[134,88,"seat"]}
   },
   "pages": {
     "boxes": [
-      null,
-      null,
-      null,
-      null,
+      {"stage":"matchday","cue":"来了两个年轻人"},
+      {"stage":"matchday","speaker":"高个子"},
+      {"stage":"matchday","speaker":"小徒弟"},
+      {"stage":"matchday","cue":"两人挤在檐下"},
       {"stage":"matchday","cue":"旁边一桌叫他们","gestures":{"fan_four":"咬筷看人","fan_roll":"嘘一声","fan_cap":"抿嘴忍笑"},"expressions":{"fan_box":"看门里"}},
-      {"stage":"table_bill","cue":"修一过来付自己","expressions":{"fan_four":"看邻座","fan_box":"装没看见","fan_roll":"看局势","fan_cap":"等那一脚"}},
+      {"stage":"table_bill","cue":"修一过来付自己","enter_from":{"saeki":-18},"expressions":{"fan_four":"看邻座","fan_box":"装没看见","fan_roll":"看局势","fan_cap":"等那一脚"}},
       {"stage":"table_bill","speaker":"修一","voice":"saeki","expressions":{"fan_four":"盯住","fan_box":"收声","fan_roll":"忍住"},"gestures":{"fan_cap":"侧耳等球"}},
       {"stage":"table_bill","speaker":"陆闻","expressions":{"fan_four":"犯困","fan_box":"装没看见","fan_roll":"会意","fan_cap":"藏笑"}},
       {"stage":"table_bill","speaker":"修一","voice":"saeki","expressions":{"fan_four":"看邻座","fan_cap":"藏笑"},"gestures":{"fan_box":"借一筷","fan_roll":"捂嘴"},"inspect":{"扣好放映器":{"gestures":{"fan_four":"举筷示意","fan_box":"转头看老四","fan_roll":"转头看老四","fan_cap":"转头看老四"}}}}
@@ -55,8 +56,8 @@
       null,
       null,
       null,
-      {"stage":"peek","speaker":"魏师傅","gestures":{"wei_partner":"探头"}},
-      {"stage":"old_workmates","cue":"老搭档一坐下，","gestures":{"wei_partner":"拦筷子"},"sit_first":["wei_partner"]}
+      {"stage":"peek","speaker":"魏师傅","enter_from":{"wei_partner":-18},"gestures":{"wei_partner":"探头"}},
+      {"stage":"old_workmates","cue":"老搭档一坐下，","enter_from":{"wei_partner":54},"gestures":{"wei_partner":"拦筷子"},"sit_first":["wei_partner"]}
     ],
     "oldbill": [
       {"stage":"old_workmates","speaker":"魏师傅","gestures":{"wei_partner":"舀肉"},"hold":["wei_partner"]},
@@ -82,7 +83,7 @@
     ],
     "football": [
       {"stage":"matchday","cue":"老四下了班直奔","gestures":{"fan_four":"伸到隔壁","fan_roll":"压手"},"expressions":{"fan_box":"装没看见","fan_cap":"等那一脚"}},
-      null
+      {"stage":"matchday","cue":"陆闻给魏师傅抄"}
     ],
     "ribs": [
       {"stage":"rib_pickup","speaker":"老搭档","voice":"wei_partner","expressions":{"wei_partner":"报晚数"}},
@@ -221,8 +222,8 @@
       {"stage":"port","cue":"他跟人说好","expressions":{"minato":"摇头"}}
     ],
     "shoes": [
-      null,
-      {"stage":"port_pair","cue":"下午，梅姐","expressions":{"mei":"看出"}},
+      {"stage":"port","cue":"存东西时她按过指印"},
+      {"stage":"port_pair","cue":"下午，梅姐","enter_from":{"mei":406},"expressions":{"mei":"看出"}},
       {"stage":"port_pair","speaker":"梅姐","voice":"mei","expressions":{"mei":"追问","minato":"等下文"}},
       {"stage":"port_pair","cue":"轮到她退鞋","expressions":{"mei":"掂量"}},
       {"stage":"port_pair","speaker":"湊","voice":"minato","expressions":{"minato":"直说","mei":"听清"}},
@@ -284,9 +285,9 @@
       {"stage":"route","cue":"陆闻没答。","expressions":{"qiu":"估量"}}
     ],
     "handoff": [
-      null,
-      null,
-      {"stage":"aside","cue":"他把两份饭","expressions":{"qiu":"留步"},"steps":{"qiu":18}}
+      {"stage":"by_door","speaker":"提饭的人"},
+      {"stage":"by_door","speaker":"陆闻"},
+      {"stage":"aside","cue":"他把两份饭","expressions":{"qiu":"留步"},"enter_from":{"qiu":303}}
     ],
     "leave_msg": [
       {"stage":"front","cue":"梅姐再来问","expressions":{"mei":"掂量"}},
@@ -372,8 +373,8 @@
       null,
       null,
       null,
-      {"stage":"front","cue":"陆闻摸着门","expressions":{"mei":"听清"}},
-      {"stage":"front","speaker":"梅姐","voice":"mei","expressions":{"mei":"打趣"}}
+      {"stage":"seated","cue":"陆闻摸着门","expressions":{"mei":"听清"}},
+      {"stage":"seated","speaker":"梅姐","voice":"mei","expressions":{"mei":"打趣"}}
     ],
     "limit": [
       {"stage":"seated","speaker":"陆闻","expressions":{"mei":"听清"}},

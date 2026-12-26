@@ -246,12 +246,6 @@ func _dining_room(v) -> void:
 		cut(near_x+32,86,13,8,"513238")
 		box(near_x+33,87,10,2,"f4c88b")
 		box(near_x+35,89,4,2,"bd753c")
-	if v.page=="terms" and v.line>=4:
-		cut(71,88,28,6,"331e31")
-		cut(73,85,23,7,"fff0bb",2)
-		cut(79,82,11,6,"f5a243",2)
-		box(80,83,4,1,"ffe081")
-		box(75,91,20,1,"42727d")
 
 func _shopfront(v) -> void:
 	for x in [0,351]:_wall(x,33,135)

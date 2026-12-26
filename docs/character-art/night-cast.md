@@ -1,6 +1,6 @@
 # 夜班球迷与魏师傅的老搭档
 
-[07 内场复核](../dining/README.md)保留原店门、碗灯和吧台，取消容易看成另一家店的独立整景。[四位球迷](../dining/17-four.png)沿用夜班桌和原人物。老搭档手里的饭盒不另叠一摞。夜班专项 597 项通过，合成画面待作者复看。
+[07 内场复核](../dining/README.md)保留原店门、碗灯和吧台，取消容易看成另一家店的独立整景。[四位球迷](../dining/17-four.png)沿用夜班桌和原人物。老搭档手里的饭盒不另叠一摞。[出场衔接复核](../continuity/README.md)后夜班专项 601 项通过，合成画面待作者复看。
 
 2026-12-26 · [角色档案](README.md) · [五人动作试演](../night-cast/preview.html) · [后续缺口](roster.md)
 
@@ -26,7 +26,7 @@
 
 | 场次 | 画面与连续性 |
 |---|---|
-| `boxes` | 两位徒弟和[球迷邻桌](../night-cast/watch.png)分镜。修一过来结账，不吃葱的那位向左伸筷。查到放映器，才有[老四举筷、三人同时转头](../night-cast/signal.png)。第三盒与放映器各自跟随查物状态 |
+| `boxes` | 两位徒弟和[球迷邻桌](../night-cast/watch.png)从开场同框，徒弟在门边，四碗面和座位一起右移。修一过来结账，不吃葱的那位向左伸筷。查到放映器，才有[老四举筷、三人同时转头](../night-cast/signal.png)。第三盒与放映器各自跟随查物状态 |
 | `partner`、`oldbill` | 魏师傅身边先[坐稳拦筷](../night-cast/pair.png)，再舀肉。谈旧账的七句共享手中的勺子。到[递回那句](../night-cast/return.png)，逐帧交给桌面，下一句还在碗边 |
 | `uniform`、`football` | 借店后只让[提盒的熟客敲门](../night-cast/knock.png)。未借店才有[老四向右伸筷](../night-cast/borrow.png)。两人去的都是邻碗，动手的人不同 |
 | `ribs` | 老搭档先[要一只空碟](../night-cast/dish.png)。前两盒在案上，最后正确选择才[托起三盒](../night-cast/pack.png)。选错、回退和读档按已完成的步骤重画 |
