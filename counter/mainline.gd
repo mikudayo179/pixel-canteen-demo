@@ -111,7 +111,7 @@ func _build_ui() -> void:
 	error.add_theme_constant_override("outline_size",7)
 	error.add_theme_color_override("font_outline_color",Color("40181c"))
 
-func _show_scene() -> void:
+func _show_scene(advancing := false) -> void:
 	var page := flow.page
 	var number := int(page.chapter)
 	chapter.text = "第%s章   /   %s" % ["一二三四五"[number-1],Story.CHAPTERS[number-1]]
@@ -138,7 +138,7 @@ func _show_scene() -> void:
 	prop.position = Vector2(245,111) if bar.visible else Vector2(279,121)
 	if shot == "owner":
 		prop.position.x = 156
-	_render()
+	_render(advancing)
 
 func _render(advancing := false) -> void:
 	var text := flow.lines[flow.state.line]
@@ -203,6 +203,9 @@ func _render(advancing := false) -> void:
 	_stage_map_actors()
 	$Stage/ChapterCast.show_line(flow,$Stage/Prop,detail)
 	$Stage/StoryCast.show_line(flow,$Stage/Prop,detail)
+	if flow.page.shot=="cinema":
+		$Stage/Prop.present("",0)
+		$Stage/View.cinema.present(flow,advancing,$Stage/StoryCast)
 	if flow.page.shot=="east":
 		$Stage/Prop.present("",0)
 		$Stage/View.east.present(flow,advancing,get_node_or_null("Stage/StoryCast"))
@@ -337,7 +340,7 @@ func _forward() -> void:
 			_inspect(item_order.find(flow.pending_item()))
 	elif flow.at_last_line():
 		if flow.next():
-			_show_scene()
+			_show_scene(flow.page.shot=="cinema")
 			_save()
 	elif flow.next():
 		_render(true)

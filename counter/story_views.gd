@@ -9,6 +9,7 @@ var roof := preload("res://counter/roof.gd").new()
 var depot := preload("res://counter/depot.gd").new()
 var office := preload("res://counter/office.gd").new()
 var east := preload("res://counter/east.gd").new()
+var cinema := preload("res://counter/cinema.gd").new()
 
 func _ready() -> void:
 	roof.name = "Roof"
@@ -23,6 +24,9 @@ func _ready() -> void:
 	east.name = "East"
 	add_child(east)
 	east.hide()
+	cinema.name = "Cinema"
+	add_child(cinema)
+	cinema.hide()
 
 func show_view(shot: String) -> void:
 	view = shot
@@ -30,15 +34,16 @@ func show_view(shot: String) -> void:
 	depot.visible = shot=="depot"
 	office.visible = shot=="office"
 	east.visible = shot=="east"
+	cinema.visible = shot=="cinema"
 	queue_redraw()
 
 func _process(delta: float) -> void:
-	if visible and view not in ["roof","awning","depot","office","east"]:
+	if visible and view not in ["roof","awning","depot","office","east","cinema"]:
 		seconds += delta
 		queue_redraw()
 
 func _draw() -> void:
-	if view in ["roof","awning","depot","office","east"]:return
+	if view in ["roof","awning","depot","office","east","cinema"]:return
 	rng.seed = 681
 	var sun := view=="port"
 	box(0,0,384,216,"252538")
@@ -77,7 +82,6 @@ func _draw() -> void:
 			box(x,24+i*4+sin(x*0.014)*13,1,1,"171926")
 	match view:
 		"port": _port()
-		"cinema": _cinema()
 	# A foreground ledge for the player's slips, boxes and ticket stubs.
 	box(0,121,384,25,"271f32")
 	box(0,121,384,2,"ba7654")
@@ -105,25 +109,3 @@ func _port() -> void:
 			box(side+x*10,21,8,96,"5f3b44")
 			box(side+2+x*10,21,2,93,"9a5350")
 	box(0,116,384,6,"553240")
-
-func _cinema() -> void:
-	box(0,0,384,216,"21172e")
-	for i in 13:
-		for x in [i*7,382-i*7]:
-			box(x,20,6,86,"752e47" if i%2 else "49213a")
-	cut(91,23,203,82,"ad715c",4)
-	box(95,27,195,74,"372943")
-	box(98,30,189,67,"ffdca3")
-	for x in range(98,287,8):
-		var h := rng.randi_range(6,35)
-		box(x,97-h,8,h,"a35655")
-	for x in range(98,287,14):
-		var h := rng.randi_range(3,19)
-		box(x,97-h,14,h,"543450")
-	draw_circle(Vector2(215,54),12,Color("fff8d6"))
-	glow(191,60,143,69,"ffd68a40")
-	for j in 3:
-		for x in range(-7+j*9,388,27):
-			cut(x,95+j*10,25,17,"24182b",4)
-			cut(x+2,96+j*10,21,15,"89404a" if j==0 else "5c2d43",3)
-			box(x+6,97+j*10,12,1,"b35c53")

@@ -1,5 +1,7 @@
 # 东口三人、成年湊、梅姐和邱文海
 
+**06 影院 · 待作者试玩**　按复用优先、少加动作的反馈，成年许平沿用现有走路和坐姿伸手。售票窗的[折返倒影](../cinema/04-return.png)跟随本人帧。影厅取 `pass` 的空手帧，避开扶手，检查[等翻页时手和下巴的接触](../cinema/09-hold.png)。上楼和滑下由环境交代，未加专用动作。
+
 2026-12-26 · [人物索引](README.md) · [动作与表情试演](../story-cast/preview.html) · [主线出场表](../../restaurant/story_directions.json) · [剩余人物](roster.md)
 
 ![六套形象。第一排为站姿，第二排为动作，第三排检查灰阶辨识度](../story-cast/lineup.png)

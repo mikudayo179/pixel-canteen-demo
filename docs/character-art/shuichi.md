@@ -1,5 +1,7 @@
 # 佐伯修一 · 账本旁的前任老板
 
+**06 影院 · 待作者试玩**　沿用修一站姿与坐姿。暗场取 `read_left` 闭眼帧，[亮灯](../cinema/10-lit.png)换回坐着抬眼。按最小改动原则用独立贴字层接续[裤腿](../cinema/07-leg.png)、[许平手中](../cinema/12-hand.png)和[栏杆](../cinema/13-rail.png)，保留原服装与图集。请复看[暗场邻座](../cinema/09-hold.png)中父子间距。
+
 [角色索引](README.md#人物索引) · [原尺寸](../shuichi/side-1.png) · [四倍站姿](../shuichi/side-4.png) · [透明全身四姿](../shuichi/side-transparent.png) · [表情试演](expressions.html#saeki) · [实机片段](../shuichi/scenes)
 
 ## 首次交钥匙

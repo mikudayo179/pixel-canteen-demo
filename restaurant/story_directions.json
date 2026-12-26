@@ -385,18 +385,18 @@
       null
     ],
     "cinema": [
-      {"stage":"screen","cue":"窗口的姑娘","expressions":{"minato":"认出"}},
-      {"stage":"screen","speaker":"许平","voice":"minato","expressions":{"minato":"回敬"}},
-      {"stage":"screen","cue":"滑道出口垫","gestures":{"minato":"指明"}},
-      {"stage":"screen","cue":"放到半道，","expressions":{"minato":"等下文"}},
-      {"stage":"screen","cue":"等灯亮起来","expressions":{"minato":"收声"}},
+      {"stage":"screen","camera":"pass","cue":"窗口的姑娘","expressions":{"minato":"认出"}},
+      {"stage":"screen","camera":"return","speaker":"许平","voice":"minato","expressions":{"minato":"回敬"}},
+      {"stage":"screen","camera":"landing","cue":"滑道出口垫","gestures":{"minato":"指明"}},
+      {"stage":"screen","camera":"dark","cue":"放到半道，","expressions":{"minato":"等下文"}},
+      {"stage":"screen","camera":"lit","cue":"等灯亮起来","expressions":{"minato":"收声"}},
       {"stage":"screen","speaker":"许平","voice":"minato","expressions":{"minato":"试问"}},
       {"stage":"screen","speaker":"修一","voice":"saeki","expressions":{"minato":"摇头"}},
       {"stage":"screen","speaker":"许平","voice":"minato","expressions":{"minato":"直说"}},
       {"stage":"screen","speaker":"许平","voice":"minato","expressions":{"minato":"宽慰"}}
     ],
     "bridge": [
-      {"stage":"screen","speaker":"修一","voice":"saeki","expressions":{"minato":"收声"}},
+      {"stage":"screen","camera":"hand","speaker":"修一","voice":"saeki","expressions":{"minato":"收声"}},
       {"stage":"screen","cue":"儿子把手里","gestures":{"minato":"指明"}},
       {"stage":"screen","speaker":"许平","voice":"minato","expressions":{"minato":"直说"}},
       {"stage":"screen","speaker":"修一","voice":"saeki","expressions":{"minato":"认出"}},
