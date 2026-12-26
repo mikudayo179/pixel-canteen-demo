@@ -1,0 +1,131 @@
+"""Check story dependencies. Use --write to refresh docs/immersion/flow.md."""
+import argparse
+from collections import Counter
+from itertools import product
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DOCS = ROOT / "docs/immersion"
+
+
+def read(name):
+    return json.loads((ROOT / "restaurant" / (name + ".json")).read_text(encoding="utf-8"))
+
+
+def visible(row, choices):
+    if "requires_choice" in row and choices[row["requires_choice"]] != "B":
+        return False
+    if "when" in row:
+        key, value = row["when"].split(":")
+        return choices[key] == value
+    return True
+
+
+def check_supper(rows, legacy=False):
+    keys = "order salt cache nutrition payment chip parcel window".split()
+    sizes = []
+    for values in product(*(["ABC"] * 6 + ["AB"] * 2)):
+        answers = dict(zip(keys, values))
+        scene = [x for x in rows if visible(x, answers)]
+        actions = [x["act"] for x in scene if "act" in x]
+        assert actions.count("unlock") == 1 and actions[-1] == "end", answers
+        if not legacy:
+            invited = answers["window"] == "B"
+            assert actions.index("exit mint") < actions.index("enter violet")
+            assert ("credit amber" in actions) == invited
+            assert ("box" in actions) == (answers["parcel"] == "B")
+            assert all("en" in x for x in scene if "text" in x)
+            if not invited:
+                assert not any("amber" in a.split() for a in actions)
+                assert not any(x.get("who") == "amber" or "江岚" in x.get("text", "") for x in scene)
+            for guest in (["mint", "amber", "violet"] if invited else ["mint", "violet"]):
+                steps = [a.split()[0] for a in actions
+                         if a.split()[1:2] == [guest] and a.split()[0] in ("enter", "seat", "serve", "finish", "exit")]
+                assert steps == ["enter", "seat", "serve", "finish", "exit"], (guest, answers, steps)
+        if not sizes:
+            first = next(i for i, x in enumerate(scene) if x.get("act", "").startswith("serve "))
+            print("A text / before first serve", sum("text" in x for x in scene),
+                  sum("text" in x for x in scene[:first]))
+        sizes.append(sum("text" in x for x in scene))
+    print("legacy" if legacy else "supper", len(rows), "events,", min(sizes), "to", max(sizes), "text rows")
+
+
+def exits(scene):
+    if "next" in scene:
+        return [{"to": scene["next"]}]
+    return scene.get("choices", scene.get("routes", []))
+
+
+def allowed(edge, flags):
+    return all((s.lstrip("!") in flags) != s.startswith("!")
+               for s in edge.get("if", "").split(",") if s)
+
+
+def check_mainline(book):
+    needed = {"cinema": {"movie", "private"}, "agent": {"promised"}, "last": {"sent"},
+              "wash": {"private"}, "flat": {"private"}, "plate": {"private"}, "father": {"told"},
+              "reader": {"read"}, "return_plate": {"truth"}, "tang": {"truth"}}
+    visited = set()
+    counts = Counter()
+
+    def walk(key, flags, path):
+        assert key in book and key not in path, (path, key)
+        assert needed.get(key, set()) <= flags, (key, flags)
+        visited.add(key)
+        scene = book[key]
+        if "end" in scene:
+            counts[scene["end"]] += 1
+            return
+        options = [edge for edge in exits(scene) if allowed(edge, flags)]
+        assert options, (key, flags)
+        for edge in options:
+            new = {edge["flag"]} if "flag" in edge else set()
+            walk(edge["to"], flags | new, path + (key,))
+            if "routes" in scene:
+                break
+
+    walk("noodles", set(), ())
+    assert visited == set(book), set(book) - visited
+    assert set(counts) == {"灯火依旧", "没有招牌的交易所", "自己的名字", "最后一晚", "暂歇"}
+    print(len(visited), "scenes,", sum(counts.values()), "paths", dict(counts))
+
+
+def table(book):
+    lines = ["# 五章分场与触发核查", "", "[首夜及跨日条件](night.md) · [制作入口](START.md)",
+             "", "由 `python tools/story_audit.py --write` 生成。从 noodles 读起。括号为前置，! 表示未设置，＋表示写入。自动出口取首个满足者。地点栏是故事时间，经营时钟独立。",
+             "", "|章 · 场名|地点|镜头类别|交互与去向|主动停点|回店话头|", "|---|---|---|---|---|---|"]
+    for key, scene in book.items():
+        dest = []
+        for edge in exits(scene):
+            note = "（" + edge["if"] + "）" if "if" in edge else ""
+            if "flag" in edge:
+                note += "＋" + edge["flag"]
+            dest.append(edge["to"] + note)
+        label = "、".join(dest) or scene["end"]
+        if scene.get("items"):
+            label = "查物 ×" + str(len(scene["items"])) + " → " + label
+        if scene.get("choices"):
+            label = "选择 → " + label
+        fields = [str(scene["chapter"]) + " · " + scene["title"] + " " + key,
+                  scene["place"], scene["shot"], label, scene.get("break_after", ""), scene.get("counter_note", "")]
+        lines.append("|" + "|".join(fields) + "|")
+    return "\n".join(lines) + "\n"
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write", action="store_true")
+    args = parser.parse_args()
+    if not __debug__:
+        parser.error("Run without -O to enable assertions")
+    check_supper(read("tuesday")["events"], legacy=True)
+    check_supper(read("supper"))
+    data = read("mainline")
+    check_mainline(data)
+    path = DOCS / "flow.md"
+    result = table(data)
+    if args.write:
+        path.write_text(result, encoding="utf-8")
+    elif not path.is_file() or result != path.read_text(encoding="utf-8"):
+        parser.error("Refresh flow.md with --write")

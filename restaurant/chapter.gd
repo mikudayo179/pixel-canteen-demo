@@ -11,17 +11,36 @@ var edition: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res:/
 var tuesday: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/tuesday.json"))
 # Empty on legacy saves. Keys in flags and memory never depend on a display name.
 var run: Dictionary = {}
+# V4 saves without this marker keep their original event indices.
+var supper: Array = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/supper.json"))
+
+func paced() -> bool:
+	return run.get("paced",false) == true
+
+func early() -> bool:
+	return paced() and GameState.day_number==1 and run.get("early",false) == true
+
+func contacts() -> Dictionary:
+	var entries: Dictionary = edition.directory.duplicate(true)
+	if paced():
+		if not run.log.has("jiang"):
+			entries.erase("jiang")
+		else:
+			entries.jiang.lines = [263,264,314,315]
+		entries.tao.lines = [60,61,62,63]
+		entries.lin.lines = [392,393,394]
+	return entries
 
 func begin() -> void:
 	active = true
 	radio = true
-	run = {"name":tr("陆闻"), "page":0,
+	run = {"paced":true,"name":tr("陆闻"), "page":0,
 		"cursor":0,"flags":{},"choices":{},"tasks":{},"memory":{},"ledger":{},"log":{}}
 
 func can_play() -> bool:
 	return not run.is_empty() and GameState.day_number == int(tuesday.day) and GameState.stage=="night" \
 		and GameState.has_seen_story_event(tuesday.requires) and GameState.has_seen_story_event("prologue") \
-		and GameState.has_seen_story_event("bar_handover") and checked.size()==CHECKS.size() \
+		and GameState.has_seen_story_event("bar_handover") and (paced() or checked.size()==CHECKS.size()) \
 		and not GameState.has_seen_story_event("tuesday_end")
 
 const Mainline = preload("res://restaurant/mainline.gd")
@@ -174,6 +193,7 @@ func restore(data: Dictionary) -> void:
 		# Keep the V4 field for older readers, never reuse a custom name.
 		if not run.is_empty():
 			run.name = tr("陆闻")
+			run.page = mini(run.page,edition.prologue.size()-1) if not paced() else run.page
 		# A damaged optional bookmark must not strand the rest of a V4 save.
 		if not run.get("mainline",{}) is Dictionary:
 			run.erase("mainline")
@@ -218,8 +238,10 @@ func thank() -> bool:
 func objective() -> String:
 	if not run.is_empty():
 		if visit_pending():
+			if paced():return tr("南边是食堂。十点五十见林澄，也可以直接营业。")
 			return tr("《序列号》  周三 %s  ·  去南边食堂见林澄。") % tuesday.quest.time
 		if mainline_available():
+			if paced():return tr("今天想做点什么？")
 			return tr("按 J 继续主线，或进店营业。")
 		return tr("备好食材，回食堂营业。")
 	return tr(book.quest.hints[quest])

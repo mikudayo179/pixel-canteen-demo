@@ -95,7 +95,7 @@ func _service_music() -> void:
 	GameState.sound.change_theme("night")
 
 func _ready() -> void:
-	script_rows = story.tuesday.events
+	script_rows = story.supper if story.paced() else story.tuesday.events
 	super()
 	$Stage.add_child(props)
 	$Stage.move_child(props,$Stage/Diners.get_index())
@@ -130,6 +130,12 @@ func _ready() -> void:
 func _inspect_mode() -> void:
 	hud.show()
 	super()
+	if story.paced():
+		open_button.visible = true
+		open_button.text = tr("开门做晚饭")
+		hud.hint.visible = true
+		hud.hint.position.y = 488
+		hud.hint.text = tr("想看哪里就点哪里。准备好了，直接开门。")
 
 func _inspect(key: String) -> void:
 	if key in ["fridge","menu"]:
@@ -140,20 +146,31 @@ func _inspect(key: String) -> void:
 		GameState.save_checkpoint("night")
 	_inspect_mode()
 	if key=="tools":
+		if story.paced():
+			prompt.present(tr("厨具"),tr("接单后点亮起的厨具。做好了再点它取餐，点客人上菜。"))
+			return
 		prompt.present(tr("厨具"),tr("用下方的汤锅按钮开火。面煮好后，在同一处取餐、上菜。"))
 	else:
 		prompt.present(tr("吧台"),tr("三张凳子。尽头靠墙的那张，椅面磨得发亮。"))
 
 func _open_bar() -> void:
-	if not preparing or not _heard("handover") or story.checked.size()!=4 or not GameState.has_seen_story_event("prologue"):
+	if not preparing or not _heard("handover") or (not story.paced() and story.checked.size()!=4) or not GameState.has_seen_story_event("prologue"):
 		return
-	# Temporary bridge for SC-1-02. The new-game prologue alone must not open the chapter.
+	# The handover unlocks service. Optional inspections keep their own history.
 	GameState.mark_story_event_seen("SC-1-02")
 	if not story.can_play():
 		return
 	tour.hide()
 	preparing = false
 	GameState.mark_story_event_seen("first_open")
+	if story.paced():
+		GameState.chime("open")
+		if GameState.change_seating(true)!=OK:
+			GameState.seen_story_events.erase("first_open")
+			preparing = true
+			_inspect_mode()
+			hud.hint.text = tr("暂时无法存档，请检查磁盘。")
+		return
 	GameState.sound.change_theme("night")
 	GameState.chime("open")
 	GameState.minute = int(story.tuesday.at)
@@ -183,6 +200,8 @@ func _process(delta: float) -> void:
 	_update_edge()
 
 func _selected(row: Dictionary) -> bool:
+	if row.has("requires_choice") and story.run.choices.get(row.requires_choice)!="B":
+		return false
 	if not row.has("when"):return true
 	var args: PackedStringArray = row.when.split(":")
 	return story.run.choices.get(args[0])==args[1]
@@ -203,17 +222,22 @@ func _run_script() -> void:
 			run.cursor += 1
 			continue
 		if row.has("choice"):
+			if row.choice=="window":
+				runtime.outside = true
+				props.window_caption({})
 			decision = row.choice
 			prompt.required = true
 			var options := {}
 			for option in row.options:
-				options[option.value] = option.value+"    "+_local(option.en if GameState.language=="en" else option.label)
-			prompt.present("","",options)
+				var prefix: String = "" if row.has("prompt") else option.value+"    "
+				options[option.value] = prefix+_local(option.en if GameState.language=="en" else option.label)
+			prompt.present("",row.get("prompt_en" if GameState.language=="en" else "prompt",""),options)
 			_save()
 			return
 		if row.has("text"):
 			var who: String = row.get("who","")
 			var speaker := _name_of(who) if who!="" else ""
+			if row.has("alias"):speaker = tr(row.alias)
 			var words := _local(row.en if GameState.language=="en" else row.text)
 			_scene = "tuesday"
 			captions.play([{"id":who,"speaker":speaker,"text":words,
@@ -222,13 +246,24 @@ func _run_script() -> void:
 			_save()
 			return
 		var action: PackedStringArray = row.act.split(" ")
+		if row.act in ["last_call","close_shop"]:
+			autoplay = false
+			auto_button.text = tr("自动阅读")
+			decision = row.act
+			prompt.required = true
+			if decision=="last_call":
+				prompt.present(tr("只剩一锅热汤"),tr("陶叔走了。雨棚下有人朝店里张望。"),{"last":tr("再接一碗"),"stay":tr("先理理食材")})
+			else:
+				prompt.present(tr("打烊"),tr("雨还没停。修一把最后两只碗扣在架子上。"),{"last":tr("关灯回家"),"stay":tr("看看余料")})
+			_save()
+			return
 		if action[0] in ["serve","cook"]:
 			target = action[1]
 			shift.take(target)
 			recipes.fixed_extra = action[2] if action.size()>2 else ""
 			recipes.choose_salt = target=="mint"
-			recipes.guest_name = _name_of(target)
-			diner_name.text = _name_of(target)
+			recipes.guest_name = tr(row.alias) if row.has("alias") else _name_of(target)
+			diner_name.text = recipes.guest_name
 			dish_title.text = GameState.catalog.meal(shift.orders[target].recipe_id,recipes.fixed_extra,0).name
 			hud.bag.show()
 			hud.finish.show()
@@ -253,13 +288,26 @@ func _local(text: String) -> String:
 	return text.replace("{name}",tr("陆闻"))
 
 func _answer(id: String) -> void:
+	if decision in ["last_call","close_shop"]:
+		if id=="stay":
+			get_tree().paused = true
+			pantry.open_panel("bag")
+			pantry.closed.connect(_run_script,CONNECT_ONE_SHOT)
+		else:
+			if decision=="last_call":GameState.minute = maxi(GameState.minute,1320)
+			story.run.cursor += 1
+			decision = ""
+			prompt.required = false
+			_run_script()
+		return
 	if decision.is_empty():
 		return
 	var row: Dictionary = script_rows[story.run.cursor]
 	for option in row.options:
 		if option.value==id:
 			story.run.choices[decision] = id
-			story.run.flags[option.flag] = true
+			if option.has("flag"):
+				story.run.flags[option.flag] = true
 			story.run.cursor += 1
 			decision = ""
 			prompt.required = false
@@ -485,6 +533,13 @@ func _stage(action: PackedStringArray) -> float:
 			props.slide(story.run.choices.salt=="C")
 			cast.owner.move_to(205)
 			return 0.55 if story.run.choices.salt=="C" else 1.0
+		"pass_by":
+			runtime.erase("outside")
+			props.window_caption({})
+		"refill":
+			props.slide(true)
+			cast.owner.move_to(94)
+			return 0.65
 		"box":
 			cast.owner.move_to(94)
 			runtime.box = true
@@ -530,6 +585,8 @@ func _stage(action: PackedStringArray) -> float:
 			if key=="amber":
 				story.run.ledger.jiang = "cash_next" if story.run.flags.has("no_free_favours") else "tab"
 				story.run.log.jiang = GameState.time_text()
+				if story.paced():
+					story.run.ledger.due = int(GameState.catalog.recipes.noodle_soup.price)
 			else:
 				story.run.log[data.cast[key].id] = GameState.time_text()
 		"door":
@@ -544,6 +601,7 @@ func _stage(action: PackedStringArray) -> float:
 			cast[key].move_to(55)
 			return absf(cast[key].position.x-55)/85.0+0.1
 		"exit":
+			if key=="mint" and story.paced():runtime.erase("box")
 			if key=="violet":
 				runtime.erase("cooler")
 			var seconds := absf(cast[key].position.x-18)/85.0

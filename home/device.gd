@@ -30,7 +30,7 @@ func build() -> Panel:
 	feed.size = Vector2(950,344)
 	feed.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	shell.add_child(feed)
-	for row in story.tuesday.events:
+	for row in (story.supper if story.paced() else story.tuesday.events):
 		if row.has("who"):
 			transcripts[int(row.n)] = [row.who,row.text,row.en]
 	shell.hide()
@@ -44,7 +44,7 @@ func show_page(id: String) -> void:
 		child.queue_free()
 	contacts.clear()
 	if id=="inbox":
-		var directory: Dictionary = story.edition.directory
+		var directory: Dictionary = story.contacts()
 		for key: String in directory:
 			var entry: Dictionary = directory[key]
 			var button := _button(feed,Rect2(0,6+81*contacts.size(),219,70),"")
@@ -74,6 +74,8 @@ func show_page(id: String) -> void:
 				details.text += "\n\n"+tr("先读出编号就行。不用修。")+"  "+tr("先放你这儿。别联网。")
 				if GameState.has_seen_story_event("serial_met") or not story.run.get("mainline",{}).is_empty():
 					details.text += "\n\n"+story.serial_note()
+				elif story.run.get("skipped_meeting",false):
+					details.text += "\n\n"+tr("在街区按 J 回看周三的约见。")
 				elif story.can_revisit(GameState.read_progress()):
 					details.text += "\n\n"+tr("可在主菜单回看这次约见。")
 				else:
@@ -82,7 +84,9 @@ func show_page(id: String) -> void:
 			heading.text = tr("第 %d 天") % GameState.day_number+"   /   "+tr("工作记录")
 			details.text = tr("上菜 %d 份     收入 $%d     其中小费 $%d") % [GameState.completed_order_count,GameState.daily_income,GameState.daily_tips]
 			details.text += "\n"+tr("进货 $%d     营业净额 $%d") % [GameState.daily_cost,GameState.daily_income-GameState.daily_cost]
-			if story.run.ledger.get("jiang")=="tab":
+			if story.run.ledger.get("jiang")=="paid":
+				details.text += "\n"+tr("面一份，江。")+"    /    "+tr("已付款")
+			elif story.run.ledger.get("jiang") in ["tab","cash_next"]:
 				details.text += "\n"+tr("面一份，江。")+"    /    "+tr("未收款")
 			var i := 0
 			for key in GameState.inventory:
@@ -108,7 +112,7 @@ func _face(parent: Control, role: String, x: int, y: int, contact: String) -> vo
 	parent.add_child(crop)
 	var face := preload("res://counter/person.tscn").instantiate()
 	var profile: Dictionary = profiles.get(role,{}).duplicate()
-	if story.edition.directory[contact].role==role:
+	if story.contacts()[contact].role==role:
 		profile.id = contact
 	face.setup(role,profile,Vector2(26,0),false,"portrait" if profile.get("id") in ["lin","jiang","tao","saeki","han"] else "side")
 	face.scale = Vector2(2,2) if role=="cook" or face.lin_art or face.jiang_art or face.tao_art or face.owner_art or face.diner_art else Vector2(1.55,1.55)
@@ -130,7 +134,7 @@ func _open(id: String) -> void:
 func _conversation(id: String) -> void:
 	current = id
 	story.read_mail(id)
-	var entry: Dictionary = story.edition.directory[id]
+	var entry: Dictionary = story.contacts()[id]
 	for key in contacts:
 		contacts[key].modulate = Color.WHITE if key==id else Color("9ba5ad")
 	contacts[id].text = "       "+tr(entry.name)

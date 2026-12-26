@@ -91,7 +91,10 @@ func _resume(saved_step: String) -> void:
 
 # Reuse the signed Tuesday lines as memories, never as new Wednesday dialogue.
 func _memory(number: int, who: String) -> Dictionary:
-	for row in story.tuesday.events:
+	var paced := story.paced()
+	if replay:
+		paced = GameState.read_progress().get("chapter",{}).get("run",{}).get("paced",false)
+	for row in (story.supper if paced else story.tuesday.events):
 		if int(row.n)==number and row.has("who"):
 			return {"speaker":tr("昨晚  ·  %s") % tr(who),"text":row.en if GameState.language=="en" else row.text}
 	return {}

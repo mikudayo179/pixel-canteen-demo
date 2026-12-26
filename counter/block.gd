@@ -35,7 +35,7 @@ func _ready() -> void:
 		var quick := $HUD/QuickBar
 		story_button = quick.get_node("BagButton").duplicate(0)
 		story_button.name = "Mainline"
-		story_button.text = tr("J · 主线故事")
+		story_button.text = tr("J · 周三之约") if story.run.get("skipped_meeting",false) and not story.run.has("mainline") else tr("J · 主线故事")
 		story_button.visible = not market.visible
 		quick.add_child(story_button)
 		quick.move_child(story_button,0)
@@ -66,7 +66,7 @@ func _show_map(id: String, restoring := false) -> void:
 		story_button.visible = not market.visible
 	if id=="street":
 		if story.visit_pending():
-			$Map/CanteenEntrance/EntranceLabel.text = tr("见林澄")
+			$Map/CanteenEntrance/EntranceLabel.text = tr("食堂") if story.paced() else tr("见林澄")
 			status_label.text = story.objective()
 		else:
 			status_label.text = story.objective() + "    /    " + tr("北边采购，南边开店。")
@@ -145,6 +145,11 @@ func _visit(key: String) -> void:
 				choice.present(title,tr("手术灯亮着。请在门外等候。") + "  " + story.objective())
 
 func _answer(id: String) -> void:
+	if id=="evening":
+		player.controls_enabled = true
+		story.run.skipped_meeting = true
+		_change_scene("res://nighttime.tscn")
+		return
 	if id=="wait_for_lin":
 		_meet_lin()
 		return
@@ -174,7 +179,11 @@ func _enter_canteen() -> void:
 		player.cancel_walk()
 		player.controls_enabled = false
 		player.set_interaction_hint("")
-		if GameState.minute < story.visit_minute():
+		if story.paced():
+			var when := tr("等到 %s") % story.tuesday.quest.time if GameState.minute<story.visit_minute() else tr("进去见她")
+			choice.present(tr("林澄约了十点五十"),tr("想先忙店里，可以晚点从街区按 J 回看这次见面。"),
+				{"wait_for_lin":when,"evening":tr("先开店")})
+		elif GameState.minute < story.visit_minute():
 			choice.present(tr("《序列号》  ·  林澄"),tr("离约定时间还有 %d 分钟。等到她来，还是先去备货？") % (story.visit_minute()-GameState.minute),
 				{"wait_for_lin":tr("等到 %s") % story.tuesday.quest.time,"":tr("继续备货")})
 		else:
@@ -190,6 +199,19 @@ func _meet_lin() -> void:
 	# Time advances through actions, so an exact minute match would lose this event.
 	var before := GameState.minute
 	GameState.minute = maxi(before,story.visit_minute())
+	if story.paced():
+		# Go directly to the conversation. The old memory room remains a replay.
+		GameState.mark_story_event_seen("serial_met")
+		story.run.arrival = GameState.minute
+		if story.toggle_mainline(true)==OK:
+			_transitioning = true
+			return
+		GameState.minute = before
+		story.run.erase("arrival")
+		GameState.seen_story_events.erase("serial_met")
+		player.controls_enabled = true
+		_save()
+		return
 	GameState.mark_story_event_seen("serial_entered")
 	_transitioning = true
 	if _save() and GameState.enter_stage()==OK:

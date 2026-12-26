@@ -21,8 +21,9 @@ var guests := {}
 
 func setup(profiles: Dictionary, kitchen: Dictionary) -> void:
 	house = not GameState.story.run.is_empty()
-	if house and GameState.day_number==1:
+	if house and GameState.day_number==1 and not GameState.story.early():
 		people = ["mint","violet","amber"]
+	if GameState.story.early():people = ["mint"]
 	stations = kitchen
 	guests = profiles
 	if profiles.has("colleague"):
@@ -166,7 +167,7 @@ func settle(key: String, credit := false) -> void:
 	var rating := order.satisfaction(dish,1.0-order.wait_elapsed/patience)
 	var price := order.payment_for(dish.price,rating) if not credit else 0
 	var tip := order.tip_for(rating,price) if not credit else 0
-	if house and GameState.day_number==1:
+	if house and GameState.day_number==1 and not GameState.story.early():
 		tip = maxi(tip,1) if key=="violet" else 0
 	var profile: Dictionary = guests[key].duplicate()
 	profile.id = profile.get("id","counter_" + key)

@@ -95,6 +95,7 @@ func _run() -> void:
 		GameState.mark_story_event_seen(event)
 	GameState.saving_enabled = true
 	# Load an older save with a chosen name. Its appointment and flags must survive.
+	chapter.run.erase("paced")
 	chapter.run.name = "旧昵称"
 	GameState.save_checkpoint("daytime")
 	if not _check(not GameState.load_checkpoint().is_empty() and GameState.story.run.name=="陆闻","legacy save retains progress but resets the name"):return

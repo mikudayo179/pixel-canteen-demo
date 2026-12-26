@@ -1,24 +1,16 @@
 {
   "prologue": [
     [
-      "从上层公司离职那天，我在换乘口等车。\n手一闲，又点开了下周的值班表。",
-      "The day I left my job up in the city, I was waiting for a tram.\nOut of habit, I pulled up next week’s shift roster."
+      "从上层公司离职那天，我在换乘口翻了两遍值班表。\n差点给领班发了条消息。\n“下周怎么没排我？”",
+      "At the transfer station I checked the roster twice.\nI almost messaged my supervisor about my missing shifts.\nThen I remembered. I’d just quit."
     ],
     [
-      "从头翻到尾，没找着我的名字。\n怕看漏了，又倒着找了一遍。",
-      "I scrolled all the way down. My name wasn’t there.\nI went back up, line by line, just in case."
+      "那晚去佐伯食堂吃面，老爷子叫住了我。\n“陆闻，明天下午能替我看会儿店吗？”\n一下午，帮成了三个礼拜。",
+      "That night I went to Saeki’s for noodles.\n“Lu Wen, could you mind the place tomorrow afternoon?”\nOne afternoon turned into three weeks."
     ],
     [
-      "那晚，我去佐伯食堂吃面。临走，老爷子叫住了我。\n“陆闻，明天下午能替我看会儿店吗？”",
-      "I stopped at Saeki’s for noodles that night. He called after me on my way out.\n“Lu Wen, could you mind the place for a bit tomorrow afternoon?”"
-    ],
-    [
-      "说好就一个下午。这一帮，帮了三个礼拜。\n昨天送豆腐的掀开门帘，头一回没喊老佐。\n“陆闻，明天几板？”",
-      "One afternoon turned into three weeks.\nYesterday, for the first time, the tofu man didn’t call out for Saeki.\n“Lu Wen, how many trays tomorrow?”"
-    ],
-    [
-      "昨晚收摊，老爷子问我，愿不愿意把店接下来。\n我把账算到后半夜，给他回了一个字。\n“接。”",
-      "After closing last night, he asked if I’d take over the diner.\nI ran the numbers until the small hours. Then I sent him one word.\n“Yes.”"
+      "昨天送豆腐的头一回没喊老佐。“陆闻，明天几板？”\n昨晚老爷子问我接不接店。我算了半宿的账。\n“接。”",
+      "Yesterday the tofu man asked me instead of Saeki.\n“Lu Wen, how many trays tomorrow?”\nSaeki offered me the diner. Half a night doing sums. One word back. Yes."
     ]
   ],
   "handover": [
@@ -251,10 +243,10 @@
       "coat": "327d70",
       "first": "第一次来，坐这儿行吗？",
       "talk": [
-        "今天想吃饱点。",
-        "这位置刚好能看见锅。"
+        "我坐灶旁边吧。能看见锅。",
+        "这回葱别拌进去，搁边上。"
       ],
-      "bond": "又坐到这儿了。",
+      "bond": "今天换那头坐。衣服刚洗，怕溅上油。",
       "budget": 20,
       "patience": 110,
       "appearance": "mint"
@@ -287,12 +279,12 @@
         "鲜美"
       ],
       "coat": "476596",
-      "first": "这里有热汤吗？",
+      "first": "先给我舀口汤行吗？手都冻僵了。",
       "talk": [
-        "还是想喝点热的。",
-        "慢慢来，我等得起。"
+        "汤烫点。今天没带手套。",
+        "今儿不赶车，能慢慢喝。"
       ],
-      "bond": "你开火的声音我都听熟了。",
+      "bond": "今天不戴手套了。腾出两只手来捧碗。",
       "budget": 24,
       "patience": 135,
       "appearance": "violet"
@@ -359,11 +351,11 @@
     ]
   ],
   "owner": [
-    "客人都在看锅。",
-    "碗我来收。",
-    "今天坐这儿，能看清门口。"
+    "尝尝汤。上头那层油，吹不凉。",
+    "抹布放着。我手还湿着，顺手的事。",
+    "坐这儿好。你一偷吃豆腐，我就看得见。"
   ],
-  "owner_task": "芯片收好了吗？",
+  "owner_task": "那天我说店里别开。侧门外有块干台，擦干净了。",
   "directory": {
     "lin": {
       "role": "violet",
@@ -400,5 +392,29 @@
       "name": "佐伯修一",
       "lines": []
     }
+  },
+  "friday": {
+    "id": "jiang",
+    "name": "江岚",
+    "kind": "regular",
+    "appearance": "amber",
+    "likes": [
+      "鲜美"
+    ],
+    "dish": "noodle_soup",
+    "first": "上回在外面看了半天。今天能坐靠墙那儿吗？",
+    "talk": [
+      "伞放外边了。这回不滴水。",
+      "今天我自己点。"
+    ],
+    "bond": "蛋黄留软一点。我想试试，能不能整个儿舀起来。",
+    "budget": 22,
+    "patience": 122
+  },
+  "counter_notes": {
+    "boxes": "听说订了三份？要带走的话，趁热留条缝。盖严了，水全滴在饭里。",
+    "onion": "那四个里头，就一个不吃葱。我现在连他筷子能伸多远都记住了。",
+    "light": "明早魏师傅来问座位，我让她找你。",
+    "replay": "那四个走了以后，我找半天小碟子。放映器底下，垫着呢。"
   }
 }

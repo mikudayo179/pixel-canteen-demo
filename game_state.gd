@@ -29,7 +29,7 @@ var current_scene: String:
 				if story.visiting():
 					return Chapter.VISIT_SCENE
 				if stage=="night":
-					return "res://counter/saeki.tscn" if day_number==1 else "res://counter/daily.tscn"
+					return "res://counter/saeki.tscn" if day_number==1 and not story.early() else "res://counter/daily.tscn"
 			if stage == "night":
 				return "res://counter/chapter_room.tscn"
 			if day_number == 1:
@@ -276,6 +276,24 @@ func enter_stage() -> Error:
 		save_checkpoint(stage)
 	return result
 
+# Same shop, different roster. Never restore a daily ticket as a scripted meal.
+func change_seating(early: bool) -> Error:
+	var previous := sitting
+	var before := minute
+	var was_early := story.early()
+	sitting = {}
+	story.run.early = early
+	minute = 1080 if early else int(story.tuesday.at)
+	var result := save_checkpoint("night")
+	if result == OK:
+		result = get_tree().change_scene_to_file(current_scene)
+	if result != OK:
+		sitting = previous
+		minute = before
+		story.run.early = was_early
+		save_checkpoint("night")
+	return result
+
 func go_home() -> Error:
 	if stage != "night":
 		return ERR_INVALID_PARAMETER
@@ -466,7 +484,9 @@ func read_progress() -> Dictionary:
 	var saved_catalog := Catalog.new()
 	if not edition.is_empty():
 		saved_catalog.add_house(story.edition)
-		if edition.cursor < 0 or edition.cursor >= story.tuesday.events.size() or edition.page<0 or edition.page>story.edition.prologue.size():
+		var paced: bool = edition.get("paced",false)==true
+		var limit: int = story.supper.size() if paced else story.tuesday.events.size()
+		if edition.cursor < 0 or edition.cursor >= limit or edition.page<0 or edition.page>(story.edition.prologue.size() if paced else 5):
 			return {}
 		if data.day>1 and "tuesday_end" not in data.seen:
 			return {}
@@ -476,7 +496,7 @@ func read_progress() -> Dictionary:
 			for slot in data.sitting.states:
 				if slot not in ["mint","amber","violet"]:
 					return {}
-			if data.day==1 and (not data.seen.has("SC-1-02") or not data.seen.has("prologue") or not data.seen.has("bar_handover") or data.chapter.checked.size()!=4):
+			if data.day==1 and (not data.seen.has("SC-1-02") or not data.seen.has("prologue") or not data.seen.has("bar_handover") or (not paced and data.chapter.checked.size()!=4)):
 				return {}
 	if not data.get("sitting",{}).is_empty():
 		if not Checkpoint.valid_sitting(data.sitting,saved_catalog.recipes):

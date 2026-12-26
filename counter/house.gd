@@ -121,8 +121,8 @@ func _update_orders() -> void:
 		var mark: Label = markers[key]
 		mark.hide()
 		if key=="owner":
-			if show_orders and GameState.day_number>1 and not heard.has(key):
-				var new_task: bool = story.run.flags.has("consult_owner") and "serial" not in story.note("saeki").seen
+			if show_orders and (GameState.day_number>1 or story.early()) and not heard.has(key):
+				var new_task: bool = story.run.flags.has("consult_owner") and "serial" not in story.note("saeki").seen and not story.run.get("mainline",{}).has("serial")
 				_mark(key,"?" if new_task else "•••")
 			continue
 		var card: Button = cards[key]

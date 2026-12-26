@@ -8,6 +8,14 @@ var reached := []
 var served := []
 var resumed := false
 
+var current_edition := false
+
+func _early_table() -> bool:
+	return false
+
+func _new_later() -> void:
+	pass
+
 func _run() -> void:
 	get_tree().current_scene = null
 	_checkpoint_path = "user://saeki_check_%d_%d.cfg" % [OS.get_process_id(),Time.get_ticks_usec()]
@@ -60,6 +68,9 @@ func _run() -> void:
 			await _press(intro.forward)
 	await _frames(22)
 	await _capture("door")
+	# Exercise the original full V4 event sequence, including its art cues.
+	# New saves and the shorter service are covered by immersion.tscn.
+	if not current_edition:GameState.story.run.erase("paced")
 	await _press(get_tree().current_scene.enter)
 	first = get_tree().current_scene
 	room = first
@@ -99,12 +110,14 @@ func _run() -> void:
 		if not _check(first.tour.visible and not room.captions.visible and room.cast.cook.position==First.KEYS,"resume at prep without replaying door"):return
 	if not _check(first.preparing and not GameState.story.can_play() and room.cast.size()==2,"handover alone cannot run chapter"): return
 	for id: String in first.inspect_buttons:
+		if current_edition and route=="A":break
 		await _press(first.inspect_buttons[id])
 		if not _check(first.prompt.visible or first.pantry.visible,"inspect "+id):return
 		await _capture("inspect-"+id)
 		_key(KEY_ESCAPE)
 		await _frames(4)
 	await _press(first.open_button)
+	if current_edition and not await _early_table():return
 	if not _check(GameState.story.can_play() and GameState.minute==1180 and GameState.story.weather()=="rain","gated Tuesday rain"):return
 	await _press(first.auto_button)
 	if not _check(first.autoplay,"enable auto reading"):return
@@ -129,6 +142,19 @@ func _run() -> void:
 		var row: Dictionary = first.script_rows[GameState.story.run.cursor]
 		var n := int(row.n)
 		if first.prompt.visible:
+			if first.decision in ["last_call","close_shop"]:
+				await _capture(first.decision)
+				if route=="B":
+					await _press(first.prompt.buttons.stay)
+					if not _check(room.pantry.visible,"stay and inspect pantry"):return
+					_key(KEY_ESCAPE)
+					await _frames(6)
+				await _press(first.prompt.buttons.last)
+				continue
+			if first.decision in ["window","parcel"]:
+				await _capture(first.decision)
+				await _press(first.prompt.buttons["A" if route=="A" or (route=="C" and first.decision=="parcel") else "B"])
+				continue
 			if first.decision=="order":
 				await _frames(180)
 				if not _check(first.autoplay and first.prompt.visible and not GameState.story.run.choices.has("order"),"auto waits at choice"):return
@@ -162,8 +188,8 @@ func _run() -> void:
 				await _frames(35)
 				await _capture("n"+str(n))
 			if n==47 and not _check(room.captions.body_label.text==GameState.story.run.name+("." if GameState.language=="en" else "。"),"fixed name in script"):return
-			if n==145 and not _check(first.states.mint=="eating" and first.cast.mint.dish!="" and GameState.money==25,"bowl stays on bar until finished"):return
-			if n==347 and not _check(first.states.amber=="gone" and first.states.violet=="waiting" and first.states.mint=="finished" and first.cast.mint.dish.is_empty(),"Jiang leaves before Lin and Tao finishes"):return
+			if not current_edition and n==145 and not _check(first.states.mint=="eating" and first.cast.mint.dish!="" and GameState.money==25,"bowl stays on bar until finished"):return
+			if not current_edition and n==347 and not _check(first.states.amber=="gone" and first.states.violet=="waiting" and first.states.mint=="finished" and first.cast.mint.dish.is_empty(),"Jiang leaves before Lin and Tao finishes"):return
 			if n==222 and not resumed:
 				resumed = true
 				if not await _resume_first(n):return
@@ -190,7 +216,8 @@ func _run() -> void:
 				await _capture("recipe"+key)
 				if not _check(not room.recipes.start_button.disabled,"ingredients automatic "+key):return
 				await _press(room.recipes.start_button)
-				if key=="amber":continue
+				if key=="amber" and not current_edition:continue
+				if current_edition and not _check(not room.captions.visible,"uninterrupted heat "+key):return
 				if key=="mint":
 					if not await _until(func():return room.bar.jobs.pot.can_time_heat() and not room.hud.kitchen.pot.disabled,"timing window"):return
 					await _capture("heat")
@@ -213,6 +240,13 @@ func _run() -> void:
 			return
 	await _frames(8)
 	var run := GameState.story.run
+	if current_edition:
+		if not _check(GameState.stage=="home" and GameState.has_seen_story_event("tuesday_end"),"new close"):return
+		if not _check(served==(["mint","violet"] if route=="A" else ["mint","amber","violet"]),"only invited customers served"):return
+		if not _check(run.ledger.has("jiang")== (route!="A") and run.choices.has("cache")== (route=="B"),"optional threads do not leak"):return
+		if not _check(GameState.completed_order_count==served.size()+int(run.get("served_first",false)) and run.tasks.has("serial"),"cash and task survive both seatings"):return
+		await _new_later()
+		return
 	if not _check(GameState.stage=="home" and served==["mint","amber","violet"] and GameState.has_seen_story_event("tuesday_end"),"first night complete"):return
 	if not _check(run.ledger.jiang==("cash_next" if route=="B" else "tab") and not GameState.story.can_play(),"unpaid ledger and no repeat"):return
 	if not _check(run.tasks.has("serial") and run.choices.size()==6 and run.flags.size()==5 and run.choices.values().count(route)==6 and reached.has([85,88,91]["ABC".find(route)]),"branches and unlock"):return

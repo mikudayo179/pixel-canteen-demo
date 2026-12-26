@@ -45,6 +45,10 @@ func _ready() -> void:
 		if not story.run.get("mainline") is Dictionary:
 			story.run.mainline = {}
 		flow.open(story.run.mainline,story.run.flags)
+		if story.paced() and not GameState.has_seen_story_event("serial_met"):
+			GameState.mark_story_event_seen("serial_met")
+			story.run.erase("skipped_meeting")
+			_save.call_deferred()
 	_setup_stage()
 	_build_ui()
 	_show_scene()
@@ -133,7 +137,9 @@ func _show_scene(advancing := false) -> void:
 	heading.text = page.title
 	place.text = page.place
 	if flow.state.id=="noodles" and not preview and GameState.day_number==int(story.tuesday.quest.day):
-		place.text = "到店  " + GameState.time_text() + "　·　佐伯食堂"
+		var arrival: int = story.run.get("arrival",GameState.minute)
+		place.text = "到店  %02d:%02d　·　佐伯食堂" % [arrival / 60,arrival % 60]
+		if arrival>650:heading.text = "等久了"
 	var shot: String = page.shot
 	if flow.state.id == "reader" and flow.matches("consult_owner"):
 		shot = "awning"
@@ -156,6 +162,12 @@ func _show_scene(advancing := false) -> void:
 		prop.position.x = 156
 	_render(advancing)
 
+# At a real change of day or a finished exchange, ordinary clicks stop.
+# Leaving keeps the exact last line and inspection, so J can resume without
+# spending an item or accepting a decision on behalf of the player.
+func _interlude() -> bool:
+	return not preview and story.paced() and flow.page.has("break_after") and flow.at_last_line() and not flow.inspecting()
+
 func _render(advancing := false) -> void:
 	var text := flow.lines[flow.state.line]
 	var who := text.get_slice("|",0) if text.contains("|") else ""
@@ -172,6 +184,9 @@ func _render(advancing := false) -> void:
 	progress.text = "%02d    /    %02d" % [flow.state.line+1,flow.lines.size()]
 	bar.get_node("Cook").speaking = who == "陆闻"
 	bar.get_node("Lin").speaking = who == "林澄"
+	if flow.state.id=="giveback":
+		bar.get_node("Lin").visible = not flow.at_last_line()
+		place.text = "午后　·　佐伯食堂" if flow.at_last_line() else flow.page.place
 	bar.get_node("Owner").speaking = who == "修一"
 	home.get_node("Resident").speaking = who == "陆闻"
 	var captions: Array[String] = []
@@ -181,6 +196,8 @@ func _render(advancing := false) -> void:
 	work.visible = flow.inspecting()
 	if work.visible:
 		_show_objects()
+	elif _interlude():
+		captions = [flow.page.break_after,"先回街区 · 保留进度"]
 	elif flow.at_last_line() and flow.page.has("end"):
 		var ending: String = flow.page.end
 		progress.text = "本段暂歇" if ending=="暂歇" else "终   /   " + ending
@@ -189,16 +206,22 @@ func _render(advancing := false) -> void:
 		for action in flow.actions:
 			captions.append(action.text)
 	else:
-		forward.text = "下一幕   [E]" if flow.at_last_line() else "继续   [E]"
-	previous.visible = captions.is_empty() and flow.state.line > 0
+		forward.text = "继续   [E]"
+		if flow.at_last_line() and flow.page.has("next"):
+			var next: Dictionary = flow.book[flow.page.next]
+			if next.shot!=flow.page.shot:
+				forward.text = "下一幕   [E]"
+				hint.text = "接下来　" + next.place
+	previous.visible = (captions.is_empty() or _interlude()) and (flow.state.line > 0 or not flow.state.seen.is_empty())
 	forward.visible = captions.is_empty()
 	hint.visible = captions.is_empty()
 	for i in 3:
 		var b := buttons[i]
 		b.visible = i < captions.size()
 		if b.visible:
-			var span := 1016.0/captions.size()
-			b.position = Vector2(38+span*i,151)
+			var margin := 124 if previous.visible else 0
+			var span := (1016.0-margin)/captions.size()
+			b.position = Vector2(38+margin+span*i,151)
 			b.size = Vector2(span-12,53)
 			b.text = "%d   %s" % [i+1,captions[i]]
 	entrance.present(flow)
@@ -339,6 +362,13 @@ func _inspect(slot: int) -> void:
 func _save() -> bool:
 	if preview:
 		return true
+	# Only completed scenes can change the optional remarks at the counter.
+	if _interlude():
+		story.run.counter_note = flow.page.get("counter_note","")
+	elif flow.page.has("end"):
+		story.run.erase("counter_note")
+	if flow.state.id in ["outside","giveback"] and flow.at_last_line():
+		flow.state.serial = "reported" if flow.matches("read") else "returned"
 	if GameState.save_checkpoint("daytime") == OK:
 		error.text = ""
 		return true
@@ -369,11 +399,17 @@ func _forward() -> void:
 			_save()
 	elif flow.next():
 		_render(true)
+		if _interlude():_save()
 
 func _select(index: int) -> void:
 	if leaving or not buttons[index].visible:
 		return
-	if flow.page.has("end"):
+	if _interlude():
+		if index==1:
+			_street()
+			return
+		if not flow.next():return
+	elif flow.page.has("end"):
 		if index == 1:
 			if preview:
 				_title()

@@ -1,0 +1,56 @@
+Godot 4.8.stable.steam.6b1d9928d | 2026-12-26 | 隔离用户目录
+原版新档 A BASELINE_PASS 灯火依旧
+
+原版分段基线
+base-mainline,gui | MAINLINE_PASS 101 scenes / 68 assertions | ERROR/WARNING/FAIL=0
+base-saeki,B,en | TUESDAY_PASS B 107 | SAEKI_PASS B 205 | ERROR/WARNING/FAIL=0
+base-saeki,C | TUESDAY_PASS C 108 | SAEKI_PASS C 207 | ERROR/WARNING/FAIL=0
+base-saeki,gui | TUESDAY_PASS A 107 | SAEKI_PASS A 207 | ERROR/WARNING/FAIL=3
+orig-saeki,gui | 单独重跑 | SAEKI_PASS A 207 | ERROR/WARNING/FAIL=0
+
+主工程副本
+check-chapter | CHAPTER_PASS accept 64 checks, day 2 | ERROR/WARNING/FAIL=0
+check-chapter_cast | VISIT_PASS 0 mint apprentice_short eat_right calm_right | VISIT_PASS 0 amber wei warm_right happy_right | VISIT_PASS 0 violet apprentice_tall eat_right calm_right | CHAPTER_CAST_PASS 451 checks | ERROR/WARNING/FAIL=0
+check-cinema | CINEMA_PASS 44 checks | ERROR/WARNING/FAIL=0
+check-continuity | CONTINUITY_PASS 101 scenes / 795 lines including variants | ERROR/WARNING/FAIL=0
+check-depot | DEPOT_PASS 41 checks | ERROR/WARNING/FAIL=0
+check-diners | VISIT_PASS 0 mint guest_green eat_right happy_right | VISIT_PASS 0 amber guest_red eat_right happy_right | VISIT_PASS 0 violet regular_blue warm_right happy_right | VISIT_PASS 1 mint regular_brown eat_right happy_right | VISIT_PASS 1 amber regular_blue warm_right happy_right | VISIT_PASS 1 violet guest_grey eat_right happy_right | VISIT_PASS 2 mint guest_grey eat_right happy_right | VISIT_PASS 2 amber guest_green eat_right happy_right | VISIT_PASS 2 violet regular_brown eat_right happy_right | VISIT_PASS 3 mint regular_blue warm_right happy_right | VISIT_PASS 3 amber guest_red eat_right happy_right | VISIT_PASS 3 violet regular_brown eat_right happy_right | DINERS_PASS 562 checks | ERROR/WARNING/FAIL=0
+check-dining | DINING_PASS 61 checks | ERROR/WARNING/FAIL=0
+check-east | EAST_PASS 35 checks | ERROR/WARNING/FAIL=0
+check-entrance | ENTRANCE_PASS 133 checks | ERROR/WARNING/FAIL=0
+check-immersion,B,en | ENDING 自己的名字 / 66 scenes / 13 intervals | IMMERSION_PASS B 134 | ERROR/WARNING/FAIL=0
+check-immersion,B,gui | ENDING 自己的名字 / 66 scenes / 13 intervals | IMMERSION_PASS B 134 | ERROR/WARNING/FAIL=0
+check-immersion,C | ENDING 最后一晚 / 71 scenes / 12 intervals | IMMERSION_PASS C 121 | ERROR/WARNING/FAIL=0
+check-immersion,gui | ENDING 灯火依旧 / 63 scenes / 10 intervals | IMMERSION_PASS A 106 | ERROR/WARNING/FAIL=0
+check-immersion,trade | ENDING 没有招牌的交易所 / 65 scenes / 10 intervals | IMMERSION_PASS A 111 | ERROR/WARNING/FAIL=0
+check-import | import | ERROR/WARNING/FAIL=0
+check-jiang | JIANG_LIBRARY_PASS 108 performances | TUESDAY_PASS A 675 | JIANG_SCENE_PASS 61 cues | SAEKI_PASS A 776 | ERROR/WARNING/FAIL=0
+check-lin | EXPRESSIONS_PASS 26 | LIN_PASS 32 Tuesday tags, captured | TUESDAY_PASS A 226 | SAEKI_PASS A 326 | ERROR/WARNING/FAIL=0
+check-luwen | LUWEN_PASS 73 | ERROR/WARNING/FAIL=0
+check-luwen_expressions | LUWEN_EXPRESSIONS_PASS 144 performances | TUESDAY_PASS A 801 | LUWEN_SCENE_PASS 43 cues | SAEKI_PASS A 902 | ERROR/WARNING/FAIL=0
+check-mainline | MAINLINE_PASS 101 scenes / 68 assertions | ERROR/WARNING/FAIL=0
+check-music,gui | MUSIC_PASS | ERROR/WARNING/FAIL=0
+check-night_cast | VISIT_PASS 0 mint fan_four eat_right calm_right | VISIT_PASS 0 amber fan_box warm_right happy_right | VISIT_PASS 0 violet fan_roll eat_right happy_right | VISIT_PASS 0 mint fan_cap eat_right calm_right | VISIT_PASS 0 amber wei_partner warm_right happy_right | VISIT_PASS 0 violet regular_blue warm_right happy_right | NIGHT_CAST_PASS 605 checks | ERROR/WARNING/FAIL=0
+check-office | OFFICE_PASS 47 checks | ERROR/WARNING/FAIL=0
+check-roof | ROOF_PASS 56 checks | ERROR/WARNING/FAIL=0
+check-saeki,B,en | TUESDAY_PASS B 102 | SAEKI_PASS B 200 | ERROR/WARNING/FAIL=0
+check-saeki,C | TUESDAY_PASS C 103 | SAEKI_PASS C 202 | ERROR/WARNING/FAIL=0
+check-saeki | TUESDAY_PASS A 102 | SAEKI_PASS A 202 | ERROR/WARNING/FAIL=0
+check-shuichi | SHUICHI_LIBRARY_PASS 144 performances | TUESDAY_PASS A 763 | SHUICHI_SCENE_PASS 57 cues | SAEKI_PASS A 887 | ERROR/WARNING/FAIL=0
+check-story_cast | VISIT_PASS 0 mint minato eat_right calm_right | VISIT_PASS 0 amber mei warm_right happy_right | VISIT_PASS 0 violet qiu eat_right calm_right | STORY_DIRECTIONS_PASS 52 scenes 321 rows 408 cues | STORY_CAST_PASS 1687 checks | ERROR/WARNING/FAIL=0
+check-street_people | STREET_PEOPLE_PASS 25 zh | ERROR/WARNING/FAIL=0
+check-street_ui | STREET_UI_PASS 26 zh | ERROR/WARNING/FAIL=0
+check-tao | TAO_LIBRARY_PASS 144 performances | TUESDAY_PASS A 867 | TAO_SCENE_PASS 65 cues | SAEKI_PASS A 968 | ERROR/WARNING/FAIL=0
+check-title_menu | TITLE_MENU_PASS 20 | ERROR/WARNING/FAIL=0
+check-trio | VISIT_PASS 0 mint luoxiao eat_right calm_right | VISIT_PASS 0 amber jiyuan warm_right happy_right | VISIT_PASS 0 violet regular_blue warm_right happy_right | TRIO_PASS 365 checks | ERROR/WARNING/FAIL=0
+
+剥离其他工作区未提交修改后
+isolated-continuity | CONTINUITY_PASS 101 scenes / 795 lines including variants | ERROR/WARNING/FAIL=0
+isolated-immersion,B,en | ENDING 自己的名字 / 66 scenes / 13 intervals | IMMERSION_PASS B 134 | ERROR/WARNING/FAIL=0
+isolated-immersion,C | ENDING 最后一晚 / 71 scenes / 12 intervals | IMMERSION_PASS C 121 | ERROR/WARNING/FAIL=0
+isolated-immersion,trade | ENDING 没有招牌的交易所 / 65 scenes / 10 intervals | IMMERSION_PASS A 111 | ERROR/WARNING/FAIL=0
+isolated-immersion | ENDING 灯火依旧 / 63 scenes / 10 intervals | IMMERSION_PASS A 106 | ERROR/WARNING/FAIL=0
+isolated-import | import | ERROR/WARNING/FAIL=0
+isolated-mainline | MAINLINE_PASS 101 scenes / 68 assertions | ERROR/WARNING/FAIL=0
+isolated-night_cast | VISIT_PASS 0 mint fan_four eat_right calm_right | VISIT_PASS 0 amber fan_box warm_right happy_right | VISIT_PASS 0 violet fan_roll eat_right happy_right | VISIT_PASS 0 mint fan_cap eat_right calm_right | VISIT_PASS 0 amber wei_partner warm_right happy_right | VISIT_PASS 0 violet regular_blue warm_right happy_right | NIGHT_CAST_PASS 605 checks | ERROR/WARNING/FAIL=0
+isolated-saeki | TUESDAY_PASS A 102 | SAEKI_PASS A 202 | ERROR/WARNING/FAIL=0

@@ -240,7 +240,8 @@ func _branch(lent: bool) -> bool:
 		await _take_shot("borrow",22,57)
 		director._forward()
 		if not _check(_has_group() and cast.get_node("../ChapterCast").actors.has("wei"),"neighbours stay while Wei listens"):return false
-	director._forward()
+	if not _check(director._interlude(),"choose next day before ribs"):return false
+	director._select(0)
 	if not _check(director.flow.state.id=="ribs" and cast.actors.keys()==[MATE],"one person collects the meals"):return false
 	for i in 5:
 		director._forward()
@@ -272,7 +273,8 @@ func _branch(lent: bool) -> bool:
 		director._forward()
 		if not _check(cast.actors.fan_four.event=="borrow","correct chopsticks in replay"):return false
 	while not director.flow.at_last_line():director._forward()
-	director._forward()
+	if not _check(director._interlude(),"choose when to go home"):return false
+	director._select(0)
 	return _check(director.flow.state.id=="record" and cast.actors.is_empty() and cast._night.layout.is_empty(),"clear on next scene")
 
 func _take_shot(tag: String, at: int, count: int) -> void:

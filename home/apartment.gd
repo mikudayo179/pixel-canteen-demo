@@ -35,7 +35,7 @@ func _ready() -> void:
 
 func _new_message() -> bool:
 	if not story.run.is_empty():
-		return story.mail_read.size()<story.edition.directory.size()
+		return story.mail_read.size()<story.contacts().size()
 	return GameState.has_seen_story_event("archive_unlocked") and "record" not in story.mail_read
 
 func _leave_home() -> void:

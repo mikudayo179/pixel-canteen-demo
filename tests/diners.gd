@@ -100,7 +100,9 @@ func _open(n: int, mode := "") -> void:
 	_starts.clear()
 	_record.clear()
 	_keys.clear()
-	GameState.day_number = 2+n
+	# Row 2 has a Friday guest in week one. Exercise the ordinary
+	# three-person roster on the next matching rotation, four days later.
+	GameState.day_number = 2+n+(4 if n==2 else 0)
 	GameState.reset_day()
 	GameState.minute = 1140
 	GameState.stage = "night"
