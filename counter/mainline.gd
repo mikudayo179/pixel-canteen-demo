@@ -202,6 +202,7 @@ func _render(advancing := false) -> void:
 			b.size = Vector2(span-12,53)
 			b.text = "%d   %s" % [i+1,captions[i]]
 	entrance.present(flow)
+	$Stage/Prop.rotation = 0
 	bar.visible = indoor and entrance.camera in ["","bar"]
 	if entrance.visible:
 		entrance.props(flow,$Stage/Prop)
@@ -219,6 +220,7 @@ func _render(advancing := false) -> void:
 	_stage_map_actors()
 	$Stage/ChapterCast.show_line(flow,$Stage/Prop,detail)
 	$Stage/StoryCast.show_line(flow,$Stage/Prop,detail)
+	$Stage/Dining.present(self,flow,$Stage/StoryCast,$Stage/ChapterCast,$Stage/Prop)
 	if flow.page.shot=="cinema":
 		$Stage/Prop.present("",0)
 		$Stage/View.cinema.present(flow,advancing,$Stage/StoryCast)

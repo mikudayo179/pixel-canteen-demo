@@ -34,7 +34,7 @@
 
 - R186 第二章《不吃葱的那桌》和《十一点五十七》涉及师徒三人。`boxes` 先有两个徒弟，`eleven` 中间留座给魏师傅，`leaflet` 继续同桌。高个提第三份饭，小个咬鱼尾。腕屏只供两人共看。
 - `partner`、`oldbill`、`curtain`、`lend`、`uniform`、`football`、`after_a` 按镜头安排魏师傅。[谈价时伸出两指](../chapter-cast/page-partner-3.png)。只在别人的话里被提到或只是代取饭盒时，不把她安排到店。
-- 韩启明沿用 N03 的企业旧同事身份。`home`、`call`、`terms` 用通信画面，`blanket`、`report`、`sign`、`agent` 用低办公椅和屏幕。R186 另有递半个橘子的动作，保留在[独立工位试演](../chapter-cast/orange.png)。本机对应段落没有递橘子的事件，未强行加戏。
+- 韩启明沿用 N03 的企业旧同事身份。`home`、`call`、`terms` 用通信画面。`seven` 和 `blanket` 前两句先让韩坐在[邻座](../office/03-before.png)，提到转站车时同一人带椅[滑近](../office/04-arrived.png)，避免翻页凭空出现。复用原滑椅，值班室专项通过 131 项，节奏待试读。`report`、`sign`、`agent` 用低办公椅和屏幕。R186 另有递半个橘子的动作，保留在[独立工位试演](../chapter-cast/orange.png)。本机对应段落没有递橘子的事件，未强行加戏。
 
 ### 后续怎样换表情
 

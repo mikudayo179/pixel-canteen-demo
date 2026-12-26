@@ -321,17 +321,17 @@
     ],
     "plate": [
       {"stage":"arrival","speaker":"许平","voice":"minato","expressions":{"minato":"直说"}},
-      {"stage":"arrival","cue":"陆闻伸手去","gestures":{"minato":"递盘"}},
-      {"stage":"arrival","speaker":"陆闻","expressions":{"minato":"等下文"}},
-      {"stage":"arrival","cue":"盘子还在两","gestures":{"minato":"递盘"}},
-      {"stage":"arrival","speaker":"许平","voice":"minato","expressions":{"minato":"试问"}},
-      {"stage":"arrival","cue":"盘子一歪，","expressions":{"minato":"收声"}},
-      {"stage":"arrival","speaker":"许平","voice":"minato","expressions":{"minato":"直说"}},
+      {"stage":"arrival","dish":"shared","cue":"陆闻伸手去","gestures":{"minato":"递盘"}},
+      {"stage":"arrival","dish":"shared","speaker":"陆闻","expressions":{"minato":"等下文"}},
+      {"stage":"arrival","dish":"shared","cue":"盘子还在两","gestures":{"minato":"递盘"}},
+      {"stage":"arrival","dish":"shared","speaker":"许平","voice":"minato","expressions":{"minato":"试问"}},
+      {"stage":"arrival","dish":"tilt","cue":"盘子一歪，","expressions":{"minato":"收声"}},
+      {"stage":"arrival","dish":"take","speaker":"许平","voice":"minato","expressions":{"minato":"直说"}},
       null
     ],
     "price": [
       {"stage":"arrival","speaker":"许平","voice":"minato","expressions":{"minato":"直说"}},
-      {"stage":"arrival","cue":"他把盘子倒","gestures":{"minato":"递盘"}},
+      {"stage":"arrival","cue":"他把盘子倒","dish":"rack"},
       null
     ],
     "return_plate": [
@@ -391,11 +391,11 @@
     ],
     "sunday": [
       {"stage":"arrival","gate":"truth","speaker":"许平","voice":"minato","expressions":{"minato":"回敬"}},
-      {"stage":"arrival","gate":"truth","cue":"陆闻这才把","expressions":{"minato":"等下文"}},
-      {"stage":"window"},
+      {"stage":"arrival","gate":"truth","dish":"shared","cue":"陆闻这才把","expressions":{"minato":"等下文"}},
+      {"stage":"window","piles":0},
       {"stage":"window","cue":"邱文海正拿","gestures":{"qiu":"分瓜子"},"expressions":{"minato":"等下文"}},
-      {"stage":"window","speaker":"邱文海","voice":"qiu","expressions":{"qiu":"开价","minato":"收声"}},
-      {"stage":"window","speaker":"许平","voice":"minato","expressions":{"minato":"试问","qiu":"试探"}},
+      {"stage":"window","piles":2,"speaker":"邱文海","voice":"qiu","expressions":{"qiu":"开价","minato":"收声"}},
+      {"stage":"window","piles":2,"speaker":"许平","voice":"minato","expressions":{"minato":"试问","qiu":"试探"}},
       {"stage":"window","cue":"邱文海把两","gestures":{"qiu":"拢回"},"expressions":{"minato":"摇头"}},
       {"stage":"window","speaker":"许平","voice":"minato","expressions":{"minato":"直说","qiu":"估量"}},
       {"stage":"window","speaker":"邱文海","voice":"qiu","expressions":{"qiu":"还价"}},

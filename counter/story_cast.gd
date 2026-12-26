@@ -16,17 +16,7 @@ func _ready() -> void:
 # The low table physically supports the food in these shots. Its position
 # follows the cast if the camera places them further along the platform.
 func _draw() -> void:
-	if _layout=="window":
-		_table(148,124,88)
-		_bowl(162,127)
-		_bowl(196,127)
-		if actors.qiu.event not in ["split","gather"]:
-			for x in [217,229]:
-				for j in 6:
-					var u: int = x+j%3*3
-					box(u,126+j%2*2,3,2,DARK)
-					box(u,126+j%2*2,2,1,"f7c890")
-	elif _layout in ["supper","share"]:
+	if _layout in ["supper","share"]:
 		var x := int(actors.ahe.position.x)-25
 		_table(x-12,109,24)
 		box(x-2,115,5,13,DARK)

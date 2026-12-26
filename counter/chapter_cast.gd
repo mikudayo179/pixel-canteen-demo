@@ -9,6 +9,8 @@ const TALL := "apprentice_tall"
 const SHORT := "apprentice_short"
 const NAMES := {"魏师傅":"wei","小徒弟":SHORT,"高个子":TALL,"韩启明":"han"}
 const DIRECTIONS := "res://restaurant/cast_directions.json"
+const NEXT_DESK := 136
+const SHARED_DESK := 158
 static var directions: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DIRECTIONS))
 var _layout := ""
 var actors := {}
@@ -125,8 +127,8 @@ func _arrange(layout: String) -> void:
 		"terminal":
 			_person("han",0,"portrait")
 		"desk":
-			_person("han",158,"desk")
-			_slide(158)
+			_person("han",SHARED_DESK,"desk")
+			_slide(SHARED_DESK)
 			_screen = 202
 		"door":
 			# Near wrist in front, both faces visible over the same display.
@@ -147,6 +149,7 @@ func present(row: Dictionary, prop: Node2D) -> void:
 	if _layout!=layout:_arrange(layout)
 	if layout in ["","terminal"]:return
 	var voice: String = row.get("voice","")
+	var adjacent: bool = row.get("chair","")=="next"
 	if _detail:
 		# Reading a document must not replay the line's gesture.
 		voice = ""
@@ -155,18 +158,21 @@ func present(row: Dictionary, prop: Node2D) -> void:
 		prop.position.x = 301
 	if layout=="desk":
 		if _motion:_motion.kill()
-		_slide(158)
-		_screen = 206 if _detail else 202
-		if row.get("gestures",{}).get("han")=="滑椅":
-			_slide(176)
+		_screen = 206 if _detail and not adjacent else 202
+		if adjacent:
+			_slide(NEXT_DESK)
+		elif row.get("gestures",{}).get("han")=="滑椅" and chair==NEXT_DESK:
 			_motion = create_tween().set_trans(Tween.TRANS_SINE)
-			_motion.tween_method(_slide,176.0,158.0,0.8)
-		elif row.get("screen")=="slide":
+			_motion.tween_method(_slide,float(NEXT_DESK),float(SHARED_DESK),0.8)
+		else:
+			_slide(SHARED_DESK)
+		if row.get("screen")=="slide":
 			_screen = 182
 			_motion = create_tween().set_trans(Tween.TRANS_SINE)
 			_motion.tween_interval(0.72)
 			_motion.tween_method(_push_screen,182.0,206.0,0.5)
 	for id in actors:
 		var actor = actors[id]
+		if layout=="master":actor.position.x = 134
 		actor.speaking = voice==id
 		actor.diner_art.line_started(row,actor.speaking)

@@ -144,6 +144,3 @@ func _draw() -> void:
 		"last_stool":
 			_board(152,122,29)
 			_box(166,121,true)
-		"rib_pickup":
-			if packed in [1,2]:
-				for i in packed:_box(169,111-i*7)

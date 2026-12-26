@@ -42,9 +42,12 @@
     null,
     null
   ],
+  "seven": [
+    {"stage":"desk","chair":"next"}
+  ],
   "blanket": [
-    null,
-    null,
+    {"stage":"desk","chair":"next"},
+    {"stage":"desk","chair":"next"},
     {"stage":"desk","voice":"","gestures":{"han":"滑椅"}},
     {"stage":"desk","voice":"","expressions":{"han":"沉默"}},
     {"stage":"desk","voice":"","expressions":{"han":"沉默"}}

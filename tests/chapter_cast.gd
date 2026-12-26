@@ -67,7 +67,7 @@ func _preview() -> bool:
 		["oldbill",0,"wei","bargain"],["home",0,"han","call"],["call",1,"han","call"],
 		["terms",2,"han","call"],["blanket",2,"han","roll"],["report",4,"han","weigh"],
 		["agent",2,"han","review"],["sign",1,"han","weigh"],["after_a",2,"wei","tease"],
-		["qiu",0,"",""],["hole",2,"",""],["seven",0,"",""]]:
+		["qiu",0,"",""],["hole",2,"",""],["seven",0,"han","desk"],["blanket",1,"han","desk"]]:
 		flow.state.flags.clear()
 		if stop.size()>4:flow.state.flags[stop[4]] = true
 		flow._enter(stop[0])

@@ -48,12 +48,15 @@ func _run() -> void:
 	_exit(0)
 
 func _reader() -> bool:
-	_open("noodles",7)
-	if not _check(view.camera=="front" and view.food and not view.raised,"see the scallions through the window"):return false
-	await _capture("03-street")
+	_open("noodles",6)
 	stage._forward()
-	if not _check(stage.bar.visible and view.raised,"board placed after street sightline"):return false
+	if not _check(view.camera=="bar" and stage.bar.visible and not view.raised and prop.kind=="bowl" and stage.bar.get_node("Lin").speaking,"Lin stays at the counter"):return false
+	await _capture("03-counter")
+	stage._forward()
+	if not _check(stage.bar.visible and view.raised,"raise board without a cut"):return false
 	await _capture("04-board")
+	stage._previous()
+	if not _check(stage.bar.visible and not view.raised and view.camera=="bar","previous stays inside"):return false
 	for flags in [{"consult_owner":true},{"drawer":true},{"chase":true}]:
 		_open("wrist",99,flags.duplicate())
 		if not _check(prop.kind=="cloth" and view.raised,"still wrapped before decision"):return false
@@ -218,9 +221,12 @@ func _plates() -> bool:
 	add_child(port)
 	art = Entry.new()
 	port.add_child(art)
-	for shot in [["noodles",7,"front"],["reader",0,"side"],["last",5,"seat"]]:
+	for shot in [["outside",2,"front"],["reader",0,"side"],["last",5,"seat"]]:
 		_open(shot[0],shot[1],{"consult_owner":true})
 		art.present(stage.flow)
+		if shot[2]=="front":
+			art.raised = false
+			art.refresh()
 		art.set_process(false)
 		art.clock = 0.2
 		await _plate(shot[2])

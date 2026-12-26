@@ -189,6 +189,10 @@ func _draw() -> void:
 			if v.camera=="bar":board(177,109,v.raised)
 			else:board(95 if not v.angle else 112,94,v.raised)
 		"Shutter":
+			if not v.drop:
+				box(5,0,374,19,"211b2a")
+				for y in range(1,19,4):box(6,y,372,1,"775861")
+				return
 			box(5,0,374,23+v.drop,"211b2a")
 			for y in range(1,23+v.drop,4):
 				box(6,y,372,3,"473644")

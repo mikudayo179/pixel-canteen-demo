@@ -53,7 +53,6 @@ func present(flow) -> void:
 	camera = ""
 	if page in FRONT:camera = "front"
 	if page in INSIDE:camera = "bar"
-	if page=="noodles" and line==7:camera = "front"
 	if page=="curtain" and line in [5,6]:camera = "front"
 	if page=="reader" and flow.matches("consult_owner"):camera = "side"
 	if page=="outside":camera = "side" if line<2 else "front"
@@ -63,7 +62,7 @@ func present(flow) -> void:
 	inward = false
 	lit = page!="last" or not flow.at_last_line()
 	sign = night and lit
-	food = page in ["noodles","outside"]
+	food = page=="outside"
 	raised = page in ["wrist","reader","giveback","outside"] or (page=="noodles" and line>=8)
 	stool = page in ["mei","page","call","own"]
 	rain = page in ["own","call"]
@@ -86,7 +85,7 @@ func refresh() -> void:
 	$City.visible = camera in ["seat","side"]
 	$Traffic.visible = $City.visible
 	$Inside.visible = camera in ["front","side"]
-	$Board.visible = camera=="bar" or (camera=="front" and page in ["noodles","curtain","outside"])
+	$Board.visible = camera=="bar" or (camera=="front" and page in ["curtain","outside"])
 	$Door.visible = exterior
 	$Reflections.visible = exterior
 	$Frame.visible = exterior
@@ -121,7 +120,7 @@ func props(flow, prop: Node2D) -> void:
 			prop.position = Vector2(239 if page=="giveback" else 249,111)
 			prop.present("cloth" if page=="wrist" or line<4 else "",0)
 		"noodles":
-			prop.present("bowl" if camera=="bar" else "",0)
+			prop.present("bowl",0)
 		"page","call","own":
 			prop.position = Vector2(271,100)
 			prop.present("papers",0)

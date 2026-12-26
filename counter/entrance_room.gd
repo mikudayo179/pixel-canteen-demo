@@ -156,19 +156,57 @@ func _bottle(x: int,bottom: int,i: int) -> void:
 func _dining_room(v) -> void:
 	_wall(0,384,136)
 	var offset := 45 if v.angle else 0
-	for x in range(-6,371,39):
-		box(x+offset,42,36,47,"241925")
-		for i in 4:_bottle(x+offset+2+i*8,72,i)
-		box(x+offset,72,36,4,"713635")
-		box(x+offset,72,36,1,"c57143")
-		for j in 3:box(x+offset+8,76+j*3,21,2,"ba865f")
-	for x in [77,194,288]:
-		var at: int = x+offset
-		box(at,10,2,43,CUT)
-		cut(at-6,46,15,6,"643133",2)
-		box(at-10,51,23,3,"d0793e")
-		box(at-8,54,19,2,"ffdf79")
-		glow(at,58,43,47,"ffa43e81")
+	# Look past the near table to the bar. The right bay ends in the
+	# tiled scullery, while the aisle stays open behind the sliding door.
+	var shift := offset/2
+	box(25,39,335,85,"261826")
+	for y in range(88,124,6):
+		box(36,y,308,5,"482a32")
+		box(36,y,308,1,"7f4139")
+		for x in range(41+(y%7)*4,341,33):box(x,y,1,5,"261926")
+	for x in [86,157,224]:
+		var a: int = x+shift
+		box(a,42,47,29,"3a2028")
+		for j in 4:
+			_bottle(a+2+j*10,68,(j+x)%5)
+		box(a,67,46,3,"bf673b")
+		box(a,68,46,1,"743334")
+		for j in 3:box(a+3,70+j*2,16,1,"e9b678")
+	for y in range(43,81,6):
+		for x in range(277+shift,351,9):
+			box(x,y,8,5,"534451" if x%2 else "473e4b")
+	pipe(282+shift,44,5,41)
+	box(289+shift,44,59,11,"322e3d")
+	for i in 3:box(291+shift,46+i*2,49,1,"8f7671")
+	box(290+shift,55,58,2,"f3aa54")
+	for x in [296,311,328]:
+		var u: int = x+shift
+		box(u,58,1,9,"ac8b6b")
+		cut(u-4,65,10,9,"261f31",3)
+		cut(u-3,65,8,7,"615769",2)
+		box(u-2,65,4,1,"daa46b")
+	for x in [66,153,222,313]:
+		var at: int = x+shift
+		box(at,25,1,26,CUT)
+		cut(at-4,46,9,4,"913e26",1)
+		cut(at-8,49,17,4,"be5d31",2)
+		box(at-6,52,13,2,"ffbd5b")
+		box(at-3,54,7,2,"fff1ad")
+		glow(at,55,24,28,"ff9e47aa")
+	for x in range(107+shift,341,11):
+		box(x,78,10,13,"693133")
+		box(x+1,78,2,13,"853938")
+	box(102+shift,74,236,6,CUT)
+	box(103+shift,74,235,1,"ffd383")
+	box(103+shift,75,235,3,"ba6237")
+	box(105+shift,89,227,1,"c17a45")
+	for x in [132,169,206]:
+		var u: int = x+shift
+		box(u-6,84,3,12,CUT)
+		box(u+4,84,3,12,CUT)
+		cut(u-8,81,17,5,CUT)
+		box(u-7,82,15,2,"b85434")
+		box(u-6,82,12,1,"ed9051")
 	# From the street the near stile covers the far table. A sidestep
 	# moves the shelves and table more than the bowl by the window.
 	# The brightest edge of the far table is hidden by the post at x231.
@@ -197,6 +235,11 @@ func _dining_room(v) -> void:
 	var near_x := 78 if not v.angle else 95
 	box(32,94,110,6,WOOD)
 	box(32,94,110,1,"e39653")
+	_chair(30,74)
+	box(32,91,105,3,"c16b3c")
+	box(32,91,105,1,"ffcf87")
+	if v.page=="uniform":
+		preload("res://counter/dining_items.gd").coat(self,94,64)
 	if v.food:bowl(near_x,82)
 	_bottle(41,94,2)
 	if v.food:
@@ -218,10 +261,10 @@ func _shopfront(v) -> void:
 		for a in range(x,x+110,11):
 			box(a,99,9,23,"482430")
 			box(a,100,1,22,EDGE)
-		for j in [42,60,97]:
+		for j in [42,97]:
 			box(x,j,111,4,CUT)
 			box(x,j,109,1,"bb663f")
-		for a in [x+22,x+69]:
+		for a in [x+22,x+82]:
 			box(a,43,5,55,"281d2a")
 			box(a+1,43,2,54,"793a36")
 		box(x-2,97,116,6,CUT)
@@ -242,11 +285,33 @@ func _shopfront(v) -> void:
 	_herbs(47,122)
 	_herbs(329,123)
 	seam(146,43,65)
-	box(0,0,384,29,"231a29")
-	box(0,26,384,1,"cb6e43")
-	drape(137,27,6,18)
-	bell(216,36)
-	for x in [25,357]:lamp(x,36,v.sign or not v.night)
+	# Slate eaves and the bowl light follow the 288px handover facade.
+	box(0,0,384,28,"181627")
+	for y in [20,24,28,32]:
+		box(0,y,384,3,"322a40")
+		box(0,y,384,1,"655068")
+		for x in range(0,384,13):
+			box(x,y,2,3,"201a30")
+			box(x+2,y,1,2,"987269")
+	box(0,35,384,5,"1c192b")
+	box(0,35,384,1,"ad7157")
+	for x in [28,113,247,334]:
+		box(x,36,18,5,"582833")
+		box(x+4,39,10,4,"a74f37")
+	drape(139,38,6,18)
+	bell(219,48)
+	cut(169,20,47,25,CUT,2)
+	box(171,21,43,22,"d48b54")
+	box(172,22,41,20,"302032")
+	box(175,24,35,16,"492735")
+	var ink := "ffe398" if v.sign or not v.night else "c47b4b"
+	box(181,32,23,2,ink)
+	for i in 5:box(182+i*2,34+i,21-i*4,1,"ee9851")
+	for x in [186,192,198]:
+		box(x,28,1,3,ink)
+		box(x+1,26,1,2,ink)
+	glow(192,32,29,17,"ffac4937")
+	for x in [29,355]:lamp(x,43,v.sign or not v.night)
 	pipe(5,1,7,128)
 	pipe(372,0,7,128)
 	for j in range(33,112,6):
@@ -254,7 +319,7 @@ func _shopfront(v) -> void:
 	if v.sign:
 		glow(174,29,94,35,"ffa45352")
 	if not v.night:
-		box(0,24,384,3,"f5af6244")
+		box(0,35,384,2,"f5af6234")
 		glow(320,44,107,72,"ffcd6b2b")
 	else:
 		box(0,26,384,101,"271c3832")

@@ -106,7 +106,7 @@ func _verify_images() -> bool:
 	for i in 6:
 		if not _check(rows.get_pixel(66,58+i*4).get_luminance()>0.5,"six anonymous rows"):return false
 	var desk := _image("layers/empty-Desk")
-	for x in range(142,193):
+	for x in range(120,175):
 		for y in range(123,131):
 			if desk.get_pixel(x,y).a>0:return _check(false,"caster lane obstructed")
 	return true
@@ -117,7 +117,7 @@ func _routes() -> bool:
 	var ink := office.get_node("Ink")
 	for index in [0,1]:
 		_open("seven")
-		if not _check(office.is_visible_in_tree() and not cast.chair and stage.map_actors.Resident.is_visible_in_tree(),"Lu alone"):return false
+		if not _check(office.is_visible_in_tree() and cast.chair==136 and stage.map_actors.Resident.is_visible_in_tree(),"Han at adjacent seat"):return false
 		stage._inspect(index)
 		var seen: Array = stage.flow.state.seen.duplicate()
 		_open("seven",0,{},seen)
@@ -125,14 +125,23 @@ func _routes() -> bool:
 		stage._inspect(1-index)
 		if not _check(not stage.work.visible and office.get_node("Left").revealed and office.get_node("Right").revealed,"both orders"):return false
 	await _capture("03-pair")
+	var han = cast.actors.han
 	stage._forward()
+	if not _check(cast.actors.han==han and cast.chair==136,"same chair across scenes"):return false
 	stage._forward()
-	if not _check(not cast.chair and office.display=="compare","no early transfers"):return false
+	if not _check(cast.actors.han==han and cast.chair==136 and office.display=="compare","before rolling"):return false
+	await _capture("03-before")
 	stage._forward()
-	if not _check(cast.chair==176 and office.display=="transfer","existing rolling cue"):return false
+	if not _check(cast.chair==136 and office.display=="transfer","no jump on rolling cue"):return false
 	await _frames(12)
+	if not _check(cast.chair>136 and cast.chair<158 and han.position.x==cast.chair,"actor moves with chair"):return false
 	await _capture("04-chair")
 	if not await _until(func():return cast.chair==158,"chair arrives"):return false
+	await _capture("04-arrived")
+	stage._previous()
+	if not _check(cast.actors.han==han and cast.chair==136,"previous restores adjacent seat"):return false
+	_open("blanket",3)
+	if not _check(cast.chair==158,"later line resumes at shared screen"):return false
 	_open("report",4)
 	if not _check(office.display=="first" and office.paper=="hold","cash inquiry only"):return false
 	await _capture("05-first")

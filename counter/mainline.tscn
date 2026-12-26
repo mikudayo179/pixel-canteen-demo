@@ -8,6 +8,7 @@
 [ext_resource type="Script" path="res://home/interior.gd" id="home"]
 [ext_resource type="Script" path="res://counter/story_views.gd" id="views"]
 [ext_resource type="Script" path="res://counter/entrance.gd" id="entrance"]
+[ext_resource type="Script" path="res://counter/dining.gd" id="dining"]
 [ext_resource type="Script" path="res://counter/story_props.gd" id="props"]
 [ext_resource type="Script" path="res://counter/chapter_cast.gd" id="chapter_cast"]
 [ext_resource type="Script" path="res://counter/story_cast.gd" id="story_cast"]
@@ -40,6 +41,9 @@ script = ExtResource("views")
 
 [node name="Entrance" type="Node2D" parent="Stage"]
 script = ExtResource("entrance")
+
+[node name="Dining" type="Node2D" parent="Stage"]
+script = ExtResource("dining")
 
 [node name="Prop" type="Node2D" parent="Stage"]
 script = ExtResource("props")
