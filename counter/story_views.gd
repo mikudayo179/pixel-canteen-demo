@@ -8,6 +8,7 @@ var rng := RandomNumberGenerator.new()
 var roof := preload("res://counter/roof.gd").new()
 var depot := preload("res://counter/depot.gd").new()
 var office := preload("res://counter/office.gd").new()
+var east := preload("res://counter/east.gd").new()
 
 func _ready() -> void:
 	roof.name = "Roof"
@@ -19,23 +20,27 @@ func _ready() -> void:
 	office.name = "Office"
 	add_child(office)
 	office.hide()
+	east.name = "East"
+	add_child(east)
+	east.hide()
 
 func show_view(shot: String) -> void:
 	view = shot
 	roof.visible = shot=="roof"
 	depot.visible = shot=="depot"
 	office.visible = shot=="office"
+	east.visible = shot=="east"
 	queue_redraw()
 
 func _process(delta: float) -> void:
-	if visible and view not in ["roof","awning","depot","office"]:
+	if visible and view not in ["roof","awning","depot","office","east"]:
 		seconds += delta
 		queue_redraw()
 
 func _draw() -> void:
-	if view in ["roof","awning","depot","office"]:return
+	if view in ["roof","awning","depot","office","east"]:return
 	rng.seed = 681
-	var sun := view in ["east","port"]
+	var sun := view=="port"
 	box(0,0,384,216,"252538")
 	for i in 16:
 		var top := Color("496478" if sun else "24203e")
@@ -71,7 +76,6 @@ func _draw() -> void:
 		for x in 384:
 			box(x,24+i*4+sin(x*0.014)*13,1,1,"171926")
 	match view:
-		"east": _market()
 		"port": _port()
 		"cinema": _cinema()
 	# A foreground ledge for the player's slips, boxes and ticket stubs.
@@ -82,49 +86,6 @@ func _draw() -> void:
 		box(x+3,125,27,1,"a45240")
 		box(x+8,129,1,2,"c98054")
 	box(0,137,384,79,"151526")
-
-func _crate(x: int,y: int,ink: String) -> void:
-	cut(x,y,37,22,"181728",2)
-	box(x+2,y+2,33,18,ink)
-	box(x+3,y+2,31,2,"c39064")
-	for k in 4:
-		box(x+3+k*8,y+6,6,12,"291e33")
-		box(x+4+k*8,y+6,5,10,ink)
-	box(x+21,y+6,12,7,"e5bd86")
-	box(x+23,y+8,8,1,"5e4445")
-
-func _market() -> void:
-	for x in [0,120,350]:
-		pipe(x,16,8,114)
-	box(0,21,158,16,"ba6636")
-	for x in range(0,158,14):
-		cut(x,24,14,17,"ffbd59" if x%28 else "dd8640",2)
-	for y in [90,108]:
-		box(0,y,170,17,"853e36")
-		for x in range(4,157,23):
-			box(x,y+2,21,13,"332235")
-			box(x+1,y+4,19,4,"61baba")
-			box(x+3,y+3,7,1,"d1eed3")
-	for x in [188,254]:
-		box(x,18,1,34,"372238")
-	# The fish above the stall and the blue brush held in its mouth.
-	cut(169,48,98,30,"1a2438",8)
-	cut(172,50,93,26,"439a9d",7)
-	cut(178,62,84,13,"f7d696",5)
-	for i in 7:
-		box(191+i*6,50,3,10-i%3,"275569")
-	for j in range(-16,17):
-		box(151+absi(j)/2,62+j,23-absi(j),1,"296175")
-	cut(247,53,8,8,"ffefb0",2)
-	box(251,55,3,4,"161d32")
-	box(252,66,18,2,"282138")
-	var offset := int(sin(seconds*3.0)*2)
-	box(247+offset,66,54,3,"66cbe3")
-	for i in 7:
-		box(248+offset+i*2,62,1,4,"c0f6fa")
-	glow(211,72,90,28,"6deac62e")
-	_crate(94,92,"945341")
-	_crate(132,92,"745055")
 
 func _port() -> void:
 	box(0,85,384,36,"3c5a72")
