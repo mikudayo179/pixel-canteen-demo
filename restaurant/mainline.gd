@@ -65,6 +65,12 @@ func _enter(id: String, restoring := false) -> void:
 		if matches(option.get("if","")):
 			actions.append(option)
 
+# Story browsing keeps its longer chapters. At closing, also stop between
+# shifts or after a private exchange, never before a choice or an inspection.
+func service_pause() -> bool:
+	return (page.has("break_after") or page.get("night_pause",false)) \
+		and at_last_line() and not inspecting() and actions.is_empty()
+
 func at_last_line() -> bool:
 	return state.line == lines.size()-1
 
@@ -108,7 +114,20 @@ func next(index := -1) -> bool:
 			return true
 	return false
 
+# A temporary stop can only occur after Thursday. The Sunday decision
+# changes the shop's future, not the invitation the player already saw.
+func advance_service_pause() -> void:
+	if not service_pause() or not next():
+		return
+	if state.id=="thursday" and state.get("retry_from_pause",false):
+		# The bridge routes use the same business flags with no movie detour.
+		for route: Dictionary in book.bridge.routes:
+			if matches(route.get("if","")):
+				_enter(route.to)
+				break
+
 func revisit_sunday() -> void:
 	if page.has("end") and state.has("before_sunday"):
+		state.retry_from_pause = page.end=="暂歇"
 		state.flags = state.before_sunday.duplicate()
 		_enter(FORK)

@@ -72,8 +72,28 @@ func mainline_available() -> bool:
 		and GameState.has_seen_story_event("serial_unlocked") \
 		and (GameState.has_seen_story_event("serial_met") or GameState.day_number > int(tuesday.quest.day))
 
+func closing_story() -> bool:
+	return not run.is_empty() and GameState.stage=="night" and GameState.day_number>1 \
+		and run.get("closing_day",0)==GameState.day_number
+
 func in_mainline() -> bool:
-	return mainline_available() and run.get("mainline_open",false) == true
+	return closing_story() or (mainline_available() and run.get("mainline_open",false) == true)
+
+# Inspect a copy while the kitchen is open. Nothing in the bookmark changes
+# until the player actually closes service. Never advance a choice or an item.
+func next_service_story() -> Mainline:
+	if run.is_empty() or GameState.stage!="night" or GameState.day_number<2 or not run.tasks.has("serial") \
+			or not GameState.has_seen_story_event("serial_unlocked") or run.has("cleared_ending"):
+		return null
+	var flow := Mainline.new()
+	flow.open(run.get("mainline",{}).duplicate(true),run.flags)
+	if flow.at_last_line() and flow.page.has("end"):
+		if flow.page.end!="暂歇":
+			return null
+		flow.revisit_sunday()
+	else:
+		flow.advance_service_pause()
+	return flow
 
 func toggle_mainline(enabled: bool) -> Error:
 	if not mainline_available() or not GameState.saving_enabled:
@@ -208,6 +228,12 @@ func restore(data: Dictionary) -> void:
 		if not run.get("mainline",{}) is Dictionary:
 			run.erase("mainline")
 			run.erase("mainline_open")
+		elif run.has("mainline") and not run.has("cleared_ending"):
+			# Old saves may already be on the last line of a formal ending.
+			var saved := Mainline.new()
+			saved.open(run.mainline.duplicate(true),run.flags)
+			if saved.at_last_line() and saved.page.has("end") and saved.page.end!="暂歇":
+				run.cleared_ending = saved.page.end
 		checked.assign(data.checked)
 		mail_read.assign(data.mail_read)
 		for key in ["quest","accepted_day","delivered_day","items","rewarded","trust","morning_home","radio"]:
@@ -251,6 +277,8 @@ func objective() -> String:
 			if paced():return tr("南边是食堂。十点五十见林澄，也可以直接营业。")
 			return tr("《序列号》  周三 %s  ·  去南边食堂见林澄。") % tuesday.quest.time
 		if mainline_available():
+			if not run.has("cleared_ending"):
+				return tr("收店时接着讲。也可以按 J 先看。")
 			if paced():return tr("今天想做点什么？")
 			return tr("按 J 继续主线，或进店营业。")
 		return tr("备好食材，回食堂营业。")
@@ -261,5 +289,6 @@ func read_mail(id: String) -> void:
 		mail_read.append(id)
 
 func on_return() -> void:
+	run.erase("closing_day")
 	if GameState.has_seen_story_event("bar_access") and not GameState.has_seen_story_event("archive_unlocked"):
 		GameState.mark_story_event_seen("archive_unlocked")

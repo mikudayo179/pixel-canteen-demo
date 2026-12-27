@@ -352,7 +352,8 @@
       "陆闻|他们八点再来不行吗？",
       "修一|楼上也有人给他们煮面。"
     ],
-    "next": "tell"
+    "next": "tell",
+    "night_pause": true
   },
   "tell": {
     "chapter": 3,
@@ -731,7 +732,8 @@
       "在会议室总共才坐了七分钟。签完字，我问韩哥，那人后来上了几天班？",
       "韩启明|我们只认工时，货场怎么排班，你当年也知道啊。"
     ],
-    "next": "dumpling"
+    "next": "dumpling",
+    "night_pause": true
   },
   "dumpling": {
     "chapter": 4,
@@ -1426,7 +1428,8 @@
       {
         "to": "sunday"
       }
-    ]
+    ],
+    "night_pause": true
   },
   "return_plate": {
     "chapter": 5,
@@ -1579,7 +1582,8 @@
       "一家六口，三个吃素，两个不要葱，还有一个半点主意也没有。等五个人的全上了，挑了三样，要拼在一盘里。",
       "十点多我才坐下。腕上两句留言，一句嫌贵，另一句也嫌贵。"
     ],
-    "next": "thursday"
+    "next": "thursday",
+    "night_pause": true
   },
   "clock": {
     "chapter": 5,
@@ -1594,7 +1598,8 @@
       "?promised|我到门外给梅姐回了话，请她另找人跑。",
       "第二晚，送活鱼那位一路拎着两袋水，来等自己的旧合伙人。一个钟头过去，只领了回程车钱。"
     ],
-    "next": "thursday"
+    "next": "thursday",
+    "night_pause": true
   },
   "agent": {
     "chapter": 5,
@@ -1741,7 +1746,8 @@
       {
         "to": "payment"
       }
-    ]
+    ],
+    "night_pause": true
   },
   "after_a": {
     "chapter": 5,

@@ -3,6 +3,8 @@ extends "res://counter/house.gd"
 # A returning guest uses the regular ticket and clock. No scripted interruptions.
 const TIMES := [0.8,7.0,15.0]
 var _auto_save := 0.0
+const Mainline = preload("res://restaurant/mainline.gd")
+var evening: Mainline
 
 func _profiles() -> Dictionary:
 	var profiles := super()
@@ -45,6 +47,9 @@ func _service_music() -> void:
 func _ready() -> void:
 	super()
 	opened = true
+	evening = story.next_service_story()
+	if evening and GameState.sitting.is_empty():
+		_notice(_evening_note())
 	if story.early():
 		hud.finish.text = tr("晚些时候")
 	hud.show_actions(true)
@@ -251,6 +256,33 @@ func _act() -> void:
 		memory.met = true
 		_save()
 
+func _evening_note() -> String:
+	match evening.state.id:
+		"noodles":return tr("一闻见葱油味，我又想起上午那碗面。")
+		"boxes":
+			if GameState.day_number==2:return tr("给师徒三个留好饭。先别收饭盒。")
+			return tr("一看见这摞饭盒，我就想起周三那三份饭。")
+		"eleven":return tr("那两个小伙子，不知道还跟不跟他们师傅干。")
+		"home":return tr("折页收好了。回去得问问以前的同事。")
+		"partner":return tr("魏师傅那张折页还在。我给她腾张桌子。")
+		"tell":return tr("有件事，我得等客人走了再问修一。")
+		"record":return tr("那封旧信，我还想再看一遍。")
+		"noodle":return tr("梅姐那笔账，也不知道算清了没有。")
+		"lend":return tr("魏师傅要借四个座。我还没回她。")
+		"ribs":return tr("魏师傅他们的排骨，我得留三份。")
+		"delivery":return tr("我叫了那一声，倒把旁边的人吓着了。")
+		"dumpling":return tr("煎饺有点粘锅，得趁热铲。")
+		"mei":return tr("门槛那儿，搁把椅子刚刚好。")
+		"qiu":return tr("要把饭送到桥那头，得花多少车钱？")
+		"depot":return tr("旧港那封信，我还想再看一眼。")
+		"close":return tr("洗干净的饭盒，全给我送回来了。")
+		"thursday":
+			if evening.matches("movie"):return tr("他们约的那场电影，快开场了吧。")
+			return tr("冰柜里那层霜，抽屉都快拉不开了。")
+		"sunday","return_plate":return tr("邱老板九点定线。我还没给他回话。")
+		"after_a","after_b","after_c","payment":return tr("一到六点，我就习惯往门口看。")
+	return tr("收店后还有事。")
+
 func _close_prompt() -> void:
 	super()
 	if pause.visible:
@@ -260,6 +292,9 @@ func _close_prompt() -> void:
 			pause.title_button.disabled = not shift.dining.is_empty() or not shift.tickets().is_empty()
 			pause.message_label.text = tr("手头这碗先做完，等客人结了账再收拾。") if pause.title_button.disabled else tr("陶叔常在七点四十来吃面。先收拾一下吧。")
 			return
+		if evening:
+			pause.title_button.text = tr("熄火收店")
+			pause.message_label.text += "\n" + _evening_note()
 		var pending := not shift.dining.is_empty()
 		pause.title_button.disabled = pending
 		if pending:
@@ -283,4 +318,20 @@ func _go_home() -> void:
 	for key in states.keys():
 		_exit_guest(key)
 	await create_tween().tween_property(dim,"color:a",1.0,0.5).finished
-	_leave(true)
+	if not evening:
+		_leave(true)
+		return
+	# Stage stays night until the chapter reaches its next authored pause.
+	# A restart opens the story directly and never rebuilds paid tickets.
+	var previous := story.run.duplicate(true)
+	story.run.mainline = evening.state
+	story.run.closing_day = GameState.day_number
+	if _save() and GameState.enter_stage()==OK:
+		_closing = true
+		return
+	story.run = previous
+	_save()
+	departing = false
+	hud.show()
+	dim.color.a = 0.0
+	_notice(tr("暂时无法存档，请检查磁盘。"))

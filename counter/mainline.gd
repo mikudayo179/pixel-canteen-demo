@@ -12,6 +12,7 @@ var indoor := false
 var story := GameState.story
 var flow := Story.new()
 var preview := false
+var closing := false
 var chapter: Label
 var heading: Label
 var place: Label
@@ -44,8 +45,9 @@ func _ready() -> void:
 			return
 		if not story.run.get("mainline") is Dictionary:
 			story.run.mainline = {}
+		closing = story.closing_story()
 		flow.open(story.run.mainline,story.run.flags)
-		if story.paced() and not GameState.has_seen_story_event("serial_met"):
+		if (closing or story.paced()) and not GameState.has_seen_story_event("serial_met"):
 			GameState.mark_story_event_seen("serial_met")
 			story.run.erase("skipped_meeting")
 			_save.call_deferred()
@@ -77,7 +79,7 @@ func _build_ui() -> void:
 	place = ui._label(top,Rect2(540,0,362,60),16,"abdad3")
 	place.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	street = ui._button(top,Rect2(918,11,96,38),"回街区")
-	street.visible = not preview
+	street.visible = not preview and not closing
 	street.tooltip_text = "继续第 %d 天  %s 的经营，保留当前故事进度" % [GameState.day_number,GameState.time_text()]
 	street.pressed.connect(_street)
 	title = ui._button(top,Rect2(1021,11,110,38),"退出试演" if preview else "存档退出")
@@ -136,7 +138,11 @@ func _show_scene(advancing := false) -> void:
 	chapter.text = "第%s章   /   %s" % ["一二三四五"[number-1],Story.CHAPTERS[number-1]]
 	heading.text = page.title
 	place.text = page.place
-	if flow.state.id=="noodles" and not preview and GameState.day_number==int(story.tuesday.quest.day):
+	if closing and flow.state.id=="boxes" and GameState.day_number>2:
+		place.text = "周三那晚　·　佐伯食堂"
+	elif closing and flow.page.chapter==1:
+		place.text = "回想周三上午　·　佐伯食堂"
+	elif flow.state.id=="noodles" and not preview and GameState.day_number==int(story.tuesday.quest.day):
 		var arrival: int = story.run.get("arrival",GameState.minute)
 		place.text = "到店  %02d:%02d　·　佐伯食堂" % [arrival / 60,arrival % 60]
 		if arrival>650:heading.text = "等久了"
@@ -165,6 +171,7 @@ func _show_scene(advancing := false) -> void:
 # Leaving keeps the exact last line and inspection, so J can resume without
 # spending an item or accepting a decision on behalf of the player.
 func _interlude() -> bool:
+	if closing:return flow.service_pause()
 	return not preview and story.paced() and flow.page.has("break_after") and flow.at_last_line() and not flow.inspecting()
 
 func _render(advancing := false) -> void:
@@ -185,22 +192,33 @@ func _render(advancing := false) -> void:
 	bar.get_node("Lin").speaking = who == "林澄"
 	if flow.state.id=="giveback":
 		bar.get_node("Lin").visible = not flow.at_last_line()
-		place.text = "午后　·　佐伯食堂" if flow.at_last_line() else flow.page.place
+		if flow.at_last_line():
+			place.text = "周三午后　·　佐伯食堂"
+		else:
+			place.text = "回想周三上午　·　佐伯食堂" if closing else flow.page.place
 	bar.get_node("Owner").speaking = who == "修一"
 	home.get_node("Resident").speaking = who == "陆闻"
 	var captions: Array[String] = []
 	hint.text = "点击画面或按 E 继续　·　Esc 退出试演" if preview else "点击画面或按 E 继续　·　Esc 保存并退出"
-	if not preview and flow.state.id=="noodles" and flow.state.line==0:
+	if not preview and not closing and flow.state.id=="noodles" and flow.state.line==0:
 		hint.text = "按 E 继续　·　主线期间经营暂停，回街区后从 %s 接着玩" % GameState.time_text()
 	work.visible = flow.inspecting()
 	if work.visible:
 		_show_objects()
 	elif _interlude():
-		captions = [flow.page.break_after,"先回街区 · 保留进度"]
+		if closing:
+			captions.append("关灯回家")
+		else:
+			captions = [flow.page.break_after,"先回街区 · 保留进度"]
 	elif flow.at_last_line() and flow.page.has("end"):
 		var ending: String = flow.page.end
 		progress.text = "本段暂歇" if ending=="暂歇" else "终   /   " + ending
 		captions = ["回到周日，重新谈","回主菜单" if preview else "返回经营存档　·　第 %d 天" % GameState.day_number]
+		if closing:
+			if ending=="暂歇":
+				captions[1] = "关灯回家，下回从周日重谈"
+			else:
+				captions = ["关灯回家"]
 	elif flow.at_last_line() and not flow.actions.is_empty():
 		for action in flow.actions:
 			captions.append(action.text)
@@ -371,7 +389,9 @@ func _save() -> bool:
 		story.run.erase("counter_note")
 	if flow.state.id in ["outside","giveback"] and flow.at_last_line():
 		flow.state.serial = "reported" if flow.matches("read") else "returned"
-	if GameState.save_checkpoint("daytime") == OK:
+	if flow.at_last_line() and flow.page.has("end") and flow.page.end!="暂歇":
+		story.run.cleared_ending = flow.page.end
+	if GameState.save_checkpoint(GameState.stage) == OK:
 		error.text = ""
 		return true
 	error.text = tr("暂时无法存档，请检查磁盘。")
@@ -401,10 +421,19 @@ func _forward() -> void:
 			_save()
 	elif flow.next():
 		_render(true)
-		if _interlude():_save()
+		if _interlude() or (flow.at_last_line() and flow.page.has("end")):_save()
 
 func _select(index: int) -> void:
 	if leaving or not buttons[index].visible:
+		return
+	var defer_retry: bool = index==1 and flow.page.get("end","")=="暂歇"
+	if closing and (_interlude() or defer_retry or (flow.at_last_line() and flow.page.has("end") and flow.page.end!="暂歇")):
+		if defer_retry:
+			flow.revisit_sunday()
+		if _save():
+			leaving = GameState.go_home()==OK
+			if not leaving:
+				error.text = tr("暂时无法存档，请检查磁盘。")
 		return
 	if _interlude():
 		if index==1:
@@ -425,7 +454,7 @@ func _select(index: int) -> void:
 	_save()
 
 func _street() -> void:
-	if leaving or preview:
+	if leaving or preview or closing:
 		return
 	leaving = story.toggle_mainline(false) == OK
 	if not leaving:

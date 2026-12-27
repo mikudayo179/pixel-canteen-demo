@@ -133,6 +133,8 @@ def check_mainline(book):
     def walk(key, flags, path):
         assert key in book and key not in path, (path, key)
         assert needed.get(key, set()) <= flags, (key, flags)
+        if book[key].get("night_pause"):
+            assert not book[key].get("choices") and not book[key].get("end"), key
         if key == "no_wash":
             assert "private" not in flags
         if key == "safe_msg":
@@ -175,7 +177,7 @@ def table(book):
         if scene.get("choices"):
             label = "选择 → " + label
         fields = [str(scene["chapter"]) + " · " + scene["title"] + " " + key,
-                  scene["place"], scene["shot"], label, scene.get("break_after", ""), scene.get("counter_note", "")]
+                  scene["place"], scene["shot"], label, scene.get("break_after", "仅收店时停" if scene.get("night_pause") else ""), scene.get("counter_note", "")]
         lines.append("|" + "|".join(fields) + "|")
     return "\n".join(lines) + "\n"
 

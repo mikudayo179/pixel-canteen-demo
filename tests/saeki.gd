@@ -451,6 +451,20 @@ func _close_daily() -> void:
 	await _press(room.hud.finish)
 	await _press(room.pause.title_button)
 	await _frames(30)
+	if current_edition:return
+	var scene = get_tree().current_scene
+	if not _check(GameState.story.closing_story() and scene.flow.state.id==("noodles" if GameState.day_number==2 else "boxes"),"legacy shift continues the story"):return
+	for i in 80:
+		if scene._interlude():
+			await _press(scene.buttons[0])
+			await _frames(30)
+			return
+		if scene.forward.visible:
+			_key(KEY_E)
+			await _frames(2)
+		else:
+			await _press(scene.buttons[0])
+	_check(false,"legacy shift never reached pause")
 
 func _visit(street: Node) -> bool:
 	var arrival: int = {"A":480,"B":665,"C":650}[route]

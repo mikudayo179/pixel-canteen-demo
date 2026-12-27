@@ -194,7 +194,7 @@ func _enter_canteen() -> void:
 		player.set_interaction_hint("")
 		if story.paced():
 			var when := tr("等到 %s") % story.tuesday.quest.time if GameState.minute<story.visit_minute() else tr("进去见她")
-			choice.present(tr("林澄约了十点五十"),tr("想先忙店里，可以晚点从街区按 J 回看这次见面。"),
+			choice.present(tr("林澄约了十点五十"),tr("先开店的话，收店时再回想上午的事。"),
 				{"wait_for_lin":when,"evening":tr("先开店")})
 		elif GameState.minute < story.visit_minute():
 			choice.present(tr("《序列号》  ·  林澄"),tr("离约定时间还有 %d 分钟。等到她来，还是先去备货？") % (story.visit_minute()-GameState.minute),

@@ -228,15 +228,25 @@ func _wednesday() -> void:
 		if not _check(room.captions.visible and room.captions.body_label.text==tr("昨儿那碗，葱都沉底了。今天我先拌两下。" if continuous else "昨天我第一个来的。今天还是头一个？"),"remembers first evening"):return
 		await _capture("returning")
 		await _read()
+		if continuous:
+			await _press(room.hud.action)
+			if not _check(room.shift.pending("mint"),"regular order before mainline"):return
+			await _press(room.hud.kitchen.wok)
+			if not await _until(func():return room.recipes.visible,"wok before deferred story"):return
+			await _press(room.recipes.start_button)
+			await _frames(165)
+			await _press(room.hud.kitchen.wok)
+			if not await _until(func():return room.shift.carrying=="mint","pick up before closing"):return
+			await _select("mint")
+			await _press(room.hud.action)
+			if not await _until(func():return GameState.completed_order_count==1,"service before deferred story"):return
+			await _press(room.hud.finish)
+			await _capture("night-close")
+			await _press(room.pause.resume_button)
+			if not _check(not GameState.story.run.has("mainline") and not GameState.story.closing_story(),"cancel closing keeps bookmark"):return
 		await _close_daily()
-		var home = get_tree().current_scene
-		await _press(home.links.bed)
-		if not await _until(func():return home.choice.visible,"sleep to Thursday"):return
-		await _press(home.choice.buttons.sleep)
-		await _frames(20)
-		await _press(get_tree().current_scene.outside)
-		await _frames(20)
-		_key(KEY_J)
+		await _nights_only()
+		return
 	else:
 		await _press(block.choice.buttons.wait_for_lin)
 	await _frames(30)
@@ -294,6 +304,30 @@ func _wednesday() -> void:
 					await _press(room.hud.action)
 					if not await _until(func():return GameState.completed_order_count==1,"ordinary payment between chapters"):return
 					await _close_daily()
+					var pickup = get_tree().current_scene as Main
+					if not _check(pickup and pickup.closing and pickup.flow.state.id=="boxes","takeaway follows phone call after service"):return
+					for step in 30:
+						if pickup._interlude():break
+						_key(KEY_E)
+						await _frames(3)
+					if not _check(pickup._interlude() and pickup.flow.state.seen.size()==2,"both objects before closing"):return
+					await _press(pickup.buttons[0])
+					await _frames(25)
+					id = "boxes"
+					if route=="C":
+						if not await _next_shift():return
+						await _close_daily()
+						var supper = get_tree().current_scene as Main
+						if not _check(supper and supper.closing and supper.flow.state.id=="eleven","third shift after daytime meeting brings the crew back"):return
+						await _capture("third-shift")
+						for step in 32:
+							if supper._interlude():break
+							_key(KEY_E)
+							await _frames(3)
+						if not _check(supper._interlude() and supper.flow.state.id=="leaflet","return with a lead on hours"):return
+						await _press(supper.buttons[0])
+						await _frames(25)
+						id = "leaflet"
 					var apartment = get_tree().current_scene
 					await _press(apartment.links.bed)
 					if not await _until(func():return apartment.choice.visible,"stay overnight"):return
@@ -347,7 +381,7 @@ func _friday() -> bool:
 				GameState.story.run.thursday_visit = 3
 				if not _check(old.cast.mint.id==GameState.story.edition.guests[3].id and old.cast.amber.id==GameState.story.edition.guests[2].id,"old Thursday tickets stay with their owners"):return false
 			else:
-				var guest := "amber" if route=="B" else "mint"
+				var guest := "amber" if "--trade" in OS.get_cmdline_user_args() else "mint"
 				await _select(guest)
 				await _press(room.hud.chat)
 				if not _check(room.captions.visible and room.captions.dialogue_lines.size()==5,"both diners seated"):return false
@@ -413,3 +447,110 @@ func _friday() -> bool:
 		await _press(get_tree().current_scene.outside)
 		await _frames(25)
 	return false
+
+# Start with Wednesday's deferred appointment. No street shortcut, no
+# mandatory orders, and no automatic answer to any mainline choice.
+func _next_shift() -> bool:
+	var home = get_tree().current_scene
+	if not _check(GameState.stage=="home" and not GameState.story.closing_story(),"home after a complete beat"):return false
+	await _press(home.links.bed)
+	if not await _until(func():return home.choice.visible,"sleep after story"):return false
+	await _press(home.choice.buttons.sleep)
+	await _frames(26)
+	await _press(get_tree().current_scene.outside)
+	await _frames(25)
+	var street = get_tree().current_scene
+	await _go(street.player,Vector2(576,536))
+	if not await _until(func():return get_tree().current_scene is Room,"next evening"):return false
+	room = get_tree().current_scene
+	await _frames(60)
+	return true
+
+func _nights_only() -> void:
+	var plan := {"wrist":1,"dumpling":1,"refuse":1}
+	var expected := "自己的名字"
+	if ask_box:
+		plan = {"hour":1,"sit":1,"kitchen":1,"payment":1}
+		expected = "灯火依旧"
+	if "--trade" in OS.get_cmdline_user_args():
+		if ask_box:
+			plan = {"hour":1,"sit":1,"kitchen":1,"rent":1,"cargo":1,"short":1}
+			expected = "最后一晚"
+		else:
+			plan = {"hour":1,"tell":1,"lend":1,"tape":1,"dumpling":1,"delivery":1,"page":1,"handoff":1,"terms":1}
+			expected = "没有招牌的交易所"
+	var visited := {}
+	var last := ""
+	var resumed := false
+	var retried := false
+	for night in range(2,26):
+		var scene = get_tree().current_scene as Main
+		if not _check(scene and scene.closing and not scene.street.visible and GameState.day_number==night,"night story "+str(night)):return
+		var start: String = scene.flow.state.id
+		print("NIGHT ",night," ",start)
+		if retried and not _check(start!="thursday","no duplicate cinema night after retry"):return
+		if not _check(start!=last and (night>3 or start==("noodles" if night==2 else "boxes")),"fresh beat "+start):return
+		var balance := [GameState.money,GameState.inventory.duplicate(),GameState.completed_order_count]
+		if night<4:await _capture("night-"+str(night))
+		if night==2:
+			if not _check(not scene.buttons[0].visible and scene.forward.visible,"deferred meeting starts in dialogue"):return
+			await _press(scene.title)
+			await _frames(25)
+			if not _check(get_tree().current_scene is Menu,"exit during story"):return
+			await _press(get_tree().current_scene.continue_button)
+			await _frames(32)
+			scene = get_tree().current_scene as Main
+			if not _check(scene and scene.closing and scene.flow.state.id=="noodles" and not scene.street.visible,"continue enters story without reopening"):return
+		for step in 420:
+			var id: String = scene.flow.state.id
+			visited[scene.flow.page.chapter] = true
+			if scene._interlude():break
+			if scene.flow.at_last_line() and scene.flow.page.has("end"):
+				if scene.flow.page.end!="暂歇":break
+				if not _check(not retried and scene.buttons[1].visible and not GameState.story.run.has("cleared_ending"),"pause is not an ending"):return
+				retried = true
+				plan = {}
+				break
+			if id=="boxes" and scene.flow.state.seen.size()==1 and not resumed:
+				resumed = true
+				if not _check(GameState.load_checkpoint()=="night","reload mid inspection"):return
+				GameState.enter_stage()
+				await get_tree().scene_changed
+				await _frames(24)
+				scene = get_tree().current_scene as Main
+				if not _check(scene and scene.closing and scene.flow.state.id==id and scene.flow.state.seen.size()==1,"same inspection, no second shift"):return
+			if scene.work.visible and id=="ribs":
+				await _press(scene.objects[[2,0,1][scene.flow.state.seen.size()]])
+			elif scene.forward.visible:
+				_key(KEY_E)
+				await _frames(2)
+			else:
+				await _press(scene.buttons[plan.get(id,0)])
+		last = scene.flow.state.id
+		var retry: bool = scene.flow.page.get("end","")=="暂歇"
+		var complete: bool = scene.flow.page.has("end") and not retry
+		var home_button = scene.buttons[1 if retry else 0]
+		if not _check((scene._interlude() or complete or retry) and home_button.text.contains("关灯回家"),"one way home "+last):return
+		if not _check(balance==[GameState.money,GameState.inventory,GameState.completed_order_count],"no double service"):return
+		if complete:
+			# Simulate a pre-update save already at the last line of an ending.
+			GameState.story.run.erase("cleared_ending")
+			if not _check(GameState.save_checkpoint("night")==OK and GameState.load_checkpoint()=="night","legacy ending checkpoint"):return
+			if not _check(GameState.story.run.get("cleared_ending")==expected,"infer only a reached ending"):return
+			GameState.enter_stage()
+			await get_tree().scene_changed
+			await _frames(25)
+			scene = get_tree().current_scene as Main
+			home_button = scene.buttons[0]
+		await _press(home_button)
+		await _frames(26)
+		if not await _next_shift():return
+		await _close_daily()
+		if retry:
+			if not _check(get_tree().current_scene is Main and get_tree().current_scene.flow.state.id=="sunday","temporary ending resumes at negotiation"):return
+		if complete:
+			if not _check(GameState.stage=="home" and visited.size()==5 and resumed and GameState.story.run.cleared_ending==expected,"free evenings only after ending"):return
+			print("IMMERSION_PASS B nights ",night-1," ",GameState.story.run.cleared_ending," ",_assertions)
+			_exit(0)
+			return
+	_check(false,"no ending reached by closing")
