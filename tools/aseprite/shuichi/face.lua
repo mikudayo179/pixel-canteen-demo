@@ -33,6 +33,7 @@ return function(p,x,y,eye,mouth)
     ".............BDCBBAk",".............BDBrrBk",".............AC...kk",
     "..............B...Ak","..................Ak",".................Ak"
   })
+  if p.past then p.past.hair(p,x,y) end
   p.layer("Expression")
   local b=assert(brows[eye],eye)
   local l,r=x-7,x-1
@@ -70,11 +71,13 @@ return function(p,x,y,eye,mouth)
   p.dot("v",x-4,y+14)
   p.box("r",x-5,y+15,3,1)
   p.dot("r",x-1,y+16)
-  p.dot("r",x,y+17)
+  if not p.past then p.dot("r",x,y+17) end
   p.box("s",x+1,y+18,1,2)
   p.dot("r",x+5,y+11)
   p.dot("s",x+4,y+10)
-  p.box("r",x-5,y+8,3,1)
-  p.box("s",x-1,y+8,2,1)
+  if not p.past then
+    p.box("r",x-5,y+8,3,1)
+    p.box("s",x-1,y+8,2,1)
+  end
   p.stamp(x-6,y+17,assert(lips[mouth],mouth))
 end

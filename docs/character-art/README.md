@@ -1,6 +1,6 @@
 # 《层间食堂》角色制作档案
 
-第 1.16 版 · 2026-12-27 · 工程名 Bar Story /《吧台故事》
+第 1.17 版 · 2026-12-27 · 工程名 Bar Story /《吧台故事》
 
 [下次制作从这里开始](start.md)　`python tools/character_brief.py 角色名` 按当前工程查身份、源稿、动作、场次和专项。
 
@@ -9,6 +9,8 @@
 [人物与剧情依据](../CHARACTERS.md) · [画前清单](preflight.md) · [复制角色卡](card-template.md) · [错误案例与前后对比](cases.md) · [源稿与导出](../../tools/aseprite/README.md) · [实机验收](../TESTING.md)
 
 ## 当前采用的参考
+
+**那一年 · 五套回忆形象**　[并排试演](../flashbacks/preview.html) · [现在与回忆对照](../flashbacks/lineup.png) · [场次、分层稿与验收](flashbacks.md)
 
 **东口、窗桌、旧港与影院 · 2026-12-27**　[五人对照](../window-cast/lineup.png) · [逐帧试演](../window-cast/preview.html) · [分层稿和实机](window-cast.md) · [选择分支与负重动作复查](cases.md)
 

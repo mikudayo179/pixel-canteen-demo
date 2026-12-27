@@ -14,12 +14,14 @@ function d.head(p,x,y,eyes,mouth,face)
     "kBBAAAkk....kABCCABAk",".kAAk........kABCCBAk",".kAk..........kABBAAk",
     ".kk...........kABBAAk",".k.............kBBAAk","...............kABBAk","................kAAk","................kAk"})
   p.stamp(x+8,y+3,{"kGk","kHGk",".kHk","..kGk"})
+  if p.past then p.past.hair(p,x,y) end
   p.stamp(x+4,y+9,{"qrsrq","rttsrq","rssrqk","qsrrqk",".qqqk",".kMk","..k"})
   face(p,x-6,y+8,eyes,mouth,5,2)
   p.stamp(x-9,y+11,{".ku","ktuqr",".krq"})
-  p.line("r",x+1,y+12,x+2,y+12)
+  if not p.past then p.line("r",x+1,y+12,x+2,y+12) end
 end
 function d.front(p,x,y,bottom)
+  if p.past then return p.past.front(p,x,y,bottom) end
   p.layer("Seams")
   p.box("b",x-7,y+25,9,bottom-y-26)
   p.line("F",x-5,y+24,x-5,bottom-3,1)
@@ -33,6 +35,7 @@ function d.front(p,x,y,bottom)
     ".kFGGGHHHHGFkk","..kEFGGGGFEk","...kEEFFEEk","....kkFFFk",".....kEGFk"})
 end
 function d.sleeve(p,near,sx,sy,ex,ey,hx,hy,back,layer)
+  if p.past then return p.past.cuff(p,ex,ey,hx,hy) end
   p.line("g",ex,ey,hx,hy,2)
   p.line("i",ex-1,ey,hx-1,hy,1)
   p.line("h",ex+1,ey,hx+1,hy)

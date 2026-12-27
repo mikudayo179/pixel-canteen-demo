@@ -2,6 +2,7 @@ extends "res://counter/pixels.gd"
 
 # A layout contains [x, y, optional body, optional facing]. A missing row
 # clears this cast only. Remote portraits and map actors keep their own stage.
+const Past = preload("res://counter/flashbacks.gd")
 const Actor = preload("res://counter/story_actor.gd")
 const Person = preload("res://counter/person.tscn")
 const DIRECTIONS := "res://restaurant/story_directions.json"
@@ -133,6 +134,8 @@ func show_line(flow, prop: Node2D, detail: bool, advancing := false) -> void:
 			# countertop crop. Select his own talking clip for a close-up.
 			var father = Person.instantiate()
 			father.setup("owner",{"id":id},at,true,"portrait")
+			var owner = father.owner_art
+			owner.portrait_sheet = Past.dress(flow.state.id,id,owner.track,owner.SHEET)
 			father.look = mark[3] if mark.size()>3 else -1
 			father.speaking = beat.get("voice","")==id
 			var face := "left" if father.look<0 else "right"
@@ -144,6 +147,7 @@ func show_line(flow, prop: Node2D, detail: bool, advancing := false) -> void:
 			actors[id] = father
 			continue
 		var actor := Actor.new(id)
+		actor._sheet = Past.dress(flow.state.id,id,actor.track,actor._sheet)
 		if table:
 			table.get_parent().add_child(actor)
 			table.get_parent().move_child(actor,table.get_index())

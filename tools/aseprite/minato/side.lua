@@ -14,13 +14,15 @@ function d.head(p,x,y,eyes,mouth,face)
     "..kkBCDCBBCCBBBBCCBBk",".kBCCBCBBBAAABBCCCBAk","kCBBBBCBAk.kkABBBCBBk","kBBABBAAk....kABBCBBk",
     "kAAkABAk.....kAABBBBAk",".k.kABk......kABCBBAk","...kAk........kBCBAAk","....k.........kABBAAk",
     "..............kABAAkk","...............kAAk","................kAk"})
+  if p.past then p.past.hair(p,x,y) end
   p.stamp(x+4,y+9,{"qrssq","rttsrk","ssrsrk","rsrsqk","qrrqk",".kk"})
   face(p,x-6,y+8,eyes,mouth,5,1)
   p.stamp(x-8,y+11,{"ktu","kutq",".krr"})
   p.line("r",x-2,y+5,x-2,y+7)
-  p.dot("r",x+1,y+13)
+  if not p.past then p.dot("r",x+1,y+13) end
 end
 function d.front(p,x,y,bottom)
+  if p.past then return p.past.front(p,x,y,bottom) end
   p.layer("Seams")
   p.box("a",x-6,y+25,9,bottom-y-25)
   p.box("b",x-5,y+25,6,bottom-y-27)

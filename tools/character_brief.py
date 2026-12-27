@@ -85,6 +85,14 @@ def lookup(query):
 
 
 def check():
+    for name, tags in read("flashbacks").items():
+        folder = ROOT / "tools" / "aseprite"
+        for path in (folder / name / "past.aseprite", folder / "past" / (name + ".lua"),
+                     ROOT / "assets" / "characters" / name / "past.png"):
+            if not path.is_file():
+                raise ValueError(f"缺少 {path}")
+        if missing := tags.keys() - read(name)["side"]["clips"].keys():
+            raise ValueError(f"{name} 回忆版动作缺少原型 {sorted(missing)}")
     for _, sheets, _ in LAYERS:
         if extra := sheets.keys() - BOOK.keys():
             raise ValueError(f"已移除的场次 {sorted(extra)}")
@@ -145,6 +153,8 @@ def brief(query, pages, labels):
         elif name == "luwen":
             print("档案 docs/LuWen.md · 在家用 home，检查眼白、面颊和说话尾帧，见案例 11、17")
         print(f"源稿 tools/aseprite/{name}/  导出 ./tools/aseprite/export.ps1 -Character {name}")
+        if name in read("flashbacks"):
+            print(f"回忆版 tools/aseprite/{name}/past.aseprite · ./tools/aseprite/export-flashbacks.ps1 · tests/flashbacks.tscn")
         seen = defaultdict(list)
         for key, _, row, marks in cues(pages):
             if actor in marks and row["stage"] not in seen[key]:

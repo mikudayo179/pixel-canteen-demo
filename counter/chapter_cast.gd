@@ -27,6 +27,9 @@ func show_line(flow, prop: Node2D, detail: bool, advancing := false) -> void:
 	_detail = detail
 	var row := direction(flow)
 	present(row,prop)
+	if _layout=="desk":
+		var art = actors.han.diner_art
+		art._sheet = preload("res://counter/flashbacks.gd").dress(flow.state.id,"han",art.track,art.SHEETS.han)
 	if advancing and not detail and row.has("settle"):
 		actors[row.settle].diner_art.track.select("sit",true)
 

@@ -15,6 +15,7 @@ function d.head(p,x,y,eyes,mouth,face)
     ".kAAkk.....kABBCCBAk","..k.........kABBBBAk",".............kABCCBk",
     "..............kABBAk","..............kABBAk","..............kBAAAk",
     "..............kAABAk","..............kAAAk","...............kAAk","................kk"})
+  if p.past then p.past.hair(p,x,y) end
   p.stamp(x+4,y+9,{"krrrq","rttsrk","ssrsqk","rsrsqk","qrqqk",".kk"})
   face(p,x-7,y+8,eyes,mouth,6,1)
   p.stamp(x-9,y+11,{"ktu","ktsq",".krq"})
@@ -23,6 +24,7 @@ function d.head(p,x,y,eyes,mouth,face)
   p.stamp(x-9,b,{"kEEMEEEEEEMEECCC","E....E.E....EFFG","E....E.E....F",".FFFFr..FGFF"})
 end
 function d.front(p,x,y,bottom)
+  if p.past then return p.past.front(p,x,y,bottom) end
   p.layer("Seams")
   p.box("a",x-7,y+24,12,bottom-y-24)
   p.box("b",x-6,y+24,9,bottom-y-25)

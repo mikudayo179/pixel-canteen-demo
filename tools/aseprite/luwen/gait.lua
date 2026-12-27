@@ -93,6 +93,7 @@ local function draw_leg(p,near,i,bob)
   p.line(crease,x-3,y-3,x+2,y-3)
   p.line(cloth,x-3,y-2,x+3,y-2)
   local tint=soles[p.casual and (near and 3 or 2) or (near and 0 or 1)]
+  if p.past then tint={D="P",A="T",L="S",M="T",R="P"} end
   local rows=shoes[step[5]]
   for j,row in ipairs(rows) do
     p.stamp(x-7,y+j-3,{tint and row:gsub("[DALMR]",tint) or row})
@@ -151,6 +152,7 @@ function gait.torso(p,x,y,hem)
     p.box("m",hem-8,y+48,13,2)
     p.box("k",hem-9,y+51,18,1)
     p.box("v",hem+4,y+47,2,3)
+    if p.past then p.past.shirt(p,x,y,hem) end
     return
   end
   p.stamp(x-7,y+19,{"..NqssrrkBNN",".VBFrssrNBVB","VFFVNrqBVFVF","VBBBVNVBFVVV","VBBVBNVBVBBB"})

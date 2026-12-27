@@ -49,6 +49,7 @@ local function head(p,x,y,mouth,eyes,pose)
   else
     p.stamp(x+2,y+4,{"cb...","bba.b","baabb","..baa","...aa"})
   end
+  if p.past then p.past.hair(p,x,y) end
   p.layer("Implant")
   if not p.right then
     -- A fine cheek seam and two contacts, ahead of the natural ear.
@@ -141,7 +142,9 @@ local function leg(p,near,hip,knee,ankle,lift)
   p.line("a",knee-2,61,knee+2,60)
   p.line("P",knee+2,62,ankle+2,y)
   p.stamp(ankle-4,y-4,{"kSSSSSSSk","kTTTTTTPk","kPaPPPPak"})
-  if p.casual then
+  if p.past then
+    p.stamp(ankle-7,y-2,{"...kTTTTTPk","..kSSSTTTPk",".kPTTTTTPPk","kSSSTTTTPPk","kTTTTPPPPPk","kPPPPPPPakk","kkkkkkkkkkk"})
+  elseif p.casual then
     p.stamp(ankle-7,y-2,{"...kTTTTTPk","...kSSSSTPk","...kvwwwvvk",".kkvWwwvvvk","kmmgggmmmEk","kgghhhgggmk","kkkkkkkkkkk"})
   else
     p.stamp(ankle-7,y-2,{"...kDDDDAAk","..kALMLLLDk",".kDMLLRMADk","kALRLLLAADk","kLMAAAADDkk","kRRMMMMLLDk","kkkkkkkkkkk"})
@@ -178,6 +181,7 @@ local function arm(p,near,x,y,elbow,hand,behind)
     p.line("E",u-2,v-1,u+2,v-1)
     p.line("h",u-2,v,u+2,v)
   end
+  if p.past then p.past.cuff(p,ex,ey,hx,hy) end
   p.stamp(hx-3,hy-2,{".ksstqk","kttssrk","ktssrqk","ksrsrqk",".krrqk.","..kkk.."})
   if (near and not p.right) or (not near and p.right) then
     if not behind then p.layer("Terminal") end
@@ -219,6 +223,7 @@ local function sweatshirt(p,x,y,sway)
   p.box("m",sway-9,y+48,15,2)
   p.box("k",sway-9,y+51,20,1)
   p.box("v",sway+6,y+47,2,3)
+  if p.past then p.past.shirt(p,x,y,sway) end
 end
 
 local function plate(p,hold)
@@ -284,6 +289,7 @@ local function kitchen(p,n,start)
 end
 
 function art.draw(p,action,dir,n,spec)
+  if p.past then p.casual=true end
   if spec.acting then
     leg(p,false,-5,-6,-8,0)
     leg(p,true,5,5,6,0)

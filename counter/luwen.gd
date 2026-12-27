@@ -30,6 +30,9 @@ func _init(view: String) -> void:
 	_offset = -Vector2(track.view.origin[0],track.view.origin[1])
 	track.select("rest_left")
 
+func office_visit(page: String) -> void:
+	_outfit = preload("res://counter/flashbacks.gd").dress(page,"luwen",track,HOME)
+
 func caption(row: Dictionary, speaking: bool) -> void:
 	end_caption()
 	if not row.has("expressions"):return

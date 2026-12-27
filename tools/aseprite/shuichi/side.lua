@@ -57,6 +57,7 @@ local function body(p,x,y,sit,hem,towel)
     ".kakJJJIkccbbk",".kakJJJIkccbbk"
   })
   p.stamp(x-1,y+18,{"....akk","...kccdk","..kceccck",".kcedccck","kcddbbb","cddbb","ddb"})
+  if p.past then return p.past.coat(p,x,y,belt,hem) end
   p.layer("Apron")
   local depth=20-round(9*sit)
   for j=0,depth do
@@ -126,7 +127,7 @@ local function walk(p,n,load)
     end
   end
   body(p,-1,y,0,({1,1,0,0,-1,-1,0,1})[phase],not load and true or load=="serve" and "waist")
-  face(p,-6,1+y,load and "check" or "calm","still")
+  face(p,p.past and -3 or -6,1+y,load and "check" or "calm","still")
   if load=="serve" then
     reach(p,false,-1,y,-15,38+y,-18,47,true)
   elseif load then
@@ -219,6 +220,7 @@ local function at_rest(p,action,i,spec)
   arm(p,false,x-9,y+28,x-12,y+38,x-13-round(t*4),y+46-round(t*5))
   local ex=x+10-round(t*4)
   arm(p,true,x+8,y+28,ex+elbow,y+38,x+9-round(9*t)+hand,y+46-round(t*5))
+  if p.past then a=a+3; b=b-1 end
   collar(p,x,y,-5+a,y+1+b)
   face(p,-5+a,y+1+b,eye,mouth)
 end

@@ -3,6 +3,8 @@ extends RefCounted
 # An exported clip is a list of atlas cells. Time drives gestures, distance drives steps.
 static var atlas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/luwen.json"))
 var view: Dictionary
+# Optional compact artwork keeps the base clip, timing and frame cursor.
+var frame_offsets := {}
 var name := ""
 var clip: Dictionary
 var index := 0
@@ -45,4 +47,8 @@ func advance(delta: float, pixels := 0.0) -> bool:
 func region() -> Rect2:
 	var size := Vector2(view.cell[0],view.cell[1])
 	var columns := int(view.columns)
-	return Rect2(Vector2(cell % columns, floori(float(cell)/columns))*size, size)
+	var at := cell
+	if not frame_offsets.is_empty():
+		columns = 16
+		at = int(frame_offsets[name])+index
+	return Rect2(Vector2(at % columns, floori(float(at)/columns))*size, size)

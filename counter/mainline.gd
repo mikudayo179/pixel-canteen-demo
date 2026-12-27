@@ -312,6 +312,7 @@ func _stage_map_actors(advancing := false) -> void:
 	var lin = $Stage/Bar/Lin
 	if flow.page.shot=="office":
 		_place($Stage/Home/Resident,$Stage/View/Office/Desk,Vector2(256,47),-1)
+		map_actors.Resident.visual.office_visit(flow.state.id)
 		return
 	if flow.page.shot=="depot":
 		if $Stage/View.depot.wide:

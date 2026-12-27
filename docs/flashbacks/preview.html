@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>层间食堂 · 那一年</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:26px 16px;max-width:960px;background:#191825;color:#f5e2c1;font:16px/1.65 system-ui}
+h1,h2{font-weight:500;margin:6px 0 14px}h2{font-size:18px;color:#a7c8c2}small,output{color:#c5b7ae}
+nav,section{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,select{font:inherit;color:inherit;padding:6px 14px;background:#302b3a;border:1px solid #624d47;cursor:pointer}
+button[aria-pressed=true],button:hover{background:#674036;border-color:#f1ac63}section{justify-content:center}select{max-width:100%}
+main{display:grid;grid-template-columns:1fr 1fr;gap:6px}figure{margin:0;text-align:center;background:#39303d;padding:10px 0 0;border-top:3px solid #e4a663}
+figure+figure{background:#252938;border-color:#7399af}canvas{width:min(100%,280px)}canvas,img{image-rendering:pixelated;display:block;margin:auto}img{width:100%}
+input{accent-color:#e6ad74;width:100%}p{color:#d7c4b4}
+</style>
+<small>层间食堂　/　角色档案</small><h1>那一年</h1>
+<nav id="people"></nav>
+<main><figure>回忆<canvas width="80" height="92"></canvas></figure><figure>现在<canvas width="80" height="92"></canvas></figure></main>
+<section><select aria-label="动作标签"></select><button id="play">暂停</button><button id="slow">半速</button><output></output></section>
+<input type="range" min="0" value="0" aria-label="逐帧查看">
+<h2>游戏实录</h2><nav id="films"></nav><img alt="实机分镜">
+<p>两侧共用同一段动作的帧时长。拖动进度条可停在同一帧，对照服装、发型与表情。</p>
+<script src="cast.js"></script>
+<script>
+const $=s=>document.querySelector(s),sel=$("select"),slider=$("input"),film=$("img");
+const takes={luwen:{"值班室":"duty.gif"},shuichi:{"梯子旁":"ladder.gif"},minato:{"通勤图":"flat.gif"},mei:{"进站":"station.gif","退鞋":"shoes.gif"},han:{"滑椅":"slide.gif"}};
+let who,clip,images,idx=0,t=0,last=0,speed=1,paused=false;
+function tab(parent,label,action){
+ const b=document.createElement("button"); b.textContent=label;
+ b.onclick=()=>{for(const el of parent.children)el.setAttribute("aria-pressed",el===b);action()};
+ parent.append(b);
+}
+function pick(id){
+ who=cast[id];sel.replaceChildren();$("#films").replaceChildren();
+ for(const tag of Object.keys(who.tags))sel.add(new Option(tag,tag));
+ for(const [name,url] of Object.entries(takes[id]))tab($("#films"),name,()=>film.src=url);
+ $("#films").firstChild.click();
+ images=who.images.map(url=>{const img=new Image();img.onload=draw;img.src=url;return img});
+ sel.value=id==="han"?"desk_right":"idle_right";sel.onchange();
+}
+function draw(){
+ const [w,h]=who.size;
+ document.querySelectorAll("canvas").forEach((canvas,n)=>{
+  const ctx=canvas.getContext("2d"),cell=n?clip[1][idx]:clip[0]+idx,cols=n?who.cols:16;
+  ctx.clearRect(0,0,80,92);
+  if(images[n].naturalWidth)ctx.drawImage(images[n],cell%cols*w,Math.floor(cell/cols)*h,w,h,(80-w)/2,92-h,w,h);
+ });
+ slider.value=idx;$("output").textContent=(idx+1)+" / "+clip[2].length+"　"+clip[2][idx]+" ms";
+}
+sel.onchange=()=>{clip=who.tags[sel.value];idx=t=0;slider.max=clip[2].length-1;draw()};
+function pause(v){paused=v;$("#play").textContent=v?"播放":"暂停"}
+slider.oninput=()=>{pause(true);idx=Number(slider.value);t=0;draw()};
+$("#play").onclick=()=>pause(!paused);
+$("#slow").onclick=()=>{speed=speed===1?.5:1;$("#slow").textContent=speed===1?"半速":"原速"};
+function tick(now){
+ if(!paused){t+=Math.min(100,now-last)*speed;while(t>=clip[2][idx]){t-=clip[2][idx];idx=(idx+1)%clip[2].length;draw()}}
+ last=now;requestAnimationFrame(tick)
+}
+for(const [id,a] of Object.entries(cast))tab($("#people"),a.name,()=>pick(id));
+$("#people").firstChild.click();requestAnimationFrame(tick);
+</script></html>

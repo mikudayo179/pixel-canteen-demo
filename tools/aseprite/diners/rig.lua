@@ -3,7 +3,7 @@
 local stool=dofile("stool.lua")
 local function round(x) return math.floor(x+.5) end
 local function opposite(p)
-  local q={right=not p.right,layer=p.layer}
+  local q={right=not p.right,layer=p.layer,past=p.past}
   function q.dot(c,x,y) p.dot(c,-x,y) end
   function q.box(c,x,y,w,h) p.box(c,1-x-w,y,w,h) end
   function q.line(c,x,y,u,v,w) p.line(c,-x,y,-u,v,w) end

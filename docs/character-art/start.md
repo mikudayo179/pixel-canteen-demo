@@ -15,6 +15,7 @@ python tools/character_brief.py --case 7 16 29
 - 仅街区用 `seller`，日常食客用 `guest_green`。主线顾客参考 `meal_runner`，访客参考 `frozen_vendor`，前后分层参考 `last_rider`。按[短表方法](../../tools/aseprite/README.md#主线角色短表)复用配置。普通重导保留 Aseprite 手修，`-RebuildSource` 会覆盖源稿。
 - `restaurant/expressions.json` 按说话、倾听、专属动作选标签。前台顾客按 `profile.id`，主线按当前场的 `cast_directions` 或 `story_directions` 接入。沿用剧情、经营、存档和轮换。
 - [负重行走和分支演出](window-cast.md)用 `window_cast`。先到选择前一句，再真的点击分支，首帧与读档的落点要分开检查。改 Lua 后先用 `-RebuildSource` 重建对应源稿，保留手工改过的图层副本，随后批量导出并重导 Godot 纹理。
+- [回忆形象](flashbacks.md)按身份与场次切换。先查 `counter/flashbacks.gd`，再查 `tools/aseprite/past/<角色键>.lua` 收录的动作。换装同样要跑正常时间线，特别是同一地点、同一人物的前后两次到访。
 - 按[隔离方法](../TESTING.md)跑命令列出的专项及 `continuity`。新批次可继承 [actor_checks.gd](../../tests/actor_checks.gd)，见[这五位的测试](../../tests/ledger_cast.gd)。用原速、逐帧、真实对白框测前进、快进、回退、续玩。核对首帧、接触帧、等翻页的尾帧。
 
 | 发生什么 | 用 `--case` 只查这些 | 复用位置 |

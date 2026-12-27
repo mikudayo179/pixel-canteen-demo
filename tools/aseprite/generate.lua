@@ -3,6 +3,11 @@ local id, view = app.params.character, app.params.view
 local spec = dofile("read_view.lua")(id,view)
 local art = dofile(id.."/"..view..".lua")
 local swatches = dofile(id.."/palette.lua")
+local past = app.params.past and dofile("past/"..id..".lua")
+if past then
+  for _,entry in ipairs(swatches) do entry[2]=past.inks[entry[1]] or entry[2] end
+  if past.prepare then past.prepare(art) end
+end
 local w,h = spec.width,spec.height
 local s = Sprite(w,h,ColorMode.RGB)
 local palette, colors = s.palettes[1], {}
@@ -27,7 +32,7 @@ local function paint(action,dir,step,ms)
   if frame>1 then s:newEmptyFrame() end
   s.frames[frame].duration=ms/1000
   local images,im={},nil
-  local p={right=dir=="right"}
+  local p={right=dir=="right",past=past}
   function p.layer(name)
     assert(layers[name],name)
     im=images[name] or Image(s.spec)
@@ -79,6 +84,7 @@ end
 local ranges={}
 local function clip(name,dir)
   local c=spec.clips[name]
+  if past and not past.use(name,c) then return end
   local start=frame+1
   for i,ms in ipairs(c.ms) do
     paint(name,dir,i,ms)
@@ -108,5 +114,5 @@ for _,range in ipairs(ranges) do
   tag.color=range[4] and Color{r=247,g=163,b=80} or Color{r=55,g=165,b=167}
 end
 app.frame=s.frames[1]
-s:saveAs(app.params.output or id.."/"..view..".aseprite")
+s:saveAs(app.params.output or id.."/"..(past and "past" or view)..".aseprite")
 print(("DRAWN %s %d cels %d frames"):format(view,#s.cels,frame))

@@ -17,6 +17,7 @@ static var atlas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("
 var track := Track.new("side",atlas)
 var _offset := -Vector2(track.view.origin[0],track.view.origin[1])
 var _portrait := false
+var portrait_sheet := SHEET
 var seated := false
 var ledger_open := false
 var _cloth := "belt"
@@ -175,7 +176,7 @@ func draw_body(actor: Node2D) -> void:
 	# would otherwise show in the narrow gap between the wood and the wall.
 	if not _portrait:rect.size.y = 109-_at.y-_offset.y
 	var split := track.name in SPLIT or _cloth!="belt"
-	actor.draw_texture_rect_region(BACK if split else SHEET,Rect2(_offset,rect.size),rect)
+	actor.draw_texture_rect_region(BACK if split else portrait_sheet,Rect2(_offset,rect.size),rect)
 
 func draw_work(props: Node2D) -> void:
 	if book_on_bar():props.draw_texture(LEDGER,Vector2(90,106))
