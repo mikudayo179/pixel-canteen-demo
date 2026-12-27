@@ -75,6 +75,8 @@ func _run() -> void:
 	await _capture("door")
 	# Exercise the original full V4 event sequence, including its art cues.
 	# New saves and the shorter service are covered by immersion.tscn.
+	if not current_edition or not continuous or "--v2" in OS.get_cmdline_user_args():
+		GameState.story.run.erase("service_first")
 	if not current_edition:GameState.story.run.erase("paced")
 	if not continuous:GameState.story.run.erase("continuous")
 	await _press(get_tree().current_scene.enter)

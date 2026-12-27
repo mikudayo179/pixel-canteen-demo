@@ -9,9 +9,9 @@
 |1 · 十点五十 noodles|周三上午　·　佐伯食堂|lin|wrist|||
 |1 · 工装检验牌 wrist|内侧案板　·　午市前|lin|选择 → reader＋read、giveback|||
 |1 · 只读原号 reader|吧台下　·　旧终端|lin|查物 ×2 → outside|||
-|1 · 铜网外 outside|佐伯食堂　·　门里门外|day|boxes|当晚，给师徒三人装饭|boxes|
-|1 · 原件归还 giveback|内侧案板　·　营业前|lin|boxes|当晚，给师徒三人装饭|boxes|
-|2 · 不吃葱的那桌 boxes|当晚　·　佐伯食堂|bar|查物 ×2 → eleven|几天后，再见那两个徒弟|onion|
+|1 · 铜网外 outside|佐伯食堂　·　门里门外|day|boxes|当晚，两个徒弟来了|boxes|
+|1 · 原件归还 giveback|内侧案板　·　营业前|lin|boxes|当晚，两个徒弟来了|boxes|
+|2 · 不吃葱的那桌 boxes|当晚　·　佐伯食堂|bar|已交餐免查，预订或旧档查物 ×2 → eleven|几天后，再见那两个徒弟|onion|
 |2 · 十一点五十七 eleven|几天后　·　晚饭|bar|leaflet|||
 |2 · 床底下的凭条 leaflet|食堂　·　结账|bar|home|收摊，回家给老同事回话||
 |2 · 家里 home|换乘口通话后　·　住所|home|选择 → hole＋checked、dream|||
@@ -21,20 +21,20 @@
 |2 · 一车被子 blanket|当年　·　公司值班室|office|partner|回到食堂，等魏师傅来||
 |2 · 再给两成 partner|现在　·　梦醒当天傍晚|bar|oldbill|||
 |2 · 一张合领单 oldbill|食堂　·　排风扇响|bar|curtain|||
-|3 · 从门口能看见吗 curtain|食堂　·　隔天有验件车|owner|tell|仅收店时停||
+|3 · 从门口能看见吗 curtain|食堂　·　隔天有验件车|owner|lend|仅收店时停||
 |3 · 代收 tell|食堂　·　客人走后|owner|选择 → confide＋told、quiet|||
 |3 · 找人 confide|食堂　·　吧台尽头|owner|report|||
 |3 · 最后一张桌 quiet|打烊后　·　食堂|bar|report|||
-|3 · 那一年，后面那些 report|退钱那年　·　公司|office|six|||
+|3 · 那一年，后面那些 report|退钱那年　·　公司|office|six|仅收店时停||
 |3 · 两处签名 six|次日　·　担保部|office|reply|||
-|3 · 回信 reply|几周后　·　公司|office|father（told）、lend|||
-|3 · 想找的是谁 father|现在　·　食堂|owner|lend|明早再答复魏师傅|light|
-|3 · 明天照常 lend|次日　·　开门前|day|选择 → uniform＋lent、football|||
+|3 · 回信 reply|几周后　·　公司|office|father（told）、lend（legacy_table）、record|仅收店时停||
+|3 · 想找的是谁 father|现在　·　食堂|owner|lend（legacy_table）、record|回家，给那封旧信补一句话||
+|3 · 窗边那桌 lend|次日晚饭前　·　靠窗那桌|day|选择 → uniform＋lent、football|||
 |3 · 翻起来的凳子 uniform|当晚　·　八点四十|bar|ribs|隔天，给他们装排骨||
 |3 · 没撒葱 football|当晚　·　七点|bar|ribs|隔天，给他们装排骨||
 |3 · 二十二 ribs|隔天　·　第一趟排骨|bar|查物 ×3 → projector（lent）、together|||
-|3 · 人齐了 projector|一个礼拜后　·　食堂|owner|record|回家找出那封信||
-|3 · 人齐了 together|一个礼拜后　·　食堂|owner|record|回家找出那封信|replay|
+|3 · 人齐了 projector|一个礼拜后　·　食堂|owner|record（legacy_table）、tell|收起放映器，跟修一算算那张桌||
+|3 · 人齐了 together|一个礼拜后　·　食堂|owner|record（legacy_table）、tell|收起放映器，跟修一算算那张桌|replay|
 |3 · 没发出去的那份 record|夜里　·　住所|home|fish|||
 |3 · 请再走一遍 fish|小时候　·　东口黄棚|east|heads|||
 |3 · 十一个 heads|东口　·　试车那天|east|查物 ×2 → first|||
@@ -50,8 +50,8 @@
 |4 · 十分钟 ten|食堂　·　收摊饭|bar|child|||
 |4 · 那个小姑娘 child|食堂　·　隔壁落闸|bar|father_msg|||
 |4 · 下午场 father_msg|十分钟到了　·　卷门下|bar|选择 → invite＋movie、safe＋safe、flat|||
-|4 · 只问一回 invite|食堂　·　门边|bar|flat|||
-|4 · 一句话 safe|食堂　·　门边|bar|flat|||
+|4 · 只问一回 invite|食堂　·　门边|bar|mei|周六早上，给梅姐腾张椅子||
+|4 · 一句话 safe|食堂　·　门边|bar|mei|周六早上，给梅姐腾张椅子||
 |4 · 那一年，旧港的房 flat|当年　·　湊看房|port|mei|周六早晨，开门||
 |5 · 多出来的五天 mei|周六早晨　·　门槛|day|shoes|||
 |5 · 那一年，六个早班 shoes|旧港　·　梅姐领到工鞋那天|port|ladder|||
@@ -61,8 +61,8 @@
 |5 · 门外 own|食堂　·　午前|day|qiu|晚饭前，收起折页||
 |5 · 北线的夜饭 qiu|周六　·　晚饭前|bar|handoff|||
 |5 · 六点一刻 handoff|食堂　·　铃响|bar|选择 → relay＋relayed、leave_msg|||
-|5 · 捎句话 relay|食堂　·　门口|bar|tickets（movie）、safe_msg（safe）、wash（private）、no_wash|||
-|5 · 一天多少钱 leave_msg|食堂　·　门口|bar|tickets（movie）、safe_msg（safe）、wash（private）、no_wash|||
+|5 · 捎句话 relay|食堂　·　门口|bar|tickets（movie）、safe_msg（safe）、wash（private）、no_wash|仅收店时停||
+|5 · 一天多少钱 leave_msg|食堂　·　门口|bar|tickets（movie）、safe_msg（safe）、wash（private）、no_wash|仅收店时停||
 |5 · 两张便宜票 tickets|周六　·　单独跟修一说|owner|wash|||
 |5 · 报平安 safe_msg|周六　·　单独跟修一说|owner|wash|||
 |5 · 按趟算 no_wash|周六　·　收摊前|bar|noodle|周日，给梅姐下面||
@@ -95,7 +95,7 @@
 |5 · 没有招牌的交易所 talk|月底　·　菜单背面|bar|没有招牌的交易所|||
 |5 · 两张收条 after_c|周六　·　第六天|depot|shoe|||
 |5 · 自己的名字 shoe|两个月后　·　佐伯食堂|bar|自己的名字|||
-|5 · 够我收钱了 payment|周末　·　两班都交了饭钱|bar|选择 → sell＋sold、stop|||
+|5 · 够我收钱了 payment|周末　·　两班都交了饭钱|bar|已递餐沿用现场决定，未递餐选择 → sell＋sold、stop|||
 |5 · 两分钟 sell|次日　·　六点一刻|bar|rent|||
 |5 · 量门 rent|月底　·　隔壁厨房|bar|选择 → sublet、cargo＋kept|||
 |5 · 两格票 cargo|屋顶　·　装车后|roof|选择 → 查物 ×2 → ask、short|||

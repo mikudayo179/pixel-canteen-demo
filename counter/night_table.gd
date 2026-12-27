@@ -36,7 +36,9 @@ func present(row: Dictionary, flow, prop: Node2D, actors: Dictionary) -> void:
 	match layout:
 		"table_bill","matchday":
 			projecting = flow.state.id=="together"
-			var third := false
+			# A reservation slip is not a third meal. Old saves only show it
+			# while the inspection is visible, even after rewinding.
+			var third: bool = flow.state.id=="boxes" and flow.matches("packed,!old_boxes")
 			for i in flow.state.seen:
 				match flow.page.items[i].name:
 					"扣好放映器":projecting = true

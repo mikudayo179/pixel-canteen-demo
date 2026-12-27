@@ -6,6 +6,11 @@ func _run() -> void:
 	var swap := _begin_cast("night_cast")
 	if not _check_models() or not _check_faces(FANS+[MATE]) or not _contact():return
 	if not await _chapter():return
+	# The legacy branch ends at record, which now brings a courier.
+	# Verify the real visit first, then test injected actor rosters in isolation.
+	await _open(0)
+	if not _check(daily.feature=="courier" and daily.data.cast.mint.id=="courier","record brings the courier before the reunion"):return
+	GameState.story.run.tasks.erase("serial")
 	var titles := {"fan_four":"老四","fan_box":"熟客","fan_roll":"卷袖","fan_cap":"针织帽",MATE:"老搭档"}
 	if not await _serve_cast(titles,[["fan_four","fan_box","fan_roll"],["fan_cap",MATE]],swap):return
 	print("NIGHT_CAST_PASS ",_assertions," checks ",_visited)
@@ -79,6 +84,20 @@ func _table() -> bool:
 	_open_page("boxes",8)
 	if not _check(_has_group() and cast.actors.has("saeki"),"owner at next table"):return false
 	await _take_shot("steal",21,54)
+	# A new booking leaves no meal. A served order stays visible on
+	# returning to this shot and has no second packing prompt.
+	_open_page("boxes",8)
+	director._inspect(0)
+	if not _check(not cast._night._third_box and not cast._night.projecting,"booking only, no meal"):return false
+	director._inspect(1)
+	if not _check(not cast._night._third_box and cast._night.projecting,"booking is still not food"):return false
+	director.flow.state.flags.packed = true
+	_open_page("boxes",8)
+	if not _check(cast._night._third_box and not director.flow.inspecting(),"already served, no second handoff"):return false
+	if not await _reload():return false
+	if not _check(cast._night._third_box and not director.flow.inspecting(),"the packed box stays on reload"):return false
+	director.flow.state.flags.erase("packed")
+	director.flow.state.flags.old_boxes = true
 	for first in [1,0]:
 		_open_page("boxes",8)
 		director._inspect(first)
@@ -184,6 +203,12 @@ func _branch(lent: bool) -> bool:
 		if not _check(cast.actors.fan_four.event=="borrow","correct chopsticks in replay"):return false
 	while not director.flow.at_last_line():director._forward()
 	if not _check(director._interlude(),"choose when to go home"):return false
+	var page: String = director.flow.state.id
+	var cursor: int = director.flow.state.line
+	director._select(0)
+	if not _check(director.flow.state.id=="tell" and cast.actors.is_empty() and cast._night.layout.is_empty(),"clear before asking about the letter"):return false
+	director.flow.state.flags.legacy_table = true
+	_open_page(page,cursor)
 	director._select(0)
 	return _check(director.flow.state.id=="record" and cast.actors.is_empty() and cast._night.layout.is_empty(),"clear on next scene")
 

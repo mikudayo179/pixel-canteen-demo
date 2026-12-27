@@ -25,14 +25,14 @@ def visible(row, choices):
 def check_supper(rows, version):
     keys = "order salt cache nutrition payment chip parcel window".split()
     sizes = []
-    if version == "supper":
+    if version in ("supper", "supper_v2"):
         keys.remove("window")
     for values in product(*(["ABC"] * 6 + ["AB"] * (len(keys) - 6))):
         answers = dict(zip(keys, values))
         scene = [x for x in rows if visible(x, answers)]
         actions = [x["act"] for x in scene if "act" in x]
         assert actions.count("unlock") == 1 and actions[-1] == "end", answers
-        if version == "supper":
+        if version in ("supper", "supper_v2"):
             assert all(row.get("choice") not in ("window", "last_call") for row in scene)
             assert "last_call" not in actions
             assert ("box" in actions) == (answers["parcel"] == "B")
@@ -176,6 +176,10 @@ def table(book):
             label = "查物 ×" + str(len(scene["items"])) + " → " + label
         if scene.get("choices"):
             label = "选择 → " + label
+        if key == "boxes":
+            label = "已交餐免查，预订或旧档" + label
+        if key == "payment":
+            label = "已递餐沿用现场决定，未递餐" + label
         fields = [str(scene["chapter"]) + " · " + scene["title"] + " " + key,
                   scene["place"], scene["shot"], label, scene.get("break_after", "仅收店时停" if scene.get("night_pause") else ""), scene.get("counter_note", "")]
         lines.append("|" + "|".join(fields) + "|")
@@ -189,7 +193,7 @@ if __name__ == "__main__":
     if not __debug__:
         parser.error("Run without -O to enable assertions")
     check_supper(read("tuesday")["events"], "tuesday")
-    for version in ("supper_v1", "supper"):
+    for version in ("supper_v1", "supper_v2", "supper"):
         check_supper(read(version), version)
     data = read("mainline")
     check_mainline(data)

@@ -22,8 +22,22 @@ func open(saved: Dictionary, tuesday: Dictionary) -> void:
 		for key in ["consult_owner", "chase", "drawer"]:
 			if tuesday.has(key):
 				state.flags[key] = true
+		state.service_version = 1
 		_enter(START)
 	else:
+		if not state.has("service_version"):
+			if state.id in ["tell","confide","quiet","report","six","reply","father","lend","uniform","football","ribs","projector","together"]:
+				state.flags.legacy_table = true
+			# Saves inside the original doorstep conversation still have the
+			# private cutaway before the next break, whichever answer was given.
+			if state.id in ["father_msg","invite","safe"]:
+				state.flags.legacy_door = true
+			# Preserve the old inspection at its own cursor, including free order.
+			if state.id in ["boxes","eleven"]:
+				state.flags.old_boxes = true
+				if state.id=="eleven" or 0 in state.get("seen",[]):
+					state.flags.packed = true
+			state.service_version = 1
 		_enter(state.id, true)
 
 func matches(condition: String) -> bool:
@@ -42,6 +56,40 @@ func _enter(id: String, restoring := false) -> void:
 			state.serial = "reported" if state.flags.has("read") else "returned"
 		if id == FORK:
 			state.before_sunday = state.flags.duplicate()
+	if matches("legacy_table") and id in ["tell","father","lend","projector","together","record"]:
+		page = page.duplicate(true)
+		match id:
+			"tell":
+				page.lines[0] = "?checked|修一翻过折页。我画的那几只小孔旁边，刚添了“代收”两个字。"
+				page.lines[1] = "?!checked|我在折页背面写了“代收”。修一凑过来看。"
+				page.lines[2] = "陆闻|替人作证惹上麻烦，连封申诉信都得送上楼。要是这儿能代收……"
+			"father":page.break_after = "明早再答复魏师傅"
+			"lend":page.lines[0] = "“代收”那两个字被划掉了。门上还空着。魏师傅带了另外三个人的准信，来问今晚。"
+			"projector","together":page.break_after = "回家找出那封信"
+			"record":page.lines[0] = "收完碗回到家，那封旧信还在屏幕上。"
+	if matches("legacy_door") and id in ["invite","safe"]:
+		page = page.duplicate(true)
+		page.next = "flat"
+		page.erase("break_after")
+	if id=="boxes" and matches("old_boxes"):
+		page = page.duplicate(true)
+		page.lines[0] = "两个年轻人来吃饭。第三盒带走。师傅在家试衣裳，说要叫人一眼看出她是带班的。"
+		page.items[0] = {"name":"装好第三盒","detail":"两只辣椒压进饭底下。橡皮筋往盒上绕了一圈。"}
+	elif id=="boxes" and matches("packed"):
+		# The handoff happened at the counter. Don't ask to pack it again.
+		page = page.duplicate(true)
+		page.erase("items")
+		page.lines[0] = "两个年轻人来吃饭。高个子捧着第三盒没动筷子。师傅在家试衣裳，要叫人一眼看出她是带班的。"
+	elif id=="eleven" and matches("packed"):
+		page = page.duplicate(true)
+		page.lines[0] = "小徒弟|老板，上回我那份，那俩辣椒你给我搁哪儿了？"
+		page.lines[1] = "陆闻|带走那盒里。"
+		page.lines[2] = "小徒弟|我就知道。还骗我说这家没辣椒。"
+	elif id=="stop" and matches("served_runner"):
+		page = page.duplicate(true)
+		page.place = "车站发车时　·　食堂"
+		page.lines[0] = "他从车窗背后朝我晃了晃饭盒。"
+		page.lines[1] = "隔壁的租还差一截。我拿抹布揩掉杯底那圈水。"
 	lines.clear()
 	for text: String in page.lines:
 		# A gated line may contain a speaker as well as the actual words.
@@ -89,6 +137,8 @@ func inspect(index: int) -> bool:
 	if not page.get("free_order",false) and index != pending_item():
 		return false
 	state.seen.append(index)
+	if state.id=="boxes" and index==0 and matches("old_boxes"):
+		state.flags.packed = true
 	return true
 
 func next(index := -1) -> bool:
@@ -119,7 +169,7 @@ func next(index := -1) -> bool:
 func advance_service_pause() -> void:
 	if not service_pause() or not next():
 		return
-	if state.id=="thursday" and state.get("retry_from_pause",false):
+	if state.id=="thursday" and (state.get("retry_from_pause",false) or matches("expand,!movie")):
 		# The bridge routes use the same business flags with no movie detour.
 		for route: Dictionary in book.bridge.routes:
 			if matches(route.get("if","")):

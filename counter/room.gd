@@ -293,13 +293,17 @@ func _order_text(key: String) -> String:
 		detail += "   /   " + order.recipe_name
 	return "%s   %s\n%s" % [order.request_label(),order.preference_hint(),detail]
 
+# Meals picked up at the door do not spend forty minutes dining in.
+func _minutes_for(_key: String, ordinary: int) -> int:
+	return ordinary
+
 func _act() -> void:
 	var key := selected
 	if not shift.orders.has(key) or shift.payments.has(key):
 		return
 	if not shift.accepted.has(key):
 		shift.take(key)
-		GameState.spend_minutes(10)
+		GameState.spend_minutes(_minutes_for(key, 10))
 		_save()
 		_focus(key)
 		return
@@ -332,7 +336,7 @@ func _arrived() -> void:
 		cast.cook.look = -1
 		if shift.payments.has(key):
 			_notice("%s    •    %d/5     +$%d" % [_name_of(key),shift.ratings[key],shift.payments[key]])
-		GameState.spend_minutes(40)
+		GameState.spend_minutes(_minutes_for(key, 40))
 		_after_plate(key)
 		_save()
 
@@ -376,7 +380,7 @@ func _start(id: String, extra: String) -> void:
 		recipes.set_feedback(problem)
 		return
 	cast.cook.visual.perform("start")
-	GameState.spend_minutes(15)
+	GameState.spend_minutes(_minutes_for(shift.assigned[_active_tool], 15))
 	_save()
 	_close_recipes()
 	_notice(tr("点亮的刻度之间点击，可提高品质。"))

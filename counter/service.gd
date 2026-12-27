@@ -34,12 +34,21 @@ func setup(profiles: Dictionary, kitchen: Dictionary) -> void:
 		_restore(GameState.sitting)
 		return
 	var stock := GameState.inventory.duplicate()
-	for key: String in people:
+	# A preordered shared dish gets its ingredients before walk-ins. The
+	# reservation is a planning copy. Only start() spends real inventory.
+	var queue := people.duplicate()
+	for seat: String in people:
+		if profiles[seat].get("reserved_dish",false):
+			queue.erase(seat)
+			queue.push_front(seat)
+	for key: String in queue:
 		var profile: Dictionary = profiles[key]
 		var options := GameState.active_menu.duplicate()
 		if profile.dish in options:
 			options.erase(profile.dish)
 			options.push_front(profile.dish)
+		if profile.get("reserved_dish",false):
+			options = options.filter(func(id):return id==profile.dish)
 		for id: String in options:
 			var recipe: Dictionary = GameState.catalog.recipes[id]
 			if not stations.has(recipe.station) or not _reserve(stock, GameState.catalog.cost(id)):
@@ -83,6 +92,15 @@ func tickets() -> Dictionary:
 
 func tool_for(key: String) -> String:
 	return GameState.catalog.recipes[orders[key].recipe_id].station
+
+# Can an extra be offered without using another guest's last portion?
+func spare_for(key: String, extra: String) -> bool:
+	var stock := GameState.inventory.duplicate()
+	for guest: String in orders:
+		if guest in assigned.values() or guest==carrying or orders[guest].outcome!="open":continue
+		if not _reserve(stock,GameState.catalog.cost(orders[guest].recipe_id,extra if key==guest else "")):
+			return false
+	return true
 
 func start(tool: String, id: String, extra: String) -> String:
 	var recipe: Dictionary = GameState.catalog.recipes.get(id, {})

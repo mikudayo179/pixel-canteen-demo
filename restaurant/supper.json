@@ -4,33 +4,6 @@
     "act": "chop"
   },
   {
-    "n": 30,
-    "who": "owner",
-    "expressions": {
-      "saeki": "纠正"
-    },
-    "text": "葱切得太细了。",
-    "en": "You’re slicing those scallions too thin."
-  },
-  {
-    "n": 31,
-    "who": "cook",
-    "expressions": {
-      "saeki": "倾听"
-    },
-    "text": "细的不行吗？",
-    "en": "What's wrong with thin?"
-  },
-  {
-    "n": 32,
-    "who": "owner",
-    "expressions": {
-      "saeki": "说明"
-    },
-    "text": "下锅就没了。",
-    "en": "It'll vanish in the pan."
-  },
-  {
     "n": 34,
     "act": "ledger"
   },
@@ -43,13 +16,13 @@
     "act": "enter mint"
   },
   {
-    "n": 41,
-    "text": "背箱子的客人收起雨披，箱角险些蹭上门框。",
-    "en": "A man folds up his raincoat. The case on his back nearly clips the doorframe.",
-    "gestures": {
-      "tao": "signal",
-      "saeki": "door"
-    }
+    "n": 30,
+    "who": "owner",
+    "expressions": {
+      "saeki": "纠正"
+    },
+    "text": "头一碗你来。我收钱。",
+    "en": "First bowl’s yours. I’ll take the money."
   },
   {
     "n": 42,
@@ -58,9 +31,12 @@
       "tao": "反问",
       "saeki": "倾听"
     },
-    "text": "老佐，你这墙又加厚了？刚进门，耳朵里就嘟一声。",
-    "en": "Saeki, did you thicken the walls again? One step in and my earpiece goes beep.",
-    "alias": "背箱子的客人"
+    "text": "老佐，刚进门，耳机又哑了。",
+    "en": "Saeki, one step in and my earpiece goes dead again.",
+    "alias": "背箱子的客人",
+    "gestures": {
+      "tao": "signal"
+    }
   },
   {
     "n": 43,
@@ -71,8 +47,8 @@
     "expressions": {
       "saeki": "淡答"
     },
-    "text": "墙没动过，陶叔。",
-    "en": "Same old walls, Uncle Tao."
+    "text": "陶叔，要接着干？门外能听见。",
+    "en": "Still working, Uncle Tao? Try outside."
   },
   {
     "n": 44,
@@ -80,13 +56,13 @@
     "expressions": {
       "tao": "打趣"
     },
-    "text": "还是你这儿好。一坐下就下班。",
-    "en": "That’s why I like it here. Sit down, clock off."
+    "text": "不去。进了这门就下班。",
+    "en": "No thanks. In here I’m off duty."
   },
   {
     "n": 51,
-    "text": "修一拿下巴指了指靠灶的位子。陶叔把肩带往下一卸。",
-    "en": "Saeki nods toward the stool by the stove. Tao slips the strap off his shoulder.",
+    "text": "修一往灶边一指，陶叔卸了肩带。",
+    "en": "Saeki nods toward the stove. Tao slips off the strap.",
     "gestures": {
       "tao": "unload",
       "saeki": "chin"
@@ -97,36 +73,13 @@
     "act": "seat mint"
   },
   {
-    "n": 54,
-    "text": "陶叔把拆解箱拖到脚边。左手往台上一搁，咔。",
-    "en": "Tao pulls the kit up beside his feet. His left hand hits the counter with a click.",
-    "gestures": {
-      "tao": "knock"
-    }
-  },
-  {
-    "n": 55,
-    "text": "手腕卡了？",
-    "en": "Wrist sticking?",
-    "who": "cook"
-  },
-  {
-    "n": 57,
-    "text": "下雨就犯懒。跟我一样。",
-    "en": "Lazy when it rains. Like me.",
-    "who": "mint",
-    "gestures": {
-      "tao": "flex"
-    }
-  },
-  {
     "n": 60,
     "who": "mint",
     "expressions": {
       "tao": "点单"
     },
-    "text": "老样子。",
-    "en": "The usual."
+    "text": "老样子。盐少搁点啊。",
+    "en": "The usual. Easy on the salt."
   },
   {
     "n": 61,
@@ -158,24 +111,6 @@
     },
     "text": "他没问。",
     "en": "He didn't ask."
-  },
-  {
-    "n": 64,
-    "who": "cook",
-    "expressions": {
-      "player": "反问"
-    },
-    "text": "我现在在问。",
-    "en": "I'm asking now."
-  },
-  {
-    "n": 66,
-    "who": "mint",
-    "expressions": {
-      "tao": "点单"
-    },
-    "text": "盐少搁点。豆腐嘛，照老规矩……",
-    "en": "Easy on the salt. And the tofu, same as always…"
   },
   {
     "n": 67,
@@ -218,8 +153,8 @@
     "expressions": {
       "tao": "打趣"
     },
-    "text": "改天吧。我今儿就惦记那口汤。",
-    "en": "Another time. I came for the broth tonight."
+    "text": "改天吧。今儿就惦记那口汤，底下多卧块豆腐。",
+    "en": "Maybe next time. Soup today, with an extra piece of tofu at the bottom."
   },
   {
     "n": 73,
@@ -228,22 +163,16 @@
     "expressions": {
       "saeki": "代点"
     },
-    "text": "比别人多一块。汤面。",
-    "en": "One more than everybody else. In noodle soup."
-  },
-  {
-    "n": 74,
-    "when": "order:C",
-    "who": "mint",
-    "expressions": {
-      "tao": "自嘲"
-    },
-    "text": "这下教过了啊。",
-    "en": "There. Now you know."
+    "text": "汤面，多块豆腐。搁碗底。",
+    "en": "Noodle soup. Extra tofu at the bottom."
   },
   {
     "n": 75,
     "act": "serve mint tofu"
+  },
+  {
+    "n": 75,
+    "act": "first_bite"
   },
   {
     "n": 84,
@@ -276,8 +205,8 @@
     "gestures": {
       "saeki": "rise"
     },
-    "text": "行，不坏。",
-    "en": "Yeah, pretty good."
+    "text": "嗯，就这个味儿。",
+    "en": "Mm. That’s the stuff."
   },
   {
     "n": 91,
@@ -295,6 +224,29 @@
   {
     "n": 92,
     "act": "water"
+  },
+  {
+    "n": 54,
+    "text": "陶叔伸手来接水。手腕里咔的一响。",
+    "en": "Tao reaches for the water. His wrist clicks.",
+    "gestures": {
+      "tao": "knock"
+    }
+  },
+  {
+    "n": 55,
+    "text": "手腕卡了？",
+    "en": "Wrist sticking?",
+    "who": "cook"
+  },
+  {
+    "n": 57,
+    "text": "下雨就犯懒。跟我一样。",
+    "en": "Lazy when it rains. Like me.",
+    "who": "mint",
+    "gestures": {
+      "tao": "flex"
+    }
   },
   {
     "n": 93,
@@ -335,8 +287,8 @@
     "expressions": {
       "tao": "解释"
     },
-    "text": "配送机卡在屋檐上，响了二十分钟。我给它摘下来，它倒要扫我的脸。",
-    "en": "A delivery drone got stuck on the eaves. Twenty minutes of beeping. I got it down and it tried to scan my face.",
+    "text": "配送机卡在屋檐上。我给它摘下来，它倒要扫我的脸。",
+    "en": "Delivery drone caught in the eaves. I get it down and it tries to scan my face.",
     "requires_choice": "parcel"
   },
   {
@@ -346,8 +298,8 @@
       "tao": "打趣",
       "saeki": "思量"
     },
-    "text": "它说我没授权，要记我一笔。我把配送机的电断了。你说，它还记得我吗？",
-    "en": "Said I wasn’t authorized, that it’d log me. I shut the drone off. Think it still remembers me?",
+    "text": "我一把拔了电池。你说，还能记我一笔吗？",
+    "en": "I yanked the battery out. Think it can still write me up?",
     "requires_choice": "parcel",
     "gestures": {
       "tao": "cheek"
@@ -397,19 +349,8 @@
       "player": "遮掩",
       "tao": "挑眉"
     },
-    "text": "……猜的。",
-    "en": "...A guess.",
-    "requires_choice": "parcel"
-  },
-  {
-    "n": 120,
-    "when": "cache:A",
-    "who": "mint",
-    "expressions": {
-      "tao": "打趣"
-    },
-    "text": "你这猜得还挺专业。",
-    "en": "That's a professional guess.",
+    "text": "我就那么一猜。",
+    "en": "Just guessing.",
     "requires_choice": "parcel"
   },
   {
@@ -534,6 +475,10 @@
     "act": "serve green"
   },
   {
+    "n": 134,
+    "act": "outside"
+  },
+  {
     "n": 505,
     "act": "finish green"
   },
@@ -544,10 +489,6 @@
   {
     "n": 507,
     "act": "exit green"
-  },
-  {
-    "n": 134,
-    "act": "outside"
   },
   {
     "n": 139,
@@ -562,8 +503,8 @@
     "gestures": {
       "jiang": "ceiling"
     },
-    "text": "她一脚跨进门，伞柄嘀了一声。伞尖又开始往下滴水。",
-    "en": "As she steps inside, the handle beeps. Water starts dripping from the tip again."
+    "text": "雨伞一进门就嘀了一声，伞尖又往下滴水了。",
+    "en": "An umbrella chirps as it comes in. Water starts dripping off the tip again."
   },
   {
     "n": 145,
@@ -579,14 +520,8 @@
   {
     "n": 146,
     "who": "cook",
-    "text": "没有。",
-    "en": "No."
-  },
-  {
-    "n": 148,
-    "text": "等等，给你找个桶。",
-    "en": "Hang on. Let me find a bucket.",
-    "who": "cook"
+    "text": "没。等等，我给你找个桶。",
+    "en": "No. Hang on, let me find a bucket."
   },
   {
     "n": 153,
@@ -594,22 +529,11 @@
   },
   {
     "n": 153,
-    "text": "修一已经把桶拎过来了。",
-    "en": "Saeki already has one in his hand.",
+    "text": "修一的桶已经递到了。",
+    "en": "Saeki’s already there with a bucket.",
     "gestures": {
       "saeki": "pail"
     }
-  },
-  {
-    "n": 154,
-    "who": "amber",
-    "expressions": {
-      "jiang": "致谢",
-      "saeki": "默许"
-    },
-    "text": "谢谢。",
-    "en": "Thank you.",
-    "alias": "撑伞的客人"
   },
   {
     "n": 155,
@@ -641,23 +565,11 @@
   },
   {
     "n": 164,
-    "text": "我顺着他的目光看过去。那张凳子的漆已经磨光了。",
-    "en": "I follow his gaze. The varnish on that stool has worn away.",
+    "text": "那张凳子，椅面已经磨得发亮。",
+    "en": "The seat is worn to a shine.",
     "gestures": {
       "saeki": "place"
     }
-  },
-  {
-    "n": 166,
-    "expressions": {
-      "jiang": "核对",
-      "saeki": "看座位"
-    },
-    "gestures": {
-      "saeki": "bar"
-    },
-    "text": "她把腕屏转给我看。字都灰了。",
-    "en": "She turns her wrist so I can see. The text has gone gray."
   },
   {
     "n": 167,
@@ -665,8 +577,8 @@
     "gestures": {
       "jiang": "readout"
     },
-    "text": "怎么还停在七点十二……",
-    "en": "Still stuck at seven twelve…",
+    "text": "……怎么灰了？还停在七点十二。",
+    "en": "…Why’s it grey? Still says 7:12.",
     "alias": "撑伞的客人"
   },
   {
@@ -675,18 +587,9 @@
     "gestures": {
       "jiang": "numbers"
     },
-    "text": "那会儿还差七克蛋白质。您看……我能吃什么？",
-    "en": "I was seven grams short on protein then. What can I have?",
+    "text": "那会儿还差七克蛋白质。您看，我能吃什么？",
+    "en": "I was seven grams short on protein. What can I have?",
     "alias": "撑伞的客人"
-  },
-  {
-    "n": 172,
-    "who": "cook",
-    "expressions": {
-      "player": "无奈"
-    },
-    "text": "我这儿没有成分表。",
-    "en": "I don't have a nutrition chart."
   },
   {
     "n": 176,
@@ -764,11 +667,6 @@
     "alias": "撑伞的客人"
   },
   {
-    "n": 197,
-    "text": "我舀了半勺热汤，取了颗鸡蛋。",
-    "en": "I dip out half a ladle of broth and take an egg."
-  },
-  {
     "n": 198,
     "act": "crack"
   },
@@ -778,15 +676,9 @@
     "expressions": {
       "jiang": "意外"
     },
-    "text": "……它还是液体。",
-    "en": "...It's still liquid.",
+    "text": "……鸡蛋是流的？",
+    "en": "…Eggs are runny?",
     "alias": "撑伞的客人"
-  },
-  {
-    "n": 203,
-    "who": "cook",
-    "text": "刚敲开的。",
-    "en": "Just cracked it."
   },
   {
     "n": 204,
@@ -807,15 +699,8 @@
     "expressions": {
       "jiang": "专注"
     },
-    "text": "勺里的蛋清慢慢变白，边缘卷了起来。",
-    "en": "The white clouds over in the ladle. The edges curl."
-  },
-  {
-    "n": 213,
-    "who": "amber",
-    "text": "营养课上考过这个。",
-    "en": "We had this on a nutrition test.",
-    "alias": "撑伞的客人"
+    "text": "热汤一晃，勺里的蛋清从边上白了起来。",
+    "en": "The broth ripples. The egg in my ladle turns white at the edges."
   },
   {
     "n": 215,
@@ -823,14 +708,18 @@
     "expressions": {
       "jiang": "迟疑"
     },
-    "text": "……头一回见真的。",
-    "en": "…Never seen it happen, though.",
+    "text": "营养课上考过这个。头一回见真的。",
+    "en": "We had this on a nutrition test. Never seen it happen before.",
     "alias": "撑伞的客人"
   },
   {
     "n": 218,
     "act": "serve amber egg",
     "alias": "撑伞的客人"
+  },
+  {
+    "n": 218,
+    "act": "first_bite"
   },
   {
     "n": 218,
@@ -889,8 +778,8 @@
     "gestures": {
       "jiang": "bite"
     },
-    "text": "她低下头，笑得筷子碰了两下碗沿。",
-    "en": "She laughs into the bowl. Her chopsticks tap the rim twice."
+    "text": "她低头一笑，筷子磕了两下碗沿。",
+    "en": "She ducks her head, laughing. Her chopsticks tap the rim."
   },
   {
     "n": 229,
@@ -898,11 +787,6 @@
     "en": "…Hot.",
     "who": "amber",
     "alias": "撑伞的客人"
-  },
-  {
-    "n": 230,
-    "text": "她搁下筷子，吹了好一会儿，才敢再喝一口。",
-    "en": "She sets down her chopsticks and blows on the soup for a while before trying another sip."
   },
   {
     "n": 263,
@@ -1008,8 +892,8 @@
     "expressions": {
       "player": "反问"
     },
-    "text": "不然呢？",
-    "en": "What else?"
+    "text": "下次来，把这行划掉就行。",
+    "en": "Next time you come in, we’ll cross it off."
   },
   {
     "n": 290,
@@ -1018,18 +902,8 @@
     "expressions": {
       "jiang": "坚持"
     },
-    "text": "别。下回我还想坐这儿呢。",
-    "en": "Please don’t. I’d like to sit here again."
-  },
-  {
-    "n": 292,
-    "when": "payment:B",
-    "who": "amber",
-    "expressions": {
-      "jiang": "确认"
-    },
-    "text": "那我下次带现金。",
-    "en": "I'll bring cash next time."
+    "text": "别。我下回带现金。还想坐这儿呢。",
+    "en": "No, I’ll bring cash next time. I want to sit here again."
   },
   {
     "n": 301,
@@ -1060,37 +934,19 @@
     "act": "door amber"
   },
   {
-    "n": 309,
-    "who": "amber",
-    "expressions": {
-      "jiang": "微笑"
-    },
-    "text": "今天的面不错。",
-    "en": "Good noodles tonight."
-  },
-  {
-    "n": 310,
-    "who": "cook",
-    "expressions": {
-      "player": "微笑"
-    },
-    "text": "谢谢。",
-    "en": "Thanks."
-  },
-  {
     "n": 314,
     "who": "amber",
     "expressions": {
       "jiang": "期待"
     },
-    "text": "周五……可以来吗？",
-    "en": "Can I come back... Friday?"
+    "text": "那，周五还开吗？",
+    "en": "Are you open Friday, then?"
   },
   {
     "n": 315,
     "who": "cook",
-    "text": "来吧，周五也开。",
-    "en": "Sure. We’re open Fridays too."
+    "text": "开。",
+    "en": "We are."
   },
   {
     "n": 306,
@@ -1117,8 +973,8 @@
     "expressions": {
       "saeki": "看座位"
     },
-    "text": "她推门出去。门开的一瞬间，手腕上的屏幕重新亮了起来。十几条通知一起往上跳。",
-    "en": "As she opens the door, her screen lights up. A dozen notifications jump up at once."
+    "text": "门一开，她腕上的屏幕亮了。消息一条接着一条往上跳。",
+    "en": "The door opens. Her wrist lights up, one message after another."
   },
   {
     "n": 323,
@@ -1132,8 +988,8 @@
     "gestures": {
       "saeki": "wipe"
     },
-    "text": "修一擦完了台面，又低头把那张凳子擦了一遍。",
-    "en": "Saeki wipes down the counter, then bends to wipe the stool as well."
+    "text": "台面擦干净了。修一又去擦那张凳子。",
+    "en": "The counter is clean. Saeki goes back to wipe the stool."
   },
   {
     "n": 330,
@@ -1141,8 +997,7 @@
   },
   {
     "n": 328,
-    "text": "他把抹布往围裙里一掖。",
-    "en": "He tucks the cloth into his apron.",
+    "act": "tuck",
     "gestures": {
       "saeki": "tuck"
     }
@@ -1176,10 +1031,6 @@
     "act": "exit red"
   },
   {
-    "n": 330,
-    "act": "lull"
-  },
-  {
     "n": 333,
     "act": "bell"
   },
@@ -1195,8 +1046,8 @@
     "expressions": {
       "saeki": "端详"
     },
-    "text": "白外套湿透了。她先低头看了眼手里那只冷运箱，绿灯还亮着。",
-    "en": "Her white coat is soaked. She checks the cold case in her hand. The light is still green."
+    "text": "白外套湿透了。冷运箱上的绿灯还亮着。",
+    "en": "Her white coat is soaked. The light on the cold case is still green."
   },
   {
     "n": 341,
@@ -1209,15 +1060,15 @@
   {
     "n": 342,
     "who": "violet",
-    "text": "还有吃的吗？",
-    "en": "Any food left?",
+    "text": "汤面还有吗？",
+    "en": "Any noodle soup left?",
     "alias": "白衣客人"
   },
   {
     "n": 343,
     "who": "cook",
-    "text": "有汤面。",
-    "en": "Noodle soup."
+    "text": "有。",
+    "en": "Yes."
   },
   {
     "n": 344,
@@ -1229,6 +1080,44 @@
   {
     "n": 345,
     "act": "seat violet"
+  },
+  {
+    "n": 359,
+    "act": "serve violet",
+    "alias": "白衣客人"
+  },
+  {
+    "n": 359,
+    "act": "first_bite"
+  },
+  {
+    "n": 361,
+    "who": "violet",
+    "expressions": {
+      "lin": "尝味"
+    },
+    "text": "咸。",
+    "en": "Salty.",
+    "alias": "白衣客人"
+  },
+  {
+    "n": 363,
+    "who": "violet",
+    "expressions": {
+      "lin": "放松",
+      "player": "释然"
+    },
+    "text": "别兑水。跑了一身汗，今天正好。",
+    "en": "Don’t water it down. I’ve been running. Today it’s just right.",
+    "alias": "白衣客人"
+  },
+  {
+    "n": 366,
+    "gestures": {
+      "lin": "bowl"
+    },
+    "text": "吃到一半，她把碗往前推了半寸。",
+    "en": "Halfway through, she nudges the bowl forward."
   },
   {
     "n": 347,
@@ -1253,73 +1142,17 @@
     "en": "Saeki tilts his head my way."
   },
   {
-    "n": 359,
-    "act": "serve violet",
-    "alias": "白衣客人"
-  },
-  {
-    "n": 361,
-    "who": "violet",
-    "expressions": {
-      "lin": "尝味"
-    },
-    "text": "咸。",
-    "en": "Salty.",
-    "alias": "白衣客人"
-  },
-  {
-    "n": 362,
-    "text": "我伸手去够汤勺。",
-    "en": "I reach for the ladle."
-  },
-  {
-    "n": 363,
-    "who": "violet",
-    "expressions": {
-      "lin": "放松",
-      "player": "释然"
-    },
-    "text": "别，我跑了一身汗。今天正好。",
-    "en": "Don’t. I’ve been sweating all day. Just right tonight.",
-    "alias": "白衣客人"
-  },
-  {
-    "n": 364,
-    "text": "那下回也这么搁？",
-    "en": "Same again next time?",
-    "who": "cook"
-  },
-  {
-    "n": 365,
-    "who": "violet",
-    "expressions": {
-      "lin": "挑眉",
-      "player": "尴尬"
-    },
-    "text": "下回少点。",
-    "en": "Less next time.",
-    "alias": "白衣客人"
-  },
-  {
-    "n": 366,
-    "gestures": {
-      "lin": "bowl"
-    },
-    "text": "她继续吃面。吃到一半，她把碗往前推了半寸。",
-    "en": "She keeps eating. Halfway through, she pushes her bowl forward half an inch."
-  },
-  {
     "n": 368,
     "who": "violet",
-    "text": "林澄，街口诊所的。以前老借你们那台读头。",
-    "en": "Lin Cheng, from the clinic. I used to borrow that reader.",
+    "text": "林澄，街口诊所的。我以前常来借。",
+    "en": "Lin Cheng, from the clinic. I used to borrow it.",
     "alias": "白衣客人"
   },
   {
     "n": 370,
     "who": "cook",
-    "text": "旧的那台？还在。没接网。",
-    "en": "The old reader? Still there. Offline."
+    "text": "旧读头还在。没接网。",
+    "en": "The old reader’s still here. Offline."
   },
   {
     "n": 371,
@@ -1365,14 +1198,8 @@
   {
     "n": 376,
     "who": "violet",
-    "text": "先别开机。明早我在的时候再试。",
-    "en": "Don’t turn it on yet. Try tomorrow, with me here."
-  },
-  {
-    "n": 379,
-    "who": "violet",
-    "text": "先读出编号就行。不用修。",
-    "en": "Just the number. No repairs."
+    "text": "今晚别开。明早我来了，帮我看看号就行。",
+    "en": "Leave it off tonight. When I come back tomorrow, just check the number for me."
   },
   {
     "n": 383,
@@ -1397,23 +1224,8 @@
       "lin": "观察",
       "player": "愣住"
     },
-    "text": "林澄低头看了一眼。我把手收了回来。",
-    "en": "Lin glances down. I pull my hand back."
-  },
-  {
-    "n": 387,
-    "who": "violet",
-    "text": "退卡键还在左边吧？我上回找了半天。",
-    "en": "Eject’s still on the left, right? Took me ages to find it last time."
-  },
-  {
-    "n": 389,
-    "who": "cook",
-    "expressions": {
-      "player": "认真"
-    },
-    "text": "左边。",
-    "en": "On the left."
+    "text": "林澄朝我手上看了一眼。",
+    "en": "Lin glances at my hand."
   },
   {
     "n": 388,
@@ -1439,8 +1251,8 @@
       "lin": "警告",
       "player": "倾听"
     },
-    "text": "我还得跑两趟夜诊，揣着怕丢。先放你这儿。别联网。",
-    "en": "I’ve got two more calls tonight. I’d rather not lose it. Keep it here, offline."
+    "text": "我还得跑两趟夜诊，揣着怕丢。先放你这儿。",
+    "en": "Two more house calls. I don’t want to lose it. Keep it here for me."
   },
   {
     "n": 393,
@@ -1452,7 +1264,7 @@
     "n": 394,
     "who": "violet",
     "text": "明早十点五十。我赶在送菜的前头来。",
-    "en": "Ten fifty tomorrow morning. I’ll be here before the produce delivery."
+    "en": "10:50 tomorrow morning. I’ll be here before the produce delivery."
   },
   {
     "n": 398,
@@ -1469,8 +1281,8 @@
   },
   {
     "n": 400,
-    "text": "她压下几张钞票。我抽出一张递回去。",
-    "en": "She lays down a few bills. I offer one back.",
+    "text": "她把钱压在碗下。我抽出一张递回去。",
+    "en": "She tucks cash under the bowl. I pull out one note and offer it back.",
     "gestures": {
       "lin": "pay"
     }
@@ -1496,19 +1308,13 @@
   {
     "n": 405,
     "who": "violet",
-    "text": "谁说给你的？给那灶的。",
-    "en": "Who said it was for you? It’s for the stove."
-  },
-  {
-    "n": 407,
-    "who": "violet",
-    "text": "火太小了。煮碗面得等半天。",
-    "en": "The flame’s too low. Takes forever to cook one bowl."
+    "text": "谁说给你的？替我催催那口锅。",
+    "en": "Who says it’s for you? Tell that pot to hurry up."
   },
   {
     "n": 406,
-    "text": "她起身，又往吧台底下看了一眼。",
-    "en": "She gets up and glances under the counter.",
+    "text": "她撑着台面站起身。",
+    "en": "She leans on the counter to stand.",
     "gestures": {
       "lin": "rise"
     }
@@ -1598,16 +1404,6 @@
     "en": "Back inside, I wrap the chip in a clean cloth and put it in the drawer."
   },
   {
-    "n": 424,
-    "when": "chip:C",
-    "who": "cook",
-    "expressions": {
-      "player": "迟疑"
-    },
-    "text": "这个东西……",
-    "en": "This thing..."
-  },
-  {
     "n": 425,
     "when": "chip:C",
     "expressions": {
@@ -1617,25 +1413,6 @@
     "en": "Saeki glances at the chip."
   },
   {
-    "n": 426,
-    "when": "chip:C",
-    "who": "owner",
-    "expressions": {
-      "saeki": "吩咐"
-    },
-    "text": "先包好。",
-    "en": "Wrap it up."
-  },
-  {
-    "n": 427,
-    "when": "chip:C",
-    "expressions": {
-      "saeki": "停手"
-    },
-    "text": "他停了一下。",
-    "en": "He pauses."
-  },
-  {
     "n": 428,
     "when": "chip:C",
     "who": "owner",
@@ -1643,14 +1420,14 @@
       "player": "点头",
       "saeki": "叮嘱"
     },
-    "text": "别在店里开。",
-    "en": "Don't open it here."
+    "text": "先包好。别在店里开。",
+    "en": "Wrap it up. Don’t switch it on in here."
   },
   {
     "n": 429,
     "when": "chip:C",
-    "text": "我没再问。找块干净的布包好芯片，收进抽屉。",
-    "en": "I let it drop. I wrap the chip in a clean cloth and put it in the drawer."
+    "text": "我把芯片包好，收进抽屉。",
+    "en": "I wrap the chip and put it away in the drawer."
   },
   {
     "n": 432,

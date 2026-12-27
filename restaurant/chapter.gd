@@ -15,6 +15,7 @@ var run: Dictionary = {}
 var supper: Array = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/supper.json"))
 
 # Never reinterpret an in-progress first night against a reordered event list.
+var supper_v2: Array = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/supper_v2.json"))
 var supper_v1: Array = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/supper_v1.json"))
 
 func continuous() -> bool:
@@ -22,7 +23,8 @@ func continuous() -> bool:
 
 func night_rows(state: Dictionary) -> Array:
 	if not state.get("paced",false):return tuesday.events
-	return supper if state.get("continuous",false)==true else supper_v1
+	if not state.get("continuous",false):return supper_v1
+	return supper if state.get("service_first",false)==true else supper_v2
 
 func paced() -> bool:
 	return run.get("paced",false) == true
@@ -44,7 +46,7 @@ func contacts() -> Dictionary:
 func begin() -> void:
 	active = true
 	radio = true
-	run = {"paced":true,"continuous":true,"name":tr("陆闻"), "page":0,
+	run = {"paced":true,"continuous":true,"service_first":true,"name":tr("陆闻"), "page":0,
 		"cursor":0,"flags":{},"choices":{},"tasks":{},"memory":{},"ledger":{},"log":{}}
 
 func can_play() -> bool:
@@ -278,6 +280,11 @@ func objective() -> String:
 			return tr("《序列号》  周三 %s  ·  去南边食堂见林澄。") % tuesday.quest.time
 		if mainline_available():
 			if not run.has("cleared_ending"):
+				var mark: Dictionary = run.get("mainline",{})
+				if run.get("counter_note","")=="boxes" and mark.get("id","") in ["outside","giveback"]:
+					return tr("晚饭订了盘煎豆腐。记得留一块。")
+				if mark.get("id","")=="boxes" and run.get("counter_note","")=="onion":
+					return tr("那盒饭，师傅吃上了吗？") if mark.flags.has("packed") else tr("那张订餐单还空着日期。")
 				return tr("收店时接着讲。也可以按 J 先看。")
 			if paced():return tr("今天想做点什么？")
 			return tr("按 J 继续主线，或进店营业。")

@@ -138,8 +138,8 @@ func _show_scene(advancing := false) -> void:
 	chapter.text = "第%s章   /   %s" % ["一二三四五"[number-1],Story.CHAPTERS[number-1]]
 	heading.text = page.title
 	place.text = page.place
-	if closing and flow.state.id=="boxes" and GameState.day_number>2:
-		place.text = "周三那晚　·　佐伯食堂"
+	if closing and flow.state.id=="boxes":
+		place.text = "晚饭时　·　佐伯食堂"
 	elif closing and flow.page.chapter==1:
 		place.text = "回想周三上午　·　佐伯食堂"
 	elif flow.state.id=="noodles" and not preview and GameState.day_number==int(story.tuesday.quest.day):

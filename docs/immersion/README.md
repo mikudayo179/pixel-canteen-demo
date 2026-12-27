@@ -1,6 +1,6 @@
 # 层间食堂 · 12 月 26 日沉浸感重构（历史版本）
 
-新档已改为连续接客。见[最新触发](night.md)、[首夜试读](supper-read.md)和[60 项复核](supper-review.md)。下面的 177 条版由旧档和测试参数 --v1 保留。
+新档已改为连续接客。见[最新触发](night.md)、[首夜试读](service-read.md)和[玩法版复核](service-review.md)。下面的 177 条版由旧档和测试参数 --v1 保留。
 
 [下次制作只读短入口](START.md) · [周二到周五](night.md) · [五章分场](flow.md) · [运行摘录](checks.txt)
 

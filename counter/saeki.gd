@@ -4,6 +4,7 @@ extends "res://counter/house.gd"
 var target := ""
 var script_rows: Array
 var props := preload("res://counter/props.gd").new()
+var serving_first := false
 var ending := false
 var auto_button: Button
 var save_button: Button
@@ -105,6 +106,7 @@ func _service_music() -> void:
 
 func _ready() -> void:
 	script_rows = story.night_rows(story.run)
+	serving_first = story.continuous() and story.run.get("service_first",false)
 	super()
 	$Stage.add_child(props)
 	$Stage.move_child(props,$Stage/Diners.get_index())
@@ -132,6 +134,7 @@ func _ready() -> void:
 			if runtime.has("till") and states.get("amber") in ["door","gone"] and not states.has("violet") and cast.cook.position.x<bar.seats[1]:
 				cast.cook.position.x = bar.seats[1]
 				cast.cook.destination = bar.seats[1]
+		if runtime.has("outside") and serving_first:props.window_caption({})
 		if states.has("amber") and cast.has("amber"):
 			cast.amber.standing = runtime.has("till") or states.amber=="door"
 		_run_script()
@@ -291,7 +294,7 @@ func _run_script() -> void:
 		if action[0]=="finish" and action[1] in ["green","red"]:
 			locked = true
 			_save()
-			await get_tree().create_timer(5.0,false).timeout
+			await get_tree().create_timer(3.3 if serving_first else 5.0,false).timeout
 			locked = false
 		if action[0]=="end":
 			_end_night()
@@ -566,7 +569,8 @@ func _stage(action: PackedStringArray) -> float:
 			if cast[key].lin_art:
 				cast[key].lin_art.enter_with_case()
 			cast[key].move_to(56)
-			return 0.38
+			# Saeki hands over the first order as Tao steps inside.
+			return 0.0 if serving_first and key=="mint" else 0.38
 		"seat":
 			_seat(key)
 			# An order appears after the diner sits, not halfway down to the stool.
@@ -574,6 +578,13 @@ func _stage(action: PackedStringArray) -> float:
 			if story.continuous():
 				settle = 1.1 if key in ["mint","amber"] else 0.95
 			return absf(cast[key].position.x-bar.seats[shift.seat_index(key)])/85.0+settle
+		"first_bite":
+			# Delivery still owns the bowl. Leave the first reaction until it lands.
+			return 0.8
+		"tuck":
+			# Put the cloth away while the next diner enters.
+			if props.owner_art:
+				props.owner_art.caption({"gestures":{"saeki":"tuck"}},false,1)
 		"bell":
 			GameState.chime("open")
 		"water":
@@ -598,7 +609,7 @@ func _stage(action: PackedStringArray) -> float:
 			runtime.outside = true
 			if story.continuous():
 				props.window_caption({})
-				return 1.35
+				return 0.0 if serving_first else 1.35
 		"lull":
 			return 1.25
 		"bucket":
@@ -668,7 +679,7 @@ func _stage(action: PackedStringArray) -> float:
 				runtime.erase("cooler")
 			var seconds := absf(cast[key].position.x-18)/85.0
 			_exit_guest(key)
-			return seconds + (0.55 if story.continuous() else 0.05)
+			return seconds + (0.55 if story.continuous() and not serving_first else 0.05)
 		"wipe":
 			if props.owner_art:cast.cook.look = -1
 			cast.owner.move_to(134)
