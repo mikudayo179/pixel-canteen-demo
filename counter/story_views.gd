@@ -9,10 +9,14 @@ var roof := preload("res://counter/roof.gd").new()
 var depot := preload("res://counter/depot.gd").new()
 var office := preload("res://counter/office.gd").new()
 var east := preload("res://counter/east.gd").new()
+var station := preload("res://counter/station.gd").new()
 var flat := preload("res://counter/flat.gd").new()
 var cinema := preload("res://counter/cinema.gd").new()
 
 func _ready() -> void:
+	station.name = "Station"
+	add_child(station)
+	station.hide()
 	flat.name = "Flat"
 	add_child(flat)
 	flat.hide()
@@ -34,6 +38,7 @@ func _ready() -> void:
 
 func show_view(shot: String) -> void:
 	view = shot
+	station.visible = shot=="shoes"
 	flat.visible = shot=="flat"
 	roof.visible = shot=="roof"
 	depot.visible = shot=="depot"
@@ -43,12 +48,12 @@ func show_view(shot: String) -> void:
 	queue_redraw()
 
 func _process(delta: float) -> void:
-	if visible and view not in ["roof","awning","depot","office","east","cinema","flat"]:
+	if visible and view not in ["roof","awning","depot","office","east","cinema","flat","shoes"]:
 		seconds += delta
 		queue_redraw()
 
 func _draw() -> void:
-	if view in ["roof","awning","depot","office","east","cinema","flat"]:return
+	if view in ["roof","awning","depot","office","east","cinema","flat","shoes"]:return
 	rng.seed = 681
 	var sun := view=="port"
 	box(0,0,384,216,"252538")

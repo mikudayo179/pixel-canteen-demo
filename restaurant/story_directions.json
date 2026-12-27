@@ -350,12 +350,12 @@
       {"stage":"port","cue":"他跟人说好","expressions":{"minato":"摇头"}}
     ],
     "shoes": [
-      {"stage":"port","cue":"存东西时她按过指印"},
-      {"stage":"port_pair","cue":"下午，梅姐","enter_from":{"mei":406},"expressions":{"mei":"看出"}},
-      {"stage":"port_pair","speaker":"梅姐","voice":"mei","expressions":{"mei":"追问","minato":"等下文"}},
-      {"stage":"port_pair","cue":"轮到她退鞋","expressions":{"mei":"掂量"}},
-      {"stage":"port_pair","speaker":"湊","voice":"minato","expressions":{"minato":"直说","mei":"听清"}},
-      {"stage":"port_pair","speaker":"梅姐","voice":"mei","expressions":{"mei":"打趣","minato":"认出"}}
+      {"station":"letter","stage":"port","cue":"存东西时她按过指印"},
+      {"station":"check","stage":"port_pair","cue":"下午，梅姐","enter_from":{"mei":406},"expressions":{"mei":"看出"}},
+      {"station":"lit","stage":"port_pair","speaker":"梅姐","voice":"mei","expressions":{"mei":"追问","minato":"等下文"}},
+      {"station":"lace","stage":"port_pair","cue":"轮到她退鞋","expressions":{"mei":"掂量"}},
+      {"station":"quote","stage":"port_pair","speaker":"湊","voice":"minato","expressions":{"minato":"直说","mei":"听清"}},
+      {"station":"quote","stage":"port_pair","speaker":"梅姐","voice":"mei","expressions":{"mei":"打趣","minato":"认出"}}
     ],
     "ladder": [
       {"stage":"together"},

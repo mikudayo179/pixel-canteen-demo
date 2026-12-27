@@ -160,7 +160,7 @@ func _show_scene(advancing := false) -> void:
 	bar.modulate = Color("d4e0f8") if shot == "dark" else Color.WHITE
 	home.visible = shot == "home"
 	$Stage/View.visible = not bar.visible and not home.visible
-	$Stage/View.show_view("flat" if flow.state.id=="flat" else shot)
+	$Stage/View.show_view(flow.state.id if flow.state.id in ["flat","shoes"] else shot)
 	var prop := $Stage/Prop
 	prop.position = Vector2(245,111) if bar.visible else Vector2(279,121)
 	if shot == "owner":
@@ -266,6 +266,9 @@ func _render(advancing := false) -> void:
 	$Stage/ChapterCast.show_line(flow,$Stage/Prop,detail,advancing)
 	$Stage/StoryCast.show_line(flow,$Stage/Prop,detail,advancing)
 	$Stage/Dining.present(self,flow,$Stage/StoryCast,$Stage/ChapterCast,$Stage/Prop)
+	if flow.state.id=="shoes":
+		$Stage/Prop.present("",0)
+		$Stage/View.station.present($Stage/StoryCast.direction(flow),advancing,$Stage/StoryCast.actors.get("mei"))
 	if flow.state.id=="flat":
 		$Stage/View.flat.present($Stage/StoryCast.direction(flow),advancing)
 	if flow.page.shot=="cinema":
