@@ -232,6 +232,16 @@ python tools/aseprite/actor_card.py --check open_collar meal_runner guarantee_ch
 3. 取新目录中的 `config.json`、`palette.lua`、`emotions.lua` 放入新角色目录。把 `labels.json` 中单一身份的字段并入 `restaurant/expressions.json`。独立编写 `side.lua` 的头身、服装、习惯动作及道具。设置 `d.emotions=dofile("新ID/emotions.lua")`，最后 `return dofile("diners/acting.lua")(d)`。短表省去站坐重复配置，不生成同一张脸。
 4. 仅新建或确需重建源稿时用 `-RebuildSource`。短表不会改动正式文件。手修以后用普通导出。新增批次沿用 [actor_checks.gd](../../tests/actor_checks.gd)，更新预览名单、场次和接触点。
 
+## 验件、收条与价目表
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/aseprite/export-story-cast.ps1 -Ledger
+python tools/aseprite/actor_card.py --check reader_clerk bookkeeper claimant advance_guest courier
+python tools/preview_chapter_cast.py --ledger --standalone "$env:TEMP/ledger-preview.html"
+```
+
+[五人档案](../../docs/character-art/ledger-cast.md)含源稿、实录和测试。五人的站坐表情都用短表生成。`diners/ledger.lua` 可按每行左右边界分别画下颌，再由各角色决定头发、眉眼和动作。按新身份取样时可挑 `claimant` 学双手持物，或挑 `advance_guest` 学手、笔尖和痕迹的逐帧接触。普通重导保留手修。单文件试演页需使用尚未占用的文件名。
+
 ## 从六个角到末班车
 
 ```powershell

@@ -5,7 +5,7 @@ extends Node2D
 const Room = preload("res://counter/dining_room.gd")
 const Items = preload("res://counter/dining_items.gd")
 const FIXTURES := ["Bay","Aisle","Shutter","Rack","Sink","Board","Seats","Stools","WindowTable"]
-const ITEMS := ["Uniform","Shoes","Meals","Seeds","Packing","Menu","Dish","Spill"]
+const ITEMS := ["Uniform","Spatulas","Water","Shoes","Meals","Seeds","Packing","Menu","Dish","Spill"]
 const PAN := 100
 const TABLE_SHIFT := -98
 const BASIN_SHIFT := 244
@@ -119,8 +119,15 @@ func present(stage,flow,cast,chapter,prop) -> void:
 			camera = "window"
 			meals = "waiting"
 			prop.present("",0)
+		"after_b":
+			if layout not in ["advance","refund_table","window"]:return
+			camera = "window"
+			close_view = layout!="window"
+			$Water.visible = close_view
+			prop.present("",0)
 		"talk":
 			camera = "window"
+			$Spatulas.visible = layout=="takeout"
 			$Menu.show()
 			turned = last or flow.state.line==flow.lines.size()-2
 			prop.present("",0)

@@ -155,6 +155,24 @@ func _early_table() -> bool:
 	room = first
 	return _check(first!=null and not GameState.story.early(),"manual late shift")
 
+func _check_inbox_faces(device, key: String) -> bool:
+	var portraits: Array = device.feed.find_children("*","Node2D",true,false)
+	var owners := 0
+	for face in portraits:
+		var ok := false
+		match face.role:
+			"owner":
+				owners += 1
+				ok = face.profile.get("id")=="saeki" and face.owner_art and face.owner_art.track.name=="idle_left"
+			"violet":ok = face.lin_art != null
+			"amber":ok = face.jiang_art != null
+			"mint":ok = face.tao_art != null
+			"cook":ok = face.visual != null
+		if not _check(ok,key+" speaker portrait "+face.role):return false
+	if key in ["jiang","tao"]:
+		return _check(owners==2,key+" shows Saeki in the directory and in the conversation")
+	return true
+
 func _new_later() -> void:
 	if checkpoint_line>=0:
 		if not _check(checked_line,"requested line visited"):return
@@ -169,6 +187,8 @@ func _new_later() -> void:
 	if not _check(home.device.contacts.has("jiang")== (continuous or route!="A"),"only met contacts"):return
 	for key in home.device.contacts:
 		await _press(home.device.contacts[key])
+		if not _check_inbox_faces(home.device,key):return
+		if key in ["jiang","tao"]:await _capture(key+"-messages")
 	_key(KEY_ESCAPE)
 	await _frames(8)
 	await _press(home.links.bed)

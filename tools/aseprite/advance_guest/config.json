@@ -1,0 +1,293 @@
+{
+  "side": {
+    "order": "rows",
+    "span": 12,
+    "distinct_expressions": {
+      "returncash_right": 4,
+      "owe_right": 4,
+      "travel_right": 4,
+      "alone_right": 4,
+      "holdon_right": 4,
+      "weighs_right": 4,
+      "left_right": 4,
+      "decide_right": 4
+    },
+    "visible_details": {
+      "idle_right": {
+        "Hair": 42,
+        "Seams": 38
+      },
+      "wait_right": {
+        "Seams": 36
+      }
+    },
+    "prop_tags": {
+      "Voucher": [
+        "voucher_right"
+      ],
+      "Writing stick": [
+        "waterline_right"
+      ],
+      "Trace": [
+        "waterline_right"
+      ]
+    },
+    "diner": {
+      "settle": 1.05,
+      "wait": 1.1,
+      "talk": 1.06,
+      "bite": 1.03,
+      "soup": true
+    },
+    "cues": [
+      {
+        "name": "voucher",
+        "pose": "stand",
+        "ms": [
+          150,
+          120,
+          121,
+          108,
+          85,
+          87,
+          91,
+          110,
+          192,
+          318,
+          330
+        ],
+        "preview": true
+      },
+      {
+        "name": "boundary",
+        "pose": "seat",
+        "ms": [
+          130,
+          122,
+          83,
+          96,
+          115,
+          162,
+          224,
+          140,
+          346
+        ],
+        "preview": true
+      },
+      {
+        "name": "waterline",
+        "pose": "seat",
+        "ms": [
+          131,
+          96,
+          93,
+          90,
+          128,
+          91,
+          90,
+          85,
+          93,
+          85,
+          90,
+          83,
+          135,
+          108,
+          95,
+          285,
+          89,
+          107,
+          123,
+          171,
+          334,
+          91,
+          98,
+          85,
+          99,
+          107,
+          107,
+          160,
+          172,
+          335
+        ],
+        "preview": true,
+        "release": 28
+      },
+      {
+        "name": "returncash",
+        "pose": "seat",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "stand_returncash",
+        "pose": "stand",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "owe",
+        "pose": "seat",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "stand_owe",
+        "pose": "stand",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "travel",
+        "pose": "seat",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "stand_travel",
+        "pose": "stand",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "alone",
+        "pose": "seat",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "stand_alone",
+        "pose": "stand",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "holdon",
+        "pose": "seat",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "stand_holdon",
+        "pose": "stand",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "weighs",
+        "pose": "seat",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "stand_weighs",
+        "pose": "stand",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "left",
+        "pose": "seat",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "stand_left",
+        "pose": "stand",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "decide",
+        "pose": "seat",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "stand_decide",
+        "pose": "stand",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      }
+    ]
+  }
+}

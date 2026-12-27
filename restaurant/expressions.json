@@ -1,4 +1,99 @@
 {
+  "reader_clerk": {
+    "speaker": {
+      "没信号": "offline",
+      "报时间": "timecheck",
+      "再试试": "proceed",
+      "等一趟": "delay"
+    },
+    "listener": {
+      "看后面": "next",
+      "读夜班": "scan",
+      "等答复": "spare",
+      "接饭盒": "relay"
+    },
+    "gestures": {
+      "收读头": "stow",
+      "换读头": "probe",
+      "查行程": "checktime"
+    }
+  },
+  "bookkeeper": {
+    "speaker": {
+      "翻背面": "turnover",
+      "签错了": "mistake",
+      "中饭我请": "invite",
+      "认尾数": "recalc"
+    },
+    "listener": {
+      "找旧字": "check",
+      "认得": "certain",
+      "听人喊": "out",
+      "停一下": "pause"
+    },
+    "gestures": {
+      "招手过来": "beckon",
+      "示意翻面": "reverse",
+      "摘镜认字": "unframe"
+    }
+  },
+  "claimant": {
+    "speaker": {
+      "凭什么": "receipt",
+      "又缺什么": "missing",
+      "换岗问询": "nextday",
+      "听我说": "murmur"
+    },
+    "listener": {
+      "记得": "recalled",
+      "自己办": "myself",
+      "退回": "returns",
+      "捏着等": "corner"
+    },
+    "gestures": {
+      "捏领款照": "corners",
+      "看退件": "refused",
+      "举收条": "appeal"
+    }
+  },
+  "advance_guest": {
+    "speaker": {
+      "想退钱": "returncash",
+      "问利钱": "owe",
+      "谈垫款": "travel",
+      "不想见": "alone"
+    },
+    "listener": {
+      "犹豫": "holdon",
+      "想了想": "weighs",
+      "望门口": "left",
+      "有数了": "decide"
+    },
+    "gestures": {
+      "递垫款凭据": "voucher",
+      "听清界限": "boundary",
+      "蘸水写字": "waterline"
+    }
+  },
+  "courier": {
+    "speaker": {
+      "到门口": "door",
+      "看锅铲": "checkpan",
+      "自己开火": "kitchen",
+      "失笑": "laugh"
+    },
+    "listener": {
+      "听门牌": "road",
+      "一愣": "puzzled",
+      "看见了": "spots",
+      "回头望": "over"
+    },
+    "gestures": {
+      "提袋站住": "brake",
+      "指两把铲": "pans",
+      "送到手边": "handoff"
+    }
+  },
   "lin": {
     "speaker": {
       "招呼": "greet",

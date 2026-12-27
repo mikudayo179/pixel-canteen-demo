@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([string]$Aseprite = 'E:\SteamLibrary\steamapps\common\Aseprite\Aseprite.exe', [switch]$Trio, [switch]$Night, [switch]$Supper)
+param([string]$Aseprite = 'E:\SteamLibrary\steamapps\common\Aseprite\Aseprite.exe', [switch]$Trio, [switch]$Night, [switch]$Supper, [switch]$Ledger)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 if (-not (Test-Path -LiteralPath $Aseprite -PathType Leaf)) {
@@ -10,7 +10,14 @@ $folder = 'story-cast'
 $poses = 'release:5,note:5,split:6,horn:7,signal:6,taro:4'
 $mode = '--story'
 $stools = 'auto'
-if (($Night -and $Trio) -or ($Supper -and ($Night -or $Trio))) { throw 'Select a single cast' }
+if (@(@($Trio,$Night,$Supper,$Ledger) | Where-Object { $_.IsPresent }).Count -gt 1) { throw 'Select a single cast' }
+if ($Ledger) {
+    $folder = 'ledger-cast'
+    $palette = 'reader_clerk=478ece,bookkeeper=bb7646,claimant=4e9980,advance_guest=c6788c,courier=ed9948'
+    $poses = 'stow:7,unframe:14,appeal:8,waterline:12,pans:7'
+    $mode = '--ledger'
+    $stools = 'mixed'
+}
 if ($Supper) {
     $folder = 'supper-cast'
     $palette = 'open_collar=ce6042,meal_runner=438c7f,guarantee_chief=867c9b,frozen_vendor=6898ae,last_rider=e6a35b'

@@ -1,5 +1,14 @@
 {
   "layouts": {
+    "inspection": {"reader_clerk":[151,51,"stand",-1]},
+    "signatures": {"mei":[151,46],"bookkeeper":[263,46,"stand",-1]},
+    "turn_over": {"bookkeeper":[161,45,"stand",-1]},
+    "claim_line": {"bookkeeper":[42,45],"claimant":[323,45,"stand",-1]},
+    "claim_return": {"claimant":[323,45,"stand",-1]},
+    "advance": {"advance_guest":[36,56]},
+    "refund_table": {"advance_guest":[36,56,"seat"]},
+    "takeout": {"courier":[157,51]},
+    "price_list": {"open_collar":[36,88,"seat"]},
     "collars": {"minato":[134,69],"open_collar":[222,69,"stand",-1]},
     "twoplates": {"minato":[134,88,"seat"],"open_collar":[222,88,"seat",-1]},
     "shoulders": {"minato":[134,69,"haul"],"open_collar":[222,69,"stand",-1]},
@@ -180,7 +189,7 @@
       {"stage":"old_workmates","speaker":"魏师傅","expressions":{"wei_partner":"看她怎么说"},"spoon_down":true}
     ],
     "uniform": [
-      null,
+      {"stage":"inspection","cue":"八点四十","gestures":{"reader_clerk":"收读头"},"hold":["reader_clerk"]},
       {"stage":"knocking","cue":"我把凳子翻上桌","gestures":{"fan_box":"提盒敲门"},"hold":["fan_box"]},
       {"stage":"last_stool","speaker":"熟客","voice":"fan_box","expressions":{"fan_box":"问几分钟"},"sit_first":["fan_box"]},
       {"stage":"last_stool","speaker":"陆闻","expressions":{"fan_box":"算车程"}},
@@ -551,12 +560,29 @@
       null
     ],
     "after_c": [
-      {"stage":"paperwork","cue":"我拎着两份","expressions":{"mei":"听清"}},
+      {"stage":"signatures","cue":"我拎着两份","expressions":{"mei":"听清"},"gestures":{"bookkeeper":"招手过来"},"hold":["bookkeeper"]},
+      {"stage":"turn_over","speaker":"旧经手人","voice":"bookkeeper","gestures":{"bookkeeper":"示意翻面"},"hold":["bookkeeper"]},
       null,
+      {"stage":"claim_line","cue":"旧经手人认了签字","gestures":{"bookkeeper":"摘镜认字","claimant":"捏领款照"},"hold":["bookkeeper","claimant"]},
+      {"stage":"claim_return","cue":"一个赶上换岗","gestures":{"claimant":"看退件"},"hold":["claimant"]},
+      {"stage":"claim_return","speaker":"另一位","voice":"claimant","gestures":{"claimant":"举收条"},"hold":["claimant"]}
+    ],
+    "after_b": [
       null,
+      {"stage":"advance","cue":"那位没来见送鱼人的","gestures":{"advance_guest":"递垫款凭据"},"hold":["advance_guest"]},
+      {"stage":"refund_table","speaker":"来客","voice":"advance_guest","sit_first":["advance_guest"],"expressions":{"advance_guest":"问利钱"}},
+      {"stage":"refund_table","speaker":"陆闻","gestures":{"advance_guest":"听清界限"},"hold":["advance_guest"]},
+      {"stage":"refund_table","cue":"那人拿筷子蘸水","gestures":{"advance_guest":"蘸水写字"},"hold":["advance_guest"],"settled":["advance_guest"]},
+      {"stage":"window","cue":"我跑了两趟","expressions":{"minato":"摇头","qiu":"试探"}}
+    ],
+    "talk": [
       null,
-      null,
-      null
+      {"stage":"takeout","cue":"分了半边灶","gestures":{"courier":"提袋站住"},"hold":["courier"]},
+      {"stage":"takeout","speaker":"送餐的","voice":"courier","gestures":{"courier":"指两把铲"},"hold":["courier"]},
+      {"stage":"price_list","cue":"有天一位老客","sit_first":["open_collar"],"gestures":{"open_collar":"分焦边"}},
+      {"stage":"price_list","speaker":"老客","voice":"open_collar","expressions":{"open_collar":"讨碗钱"}},
+      {"stage":"price_list","cue":"我把价目翻了过去","expressions":{"open_collar":"心里有数"}},
+      {"stage":"price_list","speaker":"老客","voice":"open_collar","expressions":{"open_collar":"圆回来"}}
     ],
     "cinema": [
       {"stage":"screen","camera":"pass","cue":"窗口的姑娘","expressions":{"minato":"认出"}},

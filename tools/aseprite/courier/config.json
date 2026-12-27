@@ -1,0 +1,271 @@
+{
+  "side": {
+    "order": "rows",
+    "span": 12,
+    "distinct_expressions": {
+      "door_right": 4,
+      "checkpan_right": 4,
+      "kitchen_right": 4,
+      "laugh_right": 4,
+      "road_right": 4,
+      "puzzled_right": 4,
+      "spots_right": 4,
+      "over_right": 4
+    },
+    "visible_details": {
+      "idle_right": {
+        "Hair": 42,
+        "Seams": 38
+      },
+      "wait_right": {
+        "Seams": 36
+      }
+    },
+    "prop_tags": {
+      "Carrier": [
+        "brake_right",
+        "pans_right",
+        "handoff_right"
+      ]
+    },
+    "visitor": {
+      "settle": 0.89,
+      "wait": 0.94,
+      "talk": 0.87
+    },
+    "cues": [
+      {
+        "name": "brake",
+        "pose": "stand",
+        "ms": [
+          98,
+          74,
+          81,
+          82,
+          93,
+          82,
+          115,
+          147,
+          91,
+          141,
+          307
+        ],
+        "preview": true
+      },
+      {
+        "name": "pans",
+        "pose": "stand",
+        "ms": [
+          90,
+          96,
+          86,
+          90,
+          81,
+          101,
+          143,
+          95,
+          180,
+          112,
+          154,
+          116,
+          101,
+          128,
+          308
+        ],
+        "preview": true
+      },
+      {
+        "name": "handoff",
+        "pose": "stand",
+        "ms": [
+          126,
+          101,
+          94,
+          90,
+          101,
+          111,
+          163,
+          203,
+          312
+        ],
+        "preview": true
+      },
+      {
+        "name": "door",
+        "pose": "seat",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "stand_door",
+        "pose": "stand",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "checkpan",
+        "pose": "seat",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "stand_checkpan",
+        "pose": "stand",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "kitchen",
+        "pose": "seat",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "stand_kitchen",
+        "pose": "stand",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "laugh",
+        "pose": "seat",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "stand_laugh",
+        "pose": "stand",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "road",
+        "pose": "seat",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "stand_road",
+        "pose": "stand",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "puzzled",
+        "pose": "seat",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "stand_puzzled",
+        "pose": "stand",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "spots",
+        "pose": "seat",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "stand_spots",
+        "pose": "stand",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "over",
+        "pose": "seat",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "stand_over",
+        "pose": "stand",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,274 @@
+{
+  "side": {
+    "order": "rows",
+    "span": 12,
+    "distinct_expressions": {
+      "turnover_right": 4,
+      "mistake_right": 4,
+      "invite_right": 4,
+      "recalc_right": 4,
+      "check_right": 4,
+      "certain_right": 4,
+      "out_right": 4,
+      "pause_right": 4
+    },
+    "visible_details": {
+      "idle_right": {
+        "Hair": 42,
+        "Seams": 38
+      },
+      "wait_right": {
+        "Seams": 36
+      }
+    },
+    "prop_tags": {
+      "Spectacles": [
+        "unframe_right"
+      ]
+    },
+    "diner": {
+      "settle": 1.09,
+      "wait": 1.16,
+      "talk": 0.97,
+      "bite": 1.08,
+      "soup": true
+    },
+    "cues": [
+      {
+        "name": "beckon",
+        "pose": "stand",
+        "ms": [
+          156,
+          100,
+          86,
+          75,
+          81,
+          119,
+          153,
+          85,
+          94,
+          134,
+          251
+        ],
+        "preview": true
+      },
+      {
+        "name": "reverse",
+        "pose": "stand",
+        "ms": [
+          119,
+          84,
+          76,
+          69,
+          109,
+          142,
+          91,
+          123,
+          111,
+          97,
+          154,
+          244
+        ],
+        "preview": true
+      },
+      {
+        "name": "unframe",
+        "pose": "stand",
+        "ms": [
+          220,
+          188,
+          127,
+          126,
+          91,
+          76,
+          96,
+          105,
+          98,
+          95,
+          112,
+          147,
+          195,
+          211,
+          377
+        ],
+        "preview": true
+      },
+      {
+        "name": "turnover",
+        "pose": "seat",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "stand_turnover",
+        "pose": "stand",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "mistake",
+        "pose": "seat",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "stand_mistake",
+        "pose": "stand",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "invite",
+        "pose": "seat",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "stand_invite",
+        "pose": "stand",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "recalc",
+        "pose": "seat",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "stand_recalc",
+        "pose": "stand",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "check",
+        "pose": "seat",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "stand_check",
+        "pose": "stand",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "certain",
+        "pose": "seat",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "stand_certain",
+        "pose": "stand",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "out",
+        "pose": "seat",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "stand_out",
+        "pose": "stand",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "pause",
+        "pose": "seat",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "stand_pause",
+        "pose": "stand",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      }
+    ]
+  }
+}

@@ -18,6 +18,15 @@ func _ready() -> void:
 # The low table physically supports the food in these shots. Its position
 # follows the cast if the camera places them further along the platform.
 func _draw() -> void:
+	# Keep the paperwork itself and both dates readable. The reaction
+	# inserts disappear completely for the turn and the joined stamp.
+	if _layout in ["turn_over","claim_line","claim_return"]:
+		for actor in actors.values():_depot_insert(int(actor.position.x))
+	if _layout in ["inspection","takeout"]:
+		var threshold := 151 if _layout=="inspection" else 157
+		cut(threshold-16,126,33,9,DARK,2)
+		box(threshold-15,127,31,5,"513947")
+		box(threshold-14,132,29,1,"bd7654")
 	if _layout in ["supper","share"]:
 		var x := int(actors.ahe.position.x)-25
 		_table(x-12,109,24)
@@ -25,6 +34,21 @@ func _draw() -> void:
 		box(x-1,116,2,11,"9d654c")
 		cut(x-9,126,19,3,DARK)
 		_bowl(x,111)
+
+func _depot_insert(x: int) -> void:
+	cut(x-33,36,67,98,"251e29",4)
+	cut(x-32,37,65,95,"bf8257",3)
+	cut(x-31,38,63,93,"352c39",2)
+	box(x-30,40,61,40,"283647")
+	for dx in [-28,-8,12]:
+		box(x+dx,42,17,29,"455361")
+		box(x+dx,42,17,4,"65717a")
+		box(x+dx,67,17,4,"344255")
+	box(x-30,74,61,4,"80513d")
+	box(x-30,75,61,1,"c38655")
+	box(x-30,105,61,24,"52414a")
+	box(x-30,106,61,2,"806155")
+	cut(x-19,124,39,4,"2b2331",2)
 
 func _table(x: int, y: int, width: int) -> void:
 	cut(x-1,y-1,width+2,13,DARK,2)
@@ -87,7 +111,7 @@ func show_line(flow, prop: Node2D, detail: bool, advancing := false) -> void:
 	if detail and row.has("inspect") and not flow.state.seen.is_empty():
 		var item: Dictionary = flow.page.items[flow.state.seen.back()]
 		beat = row.inspect.get(item.name,{})
-	var table := get_node_or_null("../View/Depot/Table") if row.stage=="paperwork" else null
+	var table := get_node_or_null("../View/Depot/Table") if row.stage in ["paperwork","signatures"] else null
 	if row.stage=="board_bus":table = get_node("../Entrance/Frame")
 	if row.stage in ["walkin","doorseat"]:table = get_node("../Entrance/Furniture")
 	for id in layout:

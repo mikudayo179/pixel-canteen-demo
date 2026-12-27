@@ -1,0 +1,274 @@
+{
+  "side": {
+    "order": "rows",
+    "span": 12,
+    "distinct_expressions": {
+      "receipt_right": 4,
+      "missing_right": 4,
+      "nextday_right": 4,
+      "murmur_right": 4,
+      "recalled_right": 4,
+      "myself_right": 4,
+      "returns_right": 4,
+      "corner_right": 4
+    },
+    "visible_details": {
+      "idle_right": {
+        "Hair": 42,
+        "Seams": 38
+      },
+      "wait_right": {
+        "Seams": 36
+      }
+    },
+    "prop_tags": {
+      "Claim photo": [
+        "corners_right"
+      ],
+      "Slip": [
+        "refused_right",
+        "appeal_right"
+      ]
+    },
+    "visitor": {
+      "settle": 1.03,
+      "wait": 1.11,
+      "talk": 0.9
+    },
+    "cues": [
+      {
+        "name": "corners",
+        "pose": "stand",
+        "ms": [
+          127,
+          107,
+          112,
+          127,
+          136,
+          147,
+          129,
+          126,
+          118,
+          137,
+          105,
+          160,
+          284
+        ],
+        "preview": true
+      },
+      {
+        "name": "refused",
+        "pose": "stand",
+        "ms": [
+          162,
+          114,
+          114,
+          102,
+          96,
+          134,
+          154,
+          178,
+          207,
+          431
+        ],
+        "preview": true
+      },
+      {
+        "name": "appeal",
+        "pose": "stand",
+        "ms": [
+          104,
+          85,
+          82,
+          74,
+          71,
+          125,
+          96,
+          110,
+          151,
+          95,
+          122,
+          177,
+          321
+        ],
+        "preview": true
+      },
+      {
+        "name": "receipt",
+        "pose": "seat",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "stand_receipt",
+        "pose": "stand",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "missing",
+        "pose": "seat",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "stand_missing",
+        "pose": "stand",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "nextday",
+        "pose": "seat",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "stand_nextday",
+        "pose": "stand",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "murmur",
+        "pose": "seat",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "stand_murmur",
+        "pose": "stand",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "recalled",
+        "pose": "seat",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "stand_recalled",
+        "pose": "stand",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "myself",
+        "pose": "seat",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "stand_myself",
+        "pose": "stand",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "returns",
+        "pose": "seat",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "stand_returns",
+        "pose": "stand",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "corner",
+        "pose": "seat",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "stand_corner",
+        "pose": "stand",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      }
+    ]
+  }
+}

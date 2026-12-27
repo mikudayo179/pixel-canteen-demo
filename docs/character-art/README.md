@@ -1,6 +1,6 @@
 # 《层间食堂》角色制作档案
 
-第 1.14 版 · 2026-12-26 · 工程名 Bar Story /《吧台故事》
+第 1.15 版 · 2026-12-27 · 工程名 Bar Story /《吧台故事》
 
 [下次制作从这里开始](start.md)　`python tools/character_brief.py 角色名` 按当前工程查身份、源稿、动作、场次和专项。
 
@@ -9,6 +9,8 @@
 [人物与剧情依据](../CHARACTERS.md) · [画前清单](preflight.md) · [复制角色卡](card-template.md) · [错误案例与前后对比](cases.md) · [源稿与导出](../../tools/aseprite/README.md) · [实机验收](../TESTING.md)
 
 ## 当前采用的参考
+
+**验件、收条与价目表 · 2026-12-27**　[五人对照](../ledger-cast/lineup.png) · [逐帧试演](../ledger-cast/preview.html) · [源稿与实机验收](ledger-cast.md)。跨联系人消息按发言人取头像，见[案例 28](cases.md)。
 
 **从六个角到末班车 · 2026-12-26**　[五人对照](../supper-cast/lineup.png) · [逐帧试演](../supper-cast/preview.html) · [分层稿与实机验收](supper-cast.md)。桌沿和椅背遮挡见[案例 27](cases.md)。配置与站坐表情可用[短表](../../tools/aseprite/README.md#主线角色短表)复用。
 
@@ -21,7 +23,7 @@
 
 **公司工位 · 2026-12-26**　[韩启明推屏](../office/14-push.png)沿用原有动作和提示表。陆闻暂用居家服的素色上衣，桌沿挡住腰以下。[站位与权限核对](../office/README.md)记录了滑椅、通话窗和未出镜人物。服装与构图待作者审阅。
 
-**旧港货栈 · 2026-12-26**　沿用陆闻工作装与站姿，放在[叫号位和近桌之间](../screenshots/mainline-depot.png)。桌沿挡住下半身，切换到单据特写时隐藏角色。这批角色接入后，[梅姐出现在货栈全景](../story-cast/depot-2.png)。旧经手人和另一位申请人仍由对白和物件交代，站位待作者审阅。
+**旧港货栈 · 2026-12-26**　沿用陆闻工作装与站姿，放在[叫号位和近桌之间](../screenshots/mainline-depot.png)。桌沿挡住下半身，[梅姐出现在货栈全景](../story-cast/depot-2.png)。[核签时](../ledger-cast/sign.png)旧经手人和另一位申请人在单据两边，[翻面合圈](../ledger-cast/joined.png)时让出整张桌面。
 
 **地图人物复用 · 2026-12-25**　作者要求所有地图尽量复用、最小改动。陆闻沿用工作装，改为[站着候位](../screenshots/mainline-roof.png)。林澄沿用空手站姿，在[干台旁与陆闻复读](../screenshots/mainline-reader.png)。修一沿用原形象，放在[玻璃后](../entrance/12-diagonal.png)。三人共用[主线站位逻辑](../../counter/mainline.gd)，没有重导图集。具体位置待作者审阅。
 
@@ -61,6 +63,9 @@
 | 敞领口的同伴、提饭人 | `open_collar`、`meal_runner` | 饺子、屋顶、门口、窗边和结账 | [托盘](../supper-cast/rim.gif) · [取饭](../supper-cast/pick.gif) |
 | 担保部主管、卖冻肉的 | `guarantee_chief`、`frozen_vendor` | 公司签名、量门 | [签名](../supper-cast/sign.gif) · [蹲下](../supper-cast/tape.gif) |
 | 末班车食客 | `last_rider` | 门边窗桌 | [挪座](../supper-cast/seat.gif) · [动筷](../supper-cast/bite.gif) |
+| 蓝衣验件员 | `reader_clerk` | 借店验件 | [收读头](../ledger-cast/reader.gif) |
+| 旧经手人、另一位申请人 | `bookkeeper`、`claimant` | 货栈、收条 | [摘镜与捏照](../ledger-cast/sign.gif) · [举收条](../ledger-cast/claim.gif) |
+| 退垫款的来客、送餐员 | `advance_guest`、`courier` | 窗桌、菜单 | [蘸水写字](../ledger-cast/water.gif) · [看锅铲](../ledger-cast/pans.gif) |
 | 韩启明 | `han` | 通话、工位、会议室 | [四人档案](chapter-cast.md) · [转椅和递橘子](../chapter-cast/office.gif) · [动作试演](../chapter-cast/preview.html) |
 | 魏师傅 | `wei` | 师徒桌、验件场次 | [亮封条](../chapter-cast/seal.gif) · [端碗](../chapter-cast/wei-meal.png) |
 | 高个徒弟、小个徒弟 | `apprentice_tall`、`apprentice_short` | 进店、门口、师徒桌 | [同看一块腕屏](../chapter-cast/screen.gif) · [挡脸和咬鱼尾](../chapter-cast/table.gif) |

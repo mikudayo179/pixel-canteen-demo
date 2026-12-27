@@ -1,6 +1,6 @@
 extends "res://counter/pixels.gd"
 
-# The blue coat is hung on the chair. No invented inspector portrait.
+# The old exterior study still shows the coat hanging in the doorway.
 static func coat(canvas, x: int,y: int) -> void:
 	canvas.cut(x-13,y,27,30,DARK,4)
 	canvas.cut(x-12,y+1,25,27,"23518a",3)
@@ -16,7 +16,33 @@ static func coat(canvas, x: int,y: int) -> void:
 func _draw() -> void:
 	var d = get_parent()
 	match name:
-		"Uniform":coat(self,249,91)
+		"Uniform":
+			# The reader goes into the clerk's pocket. Only his log stays on the desk.
+			cut(199,120,29,7,DARK,2)
+			box(201,121,25,4,"e1be82")
+			for i in 4:box(204+5*i,121,2,3,"95513c")
+		"Water":
+			# Rim at (57,90), matching the tip in the seated writing clip.
+			cut(53,87,9,10,DARK)
+			box(54,88,7,8,"508392")
+			box(55,90,5,5,"7ebaba")
+			box(54,89,7,1,"e2f5dc")
+			box(55,91,1,3,"b4ddd4")
+		"Spatulas":
+			for side in [-1,1]:
+				var x: int = 221+side*13
+				for j in 24:
+					var u: int = x+side*floori(j/4.0)
+					box(u-1,100-j,3,1,DARK)
+					box(u,100-j,1,1,"be774d" if j<15 else "bfccd1")
+				box(x-1,99,4,2,"d7804c")
+				box(x,99,2,1,"ffb975")
+				x += side*6
+				cut(x-4,69,9,10,DARK,2)
+				cut(x-3,70,7,7,"91a2aa",1)
+				box(x-2,70,5,1,"f9e2be")
+				if side==1:
+					for dx in [-2,0,2]:box(x+dx,72,1,3,"384558")
 		"Shoes":
 			for x in [20,39]:
 				box(x,95,8,23,"302c43")

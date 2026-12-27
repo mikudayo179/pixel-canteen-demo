@@ -103,7 +103,7 @@ func show_page(id: String) -> void:
 			heading.text = tr("城市新闻")
 			details.text = tr("暂无新消息。")
 
-func _face(parent: Control, role: String, x: int, y: int, contact: String) -> void:
+func _face(parent: Control, role: String, x: int, y: int, contact: String = "") -> void:
 	var crop := Control.new()
 	crop.position = Vector2(x,y)
 	crop.size = Vector2(52,52)
@@ -112,8 +112,15 @@ func _face(parent: Control, role: String, x: int, y: int, contact: String) -> vo
 	parent.add_child(crop)
 	var face := preload("res://counter/person.tscn").instantiate()
 	var profile: Dictionary = profiles.get(role,{}).duplicate()
-	if story.contacts()[contact].role==role:
+	# A contact button has an explicit identity. Transcript rows can belong
+	# to anyone in the live directory, including another person's replies.
+	if not contact.is_empty():
 		profile.id = contact
+	else:
+		for id: String in story.edition.directory:
+			if story.edition.directory[id].role==role:
+				profile.id = id
+				break
 	face.setup(role,profile,Vector2(26,0),false,"portrait" if profile.get("id") in ["lin","jiang","tao","saeki","han"] else "side")
 	face.scale = Vector2(2,2) if role=="cook" or face.lin_art or face.jiang_art or face.tao_art or face.owner_art or face.diner_art else Vector2(1.55,1.55)
 	if face.owner_art:
@@ -147,7 +154,7 @@ func _conversation(id: String) -> void:
 		var row: Array = lines[i]
 		var mine: bool = row[0]=="cook"
 		var y := 44+i*73
-		_face(feed,row[0],878 if mine else 250,y,id)
+		_face(feed,row[0],878 if mine else 250,y)
 		var bubble := _panel(feed,Rect2(385 if mine else 313,y,482,56),"245459" if mine else "27384a",0)
 		var text := _label(bubble,Rect2(15,2,450,52),16,"e4f1ea")
 		text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

@@ -1,0 +1,280 @@
+{
+  "side": {
+    "order": "rows",
+    "span": 12,
+    "distinct_expressions": {
+      "offline_right": 4,
+      "timecheck_right": 4,
+      "proceed_right": 4,
+      "delay_right": 4,
+      "next_right": 4,
+      "scan_right": 4,
+      "spare_right": 4,
+      "relay_right": 4
+    },
+    "visible_details": {
+      "idle_right": {
+        "Hair": 42,
+        "Seams": 38
+      },
+      "wait_right": {
+        "Seams": 36
+      }
+    },
+    "prop_tags": {
+      "Reader": [
+        "stow_right",
+        "probe_right"
+      ],
+      "Case": [
+        "stow_right",
+        "probe_right",
+        "checktime_right"
+      ]
+    },
+    "visitor": {
+      "settle": 0.89,
+      "wait": 0.96,
+      "talk": 0.92
+    },
+    "cues": [
+      {
+        "name": "stow",
+        "pose": "stand",
+        "ms": [
+          110,
+          76,
+          68,
+          72,
+          90,
+          105,
+          127,
+          83,
+          75,
+          70,
+          70,
+          80,
+          131,
+          120,
+          117,
+          156,
+          265
+        ],
+        "preview": true,
+        "release": 12
+      },
+      {
+        "name": "probe",
+        "pose": "stand",
+        "ms": [
+          94,
+          86,
+          76,
+          77,
+          101,
+          108,
+          164,
+          207,
+          99,
+          93,
+          143,
+          233
+        ],
+        "preview": true
+      },
+      {
+        "name": "checktime",
+        "pose": "stand",
+        "ms": [
+          94,
+          72,
+          86,
+          78,
+          97,
+          117,
+          146,
+          95,
+          136,
+          182
+        ],
+        "preview": true
+      },
+      {
+        "name": "offline",
+        "pose": "seat",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "stand_offline",
+        "pose": "stand",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "timecheck",
+        "pose": "seat",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "stand_timecheck",
+        "pose": "stand",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "proceed",
+        "pose": "seat",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "stand_proceed",
+        "pose": "stand",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "delay",
+        "pose": "seat",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "stand_delay",
+        "pose": "stand",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "next",
+        "pose": "seat",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "stand_next",
+        "pose": "stand",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "scan",
+        "pose": "seat",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "stand_scan",
+        "pose": "stand",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "spare",
+        "pose": "seat",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "stand_spare",
+        "pose": "stand",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "relay",
+        "pose": "seat",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "stand_relay",
+        "pose": "stand",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      }
+    ]
+  }
+}

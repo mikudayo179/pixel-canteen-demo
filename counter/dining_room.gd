@@ -30,6 +30,16 @@ func _draw() -> void:
 func _bay() -> void:
 	box(0,0,100,216,"241b29")
 	_glass(0,34,96,76)
+	if get_parent().get_node("Uniform").visible:
+		# Three companions beyond the glass. Wei is at the borrowed table.
+		for pair in [[27,74],[65,76],[81,70]]:
+			var x: int = pair[0]
+			var y: int = pair[1]
+			cut(x-6,y,12,14,"171929",4)
+			box(x-5,y+2,9,1,"43455e")
+			box(x-4,y+10,8,6,"171929")
+			cut(x-10,y+14,20,93-y,"171929",4)
+			box(x+4,y+15,4,1,"43455e")
 	for x in [17,55,90]:
 		box(x,31,5,83,"261f2c")
 		box(x+1,32,2,79,"8c4137")

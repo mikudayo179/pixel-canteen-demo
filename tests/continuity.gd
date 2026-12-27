@@ -13,6 +13,8 @@ const ARRIVALS := {
 	"terms":["mei"], "shoe":["mei"], "sunday":["qiu"],
 	# The intervening lines are other rooms, people or days. At the
 	# handoff both people are in frame before the runner lifts the meals.
+	"after_c":["bookkeeper","claimant"], "after_b":["advance_guest","minato","qiu"],
+	"talk":["courier","open_collar"],
 	"roof":["open_collar"], "after_a":["meal_runner"], "payment":["meal_runner"],
 	"sell":["meal_runner"], "close":["meal_runner"], "six":["guarantee_chief"]
 }

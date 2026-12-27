@@ -137,7 +137,7 @@ func _branch(lent: bool) -> bool:
 	_open_page("lend",1)
 	director._select(0 if lent else 1)
 	if lent:
-		if not _check(director.flow.state.id=="uniform" and cast.actors.is_empty(),"no fans during inspection"):return false
+		if not _check(director.flow.state.id=="uniform" and cast.actors.keys()==["reader_clerk"],"no fans during inspection"):return false
 		director._forward()
 		if not _check(cast.actors.keys()==["fan_box"] and cast.actors.fan_box.event=="knock","only tin carrier"):return false
 		await _take_shot("knock",20,52)
