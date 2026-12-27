@@ -35,20 +35,22 @@ SUPPER = {"open_collar": "敞领口的同伴", "meal_runner": "六点一刻提�
           "frozen_vendor": "卖冻肉的", "last_rider": "等车的最后一位食客"}
 
 
+WINDOW = {"east_fish": "东口卖鱼人", "time_buyer": "替工头订时间的人", "fish_carrier": "送活鱼的师傅",
+          "port_guide": "旧港带看人", "ticket_clerk": "影院售票姑娘"}
 LEDGER = {"reader_clerk": "蓝衣验件员", "bookkeeper": "旧经手人", "claimant": "另一位申请人",
           "advance_guest": "退垫款的来客", "courier": "送餐员"}
 
 
-def build(story=False, trio=False, night=False, supper=False, ledger=False):
+def build(story=False, trio=False, night=False, supper=False, ledger=False, window=False):
     book = read("expressions")
     data = {}
-    names = LEDGER if ledger else SUPPER if supper else NIGHT if night else TRIO if trio else STORY if story else NAMES
-    story = story or trio or night or supper or ledger
+    names = WINDOW if window else LEDGER if ledger else SUPPER if supper else NIGHT if night else TRIO if trio else STORY if story else NAMES
+    story = story or trio or night or supper or ledger or window
     for actor, title in names.items():
         atlas = read(actor)["side"]
         clips = []
         basics = BASICS.copy()
-        if actor in ("m08", "frozen_vendor", "guarantee_chief", "reader_clerk", "claimant", "courier"):
+        if actor in WINDOW or actor in ("m08", "frozen_vendor", "guarantee_chief", "reader_clerk", "claimant", "courier"):
             basics["wait"] = "等候"
             if {"eat", "warm", "happy", "calm"} & atlas["events"].keys():
                 raise ValueError(f"{actor} 不参与餐饮和评价")
@@ -118,6 +120,7 @@ def main():
     group.add_argument("--trio", action="store_true")
     group.add_argument("--night", action="store_true")
     group.add_argument("--supper", action="store_true")
+    group.add_argument("--window", action="store_true")
     group.add_argument("--ledger", action="store_true")
     args = parser.parse_args()
     output = ROOT / "docs" / "story-cast" if args.story else OUTPUT
@@ -127,14 +130,16 @@ def main():
         output = ROOT / "docs" / "supper-cast"
     if args.night:
         output = ROOT / "docs" / "night-cast"
-    if args.ledger:
+    if args.window:
+        output = ROOT / "docs" / "window-cast"
+    elif args.ledger:
         output = ROOT / "docs" / "ledger-cast"
     index = output / INDEX.name
-    js, data = build(args.story, args.trio, args.night, args.supper, args.ledger)
+    js, data = build(args.story, args.trio, args.night, args.supper, args.ledger, args.window)
     if args.refresh:
         index.write_text(js, encoding="utf-8", newline="\n")
     if not index.exists() or index.read_text(encoding="utf-8") != js:
-        flag = " --ledger" if args.ledger else " --supper" if args.supper else " --night" if args.night else " --trio" if args.trio else " --story" if args.story else ""
+        flag = " --window" if args.window else " --ledger" if args.ledger else " --supper" if args.supper else " --night" if args.night else " --trio" if args.trio else " --story" if args.story else ""
         raise ValueError(f"请先运行 python tools/preview_chapter_cast.py{flag} --refresh")
     if args.record:
         record(args.record, output)
@@ -143,7 +148,7 @@ def main():
             raw = base64.b64encode((output / entry["src"]).read_bytes()).decode("ascii")
             js = js.replace(entry["src"], "data:image/png;base64," + raw)
         html = (output / "preview.html").read_text(encoding="utf-8")
-        if args.story or args.trio or args.night or args.supper or args.ledger:
+        if args.story or args.trio or args.night or args.supper or args.ledger or args.window:
             for film in output.glob("*.gif"):
                 if f'"{film.name}"' in html:
                     raw = base64.b64encode(film.read_bytes()).decode("ascii")

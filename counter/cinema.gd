@@ -48,6 +48,11 @@ func present(flow, advancing: bool, cast) -> void:
 		show_plate("empty")
 		return
 	show_plate(row.get("camera","rail" if flow.state.id=="bridge" else "aisle"))
+	var clerk = cast.actors.get("ticket_clerk")
+	if clerk:
+		clerk.reparent(self,false)
+		move_child(clerk,$Glass.get_index())
+		clerk.crop_bottom = 82-int(clerk.position.y)
 	var father = cast.actors.get("saeki")
 	_son = cast.actors.get("minato")
 	if father==null or _son==null:return

@@ -1,4 +1,96 @@
 {
+  "east_fish": {
+    "speaker": {
+      "叫卖": "shout",
+      "新到的": "fresh",
+      "喜欢刷牙": "brush",
+      "再来一遍": "again"
+    },
+    "listener": {
+      "侧耳": "tune",
+      "听孩子说": "listenup",
+      "拿主意": "ponder",
+      "听懂了": "nodding"
+    },
+    "gestures": {
+      "凑向喇叭": "pitch",
+      "比画刷牙": "scrub"
+    }
+  },
+  "time_buyer": {
+    "speaker": {
+      "催问": "hurry",
+      "订两分钟": "booktime",
+      "付过了": "already",
+      "开收条": "deal"
+    },
+    "listener": {
+      "看钟": "impatient",
+      "等答复": "pause",
+      "盘算": "reckon",
+      "沉下脸": "silent"
+    },
+    "gestures": {
+      "点杯底的钱": "tapcash",
+      "再压一张": "keepslip",
+      "收回钱": "withdraw"
+    }
+  },
+  "fish_carrier": {
+    "speaker": {
+      "水沉": "haulage",
+      "有约": "appointment",
+      "再等等": "later",
+      "车钱": "fare"
+    },
+    "listener": {
+      "看门": "hope",
+      "等累了": "tired",
+      "无妨": "patience",
+      "该走了": "leaving"
+    },
+    "gestures": {
+      "放下水袋": "setbags",
+      "空等一小时": "hourwait",
+      "提回水袋": "liftbags"
+    }
+  },
+  "port_guide": {
+    "speaker": {
+      "看南窗": "guide",
+      "看近处": "zoomin",
+      "谈换乘": "transfer",
+      "再看看": "maybe"
+    },
+    "listener": {
+      "顺着看": "watching",
+      "望水面": "water",
+      "听询问": "waitfor",
+      "答不上": "unsure"
+    },
+    "gestures": {
+      "两次放大": "doubletap",
+      "让开图面": "yieldmap"
+    }
+  },
+  "ticket_clerk": {
+    "speaker": {
+      "请进": "admit",
+      "纸票": "paper",
+      "开场": "start",
+      "报张数": "count"
+    },
+    "listener": {
+      "认客": "glint",
+      "望上层": "faceup",
+      "等下一位": "next",
+      "看出口": "door"
+    },
+    "gestures": {
+      "翻牌递票": "flipboard",
+      "理票根": "tear"
+    }
+  },
   "reader_clerk": {
     "speaker": {
       "没信号": "offline",

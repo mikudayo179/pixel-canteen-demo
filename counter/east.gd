@@ -56,6 +56,10 @@ func present(flow, advancing: bool, cast) -> void:
 		$Horn.hide()
 		return
 	var actors: Dictionary = cast.actors
+	var seller = actors.get("east_fish")
+	if seller:
+		seller.reparent(self,false)
+		move_child(seller,$Pool.get_index())
 	var ahe = actors.get("ahe")
 	if not ahe:
 		$Horn.hide()
@@ -80,6 +84,7 @@ func present(flow, advancing: bool, cast) -> void:
 		# Keep hook and supper poses together at their authored offsets.
 		if moment in ["sign","evening"]:
 			for actor in actors.values():
+				if actor==seller:continue
 				actor.position.x += 65
 				if actor.pose=="stand":actor.position.y += 4
 		else:

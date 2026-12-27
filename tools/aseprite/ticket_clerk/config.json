@@ -1,0 +1,247 @@
+{
+  "side": {
+    "order": "rows",
+    "span": 12,
+    "distinct_expressions": {
+      "admit_right": 4,
+      "paper_right": 4,
+      "start_right": 4,
+      "count_right": 4,
+      "glint_right": 4,
+      "faceup_right": 4,
+      "next_right": 4,
+      "door_right": 4
+    },
+    "visible_details": {
+      "idle_right": {
+        "Hair": 42,
+        "Seams": 38
+      },
+      "wait_right": {
+        "Seams": 36
+      }
+    },
+    "prop_tags": {},
+    "visitor": {
+      "settle": 0.98,
+      "wait": 0.96,
+      "talk": 0.95
+    },
+    "cues": [
+      {
+        "name": "flipboard",
+        "pose": "stand",
+        "ms": [
+          65,
+          75,
+          68,
+          54,
+          68,
+          80,
+          90,
+          85,
+          72,
+          98,
+          118,
+          102,
+          124,
+          204
+        ],
+        "preview": true
+      },
+      {
+        "name": "tear",
+        "pose": "stand",
+        "ms": [
+          110,
+          92,
+          81,
+          84,
+          95,
+          144,
+          103,
+          121,
+          98,
+          188
+        ],
+        "preview": true
+      },
+      {
+        "name": "admit",
+        "pose": "seat",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "stand_admit",
+        "pose": "stand",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "paper",
+        "pose": "seat",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "stand_paper",
+        "pose": "stand",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "start",
+        "pose": "seat",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "stand_start",
+        "pose": "stand",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "count",
+        "pose": "seat",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "stand_count",
+        "pose": "stand",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "glint",
+        "pose": "seat",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "stand_glint",
+        "pose": "stand",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "faceup",
+        "pose": "seat",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "stand_faceup",
+        "pose": "stand",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "next",
+        "pose": "seat",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "stand_next",
+        "pose": "stand",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "door",
+        "pose": "seat",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "stand_door",
+        "pose": "stand",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      }
+    ]
+  }
+}

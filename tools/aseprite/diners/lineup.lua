@@ -57,8 +57,8 @@ for i,g in ipairs(guests) do
   rect(x-32,132,64,2,0x934635)
   rect(x-32,174,64,17,0x382c3b)
   rect(x-32,176,64,1,0x735253)
-  local u=x-((row[1]=="split_right" or row[1]=="waterline_right") and 5 or 0)
-  if (app.params.stools=="mixed" and (row[1]=="me_right" or row[1]=="watchbus_right" or row[1]=="waterline_right")) or app.params.stools=="all" or row[1]=="wait_right" or row[1]=="split_right" then
+  local u=x-((row[1]=="split_right" or row[1]=="tapcash_right" or row[1]=="waterline_right") and 5 or 0)
+  if (app.params.stools=="mixed" and (row[1]=="me_right" or row[1]=="watchbus_right" or row[1]=="tapcash_right" or row[1]=="waterline_right")) or app.params.stools=="all" or row[1]=="wait_right" or row[1]=="split_right" then
     rect(u-12,161,24,5,0x321f2a)
     rect(u-11,161,22,3,0xa44d3f)
     rect(u-10,160,20,1,0xde7251)
@@ -67,7 +67,12 @@ for i,g in ipairs(guests) do
     rect(u-10,186,20,2,0x191927)
     rect(u-10,179,22,1,0xc18d6c)
   end
-  if row[1]=="waterline_right" then
+  if row[1]=="tapcash_right" then
+    rect(u+15,146,22,8,0x231d2d)
+    rect(u+16,147,21,6,0xbf7142)
+    rect(u+16,147,21,1,0xf3bf78)
+    rect(u+25,154,4,32,0x3d2833)
+  elseif row[1]=="waterline_right" then
     rect(u+15,144,22,8,0x231d2d)
     rect(u+16,145,21,6,0xbf7142)
     rect(u+16,145,21,1,0xf3bf78)

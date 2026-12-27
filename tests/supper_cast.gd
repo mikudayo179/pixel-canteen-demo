@@ -146,7 +146,7 @@ func _meals_to_go() -> bool:
 		_open_page("payment",7)
 		if sell:await _record_cast("clock",16,46,Rect2i(291,110,435,294))
 		director._select(0 if sell else 1)
-		if not _check(cast.actors.is_empty() and not cast._supper.receipt and director.flow.state.id==("sell" if sell else "stop"),"receipt only after sale"):return false
+		if not _check(cast.actors.has("time_buyer") and not cast._supper.receipt and director.flow.state.id==("sell" if sell else "stop"),"receipt only after sale"):return false
 	director._forward()
 	await _record_cast("slap",22,51,Rect2i(291,110,435,294))
 	director._forward()

@@ -27,7 +27,11 @@ func present(row: Dictionary, prop: Node2D, actors: Dictionary) -> void:
 		_tag.self_modulate.a = 1.0
 		_tag = null
 	set_process(false)
+	z_index = 1 if layout=="rush_out" else 0
 	match layout:
+		"rush_out":
+			prop.present("",0)
+			set_process(true)
 		"signature":
 			if row.get("gestures",{}).get("guarantee_chief")=="扩大范围签字":
 				_ink = get_node("../../View/Office/Ink")
@@ -47,11 +51,15 @@ func present(row: Dictionary, prop: Node2D, actors: Dictionary) -> void:
 				_tag = get_node("../../View/Roof/Tag")
 				_tag.self_modulate.a = 0.0
 				set_process(true)
-		"account","count","freezer":
+		"account","account_pair","cash_table","count","freezer":
 			prop.present("",0)
 	queue_redraw()
 
 func _process(_delta: float) -> void:
+	if layout=="rush_out":
+		queue_redraw()
+		if not _actors.meal_runner.visible:set_process(false)
+		return
 	if _ink:
 		var chief = _actors.get("guarantee_chief")
 		var k: int = chief.track.index if is_instance_valid(chief) else 12
@@ -84,6 +92,9 @@ func _bundle(x: int, y: int) -> void:
 		for dx in [-5,5]:box(x+dx,h+2,1,5,"5b3428")
 
 func _draw() -> void:
+	if layout=="rush_out" and _actors.meal_runner.visible:
+		var runner = _actors.meal_runner
+		_bundle(int(runner.position.x)-9,int(runner.position.y)+29+runner.track.index%2)
 	if _on_shelf:
 		for x in [258,277]:_bundle(x,81)
 	if layout=="freezer":
@@ -95,7 +106,7 @@ func _draw() -> void:
 		box(12,132,57,3,"482836")
 		box(14,132,52,1,"dc9358")
 		box(14,133,52,1,"75433a")
-	if layout=="account":
+	if layout in ["account","account_pair"] and "meal_runner" in _actors and not _actors.meal_runner._depart:
 		_bundle(172,106)
 		if receipt:
 			box(167,109,14,4,"5b3428")

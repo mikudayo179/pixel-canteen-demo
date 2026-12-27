@@ -26,6 +26,9 @@ var _travel := 0.0
 var _left := false
 var _hold := false
 var _sit_first := false
+var crop_bottom := 0
+var _sequence: Array = []
+var _exit_to
 var _front: Sprite2D
 
 func _init(id: String) -> void:
@@ -65,6 +68,8 @@ func play(row: Dictionary, at: Vector2, body: String, left: bool, advancing := f
 	scale.x = -1 if left else 1
 	pose = body
 	event = _event(row)
+	_sequence = row.get("sequence",{}).get(identity,[]).duplicate() if advancing else []
+	_exit_to = row.get("exit_to",{}).get(identity) if advancing else null
 	_hold = event in ["horn","announce","offer","square","slide","split","gather","note","ready","pass"]
 	_hold = _hold or identity in row.get("hold",[])
 	_sit_first = advancing and pose=="seat" and identity in row.get("sit_first",[]) and track.view.events.has("sit")
@@ -79,13 +84,18 @@ func play(row: Dictionary, at: Vector2, body: String, left: bool, advancing := f
 		_travel = position.x
 	var stride := pose+"_walk"
 	if not track.view.events.has(stride):stride = "walk_right"
-	track.select(stride if _walking else ("sit" if _sit_first else event),true)
+	if _walking:track.select(stride,true)
+	else:_begin_pose()
 	# On rewind or load, restore a completed transfer or change of seat.
 	if not advancing and identity in row.get("settled",[]):
 		track.index = track.clip.cells.size()-1
 		set_process(false)
 		if _depart:hide()
 	queue_redraw()
+
+func _begin_pose() -> void:
+	if not _sequence.is_empty():track.select(_sequence.pop_front(),true)
+	else:track.select("sit" if _sit_first else event,true)
 
 func _process(delta: float) -> void:
 	var before := track.cell
@@ -101,10 +111,18 @@ func _process(delta: float) -> void:
 				set_process(false)
 				return
 			scale.x = -1 if _left else 1
-			track.select("sit" if _sit_first else event,true)
+			_begin_pose()
 			if _sit_first:reached_seat.emit()
 	elif track.advance(delta):
-		if _sit_first:
+		if not _sequence.is_empty():_begin_pose()
+		elif _exit_to!=null:
+			_target = float(_exit_to)
+			_travel = position.x
+			scale.x = signf(_target-position.x)
+			_walking = true
+			_depart = true
+			track.select("walk_right",true)
+		elif _sit_first:
 			_sit_first = false
 			track.select(event,true)
 		elif _hold:
@@ -126,8 +144,9 @@ func across_table(back: Texture2D, front: Texture2D) -> void:
 	add_child(_front)
 
 func _draw() -> void:
-	if pose in ["stand","haul","desk","bench","hook"]:
+	if crop_bottom==0 and pose in ["stand","haul","desk","bench","hook"]:
 		draw_rect(Rect2(-12,78,24,2),Color("160f2780"))
 	var region := track.region()
+	if crop_bottom>0:region.size.y = minf(region.size.y,crop_bottom-_offset.y)
 	if _front:_front.region_rect = region
 	draw_texture_rect_region(_sheet,Rect2(_offset,region.size),region)

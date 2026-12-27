@@ -111,6 +111,10 @@ func present(stage,flow,cast,chapter,prop) -> void:
 					plate = "rack" if page=="price" else ""
 				if plate=="rack":shutter = 107
 				$Spill.visible = plate=="tilt"
+		"clock" when layout=="waterbags":
+			camera = "window"
+			close_view = true
+			prop.present("",0)
 		"hour","refuse","sit","clock":
 			if layout!="window":return
 			camera = "window"

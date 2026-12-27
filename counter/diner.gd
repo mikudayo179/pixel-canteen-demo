@@ -5,6 +5,11 @@ extends RefCounted
 const Track = preload("res://restaurant/pixel_track.gd")
 const Expressions = preload("res://restaurant/expressions.gd")
 const SHEETS := {
+	"east_fish":preload("res://assets/characters/east_fish/side.png"),
+	"time_buyer":preload("res://assets/characters/time_buyer/side.png"),
+	"fish_carrier":preload("res://assets/characters/fish_carrier/side.png"),
+	"port_guide":preload("res://assets/characters/port_guide/side.png"),
+	"ticket_clerk":preload("res://assets/characters/ticket_clerk/side.png"),
 	"reader_clerk":preload("res://assets/characters/reader_clerk/side.png"),
 	"bookkeeper":preload("res://assets/characters/bookkeeper/side.png"),
 	"claimant":preload("res://assets/characters/claimant/side.png"),

@@ -452,7 +452,8 @@ func _select(index: int) -> void:
 		flow.revisit_sunday()
 	elif not flow.next(index):
 		return
-	_show_scene()
+	# Only a fresh decision starts the handoff. Loading the same page restores its end pose.
+	_show_scene(flow.state.id in ["sell","stop"])
 	_save()
 
 func _street() -> void:

@@ -6,12 +6,12 @@ from collections import defaultdict
 from functools import cache
 
 from map_context import ROOT, data
-from preview_chapter_cast import LEDGER, NAMES, NIGHT, STORY, SUPPER, TRIO
+from preview_chapter_cast import WINDOW, LEDGER, NAMES, NIGHT, STORY, SUPPER, TRIO
 
 read = cache(data)
 CORE = {"luwen": "陆闻", "shuichi": "佐伯修一", "lin": "林澄", "jiang": "江岚", "tao": "陶叔"}
 BATCHES = {"chapter_cast": NAMES, "story_cast": STORY, "night_cast": NIGHT, "supper_cast": SUPPER,
-           "ledger_cast": LEDGER, "trio": TRIO, "street_people": {"seller": "摊主", "neighbor": "街坊"},
+           "window_cast": WINDOW, "ledger_cast": LEDGER, "trio": TRIO, "street_people": {"seller": "摊主", "neighbor": "街坊"},
            "diners": {g["id"]: g["name"] for g in read("saeki")["guests"] if g.get("kind") in ("ordinary", "regular")}}
 TITLES = CORE.copy()
 for batch in BATCHES.values():
@@ -19,6 +19,8 @@ for batch in BATCHES.values():
 ALIASES = {"player": "luwen", "saeki": "shuichi", "修一": "shuichi", "许平": "minato",
            "小许": "minato", "许师傅": "minato", "小徒弟": "apprentice_short", "高个子": "apprentice_tall",
            "提饭的人": "meal_runner", "提饭人": "meal_runner", "末客": "last_rider", "最后一位": "last_rider",
+           "卖鱼的": "east_fish", "等人的": "time_buyer", "替工头买两分钟的人": "time_buyer",
+           "送鱼师傅": "fish_carrier", "带看的人": "port_guide", "窗口的姑娘": "ticket_clerk",
            "蓝制服": "reader_clerk", "蓝制服验件员": "reader_clerk", "验件的人": "reader_clerk",
            "原分账人": "bookkeeper", "另一位": "claimant", "来客": "advance_guest",
            "送餐人": "courier", "送餐的": "courier", "问价目表的老客": "open_collar",

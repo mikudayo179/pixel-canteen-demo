@@ -22,6 +22,14 @@ func _draw() -> void:
 	# inserts disappear completely for the turn and the joined stamp.
 	if _layout in ["turn_over","claim_line","claim_return"]:
 		for actor in actors.values():_depot_insert(int(actor.position.x))
+	if _layout in ["account_pair","rush_out","cash_table"]:
+		_table(237,108,27)
+		box(246,118,6,31,DARK)
+		box(247,119,3,29,"9d654c")
+		cut(263,119,31,6,DARK,2)
+		box(265,120,27,3,"aa4936")
+		box(276,125,5,24,DARK)
+		box(266,139,24,2,"cf935a")
 	if _layout in ["inspection","takeout"]:
 		var threshold := 151 if _layout=="inspection" else 157
 		cut(threshold-16,126,33,9,DARK,2)

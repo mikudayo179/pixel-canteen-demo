@@ -110,7 +110,7 @@ func _preview() -> bool:
 						if not _check(clip.get("pose","stand")==actor.pose,tag+" support "+event):return false
 						checks += 1
 			await _frames(1)
-	for page in ["confide","reply","father","tickets","safe_msg","meal","sell"]:
+	for page in ["confide","reply","father","tickets","safe_msg","meal"]:
 		flow._enter(page)
 		director._show_scene()
 		if not _check(cast.actors.is_empty(),page+" no cameo"):return false

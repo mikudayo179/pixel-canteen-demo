@@ -15,7 +15,8 @@ const ARRIVALS := {
 	# handoff both people are in frame before the runner lifts the meals.
 	"after_c":["bookkeeper","claimant"], "after_b":["advance_guest","minato","qiu"],
 	"talk":["courier","open_collar"],
-	"roof":["open_collar"], "after_a":["meal_runner"], "payment":["meal_runner"],
+	"roof":["open_collar"], "after_a":["meal_runner"], "payment":["meal_runner","time_buyer"],
+	"first":["east_fish"], "flat":["port_guide"], "clock":["fish_carrier"],
 	"sell":["meal_runner"], "close":["meal_runner"], "six":["guarantee_chief"]
 }
 var stage

@@ -124,7 +124,11 @@ local function upright(p,d,i,moving)
     local ax=s*(d.width-(moving and 4 or 1))+x
     local arc=moving and round(({7,7,6,4,1,-2,-5,-8,-9,-10,-9,-7,-4,-1,2,4})[j]*d.arc) or 3*s
     local wrist=47+bob+d.reach-math.floor(math.abs(arc)/4)
-    arm(p,d,near,ax,y+25,ax+round(arc*.45)+s*2,36+bob,ax+arc,wrist,moving and not near)
+    local grip=ax+arc
+    if moving and d.loaded then
+      grip,wrist=d.loaded(s,rock,bob,arc)
+    end
+    arm(p,d,near,ax,y+25,ax+round(arc*.45)+s*2,36+bob,grip,wrist,moving and not near)
   end
   torso(p,d,x,y,false,-rock)
   head(p,d,x+d.lean,y,not moving and i==2 and "blink" or "open","still",false,i)

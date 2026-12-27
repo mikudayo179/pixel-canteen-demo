@@ -80,7 +80,7 @@ def expand(card):
     names = {c["name"] + "_right" for c in spec["cues"]}
     require(len(names) == len(spec["cues"]), "重复的动作键")
     for tags in spec["prop_tags"].values():
-        require(set(tags) <= names, "道具动作")
+        require(set(tags) <= names | {"walk_right", "walk_left", "sit_right", "rise_right", "wait_right"}, "道具动作")
     return {"config.json": {"side": spec}, "labels.json": {actor: labels},
             "palette.lua": 'return dofile("diners/inks.lua")(\n' + inks + "\n)",
             "emotions.lua": "return {\n" + ",\n".join(rows) + "\n}"}

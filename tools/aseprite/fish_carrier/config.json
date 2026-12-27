@@ -1,0 +1,273 @@
+{
+  "side": {
+    "order": "rows",
+    "span": 12,
+    "distinct_expressions": {
+      "haulage_right": 4,
+      "appointment_right": 4,
+      "later_right": 4,
+      "fare_right": 4,
+      "hope_right": 4,
+      "tired_right": 4,
+      "patience_right": 4,
+      "leaving_right": 4
+    },
+    "visible_details": {
+      "idle_right": {
+        "Hair": 42,
+        "Seams": 38
+      },
+      "wait_right": {
+        "Seams": 36
+      }
+    },
+    "prop_tags": {
+      "Bags": [
+        "walk_right",
+        "walk_left",
+        "setbags_right",
+        "liftbags_right",
+        "hourwait_right",
+        "sit_right",
+        "rise_right",
+        "wait_right"
+      ]
+    },
+    "visitor": {
+      "settle": 1.12,
+      "wait": 1.03,
+      "talk": 1.03
+    },
+    "cues": [
+      {
+        "name": "setbags",
+        "pose": "stand",
+        "ms": [
+          113,
+          85,
+          99,
+          100,
+          140,
+          126,
+          103,
+          90,
+          128
+        ],
+        "preview": true
+      },
+      {
+        "name": "hourwait",
+        "pose": "seat",
+        "ms": [
+          275,
+          145,
+          132,
+          115,
+          104,
+          199,
+          361,
+          124,
+          130,
+          212,
+          412,
+          182,
+          326,
+          348
+        ],
+        "preview": true
+      },
+      {
+        "name": "liftbags",
+        "pose": "stand",
+        "ms": [
+          118,
+          100,
+          93,
+          128,
+          149,
+          132,
+          108,
+          97,
+          154
+        ],
+        "preview": true
+      },
+      {
+        "name": "haulage",
+        "pose": "seat",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "stand_haulage",
+        "pose": "stand",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "appointment",
+        "pose": "seat",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "stand_appointment",
+        "pose": "stand",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "later",
+        "pose": "seat",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "stand_later",
+        "pose": "stand",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "fare",
+        "pose": "seat",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "stand_fare",
+        "pose": "stand",
+        "ms": [
+          130,
+          143,
+          125,
+          192,
+          425
+        ]
+      },
+      {
+        "name": "hope",
+        "pose": "seat",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "stand_hope",
+        "pose": "stand",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "tired",
+        "pose": "seat",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "stand_tired",
+        "pose": "stand",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "patience",
+        "pose": "seat",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "stand_patience",
+        "pose": "stand",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "leaving",
+        "pose": "seat",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      },
+      {
+        "name": "stand_leaving",
+        "pose": "stand",
+        "ms": [
+          173,
+          158,
+          92,
+          320,
+          660
+        ]
+      }
+    ]
+  }
+}
