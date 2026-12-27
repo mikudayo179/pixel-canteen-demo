@@ -2,6 +2,10 @@
 
 [ext_resource type="PackedScene" path="res://counter/street.tscn" id="base"]
 [ext_resource type="Script" path="res://counter/block.gd" id="script"]
+[ext_resource type="Script" path="res://counter/sites.gd" id="district"]
 
 [node name="Block" instance=ExtResource("base")]
 script = ExtResource("script")
+
+[node name="Block" parent="Map" index="5"]
+script = ExtResource("district")

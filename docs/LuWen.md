@@ -109,6 +109,7 @@
 | `room → chapter_room → house → saeki / daily`，Staff 中的 cook，档案 player | `person.gd` 节点 (217,56) 起，Stage 3 倍。头顶附近为原点，鞋底 y=79，台面局部 y=53。身体在 Counter 后，前手与托盘在台面上、Diners 后 | 对话随字幕，移动沿用 move_to 与 reached。经营动作读取成功事件和托盘。首夜读取舞台提示与实际位置 |
 | `appointment` 的 Cook，`door` 的 cook | 赴约 3 倍，仍在台后。门外 (405,368)，2.7 倍全身 | 迎接走到 200 后转听回忆。门外看右侧 |
 | `home → apartment` 的 Cook | Room 3 倍，头顶 y=90，落脚 y=169 | A/D 或目标移动，抵达后随照片、收音机和电脑面板进入与退出交互 |
+| [08 主线住所](residence/README.md) 的 Resident | 终端 (215,90)，梦里床头 (116,79)，近远掌根 (94,107) | 复用居家服、电脑操作及向左查看的接触帧。玻璃淡去时保留抵墙姿势，下次回到终端恢复原动作。掌印明暗待作者确认。 |
 | `home/device.gd` 对话记录中发言人 cook | 52×52 裁切，复用同一人物头肩，不影响其他联系人 | 随记录创建、关闭 |
 
 ## 源稿与导出

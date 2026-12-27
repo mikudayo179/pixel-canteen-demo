@@ -9,6 +9,12 @@ func _process(delta: float) -> void:
 	ticks += delta
 	queue_redraw()
 
+func _morning() -> bool:
+	return GameState.story.active and GameState.stage=="daytime"
+
+func _has_photo() -> bool:
+	return GameState.story.active
+
 func _draw() -> void:
 	box(0,0,384,216,"171626")
 	for n in 13:
@@ -49,7 +55,7 @@ func _draw() -> void:
 
 func _skyline() -> void:
 	cut(119,29,148,103,"171526",3)
-	var dawn := GameState.story.active and GameState.stage=="daytime"
+	var dawn := _morning()
 	var upper := Color("526682") if dawn else Color("192345")
 	var horizon := Color("ffc790") if dawn else Color("996583")
 	box(123,33,140,95,"62527e")
@@ -109,7 +115,7 @@ func _bed() -> void:
 		box(49+i,66+i%3,39-i,18-i%3,"3a394d")
 		box(49,76-i,4+i,8+i,"2b293e")
 	box(56,79,18,1,"d69368")
-	if GameState.story.active:
+	if _has_photo():
 		box(49,48,39,36,"dbad7d")
 		box(51,50,35,32,"946052")
 		for i in 7:
@@ -196,6 +202,20 @@ func _desk() -> void:
 	for i in 5:
 		box(337,134+i*4,18,2,"59414f")
 	box(338,130,4,2,"83ffca")
+	_monitor()
+	box(348,110,9,11,"9b5d50")
+	box(349,110,8,2,"ffc78a")
+	for i in 12:
+		box(351+roundi(7*sin(i*7)),104+i%5,4,5,"648378" if i%2 else "427065")
+	_monitor_light()
+	# Swivel stool.
+	box(291,136,4,23,DARK)
+	box(292,137,2,20,"827080")
+	cut(281,156,24,4,DARK)
+	cut(279,132,28,7,"271d30")
+	cut(280,132,26,4,"9a5149")
+
+func _monitor() -> void:
 	cut(296,78,51,37,DARK,3)
 	cut(298,80,47,33,"746773",2)
 	cut(300,82,39,28,"26263b",2)
@@ -209,14 +229,6 @@ func _desk() -> void:
 	box(307,115,25,4,"292335")
 	box(291,118,37,3,"b58970")
 	box(333,118,6,3,"d39968")
-	box(348,110,9,11,"9b5d50")
-	box(349,110,8,2,"ffc78a")
-	for i in 12:
-		box(351+roundi(7*sin(i*7)),104+i%5,4,5,"648378" if i%2 else "427065")
+
+func _monitor_light() -> void:
 	glow(316,97,66,63,"37e8ce87" if focus=="pc" else "26d2c451")
-	# Swivel stool.
-	box(291,136,4,23,DARK)
-	box(292,137,2,20,"827080")
-	cut(281,156,24,4,DARK)
-	cut(279,132,28,7,"271d30")
-	cut(280,132,26,4,"9a5149")

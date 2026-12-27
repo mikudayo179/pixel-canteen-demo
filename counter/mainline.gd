@@ -153,7 +153,6 @@ func _show_scene(advancing := false) -> void:
 	bar.get_node("Cook").look = 1 if shot=="owner" else -1
 	bar.modulate = Color("d4e0f8") if shot == "dark" else Color.WHITE
 	home.visible = shot == "home"
-	home.modulate = Color("938dbe") if flow.state.id == "dream" else Color.WHITE
 	$Stage/View.visible = not bar.visible and not home.visible
 	$Stage/View.show_view(shot)
 	var prop := $Stage/Prop
@@ -231,6 +230,9 @@ func _render(advancing := false) -> void:
 	bar.visible = indoor and entrance.camera in ["","bar"]
 	if entrance.visible:
 		entrance.props(flow,$Stage/Prop)
+	elif home.visible:
+		$Stage/Prop.present("",0)
+		home.present(flow,advancing)
 	elif flow.page.shot=="office":
 		$Stage/Prop.present("",0)
 		$Stage/View.office.present(flow)
