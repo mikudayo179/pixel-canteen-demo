@@ -1,4 +1,4 @@
-# Bar Story · 吧台故事
+# 层间食堂 · The Diner Between Floors
 
 **V3.2.1 · 2026-12-19**　[开发报告](docs/V3.2.1.md) · [作者试玩表](docs/Playtest-V3.2.1.md) · [测试规范](docs/TESTING.md) · [归档方法](docs/Build.md)
 
@@ -8,11 +8,11 @@
 
 ## Project Overview
 
-Bar Story is a small narrative restaurant game built in Godot 4.8. Explore a city block from above, spend an evening behind a shared counter, then wind down in a side-view apartment. The game uses one continuous save across all three spaces.
+The Diner Between Floors is a narrative restaurant game built in Godot 4.8. Explore a city block from above, spend an evening behind a shared counter, then wind down in a side-view apartment. The game uses one continuous save across all three spaces.
 
 ## Gameplay
 
-- **Tuesday** — Name the owner, read the journal, take the keys and inspect the fridge, tools, menu and stools. Open the diner. The first evening follows the supplied Chinese script. Choose how to answer guests, season the first bowl, collect each dish at the pot and serve it at the right seat.
+- **First night** — As Lu Wen, read the journal, take the keys and inspect the fridge, tools, menu and stools. Open the diner. The first evening follows the supplied Chinese script. Choose how to answer guests, season the first bowl, collect each dish at the pot and serve it at the right seat.
 - **After hours** — The apartment terminal keeps excerpts of conversations, the ledger and the Serial Number request. Sleep and go south on Wednesday for a provisional meeting with Lin Cheng at 10:50. You can wait if early. Choose **接着谈** to handle the chip, or return to the street and press **J** later.
 - **Main story** — The Chinese [R186 adaptation](docs/Mainline-Maps.md) continues through chapter five. Recheck the serial, pack three rib lunches and decide who can hear a message. Four different endings follow the Sunday negotiations. The title's **主线试演** starts on Wednesday without saving.
 - **Free service** — Shop in the north or gather ingredients. Set up to four dishes and enter the diner in the south. Take multiple orders. Three stations can work at once. Guests eat before paying. Extra ingredients change the dish’s tags.
@@ -25,7 +25,7 @@ Bar Story is a small narrative restaurant game built in Godot 4.8. Explore a cit
 | --- | --- |
 | City | WASD or arrows to move, E to interact, or click a destination. B for inventory, R for recipes, M for the menu. Esc backs out. |
 | Main story | E / Enter or click to advance. Use 1–3 or click a choice or object. Esc saves and exits during normal play. Returning to the street resumes the paused business day. |
-| Bar | Click people and tools. E or Enter advances dialogue. Auto read stops at choices and cooking. B opens the pantry, O shows orders. Keys 1–3 select the wok, grill and pot. Key 4 selects the prep board from day three. Space can time the heat. |
+| Diner | Click people and tools. E or Enter advances dialogue. Auto read stops at choices and cooking. B opens the pantry, O shows orders. Keys 1–3 select the wok, grill and pot. Key 4 selects the prep board from day three. Space can time the heat. |
 | Apartment | Click an object or walk with A/D and press E. Close the terminal with Esc or ×. Confirm Sleep to start the next day. |
 
 ## Technical Features
@@ -36,7 +36,7 @@ Bar Story is a small narrative restaurant game built in Godot 4.8. Explore a cit
 
 ## How to Run
 
-Import `project.godot` in Godot 4.8 and press F5. For Windows, extract the complete ZIP and launch `BarStory.exe` beside its PCK. For Web, serve the extracted folder over HTTP. See [build notes](docs/Build.md).
+Import `project.godot` in Godot 4.8 and press F5. For Windows, extract the complete ZIP and launch `TheDinerBetweenFloors.exe` beside its PCK (archived builds use `BarStory.exe`). For Web, serve the extracted folder over HTTP. See [build notes](docs/Build.md).
 
 V3.2.1 defaults to Chinese on Windows. Switch to English from the title screen. New Game opens the new story. The Windows playtest uses its own `Bar Story Playtest` data directory. The editor retains the original `食堂经营 Demo` directory. Within each directory Continue can resume an older mode if `user://bar_story_v32.cfg` is absent. New Game replaces that directory's current slot after confirmation.
 

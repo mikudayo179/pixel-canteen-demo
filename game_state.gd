@@ -83,6 +83,10 @@ var recorded_days: int = 0
 var last_recorded_day: int = 0
 
 func _ready() -> void:
+	# The project theme loads before font imports on a fresh checkout.
+	# Attach the CJK fallback at runtime, keeping the platform font first.
+	var theme: Theme = preload("res://restaurant/restaurant_theme.tres")
+	theme.default_font.fallbacks = [preload("res://assets/fonts/NotoSansSC-Regular.woff")]
 	_load_english()
 	add_child(sound)
 	if OS.get_name() == "Windows":
@@ -127,7 +131,8 @@ func save_options() -> void:
 func set_language(code: String) -> void:
 	language = code
 	TranslationServer.set_locale(code)
-	get_window().title = "吧台故事 · Bar Story" if code == "zh" else "Bar Story"
+	var title: String = ProjectSettings.get_setting("application/config/name")
+	get_window().title = "层间食堂 · " + title if code == "zh" else title
 
 func _load_english() -> void:
 	var map: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/english.json"))
@@ -262,7 +267,7 @@ func enter_stage() -> Error:
 		if story.morning_home:
 			where = tr("清晨住所")
 		elif story.in_mainline():
-			where = tr("吧台故事")
+			where = tr("层间食堂")
 		elif story.visiting():
 			where = tr("佐伯食堂")
 		elif day_number==1 and stage=="daytime":

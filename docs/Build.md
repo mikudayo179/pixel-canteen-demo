@@ -15,11 +15,13 @@ python tools/archive_release.py --godot 'D:\steam\steamapps\common\Godot Engine\
 |位置|用途|
 |---|---|
 |Source|源码 ZIP 和提交历史 bundle。直接解压 ZIP 即可导入项目。恢复历史时在新的空目录执行 `git init`、`git fetch <bundle 文件路径> HEAD`、`git switch -c recovered FETCH_HEAD`。|
-|Windows、Web|附授权说明的压缩包和解压比对目录。Windows 需 EXE、PCK 同目录，Web 用本地 HTTP 打开。|
+|Windows、Web|附 Godot 和字体授权说明的压缩包及解压比对目录。Windows 需 EXE、PCK 同目录，Web 用本地 HTTP 打开。|
 |Verification|构建日志。另存回归输出、截图、实际 EXE 运行记录和可选 Web 结果。|
 |ReleaseNotes.md、SHA256SUMS.txt|构建提交、日期和文件指纹。补记验收结果及已知问题。可在归档目录执行 `Get-FileHash` 核对。|
 
 包生成后再从解压目录运行，检查版本、入口和隔离路径，按 [TESTING](TESTING.md) 签收。V3.2.1 导出日志应包含 8 个游戏 JSON，含 `saeki.json` 和 `tuesday.json`。文档晚于构建提交时可附加最终文档快照，保留实际构建来源。工程内不提交归档、运行日志、测试截屏或玩家文件。
+
+当前主干包含 Noto Sans SC 字体子集。手动导出后另将 [NotoSansSC-OFL.txt](../assets/fonts/NotoSansSC-OFL.txt) 放在 Windows 与 Web 分发目录内。归档脚本已包含此步骤。[上游字库许可](https://github.com/google/fonts/blob/main/ofl/notosanssc/OFL.txt)
 
 ## 历史构建方法 · Chapter One
 

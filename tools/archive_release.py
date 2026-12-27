@@ -60,9 +60,9 @@ def main():
             cli.error(f"保留既有归档 {path}，可指定其他 --output。")
     for path in (source, windows, logs):
         path.mkdir(parents=True, exist_ok=True)
-    work = Path(tempfile.mkdtemp(prefix="BarStory-export-"))
+    work = Path(tempfile.mkdtemp(prefix="TheDinerBetweenFloors-export-"))
     project = work / "project"
-    label = f"BarStory-V{version}"
+    label = f"TheDinerBetweenFloors-V{version}"
     snapshot = source / f"{label}-Source.zip"
     history = source / f"{label}.bundle"
     git("archive", "--format=zip", "-o", str(snapshot), commit)
@@ -88,6 +88,7 @@ def main():
         godot(platform, "--export-release", preset, str(stage / entry))
         for name in ("LICENSE.txt", "COPYRIGHT.txt"):
             shutil.copyfile(engine.parent / name, stage / ("Godot-" + name))
+        shutil.copyfile(project / "assets/fonts/NotoSansSC-OFL.txt", stage / "NotoSansSC-OFL.txt")
         shutil.copyfile(project / "鸣谢.txt", stage / "鸣谢.txt")
         for file in (entry, *required):
             if not (stage / file).stat().st_size:
@@ -106,7 +107,7 @@ def main():
 
     godot("import", "--import")
     packages = [snapshot, history, export("Windows Desktop", windows, "Windows-x64",
-                                          "BarStory.exe", ["BarStory.pck"])]
+                                          "TheDinerBetweenFloors.exe", ["TheDinerBetweenFloors.pck"])]
     if args.web:
         packages.append(export("Web", dest / "Web", "Web", "index.html",
                                ["index.pck", "index.wasm", "index.js"]))
@@ -114,7 +115,7 @@ def main():
         for pkg in packages:
             out.write(f"{digest(pkg)}  {pkg.relative_to(dest).as_posix()}\n")
     with notes.open("x", encoding="utf-8") as out:
-        out.write(f"# 吧台故事 V{version}\n\n构建日期 {date}，源码提交 {commit}。\n\n")
+        out.write(f"# 层间食堂 · The Diner Between Floors V{version}\n\n构建日期 {date}，源码提交 {commit}。\n\n")
         out.write("源码和 Git 历史见 Source，校验值见 SHA256SUMS.txt。已解压比对发行包，运行验收另记。\n")
     print(f"归档 {dest}\n构建副本 {work}")
 

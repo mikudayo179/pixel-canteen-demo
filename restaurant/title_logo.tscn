@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/brand/viaduct.svg" id="sky"]
+[ext_resource type="Texture2D" path="res://assets/brand/diner.png" id="emblem"]
+[ext_resource type="Texture2D" path="res://assets/brand/title_zh.svg" id="han"]
+[ext_resource type="Script" path="res://restaurant/title_logo.gd" id="script"]
+
+[node name="Logo" type="Control"]
+custom_minimum_size = Vector2(332, 218)
+mouse_filter = 2
+script = ExtResource("script")
+
+[node name="Viaduct" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_right = 332.0
+offset_bottom = 112.0
+mouse_filter = 2
+texture = ExtResource("sky")
+
+[node name="Diner" type="TextureRect" parent="."]
+texture_filter = 4
+layout_mode = 0
+offset_left = 110.0
+offset_right = 222.0
+offset_bottom = 112.0
+mouse_filter = 2
+texture = ExtResource("emblem")
+expand_mode = 1
+
+[node name="Wordmark" type="TextureRect" parent="."]
+texture_filter = 1
+layout_mode = 0
+offset_top = 114.0
+offset_right = 332.0
+offset_bottom = 218.0
+mouse_filter = 2
+texture = ExtResource("han")

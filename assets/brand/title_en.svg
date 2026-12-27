@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="332" height="104" viewBox="0 0 332 104" shape-rendering="crispEdges">
+  <title>The Diner Between Floors</title>
+  <defs>
+    <linearGradient id="lamp" x2="0" y2="1">
+      <stop stop-color="#fff6d9"/>
+      <stop offset=".55" stop-color="#ffe1a0"/>
+      <stop offset="1" stop-color="#ffb560"/>
+    </linearGradient>
+    <g id="line1" transform="translate(7.1074999999999875 0) scale(6.5 7)" fill-rule="evenodd">
+      <path transform="translate(0 0)" d="M0 0H5V1.5H3.25V7H1.75V1.5H0Z"/>
+      <path transform="translate(6.17 0)" d="M0 0H1.5V2.75H3.5V0H5V7H3.5V4.25H1.5V7H0Z"/>
+      <path transform="translate(12.34 0)" d="M0 0H5V1.4H1.5V2.75H4.5V4.25H1.5V5.6H5V7H0Z"/>
+      <path transform="translate(21.209999999999997 0)" d="M0 0H4V1H5V6H4V7H0ZM1.5 1.5V5.5H3.5V1.5Z"/>
+      <path transform="translate(27.379999999999995 0)" d="M0 0H3V1.25H2.25V5.75H3V7H0V5.75H.75V1.25H0Z"/>
+      <path transform="translate(31.549999999999997 0)" d="M0 0H1.5V1.25H2.5V2.75H3.5V0H5V7H3.5V5.75H2.5V4.25H1.5V7H0Z"/>
+      <path transform="translate(37.72 0)" d="M0 0H5V1.4H1.5V2.75H4.5V4.25H1.5V5.6H5V7H0Z"/>
+      <path transform="translate(43.89 0)" d="M0 0H4V.75H5V3.75H4V4.5H3.5V5.25H4.25V6H5V7H3.5V6.25H2.75V5.5H2V4.5H1.5V7H0ZM1.5 1.4V3.1H3.5V1.4Z"/>
+    </g>
+    <g id="line2" transform="translate(8.500000000000028 0) scale(3.75 4.5)" fill-rule="evenodd">
+      <path transform="translate(0 0)" d="M0 0H4V.75H5V3H4V4H5V6.25H4V7H0ZM1.5 1.3V2.9H3.5V1.3ZM1.5 4.1V5.7H3.5V4.1Z"/>
+      <path transform="translate(6.3 0)" d="M0 0H5V1.4H1.5V2.75H4.5V4.25H1.5V5.6H5V7H0Z"/>
+      <path transform="translate(12.6 0)" d="M0 0H5V1.5H3.25V7H1.75V1.5H0Z"/>
+      <path transform="translate(18.9 0)" d="M0 0H1.5V4.8H2.25V2.5H3.75V4.8H4.5V0H6V6H5.25V7H3.5V5.9H2.5V7H.75V6H0Z"/>
+      <path transform="translate(26.2 0)" d="M0 0H5V1.4H1.5V2.75H4.5V4.25H1.5V5.6H5V7H0Z"/>
+      <path transform="translate(32.5 0)" d="M0 0H5V1.4H1.5V2.75H4.5V4.25H1.5V5.6H5V7H0Z"/>
+      <path transform="translate(38.8 0)" d="M0 0H1.5V1.25H2.5V2.75H3.5V0H5V7H3.5V5.75H2.5V4.25H1.5V7H0Z"/>
+      <path transform="translate(47.49999999999999 0)" d="M0 0H5V1.5H1.5V3H4.5V4.5H1.5V7H0Z"/>
+      <path transform="translate(53.79999999999999 0)" d="M0 0H1.5V5.5H5V7H0Z"/>
+      <path transform="translate(60.09999999999999 0)" d="M1 0H4V.75H5V6.25H4V7H1V6.25H0V.75H1ZM1.5 1.4V5.6H3.5V1.4Z"/>
+      <path transform="translate(66.39999999999999 0)" d="M1 0H4V.75H5V6.25H4V7H1V6.25H0V.75H1ZM1.5 1.4V5.6H3.5V1.4Z"/>
+      <path transform="translate(72.69999999999999 0)" d="M0 0H4V.75H5V3.75H4V4.5H3.5V5.25H4.25V6H5V7H3.5V6.25H2.75V5.5H2V4.5H1.5V7H0ZM1.5 1.4V3.1H3.5V1.4Z"/>
+      <path transform="translate(78.99999999999999 0)" d="M1 0H5V1.5H1.5V2.75H4V3.5H5V6.25H4V7H0V5.5H3.5V4.25H1V3.5H0V.75H1Z"/>
+    </g>
+  </defs>
+  <g transform="translate(0 1)">
+    <use xlink:href="#line1" y="4.5" fill="#742839"/>
+    <use xlink:href="#line1" y="3" fill="#cf4e30"/>
+    <use xlink:href="#line1" fill="url(#lamp)"/>
+  </g>
+  <g transform="translate(0 65)">
+    <use xlink:href="#line2" y="3" fill="#742839"/>
+    <use xlink:href="#line2" y="2" fill="#cf4e30"/>
+    <use xlink:href="#line2" fill="url(#lamp)"/>
+  </g>
+</svg>

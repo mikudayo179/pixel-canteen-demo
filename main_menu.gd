@@ -1,18 +1,17 @@
 extends Control
 
-@onready var content: VBoxContainer = $Center/MenuPanel/Padding/Content
-@onready var new_game_button: Button = content.get_node("NewGameButton")
-@onready var continue_button: Button = content.get_node("ContinueButton")
-@onready var status_label: Label = content.get_node("StatusLabel")
+@onready var content: VBoxContainer = $Content
+@onready var new_game_button: Button = $Content/NewGameButton
+@onready var continue_button: Button = $Content/ContinueButton
+@onready var status_label: Label = $Content/ContinueButton/Detail
+@onready var revisit: Button = $Content/Revisit
+@onready var preview: Button = $Content/StoryPreview
 @onready var new_game_confirm: ConfirmationDialog = $NewGameConfirm
-var revisit: Button
-var preview: Button
-var settings := VBoxContainer.new()
-var fullscreen := CheckButton.new()
+@onready var settings: VBoxContainer = $Settings
+@onready var fullscreen: CheckButton = $Settings/Fullscreen
 
 func _ready() -> void:
-	$BuildInfo.text = "%s\nDevelopment Build v%s\n%s" % [
-		ProjectSettings.get_setting("application/config/name"),
+	$BuildInfo.text = "Development Build v%s   /   %s" % [
 		ProjectSettings.get_setting("application/config/version"),
 		ProjectSettings.get_setting("application/config/build_date")]
 	GameState.sound.change_theme("title")
@@ -21,58 +20,40 @@ func _ready() -> void:
 	$Language.pressed.connect(_switch_language)
 	new_game_button.pressed.connect(_on_new_game_pressed)
 	continue_button.pressed.connect(_on_continue_pressed)
-	revisit = continue_button.duplicate(0)
-	revisit.name = "Revisit"
-	revisit.disabled = false
-	content.add_child(revisit)
-	content.move_child(revisit,continue_button.get_index()+1)
 	revisit.pressed.connect(_revisit)
-	preview = continue_button.duplicate(0)
-	preview.name = "StoryPreview"
-	preview.add_theme_font_size_override("font_size",18)
-	preview.disabled = false
-	content.add_child(preview)
-	content.move_child(preview,revisit.get_index()+1)
-	content.add_theme_constant_override("separation",10)
 	preview.pressed.connect(func(): get_tree().change_scene_to_file(GameState.Chapter.Mainline.SCENE))
 	new_game_confirm.confirmed.connect(_start_new_game)
-	content.get_node("SettingsButton").pressed.connect(_show_settings.bind(true))
-	var quit_button := content.get_node("QuitButton") as Button
+	new_game_confirm.visibility_changed.connect(func(): $Dim.visible = new_game_confirm.visible)
+	new_game_confirm.get_label().horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	new_game_confirm.get_label().vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	for button in [new_game_confirm.get_cancel_button(),new_game_confirm.get_ok_button()]:
+		button.custom_minimum_size = Vector2(140,42)
+	$Content/SettingsButton.pressed.connect(_show_settings.bind(true))
 	# Browsers own their tab. A web build cannot close it.
-	quit_button.visible = not OS.has_feature("web")
-	quit_button.pressed.connect(GameState.quit_game)
-	settings.name = "Settings"
-	settings.alignment = BoxContainer.ALIGNMENT_CENTER
-	settings.add_theme_constant_override("separation", 20)
-	settings.hide()
-	content.get_parent().add_child(settings)
-	settings.add_child(preload("res://restaurant/audio_controls.gd").new())
-	fullscreen.text = "全屏显示"
+	$Content/QuitButton.visible = not OS.has_feature("web")
+	$Content/QuitButton.pressed.connect(GameState.quit_game)
 	fullscreen.toggled.connect(_toggle_display)
-	settings.add_child(fullscreen)
-	var done := Button.new()
-	done.name = "Done"
-	done.text = "完成"
-	done.custom_minimum_size.y = 46
-	done.pressed.connect(_show_settings.bind(false))
-	settings.add_child(done)
+	$Settings/Done.pressed.connect(_show_settings.bind(false))
 	_show_settings(false)
 
 func _toggle_display(enabled: bool) -> void:
 	get_window().mode = Window.MODE_FULLSCREEN if enabled else Window.MODE_WINDOWED
 
 func _show_settings(showing: bool) -> void:
-	if settings.visible and not showing:
+	var was_open := settings.visible
+	if was_open and not showing:
 		GameState.save_options()
 	content.visible = not showing
 	settings.visible = showing
-	$Language.visible = not showing and OS.get_name() == "Windows"
+	$Language.visible = not showing
 	if showing:
 		fullscreen.set_pressed_no_signal(get_window().mode == Window.MODE_FULLSCREEN)
 		settings.get_node("Done").grab_focus()
 	else:
 		_refresh_save_state()
-		if continue_button.disabled:
+		if was_open:
+			$Content/SettingsButton.grab_focus()
+		elif continue_button.disabled:
 			new_game_button.grab_focus()
 		else:
 			continue_button.grab_focus()
@@ -87,33 +68,43 @@ func _switch_language() -> void:
 
 func _refresh_save_state() -> void:
 	var progress := GameState.read_progress()
-	preview.text = tr("主线试演  ·  周三起  ·  不存档")
 	continue_button.disabled = progress.is_empty()
+	continue_button.focus_mode = FOCUS_NONE if progress.is_empty() else FOCUS_ALL
+	content.move_child(continue_button, 1 if progress.is_empty() else 0)
+	$Content/NewGameButton/Detail.visible = progress.is_empty()
 	revisit.visible = GameState.story.can_revisit(progress)
-	revisit.text = tr("回看  ·  林澄 %s") % GameState.story.tuesday.quest.time
+	$Content/Revisit/Detail.text = tr("林澄 %s") % GameState.story.tuesday.quest.time
 	$Language.text = "中文" if GameState.language == "en" else "English"
-	status_label.text = tr("第一章   /   接过钥匙")
-	if not progress.is_empty():
-		var place := GameState.place_name(progress.get("stage","daytime"), progress.get("map","street"))
-		var chapter: Dictionary = progress.get("chapter",{})
-		if chapter.get("run",{}).get("mainline_open",false):
-			status_label.text = tr("主线故事") + "    /    " + tr("经营暂停于第 %d 天") % progress.day
-			return
-		elif "serial_entered" in progress.get("seen",[]) and "serial_met" not in progress.seen and progress.stage=="daytime":
-			place = tr("佐伯食堂")
-		elif chapter.get("morning_home",false):
-			place = tr("清晨住所")
-		elif not chapter.is_empty() and progress.day==1 and progress.stage=="daytime":
-			var run: Dictionary = chapter.get("run",{})
-			if not run.is_empty() and "prologue" not in progress.get("seen",[]):
-				place = tr("序章 %d") % (run.page+1)
-			else:
-				place = tr("餐馆门口")
-		status_label.text = tr("第 %d 天") % progress.day + "    /    " + place
+	status_label.text = "" if progress.is_empty() else _save_caption(progress)
+
+func _save_caption(progress: Dictionary) -> String:
+	var place := GameState.place_name(progress.get("stage","daytime"), progress.get("map","street"))
+	var chapter: Dictionary = progress.get("chapter",{})
+	var run: Dictionary = chapter.get("run",{})
+	var seen: Array = progress.get("seen",[])
+	if chapter.get("morning_home",false):
+		place = tr("清晨住所")
+	elif run.get("mainline_open",false):
+		place = tr("主线故事")
+	elif "serial_entered" in seen and "serial_met" not in seen and progress.stage == "daytime":
+		place = tr("佐伯食堂")
+	elif not chapter.is_empty() and progress.day == 1 and progress.stage == "daytime":
+		# Legacy chapters have no prologue, even when the prologue flag is absent.
+		if not run.is_empty() and "prologue" not in seen:
+			place = tr("序章 %d") % (run.page + 1)
+		else:
+			place = tr("餐馆门口")
+	var day := tr("第 %d 天") % progress.day
+	var caption := day + "  /  " + place
+	var font := status_label.get_theme_font("font")
+	if font.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, status_label.get_theme_font_size("font_size")).x > 155:
+		return day + "\n" + place
+	return caption
 
 func _on_new_game_pressed() -> void:
 	if GameState.has_checkpoint():
 		new_game_confirm.popup_centered()
+		new_game_confirm.get_cancel_button().grab_focus()
 	else:
 		_start_new_game()
 
@@ -132,7 +123,8 @@ func _revisit() -> void:
 
 func _on_continue_pressed() -> void:
 	if GameState.load_checkpoint().is_empty():
-		status_label.text = tr("无法读取经营存档。")
+		$Error.text = tr("无法读取经营存档。")
+		$Error.show()
 		return
 	_enter_game()
 
@@ -140,4 +132,5 @@ func _enter_game() -> void:
 	var result := GameState.enter_stage()
 	if result != OK:
 		new_game_button.disabled = false
-		status_label.text = tr("无法切换场景：%s") % error_string(result)
+		$Error.text = tr("无法切换场景：%s") % error_string(result)
+		$Error.show()

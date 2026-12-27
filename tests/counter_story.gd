@@ -46,7 +46,7 @@ func _run() -> void:
 	if resume:
 		await _resume_game(menu)
 		return
-	if not _check(menu.continue_button.visible and menu.continue_button.disabled and ProjectSettings.get_setting("application/config/name")=="Bar Story","Bar Story title, no prior save"):
+	if not _check(menu.continue_button.visible and menu.continue_button.disabled and ProjectSettings.get_setting("application/config/name")=="The Diner Between Floors","diner title, no prior save"):
 		return
 	if not _check(_check_compatibility(), "V3 defaults, unreadable shift guard, refused task and reset"):
 		return

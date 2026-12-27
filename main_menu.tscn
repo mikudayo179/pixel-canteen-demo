@@ -1,184 +1,198 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://main_menu.gd" id="1_menu"]
+[ext_resource type="Script" path="res://main_menu.gd" id="menu"]
+[ext_resource type="Theme" path="res://restaurant/title_theme.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://assets/title/alley.png" id="alley"]
+[ext_resource type="PackedScene" path="res://restaurant/title_logo.tscn" id="logo"]
+[ext_resource type="Script" path="res://restaurant/title_rain.gd" id="rain"]
+[ext_resource type="Script" path="res://restaurant/title_button.gd" id="button"]
+[ext_resource type="Script" path="res://restaurant/audio_controls.gd" id="audio"]
 
-[ext_resource type="Script" path="res://restaurant/storefront.gd" id="store"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
-bg_color = Color(0.135, 0.11, 0.18, 0.975)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.93, 0.67, 0.37, 1)
-shadow_color = Color(0.1, 0.06, 0.04, 0.45)
-shadow_size = 10
-shadow_offset = Vector2(0, 5)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
-bg_color = Color(0.63, 0.25, 0.16, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_hover"]
-bg_color = Color(0.76, 0.35, 0.22, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_pressed"]
-bg_color = Color(0.4, 0.2, 0.1, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_disabled"]
-bg_color = Color(0.31, 0.23, 0.19, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_focus"]
-draw_center = false
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.97, 0.8, 0.48, 1)
+[sub_resource type="StyleBoxFlat" id="caption"]
+bg_color = Color(0.02, 0.03, 0.1, 0.82)
+content_margin_left = 12.0
+content_margin_right = 12.0
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-script = ExtResource("1_menu")
+theme = ExtResource("theme")
+script = ExtResource("menu")
 
-[node name="Background" type="Control" parent="."]
-script = ExtResource("store")
+[node name="Background" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
 mouse_filter = 2
+texture = ExtResource("alley")
+expand_mode = 1
 
-
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Rain" type="Control" parent="."]
 layout_mode = 1
-offset_left = 36.0
-offset_right = 510.0
-offset_bottom = 648.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("rain")
 
-[node name="MenuPanel" type="PanelContainer" parent="Center"]
-custom_minimum_size = Vector2(410, 300)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+[node name="Logo" parent="." instance=ExtResource("logo")]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 14.0
+offset_right = 384.0
+offset_bottom = 232.0
 
-[node name="Padding" type="MarginContainer" parent="Center/MenuPanel"]
-layout_mode = 2
-theme_override_constants/margin_left = 36
-theme_override_constants/margin_top = 30
-theme_override_constants/margin_right = 36
-theme_override_constants/margin_bottom = 30
+[node name="Content" type="VBoxContainer" parent="."]
+offset_left = 52.0
+offset_top = 254.0
+offset_right = 384.0
+offset_bottom = 568.0
+theme_override_constants/separation = 5
 
-[node name="Content" type="VBoxContainer" parent="Center/MenuPanel/Padding"]
+[node name="NewGameButton" type="Button" parent="Content"]
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
-theme_override_constants/separation = 16
-alignment = 1
-
-[node name="TitleLabel" type="Label" parent="Center/MenuPanel/Padding/Content"]
-layout_mode = 2
-theme_override_colors/font_color = Color(1, 0.85, 0.57, 1)
-theme_override_font_sizes/font_size = 42
-text = "吧台故事"
-horizontal_alignment = 1
-
-[node name="NewGameButton" type="Button" parent="Center/MenuPanel/Padding/Content"]
-custom_minimum_size = Vector2(272, 48)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_colors/font_color = Color(1, 0.94, 0.83, 1)
-theme_override_colors/font_hover_color = Color(1, 0.94, 0.83, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.94, 0.83, 1)
-theme_override_colors/font_focus_color = Color(1, 0.94, 0.83, 1)
-theme_override_colors/font_disabled_color = Color(0.63, 0.55, 0.48, 1)
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_button")
-theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_button_disabled")
-theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
+theme_type_variation = &"TitleAction"
 text = "开始游戏"
+script = ExtResource("button")
+glyph = 0
 
-[node name="ContinueButton" type="Button" parent="Center/MenuPanel/Padding/Content"]
-custom_minimum_size = Vector2(272, 48)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_colors/font_color = Color(1, 0.94, 0.83, 1)
-theme_override_colors/font_hover_color = Color(1, 0.94, 0.83, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.94, 0.83, 1)
-theme_override_colors/font_focus_color = Color(1, 0.94, 0.83, 1)
-theme_override_colors/font_disabled_color = Color(0.63, 0.55, 0.48, 1)
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_button")
-theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_button_disabled")
-theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
-disabled = true
-text = "继续游戏"
-
-[node name="SettingsButton" type="Button" parent="Center/MenuPanel/Padding/Content"]
-custom_minimum_size = Vector2(272, 48)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_colors/font_color = Color(1, 0.94, 0.83, 1)
-theme_override_colors/font_hover_color = Color(1, 0.94, 0.83, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.94, 0.83, 1)
-theme_override_colors/font_focus_color = Color(1, 0.94, 0.83, 1)
-theme_override_colors/font_disabled_color = Color(0.63, 0.55, 0.48, 1)
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_button")
-theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_button_disabled")
-theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
-text = "设置"
-
-[node name="QuitButton" type="Button" parent="Center/MenuPanel/Padding/Content"]
-custom_minimum_size = Vector2(272, 48)
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_colors/font_color = Color(1, 0.94, 0.83, 1)
-theme_override_colors/font_hover_color = Color(1, 0.94, 0.83, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.94, 0.83, 1)
-theme_override_colors/font_focus_color = Color(1, 0.94, 0.83, 1)
-theme_override_colors/font_disabled_color = Color(0.63, 0.55, 0.48, 1)
-theme_override_font_sizes/font_size = 20
-theme_override_styles/normal = SubResource("StyleBoxFlat_button")
-theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_button_pressed")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_button_disabled")
-theme_override_styles/focus = SubResource("StyleBoxFlat_button_focus")
-text = "退出游戏"
-
-[node name="StatusLabel" type="Label" parent="Center/MenuPanel/Padding/Content"]
-custom_minimum_size = Vector2(0, 42)
-layout_mode = 2
-theme_override_colors/font_color = Color(0.86, 0.76, 0.66, 1)
-theme_override_font_sizes/font_size = 18
-text = "白天备货 · 夜晚开店"
-horizontal_alignment = 1
+[node name="Detail" type="Label" parent="Content/NewGameButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 161.0
+offset_right = -16.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 15
+text = "第一章   /   接过钥匙"
+horizontal_alignment = 2
 vertical_alignment = 1
-autowrap_mode = 3
 
-[node name="NewGameConfirm" type="ConfirmationDialog" parent="."]
+[node name="ContinueButton" type="Button" parent="Content"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_type_variation = &"TitleAction"
+text = "继续游戏"
+script = ExtResource("button")
+glyph = 1
+
+[node name="Detail" type="Label" parent="Content/ContinueButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 161.0
+offset_right = -16.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 15
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Revisit" type="Button" parent="Content"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_type_variation = &"TitleAction"
+text = "回看"
+script = ExtResource("button")
+glyph = 2
+
+[node name="Detail" type="Label" parent="Content/Revisit"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 161.0
+offset_right = -16.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 15
+text = ""
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="StoryPreview" type="Button" parent="Content"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_type_variation = &"TitleAction"
+text = "主线试演"
+script = ExtResource("button")
+glyph = 3
+
+[node name="Detail" type="Label" parent="Content/StoryPreview"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 161.0
+offset_right = -16.0
+mouse_filter = 2
+theme_override_font_sizes/font_size = 15
+text = "周三起 · 不存档"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="SettingsButton" type="Button" parent="Content"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_type_variation = &"TitleAction"
+text = "设置"
+script = ExtResource("button")
+glyph = 4
+
+[node name="QuitButton" type="Button" parent="Content"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_type_variation = &"TitleAction"
+text = "退出游戏"
+script = ExtResource("button")
+glyph = 5
+
+[node name="Settings" type="VBoxContainer" parent="."]
 visible = false
-title = "重新开始游戏？"
-size = Vector2i(460, 180)
-ok_button_text = "开始游戏"
-dialog_text = "新游戏会替换现有的经营进度。确定重新开始？"
-cancel_button_text = "取消"
+offset_left = 52.0
+offset_top = 254.0
+offset_right = 384.0
+offset_bottom = 545.0
+theme_override_constants/separation = 20
+
+[node name="Heading" type="Label" parent="Settings"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.83, 0.59, 1)
+theme_override_font_sizes/font_size = 23
+text = "设置"
+horizontal_alignment = 1
+
+[node name="Volume" type="GridContainer" parent="Settings"]
+layout_mode = 2
+script = ExtResource("audio")
+
+[node name="Fullscreen" type="CheckButton" parent="Settings"]
+layout_mode = 2
+text = "全屏显示"
+
+[node name="Done" type="Button" parent="Settings"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+theme_type_variation = &"TitleAction"
+text = "完成"
+script = ExtResource("button")
+glyph = 7
 
 [node name="Language" type="Button" parent="."]
-offset_left = 42.0
-offset_top = 30.0
-offset_right = 156.0
-offset_bottom = 68.0
+offset_left = 52.0
+offset_top = 582.0
+offset_right = 187.0
+offset_bottom = 622.0
+theme_type_variation = &"TitleAction"
+theme_override_font_sizes/font_size = 16
 text = "English"
-focus_mode = 0
+script = ExtResource("button")
+glyph = 6
 
 [node name="BuildInfo" type="Label" parent="."]
 layout_mode = 1
@@ -187,16 +201,41 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -342.0
-offset_top = -89.0
-offset_right = -24.0
-offset_bottom = -18.0
+offset_left = -36.0
+offset_top = -46.0
+offset_right = -18.0
+offset_bottom = -16.0
 grow_horizontal = 0
 grow_vertical = 0
 mouse_filter = 2
-theme_override_colors/font_color = Color(0.96, 0.82, 0.63, 1)
-theme_override_colors/font_outline_color = Color(0.10, 0.08, 0.13, 1)
-theme_override_constants/outline_size = 5
-theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("caption")
+theme_override_colors/font_color = Color(0.81, 0.84, 0.89, 1)
+theme_override_font_sizes/font_size = 14
 horizontal_alignment = 2
-vertical_alignment = 2
+vertical_alignment = 1
+
+[node name="Error" type="Label" parent="."]
+visible = false
+offset_left = 52.0
+offset_top = 222.0
+offset_right = 384.0
+offset_bottom = 250.0
+theme_override_colors/font_color = Color(1, 0.63, 0.5, 1)
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="Dim" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.01, 0.018, 0.065, 0.62)
+
+[node name="NewGameConfirm" type="ConfirmationDialog" parent="."]
+visible = false
+title = "重新开始游戏？"
+size = Vector2i(460, 134)
+theme = ExtResource("theme")
+ok_button_text = "开始游戏"
+dialog_text = "新游戏会替换现有的经营进度。确定重新开始？"
+cancel_button_text = "取消"

@@ -28,6 +28,7 @@ function Invoke-BarStoryTest([string]$Name,[string]$Scene,[string[]]$Options=@()
     & $g --headless --path "$qa\project" --fixed-fps 30 --quit-after $frames "res://tests/$Scene.tscn" -- @Options 2>&1 | Tee-Object "$qa\$Name.log"
     if ($LASTEXITCODE -ne 0) { throw "$Name failed" }
 }
+Invoke-BarStoryTest menu title_menu
 Invoke-BarStoryTest mainA saeki @('--route=A')
 Invoke-BarStoryTest mainB saeki @('--route=B','--en')
 Invoke-BarStoryTest mainC saeki @('--route=C')
