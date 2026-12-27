@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17　车行本人核验窗口</title>
+<style>body{margin:3vh auto;width:min(1152px,96vw);background:#181724;color:#ffe4b8;font:16px system-ui}button{background:#392b39;color:inherit;font:inherit;padding:.55em 1em;border:1px solid #956950;margin:0 .4em .7em 0;cursor:pointer}button[aria-pressed=true]{background:#ffca86;color:#281e2c}img{width:100%;image-rendering:pixelated}a{color:#9dd4cb}</style>
+<h2>17　车行本人核验窗口</h2>
+<p>通读稿补景试排　·　未接入主线</p>
+<nav><button data-src="01-empty">门槛空景</button><button data-src="02-overlay">门外</button><button data-src="04-mei">梅姐进门</button><button data-src="05-turn">回身</button><button data-src="06-inside">本人柜位</button><button data-src="03-sleeves">封套</button><button data-src="07-results">货栈结果</button></nav>
+<img src="01-empty.png" alt="车行等候处">
+<p>陆闻留在等候线外。最后一帧回到货栈。<a href="README.md">查看图层说明</a></p>
+<script>
+const buttons=document.querySelectorAll('button'), frame=document.querySelector('img')
+for(const button of buttons)button.onclick=()=>{
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b===button))
+ frame.src=button.dataset.src+'.png'
+ frame.alt=button.textContent
+}
+buttons[0].click()
+</script></html>
