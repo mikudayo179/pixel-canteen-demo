@@ -21,6 +21,10 @@ func _owner_line(row: Dictionary) -> bool:
 	if not row.get("who","") in ["","owner","cook"]:
 		if not _check(room.cast.has(row.who),"speaker in room at "+str(n)):return false
 	match n:
+		42:
+			if not _check(room.captions.speaker_label.text==tr("背箱子的客人"),"before Saeki greets Tao"):return false
+		44:
+			if not _check(room.captions.speaker_label.text==tr("陶叔"),"after Saeki greets Tao"):return false
 		60:
 			if not _check(room.cast.mint.tao_art!=null and GameState.completed_order_count==0,"Tao first at opening"):return false
 		143:
@@ -312,6 +316,56 @@ func _friday() -> bool:
 		if not await _until(func():return get_tree().current_scene is Room,"regular shift after story"):return false
 		room = get_tree().current_scene
 		var before := GameState.money
+		if GameState.day_number==3 and continuous:
+			await _frames(320)
+			if not _check(room.data.cast.mint.id=="tao" and room.data.cast.amber.id=="lin" and not room.captions.visible,"Thursday is regular service"):return false
+			if route=="C":
+				if not _check("wrist_chat" not in GameState.story.note("tao").seen and room._wrist_chat("mint"),"can skip the exchange"):return false
+				# A pre-update shift has a saved seating plan but no visit marker.
+				GameState.story.run.erase("thursday_visit")
+				var old: Dictionary = room._profiles()
+				GameState.story.run.thursday_visit = 3
+				if not _check(old.cast.mint.id==GameState.story.edition.guests[3].id and old.cast.amber.id==GameState.story.edition.guests[2].id,"old Thursday tickets stay with their owners"):return false
+			else:
+				var guest := "amber" if route=="B" else "mint"
+				await _select(guest)
+				await _press(room.hud.chat)
+				if not _check(room.captions.visible and room.captions.dialogue_lines.size()==5,"both diners seated"):return false
+				await _press(room.captions.next_button)
+				await _frames(30)
+				await _capture("thursday")
+				if not _check(room.captions.speaker_label.text==tr("林澄") and room.captions.body_label.text==tr("你那只手腕，别再扛重东西。"),"Lin addresses Tao"):return false
+				await _read()
+				if not _check(GameState.load_checkpoint()=="night","Thursday checkpoint"):return false
+				GameState.enter_stage()
+				await get_tree().scene_changed
+				await _frames(25)
+				room = get_tree().current_scene
+				if not _check(room.cast.mint.tao_art!=null and room.cast.amber.lin_art!=null and not room._wrist_chat("mint"),"same seats without replay"):return false
+				await _select("mint" if guest=="amber" else "amber")
+				await _press(room.hud.chat)
+				if not _check(room.captions.dialogue_lines.size()==1 and room.captions.visible,"individual conversation remains"):return false
+				await _read()
+			if not _check(GameState.money==before and GameState.completed_order_count==0,"talk has no payment"):return false
+			if route in ["A","C"] and not "--trade" in OS.get_cmdline_user_args():
+				for key in ["mint","amber"]:
+					await _select(key)
+					await _press(room.hud.action)
+					if not _check(room.shift.pending(key),"Thursday order "+key):return false
+					var tool := room.shift.tool_for(key)
+					var dish: String = room.shift.orders[key].recipe_id
+					room.shift.preferred = key
+					if not _check(room.shift.start(tool,dish,"").is_empty() and not room._wrist_chat(key),"quiet stove "+key):return false
+					if not await _until(func():return not room.bar.jobs[tool].ready_meal.is_empty(),"meal ready"):return false
+					if not _check(room.shift.collect(tool),"collect meal"):return false
+					await _select(key)
+					await _press(room.hud.action)
+					if not await _until(func():return room.states[key]=="eating","serve "+key):return false
+					await _frames(60)
+					await _capture("return-"+key)
+					if not await _until(func():return room.states[key]=="gone","settle "+key):return false
+				if not _check(GameState.completed_order_count==2 and GameState.money>before,"two Thursday bills"):return false
+				if route=="C" and not _check("wrist_chat" not in GameState.story.note("tao").seen,"still available next visit"):return false
 		if GameState.day_number==4:
 			await _frames(560)
 			if not _check(room.cast.violet.jiang_art!=null and not room.captions.visible,"Friday at the end stool, no forced dialogue"):return false

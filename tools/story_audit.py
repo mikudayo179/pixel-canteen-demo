@@ -56,6 +56,12 @@ def check_supper(rows, version):
                     assert row["en"] and row.get("who") in (None, "owner", "cook", speaker), row
                 if "choice" in row:
                     assert all(o.get("en") for o in row["options"])
+                if "mint" not in seen:
+                    if row.get("who") == "mint":
+                        assert row.get("alias"), row
+                    if "陶叔" in row.get("text", ""):
+                        assert row.get("who") == "owner", row
+                        seen.add("mint")
                 for guest, name in (("amber", "江岚"), ("violet", "林澄")):
                     if row.get("who") == guest and guest not in seen:
                         assert row.get("alias"), row
@@ -63,7 +69,7 @@ def check_supper(rows, version):
                             seen.add(guest)
                     if act.startswith("serve " + guest):
                         assert row.get("alias") and guest not in seen
-            assert seen == {"amber", "violet"}
+            assert seen == {"mint", "amber", "violet"}
             assert actions.index("exit violet") < actions.index("unlock") < actions.index("close_shop")
         if version == "supper_v1":
             invited = answers["window"] == "B"
@@ -97,16 +103,42 @@ def allowed(edge, flags):
                for s in edge.get("if", "").split(",") if s)
 
 
+def check_directions(book):
+    # Prefix matching happens before filtering optional lines. A stale cue
+    # suppresses the entire cast for that page, including unrelated gestures.
+    for key, rows in read("story_directions")["pages"].items():
+        lines = book[key]["lines"]
+        assert len(rows) == len(lines), key
+        for index, (line, row) in enumerate(zip(lines, rows)):
+            if row is None:
+                continue
+            gate = ""
+            if line.startswith("?"):
+                gate, line = line[1:].split("|", 1)
+            speaker = line.partition("|")[0] if "|" in line else ""
+            assert (gate, speaker) == (row.get("gate", ""), row.get("speaker", "")), (key, index)
+            assert line.startswith(row.get("cue", "")), (key, index, line, row)
+
+
 def check_mainline(book):
+    check_directions(book)
     needed = {"cinema": {"movie", "private"}, "agent": {"promised"}, "last": {"sent"},
               "wash": {"private"}, "flat": {"private"}, "plate": {"private"}, "father": {"told"},
               "reader": {"read"}, "return_plate": {"truth"}, "tang": {"truth"}}
+    needed.update({"tickets": {"movie"}, "safe_msg": {"safe"}, "water": {"truth"},
+                   "close": {"sent", "sold", "kept"}, "rent": {"sold"}, "depot": {"agent"}})
     visited = set()
     counts = Counter()
 
     def walk(key, flags, path):
         assert key in book and key not in path, (path, key)
         assert needed.get(key, set()) <= flags, (key, flags)
+        if key == "no_wash":
+            assert "private" not in flags
+        if key == "safe_msg":
+            assert "movie" not in flags
+        if key == "refund":
+            assert "sent" not in flags
         visited.add(key)
         scene = book[key]
         if "end" in scene:

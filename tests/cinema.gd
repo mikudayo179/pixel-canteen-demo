@@ -104,7 +104,7 @@ func _routes() -> bool:
 	var a := theater.get_node("TicketA")
 	var b := theater.get_node("TicketB")
 	_open("thursday")
-	if not _check(stage.bar.visible and not theater.visible and stage.words.text.contains("陆闻还在店里"),"Lu stays at work"):return false
+	if not _check(stage.bar.visible and not theater.visible and stage.words.text.contains("我还在店里"),"Lu stays at work"):return false
 	stage._forward()
 	if not _check(theater.shot=="pass" and a.visible and not b.visible and theater._mirror.visible,"first ticket and reflection"):return false
 	await _frames(5)

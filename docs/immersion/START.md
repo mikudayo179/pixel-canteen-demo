@@ -9,12 +9,13 @@
 - 固定成年陆闻，先在门口见佐伯修一，再到台后。童年不占正式开场。R001–005 依次为 B、B、C、D、B。陆闻替家里提饭，为热煎豆腐早到，替湊量绳催修一腾手。两人后来互相顶手吃热饭。接店为重新被当作自己人、被需要和信任。请修一来吃晚饭是次因。答应掌灶与办成交接分开。家庭、饭钱、旧交、童年触发仍开放。
 - 编剧知情不等于角色知情。修一早年牵线、孩子帮阿禾、成年陆闻交报告是三件事。陆闻明知暴露风险，提交时不知牵涉湊。企业扩大审查，催促湊自主退出。离职后权限有限，陆闻无监视顾客的任务。修一与儿子最后见过，没说尽。归来者确为本人，可不接续旧身份。过去固定，四个尾声无正史。
 - 食堂在下层交通节点附近，靠多年信用和各方需要保持中立。食客可以不说、不求助。湊喜欢的座位别人也能坐。
+- 陆闻亲历的旁白、独白和查物优先用「我」，连续动作可省主语。对白保留发言人键，别人叫他和本人署名可用陆闻。本人不在的独立场景保留外部视角，别把观众看到的事写成他知道的事。
 - 先经营再揭密。先让玩家见异常，允许不问。做饭计时中不插台词。梦只用本人记忆。核对物件的用途与城市条件、设备离线权限、在场者及消息来源。用动作和日常口语，删重复解释。
 
 ## 实装基线 · 排期、台词和道具仍可调
 
 - 作者最新要求是简化操作，优先保留自然的对白和过渡。不要靠「等到某人」「继续接下一位」来推进。上一版删减幅度仍待作者试玩，补删前先核上下句、在场者和道具。
-- 周二见 restaurant/saeki.json 序章、counter/saeki.gd 接店、restaurant/supper.json 同一晚连续营业。陶叔 → 绿夹克 → 江岚 → 红围巾 → 林澄。普通单一键开火，做好点上菜。不加人物介绍。次日拌面、周五旧账看 counter/daily.gd。用身份记账，座位可复用。
+- 周二见 restaurant/saeki.json 序章、counter/saeki.gd 接店、restaurant/supper.json 同一晚连续营业。陶叔 → 绿夹克 → 江岚 → 红围巾 → 林澄。普通单一键开火，做好点上菜。不加人物介绍。修一叫出陶叔前只显示背箱子的客人。次日拌面、周四陶叔和林澄可选闲聊、周五旧账看 counter/daily.gd。用身份记账，座位可复用。
 - 读档用 chapter.night_rows。paced 和 continuous 都有才用本版。只有 paced 用 supper_v1.json，无 paced 用 tuesday.json。旧表行序冻结。
 - 周三看 `counter/block.gd`。会面可延后。街区 J 续谈。`restaurant/mainline.json` 写分支，`counter/mainline.gd` 管停点。故事日期与经营时钟分开。离开再回来要保留选择、查物、钱和库存。
-- [首夜和跨日](night.md) · [按场查前置](flow.md) · [运行与回归](README.md#复测) · [本轮取舍](supper-review.md) · [本版试读](supper-read.md)。改分场后运行 `python tools/story_audit.py --write`。新档测 immersion，旧档测 saeki。作者原话仅有争议时查本机 `D:\Orca\食堂经营-demo\剧情创作\story_lab` 下的 `02-handover/CANON.md`、`09-playread/KNOWLEDGE.md`。
+- [首夜和跨日](night.md) · [按场查前置](flow.md) · [运行与回归](README.md#复测) · [五章十二轮](review-12.md) · [首夜取舍](supper-review.md) · [本版试读](supper-read.md)。改旁白时同步核对 restaurant/story_directions.json 的 cue、说话人与条件。改分场后运行 `python tools/story_audit.py --write`。新档测 immersion，旧档测 saeki。作者原话仅有争议时查本机 `D:\Orca\食堂经营-demo\剧情创作\story_lab` 下的 `02-handover/CANON.md`、`09-playread/KNOWLEDGE.md`。

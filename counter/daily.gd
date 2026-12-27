@@ -9,6 +9,13 @@ func _profiles() -> Dictionary:
 	var people: Array = story.edition.guests
 	var looks: Dictionary = profiles.cast.duplicate(true)
 	var roster: Array = [0] if story.early() else story.edition.rosters[(GameState.day_number-2)%story.edition.rosters.size()]
+	# Freeze the cast for the shift. An older Thursday save already has
+	# orders against the original roster, even before the first arrival.
+	if GameState.sitting.is_empty():
+		if story.continuous() and GameState.day_number % 7 == 3 \
+				and story.note("tao").met and story.note("lin").met:
+			story.run.thursday_visit = GameState.day_number
+	var returning: bool = story.run.get("thursday_visit",0)==GameState.day_number
 	for i in roster.size():
 		var key: String = shift.people[i]
 		var spec: Dictionary = people[int(roster[i])]
@@ -16,6 +23,8 @@ func _profiles() -> Dictionary:
 		# Continue, including when she has already settled the old tab.
 		if story.paced() and GameState.day_number>=4 and (GameState.day_number-4)%7==0 and key=="violet":
 			spec = story.edition.friday
+		elif returning and story.edition.thursday.has(key):
+			spec = story.edition.thursday[key]
 		profiles.cast[key] = looks[spec.appearance].duplicate(true)
 		profiles.cast[key].merge(spec,true)
 		profiles.cast[key].dialogue = key
@@ -165,6 +174,11 @@ func _focus(key: String) -> void:
 		hud.line.text = _feedback(key)
 	hud.chat.visible = not heard.has(key) and states.get(key) not in ["eating","rated"]
 
+func _wrist_chat(key: String) -> bool:
+	return key in ["mint","amber"] and data.cast.mint.id=="tao" and data.cast.amber.id=="lin" \
+		and states.get("mint")=="waiting" and states.get("amber")=="waiting" \
+		and shift.assigned.is_empty() and "wrist_chat" not in story.note("tao").seen
+
 func _talk() -> void:
 	if selected.is_empty() or heard.has(selected):
 		return
@@ -172,6 +186,7 @@ func _talk() -> void:
 	var profile: Dictionary = data.cast[key]
 	var memory := story.note(profile.id)
 	var words := ""
+	var lines: Array[Dictionary] = []
 	# Formal events run in saeki.gd. During open service, new tasks take
 	# precedence over a one-time bond line and rotating everyday lines.
 	if key=="owner":
@@ -187,6 +202,13 @@ func _talk() -> void:
 		else:
 			memory.last = (int(memory.last)+1)%remarks.size()
 			words = remarks[memory.last]
+	elif _wrist_chat(key):
+		for turn in story.edition.wrist_chat:
+			var guest: String = turn[0]
+			lines.append({"id":guest,"speaker":_name_of(guest),"text":tr(turn[1]),
+				"pitch":data.cast[guest].pitch,"tone":0,"event":""})
+		words = story.edition.wrist_chat[1][1]
+		story.note("tao").seen.append("wrist_chat")
 	elif profile.id=="jiang" and runtime.has("repaid"):
 		words = "这回我带了两份钱。今天那份，等吃完再给你。"
 	elif profile.id=="guest_green" and GameState.day_number==2 and story.run.get("served_first",false):
@@ -207,7 +229,9 @@ func _talk() -> void:
 	_clear()
 	hud.hint.hide()
 	hud.show_actions(false)
-	captions.play([{"id":key,"speaker":_name_of(key),"text":tr(words),"pitch":profile.pitch,"tone":0,"event":""}])
+	if lines.is_empty():
+		lines.append({"id":key,"speaker":_name_of(key),"text":tr(words),"pitch":profile.pitch,"tone":0,"event":""})
+	captions.play(lines)
 
 func _conversation_ended() -> void:
 	for person in cast.values():

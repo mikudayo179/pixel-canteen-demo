@@ -7,7 +7,7 @@
 |章 · 场名|地点|镜头类别|交互与去向|主动停点|回店话头|
 |---|---|---|---|---|---|
 |1 · 十点五十 noodles|周三上午　·　佐伯食堂|lin|wrist|||
-|1 · 工装检验牌 wrist|内侧案板　·　营业前|lin|选择 → reader＋read、giveback|||
+|1 · 工装检验牌 wrist|内侧案板　·　午市前|lin|选择 → reader＋read、giveback|||
 |1 · 只读原号 reader|吧台下　·　旧终端|lin|查物 ×2 → outside|||
 |1 · 铜网外 outside|佐伯食堂　·　门里门外|day|boxes|当晚，给师徒三人装饭|boxes|
 |1 · 原件归还 giveback|内侧案板　·　营业前|lin|boxes|当晚，给师徒三人装饭|boxes|
@@ -83,8 +83,8 @@
 |5 · 第二间厨房 kitchen|还剩四分钟　·　隔壁|bar|选择 → clock＋clock、expand＋expand|||
 |5 · 灯火依旧 meal|定线以后　·　次日晚饭|bar|thursday|||
 |5 · 等人的价钱 clock|当晚　·　九点以前|bar|thursday|||
-|5 · 自己的名字 agent|周一　·　公司|office|查物 ×2 → depot|周三，带两份饭去货栈||
-|5 · 搬库那个月 depot|周三晚八点　·　货栈|depot|thursday|周四，回店里||
+|5 · 自己的名字 agent|周一　·　公司|office|查物 ×2 → depot|周三，去货栈对账||
+|5 · 搬库那个月 depot|周三夜里　·　货栈|depot|thursday|周四下午，回店里||
 |5 · 一边一锅 expand|周一到周三　·　屋顶装卸台|roof|thursday|周四，回店里||
 |5 · 周四 thursday|店里　·　下午场开映前|bar|cinema（movie）、after_a（supper）、after_b（clock）、after_c（agent）、payment|||
 |5 · 散场以后 cinema|周四　·　影院滑道|cinema|bridge|||

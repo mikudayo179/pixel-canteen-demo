@@ -57,7 +57,6 @@ func present(stage,flow,cast,chapter,prop) -> void:
 	if not stage.bar.visible:return
 	var row: Dictionary = cast.direction(flow)
 	var layout: String = row.get("stage","")
-	var cue: String = row.get("cue","")
 	var actor = cast.actors.get("minato")
 	var last: bool = flow.at_last_line()
 	var seen: Array = flow.state.seen
@@ -78,7 +77,7 @@ func present(stage,flow,cast,chapter,prop) -> void:
 			if packed>0:$Packing.show()
 		"dumpling":
 			if layout in ["arrival","collars"]:prop.present("",0)
-			elif cue.begins_with("陆闻端出来"):prop.rotation = -0.13
+			elif row.get("gestures",{}).get("open_collar")=="托住盘沿":prop.rotation = -0.13
 		"wait","name":
 			if not last:return
 			camera = "threshold"

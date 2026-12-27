@@ -44,8 +44,8 @@
   },
   {
     "n": 41,
-    "text": "陶叔收起雨披，肩上的拆解箱差点蹭着门框。",
-    "en": "Tao folds his raincoat. The kit on his shoulder nearly catches on the doorframe.",
+    "text": "背箱子的客人收起雨披，箱角险些蹭上门框。",
+    "en": "A man folds up his raincoat. The case on his back nearly clips the doorframe.",
     "gestures": {
       "tao": "signal",
       "saeki": "door"
@@ -59,7 +59,8 @@
       "saeki": "倾听"
     },
     "text": "老佐，你这墙又加厚了？刚进门，耳朵里就嘟一声。",
-    "en": "Saeki, did you thicken the walls again? One step in and my earpiece goes beep."
+    "en": "Saeki, did you thicken the walls again? One step in and my earpiece goes beep.",
+    "alias": "背箱子的客人"
   },
   {
     "n": 43,
@@ -70,8 +71,8 @@
     "expressions": {
       "saeki": "淡答"
     },
-    "text": "墙是旧的。",
-    "en": "Same old walls."
+    "text": "墙没动过，陶叔。",
+    "en": "Same old walls, Uncle Tao."
   },
   {
     "n": 44,
@@ -105,8 +106,8 @@
   },
   {
     "n": 55,
-    "text": "又卡了？",
-    "en": "Sticking again?",
+    "text": "手腕卡了？",
+    "en": "Wrist sticking?",
     "who": "cook"
   },
   {
@@ -496,8 +497,8 @@
       "tao": "道别",
       "saeki": "默送"
     },
-    "text": "老佐，我先走了。",
-    "en": "See you, Saeki.",
+    "text": "老佐，下回我不说，他还记得多给一块吗？",
+    "en": "Saeki, will he remember the extra piece next time if I don't ask?",
     "gestures": {
       "tao": "hoist"
     }
@@ -509,8 +510,8 @@
       "tao": "点头",
       "saeki": "应声"
     },
-    "text": "嗯。",
-    "en": "Mm."
+    "text": "你小点声，让他自己想。",
+    "en": "Keep it down. Let him remember on his own."
   },
   {
     "n": 358,
@@ -640,8 +641,8 @@
   },
   {
     "n": 164,
-    "text": "陆闻顺着他的目光看过去。那张凳子的漆已经磨光了。",
-    "en": "Lu follows his gaze. The varnish on that stool has worn away.",
+    "text": "我顺着他的目光看过去。那张凳子的漆已经磨光了。",
+    "en": "I follow his gaze. The varnish on that stool has worn away.",
     "gestures": {
       "saeki": "place"
     }
@@ -655,8 +656,8 @@
     "gestures": {
       "saeki": "bar"
     },
-    "text": "她给陆闻看腕屏。字都灰了。",
-    "en": "She shows Lu Wen the greyed-out screen."
+    "text": "她把腕屏转给我看。字都灰了。",
+    "en": "She turns her wrist so I can see. The text has gone gray."
   },
   {
     "n": 167,
@@ -764,8 +765,8 @@
   },
   {
     "n": 197,
-    "text": "陆闻从汤锅里舀了半勺热汤，取了颗鸡蛋。",
-    "en": "Lu Wen dips a ladle into the broth and reaches for an egg."
+    "text": "我舀了半勺热汤，取了颗鸡蛋。",
+    "en": "I dip out half a ladle of broth and take an egg."
   },
   {
     "n": 198,
@@ -987,8 +988,8 @@
       "jiang": "打量",
       "saeki": "看账"
     },
-    "text": "陆闻在旧账本上写下「面一份，江」。江岚等着他往下写。",
-    "en": "Lu writes “One bowl, Jiang” in the old ledger. She waits for him to go on."
+    "text": "我在旧账本上写下「面一份，江」。笔都搁下了，江岚还在等。",
+    "en": "I write “One bowl, Jiang” in the old ledger. I've put the pen down. She's still waiting."
   },
   {
     "n": 284,
@@ -1047,8 +1048,8 @@
       "jiang": "观察",
       "saeki": "默许"
     },
-    "text": "陆闻在账本上写下：「面一份，江。」",
-    "en": "{name} writes, “One bowl, Jiang.”"
+    "text": "我在账本上记了一笔。「面一份，江。」",
+    "en": "I make a note in the ledger. “One bowl, Jiang.”"
   },
   {
     "n": 305,
@@ -1248,8 +1249,8 @@
     "expressions": {
       "saeki": "点头"
     },
-    "text": "修一朝陆闻偏了偏头。",
-    "en": "Saeki nods towards Lu Wen."
+    "text": "修一朝我偏了偏头。",
+    "en": "Saeki tilts his head my way."
   },
   {
     "n": 359,
@@ -1268,8 +1269,8 @@
   },
   {
     "n": 362,
-    "text": "陆闻伸手去够汤勺。",
-    "en": "Lu reaches for the ladle."
+    "text": "我伸手去够汤勺。",
+    "en": "I reach for the ladle."
   },
   {
     "n": 363,
@@ -1383,8 +1384,8 @@
       "lin": "观察",
       "saeki": "留心"
     },
-    "text": "陆闻的食指和中指在台面上交替敲了几下。",
-    "en": "Lu Wen taps the counter with two fingers in turn."
+    "text": "回过神来，我两根指头已经在台面上敲了好几下。",
+    "en": "By the time I notice, I've tapped two fingers on the counter half a dozen times."
   },
   {
     "n": 385,
@@ -1396,8 +1397,8 @@
       "lin": "观察",
       "player": "愣住"
     },
-    "text": "林澄顺着他的指尖看过去。他收了手。",
-    "en": "She follows his fingers with her eyes. He stops."
+    "text": "林澄低头看了一眼。我把手收了回来。",
+    "en": "Lin glances down. I pull my hand back."
   },
   {
     "n": 387,
@@ -1411,13 +1412,13 @@
     "expressions": {
       "player": "认真"
     },
-    "text": "左边。能不能读，我可不敢打包票。",
-    "en": "On the left. No promises about the chip, though."
+    "text": "左边。",
+    "en": "On the left."
   },
   {
     "n": 388,
-    "text": "陆闻把芯片推回她面前。",
-    "en": "Lu slides the chip back to her."
+    "text": "我把芯片推回她面前。",
+    "en": "I slide the chip back to her."
   },
   {
     "n": 391,
@@ -1468,8 +1469,8 @@
   },
   {
     "n": 400,
-    "text": "她压下几张钞票。陆闻抽出一张，递了回去。",
-    "en": "She lays down a few bills. Lu offers one back.",
+    "text": "她压下几张钞票。我抽出一张递回去。",
+    "en": "She lays down a few bills. I offer one back.",
     "gestures": {
       "lin": "pay"
     }
@@ -1571,8 +1572,8 @@
   {
     "n": 415,
     "when": "chip:A",
-    "text": "陆闻拿起芯片，找了一块干净的布包好，放进吧台下面的抽屉。",
-    "en": "{name} wraps the chip in a clean cloth and stows it in the drawer under the counter."
+    "text": "我找了块干净的布，包好芯片，收进吧台下的抽屉。",
+    "en": "I wrap the chip in a clean cloth and put it in the drawer under the counter."
   },
   {
     "n": 418,
@@ -1582,8 +1583,8 @@
   {
     "n": 418,
     "when": "chip:B",
-    "text": "陆闻推开门，雨声盖过了那句「林医生」。街上已经看不见她了。",
-    "en": "Lu opens the door. The rain swallows his call of “Dr. Lin!” She’s nowhere in sight."
+    "text": "我推开门，一声「林医生」全叫雨盖过去了。街上哪还有她的影子。",
+    "en": "I open the door. The rain drowns out my “Dr. Lin!” She's already out of sight."
   },
   {
     "n": 421,
@@ -1593,8 +1594,8 @@
   {
     "n": 421,
     "when": "chip:B",
-    "text": "他回到店里，拿干净的布包好芯片，收进抽屉。",
-    "en": "Back inside, he wraps the chip in a clean cloth and puts it in the drawer."
+    "text": "回到店里，我拿干净的布包好芯片，收进抽屉。",
+    "en": "Back inside, I wrap the chip in a clean cloth and put it in the drawer."
   },
   {
     "n": 424,
@@ -1612,8 +1613,8 @@
     "expressions": {
       "saeki": "留意芯片"
     },
-    "text": "老板看了一眼芯片。",
-    "en": "Saeki looks at the chip."
+    "text": "修一看了一眼芯片。",
+    "en": "Saeki glances at the chip."
   },
   {
     "n": 426,
@@ -1648,8 +1649,8 @@
   {
     "n": 429,
     "when": "chip:C",
-    "text": "陆闻没再往下问。他拿干净的布把芯片包好，收进抽屉。",
-    "en": "Lu lets it drop. He wraps the chip in a clean cloth and puts it in the drawer."
+    "text": "我没再问。找块干净的布包好芯片，收进抽屉。",
+    "en": "I let it drop. I wrap the chip in a clean cloth and put it in the drawer."
   },
   {
     "n": 432,
