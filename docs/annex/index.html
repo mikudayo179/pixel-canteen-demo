@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>18　隔壁厨房与传菜口</title>
+<style>body{margin:3vh auto;width:min(1152px,96vw);background:#181724;color:#ffe4b8;font:16px system-ui}button{background:#392b39;color:inherit;font:inherit;padding:.55em 1em;border:1px solid #956950;margin:0 .4em .7em 0;cursor:pointer}button[aria-pressed=true]{background:#ffca86;color:#281e2c}img{width:100%;image-rendering:pixelated}a{color:#9dd4cb}</style>
+<h2>18　隔壁厨房与传菜口</h2>
+<p>主线反打　·　共墙与传菜口</p>
+<nav><button data-src="01-empty">空灶</button><button data-src="02-overlay">看灶</button><button data-src="06-exit0">折返</button><button data-src="03-both">两锅</button><button data-src="08-measure">量门</button><button data-src="09-sublet">收尺</button><button data-src="10-carton">散货</button><button data-src="pause-stop">先递饭</button><button data-src="pause-refund">退钱</button></nav>
+<img src="01-empty.png" alt="隔壁厨房">
+<p>按分支对照。让租时传菜口仍开着。<a href="README.md">查看图层说明</a></p>
+<script>
+const buttons=document.querySelectorAll('button'), frame=document.querySelector('img')
+for(const button of buttons)button.onclick=()=>{
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b===button))
+ frame.src=button.dataset.src+'.png'
+ frame.alt=button.textContent
+}
+buttons[0].click()
+</script></html>

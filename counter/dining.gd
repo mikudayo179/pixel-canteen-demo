@@ -10,6 +10,7 @@ const PAN := 100
 const TABLE_SHIFT := -98
 const BASIN_SHIFT := 244
 const MINATO_X := 304
+var annex := preload("res://counter/annex.gd").new()
 var camera := ""
 var page := ""
 var plate := ""
@@ -21,6 +22,8 @@ var turned := false
 var close_view := false
 
 func _ready() -> void:
+	annex.name = "Annex"
+	add_child(annex)
 	for key in FIXTURES+ITEMS:
 		var part: Node2D = Room.new() if key in FIXTURES else Items.new()
 		part.name = key
@@ -34,6 +37,7 @@ func _ready() -> void:
 	hide()
 
 func _reset() -> void:
+	annex.present("")
 	camera = ""
 	plate = ""
 	meals = ""
@@ -61,6 +65,11 @@ func present(stage,flow,cast,chapter,prop) -> void:
 	var last: bool = flow.at_last_line()
 	var seen: Array = flow.state.seen
 	match page:
+		"kitchen","rent","sublet":
+			annex.present(page,last)
+			prop.present("",0)
+			show()
+			return
 		"boxes","football","together":
 			# The existing night table sits in front of the original counter.
 			if page=="boxes" and not chapter.direction(flow).is_empty():prop.present("",0)
