@@ -246,6 +246,10 @@ func _render(advancing := false) -> void:
 		place.text = "佐伯食堂　·　吧台" if entrance.camera=="bar" else flow.page.place
 	$Stage/Prop.rotation = 0
 	bar.visible = indoor and entrance.camera in ["","bar"]
+	var upstairs = $Stage/Bar/Upstairs
+	upstairs.visible = bar.visible and flow.state.id=="projector" and flow.matches("lent")
+	if upstairs.visible:
+		upstairs.present(mini(flow.state.line,2),true)
 	if entrance.visible:
 		entrance.props(flow,$Stage/Prop)
 	elif home.visible:

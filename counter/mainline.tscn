@@ -12,6 +12,7 @@
 [ext_resource type="Script" path="res://counter/story_props.gd" id="props"]
 [ext_resource type="Script" path="res://counter/chapter_cast.gd" id="chapter_cast"]
 [ext_resource type="Script" path="res://counter/story_cast.gd" id="story_cast"]
+[ext_resource type="Script" path="res://counter/upstairs.gd" id="upstairs"]
 
 [node name="Mainline" type="Node2D"]
 script = ExtResource("director")
@@ -21,6 +22,11 @@ scale = Vector2(3, 3)
 
 [node name="Bar" type="Node2D" parent="Stage"]
 script = ExtResource("back")
+
+[node name="Upstairs" type="Node2D" parent="Stage/Bar"]
+visible = false
+position = Vector2(18, 62)
+script = ExtResource("upstairs")
 
 [node name="Cook" parent="Stage/Bar" instance=ExtResource("actor")]
 
