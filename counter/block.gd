@@ -41,7 +41,7 @@ func _ready() -> void:
 		quick.move_child(story_button,0)
 		story_button.pressed.connect(_follow_story)
 	$Map/CollectionPlots/PlotBLabel.text = tr("生鲜货箱")
-	$Map/Block.add_child(preload("res://counter/sites.gd").new())
+	$Map/Block.build(self)
 	for key: String in SITES:
 		var marker := Marker2D.new()
 		marker.position = SITES[key][1]
@@ -51,9 +51,13 @@ func _ready() -> void:
 		var sign := Label.new()
 		sign.position = area.position + Vector2(0,6)
 		sign.size = Vector2(area.size.x,30)
+		sign.add_theme_font_size_override("font_size",18)
+		if key in ["home","transit"]:
+			sign.position = Vector2(area.position.x-9,76)
+			sign.size.x = 98
+			sign.add_theme_font_size_override("font_size",16)
 		sign.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		sign.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		sign.add_theme_font_size_override("font_size",18)
 		sign.add_theme_constant_override("outline_size",5)
 		sign.add_theme_color_override("font_outline_color",Color("171829"))
 		sign.add_theme_color_override("font_color",Color("85ffe5" if key=="clinic" else "ffda9b"))
@@ -111,6 +115,15 @@ func _on_arrival(target: Node2D) -> void:
 		_visit(markers.find_key(target))
 	else:
 		super(target)
+
+func _hint_position() -> Vector2:
+	# Keep the door, seal and name visible even on approach from the west.
+	if not market.visible:
+		for key in ["home","transit"]:
+			if _is_near(markers[key],52):
+				var x := 404 if key=="home" else 980
+				return Vector2(_usual_hint.x+x,76)-player.position
+	return super()
 
 func _get_interaction_hint() -> String:
 	if not market.visible and story.visit_pending() and _is_near(canteen_entrance,return_distance):
