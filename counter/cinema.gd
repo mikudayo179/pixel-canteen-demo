@@ -11,11 +11,16 @@ var uses := 0
 var sticker := ""
 var elapsed := 0.0
 var _son
+var _father
+var _riding := false
+var _arrival := {}
+var _climbing := false
+var _waiting := false
 var _mirror: Sprite2D
 
 func _ready() -> void:
 	for key in ["Lobby","Window","Glass","Board","Stairs","Slide","Scanner","Pad",
-			"Auditorium","Seats","Lights","Bridge","Rail"]:
+			"Auditorium","Seats","Lights","Bridge","Socks","Cup","Belt","Strip1","Strip2","Strip3","Bay","Rail","Fork"]:
 		var part := Room.new()
 		part.name = key
 		add_child(part)
@@ -86,8 +91,25 @@ func present(flow, advancing: bool, cast) -> void:
 			_son.position = Vector2(112,49)
 			father.position = Vector2(164,45)
 		"hand","rail":
-			_son.position.y = 50
-			father.position.y = 46
+			_father = father
+			_riding = advancing and shot=="hand"
+			if _riding:
+				_arrival = row
+				father.leaving = true # Skip the diner seat snap at the end of move_to.
+				father.position.x = 105
+				father.move_to(189)
+				father.reached.connect(func(): father.owner_art.track.select("speak_left"),CONNECT_ONE_SHOT)
+			_climbing = advancing and row.stage=="stairs"
+			_waiting = row.get("wait_ad",false) or row.get("past_ad",false) or row.stage!="screen"
+			if row.stage=="screen":
+				_son.position.y = 50
+				father.position.y = 46
+			else:
+				# The level lane passes in front of the stair.
+				move_child(_son,father.get_index())
+				if _climbing:father.leaving = true
+			set_time(0.0 if _riding or (advancing and row.get("wait_ad",false)) else 2.0)
+			set_process(true)
 	if advancing and shot in ["pass","return","landing"]:
 		set_time(0.0)
 		set_process(true)
@@ -103,6 +125,10 @@ func _reflect() -> void:
 func show_plate(key: String) -> void:
 	set_process(false)
 	shot = key
+	_father = null
+	_riding = false
+	_climbing = false
+	_waiting = false
 	_son = null
 	_mirror.hide()
 	var lobby := key in ["empty","pass","return","landing"]
@@ -117,7 +143,7 @@ func show_plate(key: String) -> void:
 	$Foreground.visible = hall
 	$Lights.visible = hall and key!="dark"
 	$Bridge.visible = not hall and not lobby
-	$Rail.visible = $Bridge.visible
+	for part in [$Rail,$Bay,$Fork,$Belt,$Strip1,$Strip2,$Strip3]:part.visible = $Bridge.visible
 	# Reuse the lower-right item area. Paper is kept apart from ride credit.
 	$TicketA.visible = key!="empty" and lobby
 	$Wallet.visible = $TicketA.visible
@@ -129,6 +155,19 @@ func show_plate(key: String) -> void:
 
 func set_time(seconds: float) -> void:
 	elapsed = seconds
+	$Socks.visible = $Bridge.visible and (not _waiting or seconds<1.1)
+	$Cup.visible = $Bridge.visible and not $Socks.visible
+	if $Bridge.visible:
+		for part in [$Belt,$Strip1,$Strip2,$Strip3]:part.queue_redraw()
+		if _climbing:
+			_father.position.y = 46-roundf(clampf((_father.position.x-224)/40,0,1)*19)
+		if _riding:
+			_son.position.x = minf(105,47+roundf(seconds*80))
+			if _son.position.x==105:
+				var cue := _arrival.duplicate()
+				cue.enter_from = {"minato":105}
+				_son.play(cue,Vector2(131,50),"stand",false,true)
+				_riding = false
 	uses = 0
 	sticker = ""
 	match shot:
@@ -149,19 +188,22 @@ func set_time(seconds: float) -> void:
 	$Pass.visible = uses>0
 	$Pass.position = Vector2(179,93) if shot=="landing" else Vector2(162,94)
 	$Sticker.visible = not sticker.is_empty()
-	$Sticker.z_index = 0 if sticker=="pad" else 1
+	$Sticker.z_index = 0 if sticker in ["pad","rail"] else 1
 	match sticker:
 		"pad":$Sticker.position = Vector2(132 if shot=="landing" else 124,117)
 		"leg":
 			$Sticker.position = Vector2(110,108) if shot=="landing" else Vector2(170,108)
 			if shot in ["dark","lit"]:$Sticker.position = Vector2(205,106)
-		"hand":$Sticker.position = Vector2(145,93)
+		"hand":$Sticker.position = Vector2(_son.position.x+14 if is_instance_valid(_son) else 145,93)
 		"rail":$Sticker.position = Vector2(164,80)
 	for part in [$Board,$Scanner,$Sticker,$Pass]:part.queue_redraw()
 
 func _process(delta: float) -> void:
 	if not is_visible_in_tree():
 		set_process(false)
+		return
+	if $Bridge.visible:
+		set_time(elapsed+delta)
 		return
 	if elapsed<1.32:set_time(elapsed+delta)
 	if _mirror.visible and is_instance_valid(_son):_reflect()

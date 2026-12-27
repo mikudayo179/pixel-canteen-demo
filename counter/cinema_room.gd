@@ -16,6 +16,11 @@ func _draw() -> void:
 		"Lights": _lights()
 		"Bridge": _bridge()
 		"Rail": _rail()
+		"Belt": _belt()
+		"Bay": _bay()
+		"Fork": _fork()
+		"Socks","Cup": _billboard(name=="Socks")
+		"Strip1","Strip2","Strip3": _strip(str(name).to_int()-1)
 
 func _lobby(close: bool) -> void:
 	box(0,0,384,216,"262538")
@@ -334,33 +339,138 @@ func _bridge() -> void:
 		for j in 6:
 			box(x+6,y+3+j*6,8,2,"d59972" if (j+i)%4==0 else "686685")
 			box(x+16,y+3+j*6,2,2,"92828a")
-	for y in [64,69]:
-		box(0,y,384,4,"29283e")
-		box(0,y,384,1,"edaa72")
-	for i in 5:box(i*84,69,5,44,"302c44")
-	box(0,101,384,115,"40374f")
-	for i in 9:
-		box(0,103+i*12,384,1,"282538")
-		box(0,104+i*12,384,1,"78606a")
-	for j in 10:
-		var x := 280+j*9
-		var y := 98-j*5
-		box(x,y,83,7,"2a2538")
-		box(x+2,y,82,2,"da925b")
-		box(x+2,y+2,77,2,"82515b")
-	for x in [25,54,83]:box(x,117,7,2,"fcb663")
+	# Distant service viaduct and the lower, through-traffic lane.
+	box(0,68,384,11,"302f44")
+	box(0,69,384,2,"988087")
+	for x in range(0,384,16):
+		box(x,73,12,4,"55536b")
+		box(x,73,3,2,"efad72")
+	box(0,102,384,114,"393446")
+	for y in range(104,216,15):
+		box(0,y,384,2,"211f31")
+		box(0,y+2,384,1,"625564")
+		for x in range(y%2*32,384,64):box(x,y+3,1,12,"28263a")
+	for i in 19:
+		box(i*21,146,14,2,"ab7962")
+		box(i*21,149,14,1,"6e5357")
+	for y in [161,188]:pipe(0,y,384,7)
+
+func _billboard(socks: bool) -> void:
+	for x in [145,179]:pipe(x,48,5,18)
+	cut(131,22,66,30,"302839",2)
+	box(133,24,62,26,"a67562")
+	box(134,25,60,24,"375463" if socks else "934e43")
+	for x in [136,189]:
+		box(x,27,3,1,"ffc980")
+		box(x,46,3,1,"ffc980")
+	if socks:
+		for x in [150,166]:
+			cut(x+4,28,9,16,"f4c383")
+			cut(x-2,39,15,7,"f4c383",2)
+			box(x+4,30,9,2,"bf604a")
+			box(x+4,33,9,1,"bf604a")
+			box(x-1,41,3,4,"db7c54")
+	else:
+		cut(169,35,9,8,"ffcb83",2)
+		box(171,37,5,4,"934e43")
+		cut(152,34,20,11,"ffe2a3",2)
+		box(150,45,26,1,"ffbc77")
+		for x in [157,163,169]:
+			box(x,28,2,4,"ffc690")
+			box(x-1,30,2,3,"ffc690")
+	glow(164,36,52,30,"ffb77638")
+
+func _belt() -> void:
+	var phase := int(get_parent().elapsed*80)%12
+	box(0,104,105,32,DARK)
+	box(0,106,102,27,"495162")
+	for x in range(phase,102,12):
+		box(x,107,1,25,"282b3c")
+		box(x+1,107,1,25,"707782")
+	for y in [108,131]:box(0,y,103,1,"c18e58")
+	box(102,104,4,32,"b58d65")
+	# Return drum ends at the same seam as the treads.
+	box(0,80,96,26,"313046")
+	cut(84,80,22,26,DARK,6)
+	cut(0,82,103,21,"525366",5)
+	for x in range(phase,87,12):box(x,87,2,14,"3f4258")
+	box(0,81,97,2,"dda066")
+	box(0,84,97,1,"95655c")
+	cut(88,87,12,12,"232338",3)
+	cut(91,90,6,6,"bd815a",2)
+
+func _strip(i: int) -> void:
+	var x := 65+13*i
+	var on: bool = get_parent().shot!="hand" or get_parent().elapsed >= 0.18+i*0.20
+	box(x-1,111,7,19,DARK)
+	box(x,112,5,17,"ffb336" if on else "79604a")
+	if on:
+		box(x+1,112,2,17,"ffe48b")
+		glow(x+2,120,13,20,"ffac3655")
+
+func _bay() -> void:
+	box(106,101,118,33,"76575a")
+	for y in [105,117,129]:
+		box(106,y,118,2,"503e50")
+		box(106,y+2,118,1,"a57663")
+		for x in range(113+y%8*4,217,36):box(x,y+3,1,9,"584652")
+	box(106,133,118,2,"cc9267")
+	box(106,135,118,2,DARK)
+	glow(165,115,75,34,"ffae583d")
 
 func _rail() -> void:
-	for x in range(0,297,42):
+	box(104,94,123,4,"2d293d")
+	box(104,94,123,1,"a37471")
+	for x in [106,161,219]:
 		box(x,81,7,27,DARK)
 		box(x+1,82,3,25,"826279")
 		box(x+1,84,1,19,"db9a74")
 		cut(x-3,106,13,3,"272438")
-	box(0,94,280,4,"2d293d")
-	box(0,94,280,1,"a37471")
-	box(0,78,292,8,"241f33")
-	box(0,79,292,3,"b8735e")
-	box(0,79,292,1,"f9c684")
-	for j in 48:
-		box(290+j*2,78-j,2,6,"241f33")
-		box(290+j*2,78-j,2,2,"bb7e67")
+	box(103,78,125,8,"241f33")
+	box(103,79,125,3,"b8735e")
+	box(103,79,125,1,"f9c684")
+	for x in [107,219]:
+		box(x,76,6,3,"ffd191")
+		glow(x,78,17,14,"ffa15b55")
+
+func _fork() -> void:
+	# Loading passage continues at grade under a corrugated canopy.
+	box(293,30,91,82,"222236")
+	box(298,40,86,58,"313349")
+	for x in range(301,384,14):
+		box(x,43,3,55,"404459")
+		box(x+3,43,1,55,"282939")
+	pipe(303,51,81,5)
+	for x in [295,369]:
+		pipe(x,32,10,81)
+		box(x-2,90,14,23,DARK)
+		for i in 3:
+			box(x,92+i*7,10,3,"d79556")
+	box(289,23,95,15,DARK)
+	for x in range(291,384,7):
+		box(x,24,5,10,"625568")
+		box(x,24,1,10,"967370")
+	box(289,36,95,1,"d4956b")
+	box(322,38,29,3,"a0dad0")
+	glow(337,41,52,32,"6ededd4a")
+	for x in [307,352]:
+		cut(x,81,16,23,"201f31")
+		box(x+2,83,12,15,"745052")
+		box(x+3,86,10,2,"b17d64")
+		box(x+7,83,2,15,"4e3844")
+	for y in [115,130]:
+		box(300,y,84,2,"191b2b")
+		box(300,y+2,84,1,"88818a")
+		for x in range(303,384,10):box(x,y,3,1,"bfa58c")
+	# Open stair, rising behind the level route.
+	for j in range(10,-1,-1):
+		var x := 218+j*6
+		var y := 120-j*5
+		box(x,y,47,7,"2a2538")
+		box(x+1,y,45,1,"f3b976")
+		box(x+1,y+1,45,2,"98635b")
+	for j in 11:
+		if j%5==0:pipe(221+j*6,88-j*5,4,31)
+		for k in 6:
+			box(220+j*6+k,86-j*5-k,1,5,DARK)
+			box(220+j*6+k,86-j*5-k,1,2,"df9867")
