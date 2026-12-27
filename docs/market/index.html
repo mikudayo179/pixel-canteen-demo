@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10　地下市场与采购台 · 吧台故事</title>
+<style>
+*{box-sizing:border-box}body{margin:24px auto;padding:0 18px;max-width:1188px;background:#141421;color:#ebdbc8;font:15px/1.5 "Microsoft YaHei",sans-serif}
+header,nav,footer,section{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}
+h1{margin:0;font-size:23px;font-weight:600}b,a{color:#efb781}a{text-decoration:none}aside{color:#9bcac4}nav{margin:15px 0}
+button,select,label{border:1px solid #564451;background:#252336;color:inherit;font:inherit;cursor:pointer;border-radius:4px;padding:6px 12px}
+button:hover,label:hover,select:hover{border-color:#edb578}button[aria-pressed=true]{background:#f0be8b;color:#211724}
+main{position:relative;aspect-ratio:16/9;background:#211e2b;max-width:100%;margin:auto}img{position:absolute;inset:0;width:100%;image-rendering:pixelated}
+footer{margin:13px 0;justify-content:space-between}section{gap:6px}label{font-size:14px;padding:3px 6px}input{accent-color:#efb781}
+</style><header><h1><b>10　</b>地下市场与采购台</h1><aside>吧台故事　 /　 R186　 ·　 地下市场</aside></header>
+<nav><button id="plain">无字构图</button><button id="game">实机叠图</button><button id="parts">分层查看</button>
+<select id="scenes" aria-label="场次"></select><button id="back">上一张</button><button id="next">下一张</button><button id="zoom">缩小</button></nav>
+<main></main><footer><span id="note"></span><a id="save" download>下载原图</a></footer><section></section>
+<script>
+const $=s=>document.querySelector(s)
+const files=["01-hall.png","02-no-labels.png","03-greet.png","04-shop.png","05-browse.png","06-parcel.png","07-street.png","08-reentry.png","09-sold.png","10-greet-en.png","11-sold-en.png","12-rice.png"]
+const titles='市场空景 遮住地名 摊主招手 采购面板 只逛不买 关面板后递包 返回街区 售罄后再来 余货为零 英文招呼 英文售罄 交米给街坊'.split(' ')
+const panes={'无字构图':[0,1],'实机叠图':files.map((_,i)=>i).slice(2),'分层查看':[]}
+const names='Hall Mat Rice Tofu Greens Fish Pork Eggs Stairs Stall Awning Front'.split(' ')
+const material='市场与管井 旧地垫 米 豆腐 青菜 鱼 猪肉 蛋 上行楼梯 柜台后景 短棚 台前沿'.split(' ')
+const compositions={'整层市场':names.join(' '),'看采购台':'Hall Mat Stall Awning Front','看两侧陈列':'Hall Rice Tofu Greens Fish Pork Eggs','看南北动线':'Hall Mat Stairs Stall Awning Front'}
+const sel=$('#scenes'),stage=$('main'), tabs=['#plain','#game','#parts']
+let tab=0
+stage.style.overflow='hidden'
+function display(){
+ const i=sel.selectedIndex,key=sel.value, split=tab===2
+ stage.replaceChildren()
+ $('section').replaceChildren()
+ $('#note').textContent=split?'按原点叠放，可单独隐藏各层。':(key==='1'?'北柜台交易，南楼梯返回。两侧只陈列品类。':titles[key]+'　·　'+files[key])
+ $('#save').hidden=split
+ function put(src){const p=new Image();p.src=src;stage.append(p);return p}
+ if(!split){put(files[key]);$('#save').href=files[key];return}
+ const parts=compositions[key]
+ for(const item of parts.split(' ')){
+ const p=put('layers/'+item+'.png')
+ const b=document.createElement('label'), check=document.createElement('input')
+ check.type='checkbox';check.checked=true;check.onchange=()=>p.hidden=!check.checked
+ b.append(check,material[names.indexOf(item)]);$('section').append(b)
+ }
+}
+function switchTo(n){
+ tab=n;tabs.forEach((s,i)=>$(s).setAttribute('aria-pressed',i===n))
+ sel.replaceChildren()
+ for(const k of n===2?Object.keys(compositions):Object.values(panes)[n])sel.add(new Option(n===2?k:titles[k],k))
+ display()
+}
+function step(d){sel.selectedIndex=(sel.selectedIndex+sel.length+d)%sel.length;display()}
+tabs.forEach((s,i)=>$(s).onclick=()=>switchTo(i))
+sel.onchange=display;$('#back').onclick=()=>step(-1);$('#next').onclick=()=>step(1)
+$('#zoom').onclick=()=>{const small=stage.style.width!=='768px';stage.style.width=small?'768px':'1152px';$('#zoom').textContent=small?'原尺寸':'缩小'}
+switchTo(0)
+</script></html>
