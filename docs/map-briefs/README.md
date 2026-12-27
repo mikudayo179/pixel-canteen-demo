@@ -6,7 +6,7 @@
 
 20 份独立任务，48 条可单用的空景提示词。含互斥走法与结局剧透。每份都能单独发给地图制作者。离线页可只拷贝一个 HTML 文件，图片是工程既有截图和试演留帧。
 
-**先做哪张**　01 屋顶、02 门外、[03 旧港货栈](../depot/README.md)、[04 公司值班室与担保部](../office/README.md)、[05 东口黄棚](../east/README.md)、[06 影院](../cinema/README.md)、[07 食堂内场](../dining/README.md)、[08 陆闻住所](../residence/README.md)、[09 下层街区](../district/README.md)、[10 地下市场](../market/README.md)、[11 试车车尾](../east-tail/README.md)、[12 散场平桥](../bridge/README.md)和 [13 旧港看房](../flat/README.md)已有接入版本，返修前先查现有场景。返修 10 号地下市场时核对 09 的北梯和返回点，返修 11 号车内反打时核对 05 的门柱与隔板，返修 12 号平桥时保留 06 的贴字去向。
+**先做哪张**　01 屋顶、02 门外、[03 旧港货栈](../depot/README.md)、[04 公司值班室与担保部](../office/README.md)、[05 东口黄棚](../east/README.md)、[06 影院](../cinema/README.md)、[07 食堂内场](../dining/README.md)、[08 陆闻住所](../residence/README.md)、[09 下层街区](../district/README.md)、[10 地下市场](../market/README.md)、[11 试车车尾](../east-tail/README.md)、[12 散场平桥](../bridge/README.md)和 [13 旧港看房](../flat/README.md)已有接入版本，返修前先查现有场景。[14 干船坞](../drydock/README.md)仅为通读稿独立预览，暂不切入看房。返修 10 号地下市场时核对 09 的北梯和返回点，返修 11 号车内反打时核对 05 的门柱与隔板，返修 12 号平桥时保留 06 的贴字去向。
 
 **为什么不做二十张可走地图**　现有主线能到四个尾声。街区与地下市场已经可走，室内与主线镜头按需复用。补充镜头只在原镜头难以讲清的地方取用。
 

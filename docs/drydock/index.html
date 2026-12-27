@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>14　干船坞与船底住处</title>
+<style>body{margin:3vh auto;width:min(1152px,96vw);background:#181724;color:#ffe4b8;font:16px system-ui}button{background:#392b39;color:inherit;font:inherit;padding:.55em 1em;border:1px solid #956950;margin:0 .4em .7em 0;cursor:pointer}button[aria-pressed=true]{background:#ffca86;color:#281e2c}img{width:100%;image-rendering:pixelated}a{color:#9dd4cb}</style>
+<h2>14　干船坞与船底住处</h2>
+<p>通读稿补景试排　·　未接入主线</p>
+<nav><button data-src="01-empty">风起</button><button data-src="03-still">风停</button><button data-src="05-side">侧转</button><button data-src="02-overlay">卡角 · 实机</button><button data-src="04-turn">侧转 · 实机</button></nav>
+<img src="01-empty.png" alt="干船坞横剖">
+<p>风箱宽 48，侧转后宽 19，窄口宽 26。<a href="README.md">查看图层说明</a></p>
+<script>
+const buttons=document.querySelectorAll('button'), frame=document.querySelector('img')
+for(const button of buttons)button.onclick=()=>{
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b===button))
+ frame.src=button.dataset.src+'.png'
+ frame.alt=button.textContent
+}
+buttons[0].click()
+</script></html>
