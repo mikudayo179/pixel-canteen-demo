@@ -2,11 +2,14 @@ extends Node2D
 
 const Market = preload("res://counter/east_market.gd")
 const Goods = preload("res://counter/east_goods.gd")
+const Tail = preload("res://counter/east_tail.gd")
 const DROP_SECONDS := 0.52
 var moment := ""
 var elapsed := 0.0
 var progress := 1.0
 var _doorway: Control
+var _walker
+var _follower
 
 func _ready() -> void:
 	for key in ["Sky","Platform","Car","Door","Partition","Signal","Awning","Chute","Pool","Flowers"]:
@@ -24,19 +27,28 @@ func _ready() -> void:
 	_doorway.position = Vector2(213,56)
 	_doorway.size = Vector2(14,34)
 	add_child(_doorway)
-	var wave := Node2D.new()
-	wave.name = "Wave"
-	_doorway.add_child(wave)
+	var tail := Node2D.new()
+	tail.name = "Tail"
+	add_child(tail)
+	for key in ["Cabin","Canopy","Brush","Partition","Rack","Seats","Passengers","Palm","Rail"]:
+		var part := Tail.new()
+		part.name = key
+		tail.add_child(part)
+		if key in ["Partition","Canopy","Brush"]:part.position.x = -11
 	for part in [$Fish,$Lamp,$Brush]:part.position = Vector2(5,-7)
 	show_plate("sign")
 
-# Stay on the awning side even when the children describe the other row.
-# The original inspection state and dialogue supply both answers.
+# The first hand stays in the exterior slit. Turn the camera only once.
 func present(flow, advancing: bool, cast) -> void:
 	var line: int = flow.state.line
+	var row: Dictionary = cast.direction(flow) if cast and flow.state.id=="heads" else {}
+	if row.has("tail"):
+		show_plate("reverse")
+		_reverse(row,cast.actors,advancing)
+		return
 	match flow.state.id:
 		"fish": show_plate("sign")
-		"heads": show_plate("signal" if line in [2,5] else "trial")
+		"heads": show_plate("signal" if line==2 else "trial")
 		"first":
 			show_plate(["sign","loaded","call","impact","turned","evening"][line])
 			if moment=="impact" and advancing:set_drop(0.0)
@@ -54,18 +66,10 @@ func present(flow, advancing: bool, cast) -> void:
 		if ahe.event=="offer":ahe.scale.x = -1
 	if moment in ["trial","signal"]:
 		if ahe:ahe.position = Vector2(124,53)
-		var wave = actors.get("luwen_child")
-		var waving: bool = wave!=null and wave.event=="wave"
 		for id in ["minato_child","luwen_child"]:
 			var child = actors.get(id)
 			if not child:continue
-			if id=="luwen_child" and waving:
-				# Preserve the original two steps and clip the second wave.
-				var steps: int = cast.direction(flow).get("steps",{}).get(id,0)
-				$Doorway/Wave.position = Vector2(-12-child.position.x-steps,-17-child.position.y)
-				child.reparent($Doorway/Wave,false)
-				$Signal.hide()
-			elif id=="minato_child" and child.event=="signal" and not waving:
+			if id=="minato_child" and child.event=="signal":
 				# Only the moving hand fits between the post and partition.
 				child.reparent(_doorway,false)
 				child.position = Vector2(-12,-17)
@@ -89,12 +93,17 @@ func present(flow, advancing: bool, cast) -> void:
 
 func show_plate(key: String) -> void:
 	moment = key
+	$Tail.visible = key=="reverse"
+	_walker = null
+	_follower = null
+	for layer in [$Sky,$Platform,$Awning,$Chute,$Pool,$Flowers,$Fish,$Lamp,$Brush,_doorway]:
+		layer.visible = not $Tail.visible
 	$Sky.modulate = Color("816cab") if key=="evening" else Color.WHITE
 	$Car.visible = key in ["signal","trial","loaded","call","impact"]
 	$Door.visible = $Car.visible
 	$Partition.visible = $Car.visible
 	$Signal.visible = key=="signal"
-	$Rack.visible = key not in ["sign","evening"]
+	$Rack.visible = key not in ["sign","evening","reverse"]
 	$Horn.visible = key in ["loaded","call","impact","turned"]
 	$Horn.scale.x = -1 if key=="turned" else 1
 	$Horn.position = Vector2(107,86) if key=="turned" else Vector2(136,90)
@@ -118,5 +127,32 @@ func _notification(what: int) -> void:
 
 func _process(delta: float) -> void:
 	elapsed += delta
-	$Brush.swing(roundi(sin(elapsed*3.4)*4))
+	var swing := roundi(sin(elapsed*3.4)*4)
+	if moment=="reverse":
+		$Tail/Brush.swing(swing)
+		if is_instance_valid(_walker):
+			# Glance as the last third of the stride enters peripheral vision.
+			if _walker.position.x>=_walker._target-11:_look("lift")
+			if not _walker._walking and _walker.track.index>=2:
+				_follower.track.select(_follower.event,true)
+				_follower.set_process(true)
+				_follower.queue_redraw()
+				_walker = null
+		return
+	$Brush.swing(swing)
 	if progress<1.0:set_drop(progress+delta/DROP_SECONDS)
+
+func _reverse(row: Dictionary,actors: Dictionary,advancing: bool) -> void:
+	# The awning is audible, but the short screen hides the child below it.
+	actors.ahe.hide()
+	_look({"palm":"down","steps":"lift","call":"lift","turn":"turn"}[row.tail])
+	if row.tail=="steps" and advancing:
+		_walker = actors.luwen_child
+		_follower = actors.minato_child
+		_follower.track.select("idle",true)
+		_follower.set_process(false)
+		_look("down")
+
+func _look(state: String) -> void:
+	$Tail/Passengers.look(state)
+	$Tail/Palm.visible = state=="down"

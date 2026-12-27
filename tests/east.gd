@@ -118,7 +118,7 @@ func _routes() -> bool:
 	for i in 3:stage._forward()
 	await _frames(36)
 	await _capture("04-wave")
-	if cast and not _check(cast.actors.luwen_child.get_parent()==east.get_node("Doorway/Wave"),"second hand masked"):return false
+	if cast and not _check(east.moment=="reverse" and cast.actors.luwen_child.visible and not cast.actors.ahe.visible,"second wave inside"):return false
 	stage._forward()
 	stage._forward()
 	if not _check(stage.work.visible and stage.objects[1].disabled and not horn.visible,"front first"):return false
@@ -129,7 +129,7 @@ func _routes() -> bool:
 	_open("heads",7,[0])
 	if not _check(not stage.objects[1].disabled and stage.objects[0].disabled and not load_box.visible,"restore first inspection"):return false
 	stage._inspect(1)
-	if not _check(not stage.work.visible and east.moment=="trial" and not spray.visible,"second row does not reveal passengers"):return false
+	if not _check(not stage.work.visible and east.moment=="reverse" and not spray.visible,"second row stays inside"):return false
 	stage._previous()
 	if not _check(stage.work.visible and stage.flow.state.seen==[0],"back to inspection"):return false
 	stage._inspect(1)

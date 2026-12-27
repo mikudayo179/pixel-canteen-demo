@@ -228,11 +228,11 @@
       {"stage":"east"},
       {"stage":"east","speaker":"阿禾","voice":"ahe","expressions":{"ahe":"叫好","minato_child":"盯紧"}},
       {"stage":"east","cue":"试车停稳，","gestures":{"minato_child":"举手"},"expressions":{"luwen_child":"回望"}},
-      {"stage":"east","cue":"隔着第二扇","expressions":{"minato_child":"摇头"}},
-      {"stage":"east","cue":"待会儿要是","expressions":{"luwen_child":"担心"}},
-      {"stage":"wave","cue":"我往前挪了","gestures":{"luwen_child":"招手","minato_child":"举手"},"steps":{"luwen_child":36}},
-      {"stage":"wave","speaker":"阿禾","voice":"ahe","gestures":{"ahe":"吆喝"}},
-      {"stage":"wave","cue":"两个人都转","gestures":{"ahe":"数人"},"expressions":{"minato_child":"盯紧"}}
+      {"tail":"palm","stage":"east","cue":"隔着第二扇","expressions":{"minato_child":"摇头"}},
+      {"tail":"palm","stage":"east","cue":"待会儿要是","expressions":{"luwen_child":"担心"}},
+      {"tail":"steps","stage":"wave","cue":"我往前挪了","gestures":{"luwen_child":"招手","minato_child":"举手"},"settled":["luwen_child","minato_child"],"steps":{"luwen_child":36}},
+      {"tail":"call","stage":"wave","speaker":"阿禾","voice":"ahe","gestures":{"ahe":"吆喝"}},
+      {"tail":"turn","stage":"wave","cue":"两个人都转","gestures":{"ahe":"数人"},"expressions":{"minato_child":"盯紧"}}
     ],
     "first": [
       {"stage":"hook"},

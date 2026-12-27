@@ -72,7 +72,7 @@ func play(row: Dictionary, at: Vector2, body: String, left: bool, advancing := f
 	var steps: int = row.get("steps",{}).get(identity,0)
 	if advancing and identity in row.get("enter_from",{}):
 		steps = int(_target)-row.enter_from[identity]
-	_walking = steps!=0
+	_walking = steps!=0 and (advancing or identity not in row.get("settled",[]))
 	if _walking:
 		scale.x = signi(steps)
 		position.x -= steps
