@@ -1724,8 +1724,8 @@
   },
   "cinema": {
     "chapter": 5,
-    "title": "散场以后",
-    "place": "周四　·　影院滑道",
+    "title": "下午场",
+    "place": "周四　·　影院售票窗",
     "shot": "cinema",
     "prop": "tickets",
     "lines": [
@@ -1866,7 +1866,7 @@
   "after_c": {
     "chapter": 5,
     "title": "两张收条",
-    "place": "周六　·　第六天",
+    "place": "周六　·　第六天　·　旧港货栈",
     "shot": "depot",
     "prop": "papers",
     "lines": [

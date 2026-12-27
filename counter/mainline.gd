@@ -137,10 +137,10 @@ func _show_scene(advancing := false) -> void:
 	var number := int(page.chapter)
 	chapter.text = "第%s章   /   %s" % ["一二三四五"[number-1],Story.CHAPTERS[number-1]]
 	heading.text = page.title
-	place.text = page.place
+	place.text = _arrival_label(flow.state.id)
 	if closing and flow.state.id=="boxes":
 		place.text = "晚饭时　·　佐伯食堂"
-	elif closing and flow.page.chapter==1:
+	elif closing and flow.state.id in ["noodles","wrist"]:
 		place.text = "回想周三上午　·　佐伯食堂"
 	elif flow.state.id=="noodles" and not preview and GameState.day_number==int(story.tuesday.quest.day):
 		var arrival: int = story.run.get("arrival",GameState.minute)
@@ -149,7 +149,6 @@ func _show_scene(advancing := false) -> void:
 	var shot: String = page.shot
 	if flow.state.id == "reader" and flow.matches("consult_owner"):
 		shot = "awning"
-		place.text = "侧门外　·　只读原号"
 	GameState.sound.change_theme(_scene_music(shot))
 	indoor = shot in ["lin","owner","bar","day","dark"]
 	bar.visible = indoor
@@ -173,6 +172,18 @@ func _show_scene(advancing := false) -> void:
 func _interlude() -> bool:
 	if closing:return flow.service_pause()
 	return not preview and story.paced() and flow.page.has("break_after") and flow.at_last_line() and not flow.inspecting()
+
+# A shared background can contain different rooms. Keep the first frame
+# and the preceding hint in agreement without moving the story cursor.
+func _arrival_label(id: String) -> String:
+	match id:
+		"reader":
+			if flow.matches("consult_owner"):return "侧门雨棚　·　旧终端"
+		"outside":return "食堂侧门　·　檐外"
+		"shoes":return "当年　·　旧站北口"
+		"thursday":
+			if not flow.matches("movie"):return "周四下午　·　佐伯食堂"
+	return flow.book[id].place
 
 func _render(advancing := false) -> void:
 	var text := flow.lines[flow.state.line]
@@ -207,9 +218,9 @@ func _render(advancing := false) -> void:
 		_show_objects()
 	elif _interlude():
 		if closing:
-			captions.append("关灯回家")
+			captions.append("关灯回家　·　下次收店接着讲")
 		else:
-			captions = [flow.page.break_after,"先回街区 · 保留进度"]
+			captions = [flow.page.break_after,"回街区备货　·　%s　·　保留进度" % GameState.time_text()]
 	elif flow.at_last_line() and flow.page.has("end"):
 		var ending: String = flow.page.end
 		progress.text = "本段暂歇" if ending=="暂歇" else "终   /   " + ending
@@ -224,11 +235,12 @@ func _render(advancing := false) -> void:
 			captions.append(action.text)
 	else:
 		forward.text = "继续   [E]"
-		if flow.at_last_line() and flow.page.has("next"):
-			var next: Dictionary = flow.book[flow.page.next]
-			if next.shot!=flow.page.shot:
+		var target := flow.automatic_target()
+		if not target.is_empty():
+			var next: Dictionary = flow.book[target]
+			if next.shot!=flow.page.shot or target in ["dream","ladder","bridge","after_a","after_b","payment"]:
 				forward.text = "下一幕   [E]"
-				hint.text = "接下来　" + next.place
+				hint.text = "接下来　" + _arrival_label(target)
 	previous.visible = (captions.is_empty() or _interlude()) and (flow.state.line > 0 or not flow.state.seen.is_empty())
 	forward.visible = captions.is_empty()
 	hint.visible = captions.is_empty()
@@ -242,6 +254,8 @@ func _render(advancing := false) -> void:
 			b.size = Vector2(span-12,53)
 			b.text = "%d   %s" % [i+1,captions[i]]
 	entrance.present(flow)
+	if flow.state.id=="outside":
+		place.text = _arrival_label("outside") if entrance.camera=="side" else flow.page.place
 	if flow.state.id=="terms":
 		place.text = "佐伯食堂　·　吧台" if entrance.camera=="bar" else flow.page.place
 	$Stage/Prop.rotation = 0
@@ -261,6 +275,11 @@ func _render(advancing := false) -> void:
 	elif flow.page.shot=="depot":
 		$Stage/Prop.present("",0)
 		$Stage/View.depot.present(flow,advancing)
+		if flow.state.id=="after_c":
+			match $Stage/View.depot.study:
+				"pages":place.text = "第七天　·　旧港货栈"
+				"results":place.text = "后来　·　旧港货栈"
+				_:place.text = flow.page.place
 	elif flow.page.shot=="roof":
 		$Stage/Prop.present("",0)
 		$Stage/View.roof.present(flow)
@@ -273,6 +292,7 @@ func _render(advancing := false) -> void:
 	if flow.state.id=="shoes":
 		$Stage/Prop.present("",0)
 		$Stage/View.station.present($Stage/StoryCast.direction(flow),advancing,$Stage/StoryCast.actors.get("mei"))
+		place.text = "傍晚　·　退鞋口" if $Stage/View.station.dusk else _arrival_label("shoes")
 	if flow.state.id in ["flat","ladder"]:
 		var row: Dictionary = $Stage/StoryCast.direction(flow)
 		var beat: String = row.get("hall","")
@@ -289,6 +309,12 @@ func _render(advancing := false) -> void:
 	if flow.page.shot=="cinema":
 		$Stage/Prop.present("",0)
 		$Stage/View.cinema.present(flow,advancing,$Stage/StoryCast)
+		if flow.state.id=="cinema":
+			match $Stage/View.cinema.shot:
+				"landing":place.text = "周四　·　影院滑道"
+				"dark","lit":place.text = "周四　·　影厅"
+				"aisle":place.text = "散场　·　影厅过道"
+				_:place.text = flow.page.place
 	if flow.page.shot=="east":
 		$Stage/Prop.present("",0)
 		$Stage/View.east.present(flow,advancing,get_node_or_null("Stage/StoryCast"))

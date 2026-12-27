@@ -160,6 +160,8 @@ func _meeting() -> bool:
 	await _capture("11-wednesday")
 	await _go(day.player,SOUTH.get_center())
 	if not _check(day.choice.visible and day.choice.buttons.has("wait_for_lin"),"no side quest needed"):return false
+	var doorstep := day.player.position
+	if not _check(day.get_node("Map/CanteenEntrance/EntranceLabel").text==tr("见林澄") and day.choice.text.text.contains(tr("继续备货")),"door identifies appointment and cancel"):return false
 	await _capture("12-meeting")
 	await _press(day.choice.buttons.wait_for_lin)
 	await _frames(25)
@@ -169,6 +171,8 @@ func _meeting() -> bool:
 	await _frames(24)
 	day = get_tree().current_scene
 	if not _check(day and day.story_button.visible and not GameState.story.visit_pending(),"street after meeting"):return false
+	if not _check(day.player.position==doorstep and day._is_near(day.canteen_entrance,day.return_distance),"arrive back at the diner, not the morning spawn"):return false
+	if not _check(day.get_node("Map/CanteenEntrance/EntranceLabel").text==tr("进店"),"regular service now"):return false
 	await _capture("13-business")
 	_key(KEY_J)
 	await _frames(24)
@@ -176,5 +180,6 @@ func _meeting() -> bool:
 	get_tree().current_scene._street()
 	await _frames(24)
 	day = get_tree().current_scene
+	if not _check(day.player.position==doorstep and GameState.minute==650,"J round trip holds position and time"):return false
 	_click(SOUTH.get_center())
 	return await _until(func():return get_tree().current_scene is Room,"same entrance opens for business")

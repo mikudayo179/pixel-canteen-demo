@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>层间食堂 · 地图首轮实机对照</title>
+<style>
+*{box-sizing:border-box}body{background:#10131d;color:#f6e8d6;font:16px/1.6 system-ui,"Microsoft Yahei",sans-serif;margin:0 auto;max-width:1490px;padding:1.1rem}header,footer,.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header{padding-bottom:.7rem;border-bottom:1px solid #4a4243;margin-bottom:1rem}h1{font-size:21px;font-weight:650;margin:0;letter-spacing:.1em}h2{font-size:22px;margin:.1em 0}p{margin:.5em 0 1em}small,footer{font-size:13px;color:#b9bac8}main{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px}button,a{font:inherit;color:inherit;text-decoration:none}button{cursor:pointer;text-align:left;background:#242735;border:1px solid #434555;padding:.36em .8em;border-radius:4px}button:focus-visible,a:focus-visible{outline:2px solid #74e0ca}button:hover,button[aria-pressed=true]{background:#553a31;border-color:#f1a866;color:#ffe2b5}button[hidden]{display:none}nav{max-height:84vh;overflow:auto;scrollbar-width:thin}nav button{display:block;width:100%;font-size:14px;margin:4px 0;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}nav span{font:14px ui-monospace,monospace;color:#95d5d1;padding-right:12px}h3{font-size:14px;letter-spacing:.16em;color:#ffc381;margin:.55em 0}img{display:block;width:100%;height:auto;image-rendering:pixelated;border:1px solid #57474a}#shot{display:block;margin:12px auto;max-width:1152px}#note{color:#bde0de;min-height:3.2em}footer a{color:#ffd698}em{color:#ffc481;font-style:normal}#flip{display:flex;gap:6px}#flip[hidden]{display:none}
+@media(max-width:820px){main{display:flex;flex-direction:column-reverse;gap:.7em}nav{max-height:none}nav button{display:inline-block;width:auto;margin-right:.6em}h2{font-size:18px}#note{min-height:0}body{padding:10px}}
+</style>
+<header><h1>层间食堂　<em>剧情与地图</em></h1><small>第一轮　/　Godot 4.8　/　1152 × 648　/　含尾声剧透</small></header>
+<main><nav aria-label="画面目录"></nav><section><div class="bar"><h2 id="title"></h2><div id="flip"><button id="old">修改前</button><button id="now">修改后</button></div></div>
+<a id="shot" target="_blank" rel="noopener"><img id="frame" width="1152" height="648"></a>
+<p id="note" aria-live="polite"></p>
+<div class="bar"><button id="prev">← 上一张</button><small id="number"></small><button id="next">下一张 →</button></div>
+<p><small>按左右键翻页。对照组按空格切换前后，点图查看原图。图形测试在隔离工程中用按键和点击驱动，部分场次使用预置状态。截图跨不同存档，不代表一次连玩。</small></p>
+<footer><a href="Report-1216.md">审查报告</a><a href="opening/README.md">开场实测</a><a href="../Map-Backlog.md">待做项</a><a href="../Map-Flow.md">地图关系</a></footer></section></main>
+<script>
+const data=[
+ [
+  "赴约后回到哪儿",
+  "同为周三 10:50。看人物脚下，原先在北侧家门，修正后在刚刚走到的食堂门前。可直接按 E 营业。",
+  "before/13-business.png",
+  "after/13-business.png",
+  "对照"
+ ],
+ [
+  "南门的三种打算",
+  "早来可以赴约、先开店，也可以收起选择去采购。门牌随目的切换。",
+  "before/12-meeting.png",
+  "after/12-meeting.png",
+  "对照"
+ ],
+ [
+  "迟到也不倒拨时间",
+  "测试注入 185 分钟。对照顶栏，实际到店为 11:05，约定时间仍是 10:50。",
+  "before/appointment.png",
+  "after/appointment.png",
+  "对照"
+ ],
+ [
+  "下楼找摊主",
+  "店员在北柜台，货架只陈列。接下委托后，底栏同时提示顺路带米和购买位置。",
+  "before/market.png",
+  "after/market.png",
+  "对照"
+ ],
+ [
+  "带米回街",
+  "看底栏，街坊收米与去南边见林澄同时可做。交付不作为赴约前提。",
+  "before/rice.png",
+  "after/rice.png",
+  "对照"
+ ],
+ [
+  "下午回家",
+  "同为 13:55，白天看电脑不会再穿过一次清晨。",
+  "opening/afternoon-before.png",
+  "opening/afternoon-after.png",
+  "对照"
+ ],
+ [
+  "侧门只读原号",
+  "首夜听过提醒才借用雨棚。检视到一半保留放平状态和地点，往檐外走才通话。",
+  "before/reader.png",
+  "after/reader.png",
+  "对照"
+ ],
+ [
+  "从主线回到经营",
+  "剧情可以先讲当晚，玩家也能回街备货。选择上直接看见将要恢复的经营时间。",
+  "before/interlude.png",
+  "after/interlude.png",
+  "对照"
+ ],
+ [
+  "父子赴约，陆闻留店",
+  "已经约成才告诉玩家下一幕去售票窗。未约的周四由食堂直接转往对应后续。",
+  "before/end-thursday.png",
+  "after/end-thursday.png",
+  "对照"
+ ],
+ [
+  "先到售票窗",
+  "入场时使用下午场，移至滑道、座椅、过道后分别换地点。",
+  "before/start-cinema.png",
+  "after/start-cinema.png",
+  "对照"
+ ],
+ [
+  "散场再上桥",
+  "散场在影厅过道。这一步仍在影院，接下来才是平桥。",
+  "before/end-cinema.png",
+  "after/end-cinema.png",
+  "对照"
+ ],
+ [
+  "问证和退鞋",
+  "这帧在旧站北口。退货的小门属于另一个机位，傍晚才切换。",
+  "before/start-shoes.png",
+  "after/start-shoes.png",
+  "对照"
+ ],
+ [
+  "核账时的第六天",
+  "地点补回旧港货栈。来人只认自己背签过的部分。",
+  "before/start-after_c.png",
+  "after/start-after_c.png",
+  "对照"
+ ],
+ [
+  "本人核号之后",
+  "第七天各自核号，后续才看不同回执。没有给另一个人补上成功章。",
+  "before/end-after_c.png",
+  "after/end-after_c.png",
+  "对照"
+ ],
+ [
+  "周二 · 到店",
+  "17:30 从门外起步，先见修一，进屋再接钥匙。",
+  "",
+  "opening/door.png",
+  "流程"
+ ],
+ [
+  "第一单",
+  "同一间店里先做饭。普通单和剧情单的教学负担仍需首玩者验证。",
+  "",
+  "opening/ticket-mint.png",
+  "流程"
+ ],
+ [
+  "关灯回家",
+  "首夜结束后先看电脑或睡觉，次日再出门。",
+  "",
+  "opening/home.png",
+  "流程"
+ ],
+ [
+  "先营业 · 收店",
+  "收店确认页用葱油味接回早上那碗面。",
+  "",
+  "after/night-close.png",
+  "流程"
+ ],
+ [
+  "先营业 · 回想",
+  "实际经营已收店，顶栏提示这段发生在周三上午。",
+  "",
+  "after/night-2.png",
+  "流程"
+ ],
+ [
+  "同一单只装一次",
+  "营业中交过的第三盒保留交付状态，检查次日是否会重复交餐。",
+  "",
+  "after/boxes-packed.png",
+  "流程"
+ ],
+ [
+  "无提醒时的读头",
+  "独立试演未听过提醒，检视仍在吧台。",
+  "",
+  "after/start-reader.png",
+  "流程"
+ ],
+ [
+  "梦与卧室",
+  "保留床头、旧照与终端参照，梦里不开放新入口。",
+  "",
+  "after/start-dream.png",
+  "流程"
+ ],
+ [
+  "当年的值班室",
+  "核对末句枕边折页与背景。下一轮优先处理回到现实的过渡。",
+  "",
+  "after/end-blanket.png",
+  "流程"
+ ],
+ [
+  "试车反打",
+  "看清谁能看见手，保留谁真正听见的疑问。",
+  "",
+  "after/start-heads.png",
+  "流程"
+ ],
+ [
+  "邻座的灯",
+  "看右上角的地点。片子还在放，散场提示留到过道。",
+  "",
+  "after/film-3.png",
+  "流程"
+ ],
+ [
+  "第七天",
+  "在货栈讲本人认号，现有 17 号核验门外保留为候选。",
+  "",
+  "after/depot-day-seven.png",
+  "流程"
+ ],
+ [
+  "A · 灯火依旧",
+  "留一个位置吃饭。",
+  "",
+  "after/after_a-final.png",
+  "尾声"
+ ],
+ [
+  "B · 没有招牌的交易所",
+  "价目写到菜单的背面。",
+  "",
+  "after/talk-final.png",
+  "尾声"
+ ],
+ [
+  "C · 自己的名字",
+  "从货栈回食堂，换岗与认号各有结果。",
+  "",
+  "after/shoe-final.png",
+  "尾声"
+ ],
+ [
+  "D · 最后一晚",
+  "只有失单才走到这里，末班车与开门留饭在同一个画面里收束。",
+  "",
+  "after/last-final.png",
+  "尾声"
+ ],
+ [
+  "两只外带盒放回台面",
+  "同一班、同一排客人。看蓝衣客人的眼镜和绿衣客人的脸侧。饭盒落在木台上，人物遮住盒子两端。",
+  "before/runner-boxes.png",
+  "after/runner-boxes.png",
+  "对照"
+ ],
+ [
+  "同样的盒子，另一位客人",
+  "借桌之后球迷来取餐。换人后仍沿用台面层，眼镜和鬓角都在盒子前。",
+  "before/fans-order-takeaway.png",
+  "after/fans-order-takeaway.png",
+  "对照"
+ ],
+ [
+  "取餐前读档",
+  "两只盒子还在木台上。重新入场不会把盒子提到最前面。",
+  "",
+  "after/runner-resumed.png",
+  "营业"
+ ],
+ [
+  "递出外带盒",
+  "客人起身，原处不留第二份。交餐后读档也不再摆回。",
+  "",
+  "after/runner-served.png",
+  "营业"
+ ],
+ [
+  "零钱和水杯",
+  "托盘还在陆闻手里。杯底压钱，决定是否先递饭的按钮仍由原有剧情控制。",
+  "",
+  "after/pickup-fork-wait.png",
+  "营业"
+ ]
+];
+const by=id=>document.getElementById(id);
+const nav=document.querySelector('nav'),links=[];
+let pos=0;
+data.forEach(([name,,, ,group],i)=>{
+ if(i===0||group!==data[i-1][4]){
+ const tag=document.createElement("h3");tag.textContent=group;nav.append(tag)}
+ const link=document.createElement("button"), num=document.createElement('span');
+ num.textContent=String(i+1).padStart(2,'0');link.append(num,name);
+ link.onclick=()=>choose(i);nav.append(link);links.push(link);
+});
+function choose(i,before=false){
+ pos=(i+data.length)%data.length;
+ const [title,note,old,current]=data[pos];
+ before=Boolean(before&&old);
+ by('flip').hidden=!old;by('title').textContent=title;
+ by('frame').alt=title+(old?(before?' · 修改前':' · 修改后'):'');
+ by('frame').src=by('shot').href=before?old:current;
+ by('note').textContent=note;
+ by('number').textContent=(pos+1)+' / '+data.length;
+ by('old').setAttribute('aria-pressed',before);by('now').setAttribute('aria-pressed',!before);
+ links.forEach((b,j)=>b.setAttribute('aria-pressed',j===pos));
+ if(innerWidth>820)links[pos].scrollIntoView({block:'nearest'});
+ history.replaceState(null,'','#'+(pos+1));
+}
+by('prev').onclick=()=>choose(pos-1);by('next').onclick=()=>choose(pos+1);
+by('old').onclick=()=>choose(pos,true);by('now').onclick=()=>choose(pos);
+document.addEventListener("keydown",e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.key==='ArrowLeft')choose(pos-1);
+ if(e.key==='ArrowRight')choose(pos+1);
+ if(e.code==='Space'&&data[pos][2]){e.preventDefault();if(!e.repeat)choose(pos,by('old').getAttribute('aria-pressed')==='false')}
+});
+choose(Math.max(0,Number.parseInt(location.hash.slice(1)) - 1 || 0));
+</script></html>

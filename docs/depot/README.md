@@ -1,5 +1,7 @@
 # 03　旧港货栈与核账桌
 
+[首轮衔接复测](../map-review/index.html#13)　after_c 上方第六天对应到栈、翻面和背签。pages 显示第七天，results 标后来，回退跟着账页复原。
+
 《吧台故事》· R186 · [地图总表](../Mainline-Maps.md) · [分场原文](../../restaurant/mainline.json) · [本图语料](../map-briefs/逐图语料/03_旧港货栈与核账桌.txt)
 
 | [无人无字构图](01-composition.png) | [周三晚八点 · 实机界面](02-overlay.png) |

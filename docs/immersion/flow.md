@@ -87,13 +87,13 @@
 |5 · 搬库那个月 depot|周三夜里　·　货栈|depot|thursday|周四下午，回店里||
 |5 · 一边一锅 expand|周一到周三　·　屋顶装卸台|roof|thursday|周四，回店里||
 |5 · 周四 thursday|店里　·　下午场开映前|bar|cinema（movie）、after_a（supper）、after_b（clock）、after_c（agent）、payment|||
-|5 · 散场以后 cinema|周四　·　影院滑道|cinema|bridge|||
+|5 · 下午场 cinema|周四　·　影院售票窗|cinema|bridge|||
 |5 · 下一场 bridge|散场　·　平桥栏杆边|cinema|after_a（supper）、after_b（clock）、after_c（agent）、payment|仅收店时停||
 |5 · 灯火依旧 after_a|一季快完　·　佐伯食堂|bar|灯火依旧|||
 |5 · 没有招牌的交易所 after_b|过了半个月　·　食堂|bar|tang（truth）、talk|||
 |5 · 两张原单 tang|早饭后　·　最后一位客人走了|bar|talk|||
 |5 · 没有招牌的交易所 talk|月底　·　菜单背面|bar|没有招牌的交易所|||
-|5 · 两张收条 after_c|周六　·　第六天|depot|shoe|||
+|5 · 两张收条 after_c|周六　·　第六天　·　旧港货栈|depot|shoe|||
 |5 · 自己的名字 shoe|两个月后　·　佐伯食堂|bar|自己的名字|||
 |5 · 够我收钱了 payment|周末　·　两班都交了饭钱|bar|已递餐沿用现场决定，未递餐选择 → sell＋sold、stop|||
 |5 · 两分钟 sell|次日　·　六点一刻|bar|rent|||

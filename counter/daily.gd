@@ -133,8 +133,9 @@ func _ready() -> void:
 	opened = true
 	if feature in ["apprentice_short","meal_runner","fan_box"]:
 		boxes = Boxes.new()
-		$Stage.add_child(boxes)
-		boxes.position = Vector2(bar.seats[shift.seat_index(featured_seat)]-26,109)
+		# Tabletop props draw over the counter and behind the seated guests.
+		bar.add_child(boxes)
+		boxes.position = Vector2(bar.seats[shift.seat_index(featured_seat)]-29,114)
 		boxes.hide()
 	if evening and GameState.sitting.is_empty():
 		_notice(_evening_note())

@@ -479,6 +479,22 @@ func _nights_only() -> void:
 		else:
 			plan = {"hour":1,"tell":1,"lend":1,"tape":1,"dumpling":1,"delivery":1,"page":1,"handoff":1,"terms":1}
 			expected = "没有招牌的交易所"
+	# Exercise real closing, sleep and renegotiation for all three pauses.
+	var pause_routes := {
+		"stop":{"payment":1},
+		"sublet":{"rent":0},
+		"ask":{"rent":1,"cargo":0},
+		"short":{"rent":1,"cargo":1,"short":0},
+	}
+	var pause_route := ""
+	var saw_pause_route := false
+	for arg in OS.get_cmdline_user_args():
+		if arg.begins_with("--pause="):
+			pause_route = arg.trim_prefix("--pause=")
+			if not _check(pause_routes.has(pause_route),"known pause route"):return
+			plan = {"hour":1,"sit":1,"kitchen":1}
+			plan.merge(pause_routes[pause_route])
+			expected = "灯火依旧"
 	var visited := {}
 	var last := ""
 	var resumed := false
@@ -503,11 +519,16 @@ func _nights_only() -> void:
 			if not _check(scene and scene.closing and scene.flow.state.id=="noodles" and not scene.street.visible,"continue enters story without reopening"):return
 		for step in 420:
 			var id: String = scene.flow.state.id
+			if not pause_route.is_empty() and id==pause_route:saw_pause_route = true
 			visited[scene.flow.page.chapter] = true
 			if scene._interlude():break
 			if scene.flow.at_last_line() and scene.flow.page.has("end"):
 				if scene.flow.page.end!="暂歇":break
 				if not _check(not retried and scene.buttons[1].visible and not GameState.story.run.has("cleared_ending"),"pause is not an ending"):return
+				if not pause_route.is_empty():
+					var target := "refund" if pause_route in ["ask","short"] else pause_route
+					if not _check(id==target and scene.flow.matches("!sent"),"pause without forwarding codes "+target):return
+					await _capture("pause-"+pause_route)
 				retried = true
 				plan = {}
 				break
@@ -533,6 +554,7 @@ func _nights_only() -> void:
 		if not _check((scene._interlude() or complete or retry) and home_button.text.contains("关灯回家"),"one way home "+last):return
 		if not _check(balance==[GameState.money,GameState.inventory,GameState.completed_order_count],"no double service"):return
 		if complete:
+			if not pause_route.is_empty() and not _check(saw_pause_route and retried,"retried via "+pause_route):return
 			# Simulate a pre-update save already at the last line of an ending.
 			GameState.story.run.erase("cleared_ending")
 			if not _check(GameState.save_checkpoint("night")==OK and GameState.load_checkpoint()=="night","legacy ending checkpoint"):return

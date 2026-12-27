@@ -2,6 +2,8 @@
 
 本轮使用 Windows、Godot `4.8.stable.steam.6b1d9928d`、GL Compatibility，编辑器及 4.8.stable 导出模板位于 Steam 安装目录。手动回归按下述顺序进行。[本轮结果](V3.2.1.md)和[作者反馈](Playtest-V3.2.1.md)分开归档。
 
+地图衔接另跑 `res://tests/map_links.tscn`，核对带米、备货取消、南门返回、试演只读、条件下一幕、机位和核账回退。暂歇用 immersion 的 `--route=B`，分别追加 `--pause=stop`、`--pause=sublet`、`--pause=ask`、`--pause=short`，检查逐夜重谈。参数、场景组合与实测结果见[地图首轮记录](map-review/Report-1216.md)。未提交的测试需随运行依赖复制到隔离工程。
+
 ## 保护玩家数据
 
 原目录为 `%APPDATA%\Godot\app_userdata\食堂经营 Demo`，Windows 试玩目录为 `%APPDATA%\Godot\app_userdata\Bar Story Playtest`。启动原工程前备份存档和设置到仓库外，核对文件名与 SHA-256。禁止在玩家目录创建测试槽、改名或替换旧档。正常情况下只读原件。不要把玩家文件写进日志、Git 或发行包。
@@ -107,6 +109,10 @@ New-Item -ItemType Directory -Path $take | Out-Null
 # 检查 DINERS_PASS 及 12 条 VISIT_PASS 后，可在仓库根目录重新拼排实录。
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\aseprite\diners\preview-service.ps1 -Frames "$take\frames"
 ```
+
+### 点餐与交付的前后层次
+
+在隔离工程运行 `res://tests/service_story.tscn`，图形参数沿用上方的 `--capture`。检查 `SERVICE_STORY_PASS`。本轮增加提饭人等餐、托盘、交餐及交付前后读档，所有带饭盒的营业档均核对绘制顺序。比对 `runner-boxes`、`runner-resumed`、`runner-served`，再看 `fans-order-takeaway`、`pickup-fork-wait` 和 `boxes-packed`。客人遮住台面物件，托盘仍在手里，交付后不重复摆放。
 
 ## 交付门槛
 

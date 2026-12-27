@@ -1,5 +1,7 @@
 # 06　影院窗口、旧滑道与影厅
 
+[首轮衔接复测](../map-review/index.html#10)　有约才预告售票窗。进场题为「下午场」，按已有机位标出窗口、滑道、影厅和过道。出厅再接平桥。
+
 《吧台故事》· R186 · [地图总表](../Mainline-Maps.md) · [分场](../../restaurant/mainline.json) · [制作语料](../map-briefs/逐图语料/06_影院窗口、旧滑道与影厅.txt)
 
 | [无字构图 · 从窗口看出口垫](01-composition.png) | [实机叠图 · 修一看见许平](02-overlay.png) |

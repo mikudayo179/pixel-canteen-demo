@@ -70,10 +70,17 @@ func _show_map(id: String, restoring := false) -> void:
 		story_button.visible = not market.visible
 	if id=="street":
 		if story.visit_pending():
-			$Map/CanteenEntrance/EntranceLabel.text = tr("食堂") if story.paced() else tr("见林澄")
+			$Map/CanteenEntrance/EntranceLabel.text = tr("见林澄")
 			status_label.text = story.objective()
 		else:
 			status_label.text = story.objective() + "    /    " + tr("北边采购，南边开店。")
+
+	# Returning with a purchase need not replace the appointment objective.
+	if GameState.requests.get(ERRAND)=="in_progress":
+		if id=="street" and GameState.inventory.get("rice",0)>0:
+			status_label.text = tr("米带回来了，交给街坊吧。") + "    /    " + story.objective()
+		elif id=="underground" and GameState.inventory.get("rice",0)==0:
+			status_label.text = tr("顺路带米") + "    /    " + status_label.text
 
 func _populate_collection_spots() -> void:
 	var produce := ["greens","chili","mushroom","fish","egg","pork"]
@@ -141,6 +148,7 @@ func _visit(key: String) -> void:
 	player.controls_enabled = false
 	player.set_interaction_hint("")
 	var title := tr(SITES[key][2])
+	var legacy_hint: String = "  " + story.objective() if story.run.is_empty() else ""
 	match key:
 		"home":
 			choice.present(title,tr("回去看看电脑？白天仍然可以出门。"),{"home":tr("回住所")})
@@ -150,12 +158,12 @@ func _visit(key: String) -> void:
 			if story.quest=="in_progress":
 				choice.present(title,tr("有台旧设备的供电仓还完好。搜索需要 30 分钟。"),{"search":tr("搜索设备")})
 			else:
-				choice.present(title,tr("卷帘门下堆着拆过的旧机箱。") + "  " + story.objective())
+				choice.present(title,tr("卷帘门下堆着拆过的旧机箱。") + legacy_hint)
 		"clinic":
 			if story.quest=="carrying":
 				choice.present(title,tr("值班台可以代收这个备用供电模块。"),{"deliver":tr("交付零件")})
 			else:
-				choice.present(title,tr("手术灯亮着。请在门外等候。") + "  " + story.objective())
+				choice.present(title,tr("手术灯亮着。请在门外等候。") + legacy_hint)
 
 func _answer(id: String) -> void:
 	if id=="evening":
@@ -193,8 +201,9 @@ func _enter_canteen() -> void:
 		player.controls_enabled = false
 		player.set_interaction_hint("")
 		if story.paced():
-			var when := tr("等到 %s") % story.tuesday.quest.time if GameState.minute<story.visit_minute() else tr("进去见她")
-			choice.present(tr("林澄约了十点五十"),tr("先开店的话，收店时再回想上午的事。"),
+			_refresh_hud()
+			var when: String = tr("见林澄") + " " + story.tuesday.quest.time if GameState.minute<story.visit_minute() else tr("进去见她")
+			choice.present(tr("林澄约了十点五十"),tr("先开店的话，收店时再回想上午的事。") + "\nEsc · " + tr("继续备货"),
 				{"wait_for_lin":when,"evening":tr("先开店")})
 		elif GameState.minute < story.visit_minute():
 			choice.present(tr("《序列号》  ·  林澄"),tr("离约定时间还有 %d 分钟。等到她来，还是先去备货？") % (story.visit_minute()-GameState.minute),
@@ -210,6 +219,9 @@ func _meet_lin() -> void:
 		player.controls_enabled = true
 		return
 	# Time advances through actions, so an exact minute match would lose this event.
+	# Arrival opens the choice before the walking autosave can see the stop.
+	# Both meeting paths save next, so include the actual doorstep there.
+	GameState.player_position = player.position
 	var before := GameState.minute
 	GameState.minute = maxi(before,story.visit_minute())
 	if story.paced():

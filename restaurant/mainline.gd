@@ -155,14 +155,18 @@ func next(index := -1) -> bool:
 			state.flags[action.flag] = true
 		_enter(action.to)
 		return true
-	if page.has("next"):
-		_enter(page.next)
-		return true
+	var target := automatic_target()
+	if target.is_empty():return false
+	_enter(target)
+	return true
+
+# The next location and the actual cut must use the same filtered route.
+func automatic_target() -> String:
+	if not at_last_line() or inspecting() or not actions.is_empty():return ""
+	if page.has("next"):return page.next
 	for route: Dictionary in page.get("routes",[]):
-		if matches(route.get("if","")):
-			_enter(route.to)
-			return true
-	return false
+		if matches(route.get("if","")):return route.to
+	return ""
 
 # A temporary stop can only occur after Thursday. The Sunday decision
 # changes the shop's future, not the invitation the player already saw.

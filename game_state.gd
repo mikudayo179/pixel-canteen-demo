@@ -265,7 +265,7 @@ func enter_stage() -> Error:
 	if result == OK:
 		var where := place_name(stage,current_map)
 		if story.morning_home:
-			where = tr("清晨住所")
+			where = tr("清晨住所") if minute==480 else tr("住所")
 		elif story.in_mainline():
 			where = tr("层间食堂")
 		elif story.visiting():

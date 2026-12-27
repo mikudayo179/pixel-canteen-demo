@@ -1,5 +1,7 @@
 # 02　佐伯食堂门外与侧门雨棚
 
+[首轮衔接复测](../map-review/index.html#7)　听过修一提醒才在侧门雨棚读头，否则仍在吧台。檐外通话与门铃后的正门分开标注。
+
 《吧台故事》· R186 · [地图总表](../Mainline-Maps.md) · [剧情依据](../STORY.md)
 
 | [门边桌无字构图](01-seat.png) | [侧门外 · 真实对白框与查物面板](../screenshots/mainline-reader.png) |

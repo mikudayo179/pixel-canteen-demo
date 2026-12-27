@@ -141,6 +141,7 @@ func _run() -> void:
 		if stage.flow.inspecting():break
 		stage._forward()
 	await _press(stage.forward)
+	if not _check(stage.entrance.camera=="side" and "侧门雨棚" in stage.place.text,"off-street chip reading"):return
 	await _capture("reader")
 	_key(KEY_ESCAPE)
 	await _frames(8)
@@ -161,6 +162,7 @@ func _run() -> void:
 	stage = get_tree().current_scene as Mainline
 	if not _check(stage and stage.flow.state.seen==[0] and stage.flow.state.id=="reader" and stage.flow.matches("read"),"resume between two chip readings"):return
 	if not _check(GameState.sound.theme=="case","restore reader music"):return
+	if not _check("侧门雨棚" in stage.place.text,"restored side door label"):return
 	await _press(stage.forward)
 	var previous_id := ""
 	var plans := [

@@ -14,6 +14,7 @@ func _run() -> void:
 		if arg.begins_with("--capture="):
 			_capture_dir = arg.trim_prefix("--capture=")
 	if not await _two_stoves():return
+	if not await _runner_boxes():return
 	if not await _tao(false):return
 	if not await _tao(true):return
 	if not await _reserve():return
@@ -47,7 +48,12 @@ func _enter_shop() -> bool:
 	await _frames(10)
 	shop = get_tree().current_scene as Daily
 	room = shop
-	return _check(shop!=null and shop.evening!=null,"daily shift keeps its mainline cursor")
+	if not _check(shop!=null and shop.evening!=null,"daily shift keeps its mainline cursor"):return false
+	if shop.boxes:
+		var diners := shop.get_node("Stage/Diners") as Node2D
+		return _check(shop.boxes.is_greater_than(shop.bar) and diners.is_greater_than(shop.boxes)
+			and shop.boxes.z_index==0 and shop.bar.z_index==diners.z_index,"tabletop props behind all diners")
+	return true
 
 func _restore_shift(label: String) -> bool:
 	var records := [GameState.inventory.duplicate(),GameState.money,GameState.daily_consumed.duplicate(),
@@ -89,6 +95,25 @@ func _hand_over(key: String) -> bool:
 	if not await _until(func():return shop.states[key]=="eating","handoff "+key):return false
 	return _check(shop.shift.dining.has(key) and not shop.shift.payments.has(key) and shop.shift.tray.is_empty()
 		and not shop.captions.visible and not shop.prompt.visible,"the meal starts before payment or dialogue")
+
+func _runner_boxes() -> bool:
+	if not await _open_shift(4,"mei",0,7):return false
+	if not await _until(func():return shop.seated==3,"runner and adjacent guests seated"):return false
+	await _frames(3)
+	if not _check(shop.feature=="meal_runner" and shop.boxes.visible and shop.boxes.kind=="pickup","two cases on the counter"):return false
+	await _capture("runner-boxes")
+	if not await _restore_shift("waiting for takeout"):return false
+	if not _check(shop.boxes.visible and shop.boxes.kind=="pickup","cases remain until handoff"):return false
+	await _frames(18)
+	await _capture("runner-resumed")
+	if not await _take("mint") or not await _cook("mint") or not await _tray("mint"):return false
+	if not _check(shop.boxes.visible,"tray pickup leaves the cases on the counter"):return false
+	if not await _hand_over("mint"):return false
+	await _frames(3)
+	if not _check(shop.cast.mint.standing and not shop.boxes.visible,"runner takes both cases"):return false
+	await _capture("runner-served")
+	if not await _restore_shift("runner has the cases"):return false
+	return _check(not shop.boxes.visible,"handed over cases do not reappear")
 
 func _two_stoves() -> bool:
 	if not await _open_shift(4):return false
