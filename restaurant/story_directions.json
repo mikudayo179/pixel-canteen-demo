@@ -344,10 +344,10 @@
       {"stage":"port","south_window":true},
       {"stage":"commute_map","commute":"zoom","cue":"带看的人把","gestures":{"minato":"指明","port_guide":"两次放大"},"hold":["port_guide"],"settled":["port_guide"]},
       {"stage":"commute_map","commute":"hold","speaker":"湊","voice":"minato","expressions":{"minato":"直说"},"gestures":{"port_guide":"让开图面"},"hold":["port_guide"]},
-      {"stage":"port","cue":"他想留下来","expressions":{"minato":"等下文"}},
-      {"stage":"port","speaker":"湊","voice":"minato","expressions":{"minato":"试问"}},
-      {"stage":"port","cue":"屏幕右边，","expressions":{"minato":"收声"}},
-      {"stage":"port","cue":"他跟人说好","expressions":{"minato":"摇头"}}
+      {"hall":"consult","stage":"port","cue":"他想留下来","expressions":{"minato":"等下文"}},
+      {"hall":"consult","stage":"port","speaker":"湊","voice":"minato","expressions":{"minato":"试问"}},
+      {"hall":"fill","stage":"port","cue":"屏幕右边，","expressions":{"minato":"收声"}},
+      {"hall":"remove","stage":"port","cue":"他跟人说好","expressions":{"minato":"摇头"}}
     ],
     "shoes": [
       {"station":"letter","stage":"port","cue":"存东西时她按过指印"},
@@ -358,13 +358,13 @@
       {"station":"quote","stage":"port_pair","speaker":"梅姐","voice":"mei","expressions":{"mei":"打趣","minato":"认出"}}
     ],
     "ladder": [
-      {"stage":"together"},
-      {"stage":"together","speaker":"修一","voice":"saeki","expressions":{"minato":"等下文"}},
-      {"stage":"together","cue":"湊朝办事厅","expressions":{"minato":"收声"}},
-      {"stage":"together","speaker":"湊","voice":"minato","expressions":{"minato":"宽慰"}},
-      {"stage":"port"},
-      {"stage":"port","cue":"屏上最后问","expressions":{"minato":"等下文"}},
-      {"stage":"port","cue":"他按了确定","gestures":{"minato":"指明"}}
+      {"hall":"close","stage":"together"},
+      {"hall":"street","stage":"together","speaker":"修一","voice":"saeki","expressions":{"minato":"等下文"}},
+      {"hall":"turn","stage":"together","cue":"湊朝办事厅","expressions":{"minato":"收声"}},
+      {"hall":"street","stage":"together","speaker":"湊","voice":"minato","expressions":{"minato":"宽慰"}},
+      {"hall":"alone","stage":"port"},
+      {"hall":"scroll","stage":"port","cue":"屏上最后问","expressions":{"minato":"等下文"}},
+      {"hall":"buy","stage":"port","cue":"他按了确定","gestures":{"minato":"指明"}}
     ],
     "mei": [
       {"stage":"fold","gate":"private"},

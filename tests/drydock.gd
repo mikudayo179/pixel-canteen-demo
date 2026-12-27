@@ -19,6 +19,7 @@ func _run() -> void:
 	get_tree().current_scene = stage
 	_open("flat",3)
 	var view = stage.get_node("Stage/View")
+	view.show_view("flat") # Preview over the original window, before the consultation cut.
 	var cast = stage.get_node("Stage/StoryCast")
 	var dock := preload("res://counter/drydock.gd").new()
 	view.add_child(dock)
@@ -62,7 +63,8 @@ func _run() -> void:
 		port.queue_free()
 	if not _check(dock.LOAD.x>dock.GAP and dock.LOAD.y<dock.GAP,"turn to pass"):return
 	dock.free()
-	if not _check(view.flat.is_visible_in_tree() and stage.flow.state.id=="flat","return to original shot"):return
+	stage._render()
+	if not _check(view.hall.is_visible_in_tree() and stage.flow.state.id=="flat","return to original shot"):return
 	print("DRYDOCK_PASS ",_assertions," checks")
 	_exit(0)
 

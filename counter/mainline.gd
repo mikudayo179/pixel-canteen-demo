@@ -269,8 +269,19 @@ func _render(advancing := false) -> void:
 	if flow.state.id=="shoes":
 		$Stage/Prop.present("",0)
 		$Stage/View.station.present($Stage/StoryCast.direction(flow),advancing,$Stage/StoryCast.actors.get("mei"))
-	if flow.state.id=="flat":
-		$Stage/View.flat.present($Stage/StoryCast.direction(flow),advancing)
+	if flow.state.id in ["flat","ladder"]:
+		var row: Dictionary = $Stage/StoryCast.direction(flow)
+		var beat: String = row.get("hall","")
+		$Stage/Prop.present("",0)
+		place.text = flow.page.place
+		if flow.state.id=="flat":$Stage/View.flat.present(row,advancing)
+		if beat.is_empty():
+			$Stage/View.show_view("flat" if flow.state.id=="flat" else "port")
+		else:
+			$Stage/View.show_view("hall")
+			$Stage/View.hall.present(beat,advancing,$Stage/StoryCast.actors.get("minato"))
+			if flow.state.id=="flat":place.text = "当年　·　办事厅"
+			elif beat in ["alone","scroll","buy"]:place.text = "当晚　·　办事厅"
 	if flow.page.shot=="cinema":
 		$Stage/Prop.present("",0)
 		$Stage/View.cinema.present(flow,advancing,$Stage/StoryCast)
@@ -423,7 +434,7 @@ func _forward() -> void:
 			_inspect(item_order.find(flow.pending_item()))
 	elif flow.at_last_line():
 		if flow.next():
-			_show_scene(flow.page.shot=="cinema")
+			_show_scene(flow.page.shot=="cinema" or flow.state.id=="ladder")
 			_save()
 	elif flow.next():
 		_render(true)
