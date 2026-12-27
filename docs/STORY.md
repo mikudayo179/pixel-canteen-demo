@@ -1,6 +1,6 @@
 # 剧情范围与记录
 
-**新档先读[剧情制作入口](immersion/START.md)。** 周二实际事件取自 [supper.json](../restaurant/supper.json)，周三从食堂进入会面，也能延后到次日从街区按 J 回看。五章及四个尾声见[分场表](immersion/flow.md)。主菜单试演独立，不写经营档。
+**新档先读[剧情制作入口](immersion/START.md)。** 周二实际事件取自 [supper.json](../restaurant/supper.json)，周三能赴约或先营业，收店接还没发生的部分。结局前每晚推进，街区 J 可提前看。五章及四个尾声见[分场表](immersion/flow.md)。核对经营结果、回访和四版首夜时查[触发记录](immersion/night.md)和[32 项复核](immersion/service-review.md)。主菜单试演独立，不写经营档。
 
 ## 原稿及旧档对照
 
