@@ -329,9 +329,9 @@
       {"stage":"doorstep","cue":"许平弯腰去","gestures":{"minato":"指明"}}
     ],
     "flat": [
-      {"stage":"port"},
-      {"stage":"port","cue":"带看的人把","gestures":{"minato":"指明"}},
-      {"stage":"port","speaker":"湊","voice":"minato","expressions":{"minato":"直说"}},
+      {"stage":"port","south_window":true},
+      {"stage":"port","commute":"zoom","cue":"带看的人把","gestures":{"minato":"指明"}},
+      {"stage":"port","commute":"hold","speaker":"湊","voice":"minato","expressions":{"minato":"直说"}},
       {"stage":"port","cue":"他想留下来","expressions":{"minato":"等下文"}},
       {"stage":"port","speaker":"湊","voice":"minato","expressions":{"minato":"试问"}},
       {"stage":"port","cue":"屏幕右边，","expressions":{"minato":"收声"}},
