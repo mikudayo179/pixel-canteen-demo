@@ -39,6 +39,7 @@ func _run() -> void:
 	if not _capture_dir.is_empty():
 		await _layers()
 		if not _check_images():return
+	if not await _north():return
 	if not await _walk():return
 	print("ROOF_PASS ",_assertions," checks")
 	_exit(0)
@@ -76,7 +77,7 @@ func _branches() -> bool:
 	_open("cart",2)
 	if not _check(not cart.visible and not tag.visible and not phone.visible,"Sunday has no loading, tickets or pot yet"):return false
 	stage._forward()
-	if not _check(phone.visible and phone.message=="pot" and not cart.visible,"pot only in a photo"):return false
+	if not _check(phone.visible and phone.message=="pot" and roof.photo.visible and not cart.visible,"pot only in a photo"):return false
 	await _capture("05-cart")
 	for promised in [false,true]:
 		_open("expand",0,{"promised":true} if promised else {})
@@ -112,11 +113,11 @@ func _inspection() -> bool:
 	await _press(stage.objects[0])
 	if not _check(stage.flow.state.seen==[1,0] and first.active and not stage.work.visible,"free order completed"):return false
 	await _press(stage.buttons[1])
-	if not _check(stage.flow.state.id=="short" and not cart.visible and phone.message=="pending" and first.visible and second.visible and stage.flow.matches("!sent"),"short is reversible"):return false
+	if not _check(stage.flow.state.id=="short" and not cart.visible and not roof.photo.visible and phone.message=="pending" and first.visible and second.visible and stage.flow.matches("!sent"),"short is reversible"):return false
 	stage._forward()
 	await _pending("09-short")
 	await _press(stage.buttons[0])
-	if not _check(stage.flow.state.id=="refund" and phone.message=="separate" and stage.flow.matches("!sent"),"short may refund"):return false
+	if not _check(stage.flow.state.id=="refund" and not roof.photo.visible and phone.message=="separate" and stage.flow.matches("!sent"),"short may refund"):return false
 	await _capture("10-refund")
 	_open("short",1)
 	await _press(stage.buttons[1])
@@ -125,26 +126,26 @@ func _inspection() -> bool:
 	stage._forward()
 	if not _check(phone.message=="one","second still pending"):return false
 	stage._forward()
-	if not _check(phone.message=="remote" and not cart.visible,"open record is remote only"):return false
+	if not _check(phone.message=="remote" and not cart.visible and not roof.photo.visible,"open record is remote only"):return false
 	await _capture("12-remote")
 	stage._forward()
-	if not _check(phone.message=="table","photo only after remote log"):return false
+	if not _check(roof.photo.visible and roof.photo.message=="table" and phone.message=="table","photo only after remote log"):return false
 	await _capture("13-table")
 	stage._forward()
-	if not _check(phone.message=="boxes","second photo follows table"):return false
+	if not _check(roof.photo.visible and roof.photo.message=="boxes" and phone.message=="boxes","second photo follows table"):return false
 	await _capture("14-boxes")
 	stage._previous()
-	if not _check(phone.message=="table","back restores first photo"):return false
+	if not _check(roof.photo.visible and roof.photo.message=="table" and phone.message=="table","back restores first photo"):return false
 	_open("cargo",4)
 	await _press(stage.objects[0])
 	if not _check(first.active and not second.active and first.position.y>=99,"first stub first"):return false
 	await _capture("15-first")
 	await _press(stage.forward)
 	await _press(stage.buttons[0])
-	if not _check(stage.flow.state.id=="ask" and phone.message=="pending" and first.visible and second.visible and not cart.visible and stage.flow.matches("!sent"),"ask after lost clears every remote state"):return false
+	if not _check(stage.flow.state.id=="ask" and not roof.photo.visible and phone.message=="pending" and first.visible and second.visible and not cart.visible and stage.flow.matches("!sent"),"ask after lost clears every remote state"):return false
 	await _pending("16-ask")
 	for i in 3:stage._forward()
-	if not _check(stage.flow.state.id=="refund" and phone.message=="separate","ask sends separately"):return false
+	if not _check(stage.flow.state.id=="refund" and not roof.photo.visible and phone.message=="separate","ask sends separately"):return false
 	_open("close")
 	if not _check(not stage.map_actors.Cook.visible and stage.bar.visible,"back to original bar actor"):return false
 	return _check(not roof.visible and stage.get_node("Stage/Prop").kind=="meals","outside the roof generic prop resumes")
@@ -275,3 +276,50 @@ func _walk() -> bool:
 	_key(KEY_1)
 	await _frames(3)
 	return _check(walk.roof.ringing and not GameState.saving_enabled,"walk study resets locally")
+
+func _north() -> bool:
+	for id in ["cart","lost"]:
+		var expected := ["","","","pot","pot"] if id=="cart" else ["","","","table","boxes","boxes",""]
+		for i in expected.size():
+			_open(id,i,{"sent":true} if id=="lost" else {})
+			var photo := roof.photo
+			if not _check(photo.is_visible_in_tree()==(expected[i]!="") and (not photo.visible or photo.message==expected[i]),"restore "+id+str(i)):return false
+			if not _check(stage.map_actors.Cook.position==Vector2(324,48) and not stage.work.visible,"roof anchor"):return false
+	_open("lost",4)
+	if not _check(not roof.photo.visible and not roof.get_node("Terminal").visible,"no transfer flag"):return false
+	if _capture_dir.is_empty():return true
+	var port := SubViewport.new()
+	port.size = Vector2i(128,98)
+	port.transparent_bg = true
+	port.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	add_child(port)
+	var art := preload("res://counter/north_photo.gd").new()
+	art.framed = false
+	port.add_child(art)
+	for key in ["pot","table","boxes"]:
+		art.position = Vector2(4,4)
+		art.empty = false
+		art.present(key)
+		await RenderingServer.frame_post_draw
+		var raw := port.get_texture().get_image()
+		var bounds := Rect2i(4,4,120,90)
+		if not _check(raw.get_used_rect()==bounds,"no bleed "+key):return false
+		var frame := raw.get_region(bounds)
+		if not _check(frame.save_png(_capture_dir.path_join(key+".png"))==OK,"export "+key):return false
+		if key=="boxes":
+			for i in 2:
+				var dark := false
+				var runs := 0
+				for x in range(42+26*i,53+26*i):
+					var ink := frame.get_pixel(x,48+2*i).get_luminance()<0.25
+					if ink and not dark:runs += 1
+					dark = ink
+				if not _check(runs==i+1,"grooves on lid "+str(i)):return false
+		if key!="pot":
+			art.empty = true
+			art.queue_redraw()
+			await RenderingServer.frame_post_draw
+			frame = port.get_texture().get_image().get_region(bounds)
+			if not _check(frame.save_png(_capture_dir.path_join(key+"-empty.png"))==OK,"empty "+key):return false
+	port.queue_free()
+	return true

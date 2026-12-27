@@ -4,6 +4,7 @@ const Deck = preload("res://counter/roof_scenery.gd")
 const Part = preload("res://counter/roof_layers.gd")
 const Light = Deck.Light
 const FIRST_CALL := 24 # Local test digits only. No queue number in the book.
+var photo := preload("res://counter/north_photo.gd").new()
 var deck := Deck.new()
 var ringing := false
 var elapsed := 0.0
@@ -16,6 +17,10 @@ func _ready() -> void:
 		var part := Part.new()
 		part.name = id
 		add_child(part)
+	photo.name = "Photo"
+	photo.position = Vector2(119,32)
+	add_child(photo)
+	photo.hide()
 	set_process(false)
 
 # Derive every layer again when going back a line, opening a save or switching
@@ -35,13 +40,14 @@ func present(flow) -> void:
 		"ask","short": screen = "pending"
 		"refund": screen = "separate"
 		"lost":
-			match line:
+			match line if flow.matches("sent") else -1:
 				0,1: screen = "one"
 				2: screen = "remote"
 				3: screen = "table"
 				4,5: screen = "boxes"
 	var loaded := issuing or (page=="expand" and remaining==0)
 	show_platform(light,page in ["expand","cargo"],loaded,tickets,focus)
+	photo.present(screen)
 	$Terminal.message = screen
 	$Terminal.position = Vector2(9,8 if tickets else 24)
 	$Terminal.visible = not screen.is_empty()
@@ -72,6 +78,7 @@ func show_platform(light: int, docked: bool, loaded := false, tickets := false, 
 	$Sample.hide()
 	$Ledge.visible = tickets
 	$Terminal.hide()
+	photo.hide()
 	for i in 2:
 		var ticket := get_node("First" if i==0 else "Second") as Part
 		ticket.visible = tickets
