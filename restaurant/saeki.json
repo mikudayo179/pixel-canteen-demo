@@ -5,12 +5,12 @@
       "Three weeks ago I came to Saeki’s for noodles.\n“Lu Wen, can you cover half a day tomorrow?”"
     ],
     [
-      "昨天送豆腐的没喊老佐。\n“陆闻，明天几板？”",
-      "Yesterday the tofu man didn’t call for Saeki.\n“Lu Wen, how many trays tomorrow?”"
+      "昨天，送豆腐的进门就冲我喊。\n“陆闻，明天几板？”",
+      "Yesterday the tofu man called straight to me.\n“Lu Wen, how many trays tomorrow?”"
     ],
     [
-      "老爷子问我，往后这店交给我，接不接。\n我算了半宿的账。\n“接。”",
-      "Saeki asked if I’d take over the diner.\nI spent half the night doing sums.\n“Yes.”"
+      "昨晚老爷子问我，以后这店交给我，接不接。\n我算了半宿的账。今早回了他一个字。\n“接。”",
+      "Last night Saeki asked if I’d take over the diner.\nI spent half the night doing sums. This morning I answered.\n“Yes.”"
     ]
   ],
   "handover": [
@@ -463,15 +463,15 @@
     ],
     [
       "mint",
-      "我没扛。"
+      "我就搭了把手。"
     ],
     [
       "amber",
-      "你扛了。"
+      "嗯，左手。"
     ],
     [
       "mint",
-      "行行行，知道了。"
+      "……下回我在旁边喊一二三，行了吧？"
     ]
   ]
 }

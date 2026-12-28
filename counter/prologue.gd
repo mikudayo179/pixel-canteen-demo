@@ -5,6 +5,7 @@ var pages: Array
 var leaving := false
 var lines: Array[Label] = []
 var reveal: Tween
+var last_step := -1
 
 func _ready() -> void:
 	GameState.sound.change_theme("")
@@ -34,6 +35,7 @@ func _show_page() -> void:
 		return
 	# Each screen waits for input. Continuing a save restores the same thought.
 	var text: String = pages[state.page][1 if GameState.language=="en" else 0]
+	GameState.remember_line("",text,"thought")
 	var rows := text.split("\n")
 	reveal = create_tween().set_parallel()
 	for i in lines.size():
@@ -45,18 +47,19 @@ func _show_page() -> void:
 			line.add_theme_color_override("font_color",Color("ffd49b" if rows[i].begins_with("“") else "eee6d9"))
 			line.modulate.a = 0.0
 			reveal.tween_property(line,"modulate:a",1.0,0.48).set_delay(0.32*i)
-	forward.text = tr("前往食堂   [E]") if state.page==pages.size()-1 else tr("下一页   [E]")
+	forward.text = tr("前往食堂") + "   ›" if state.page==pages.size()-1 else (tr("下一页   [E]") if state.page==0 else "▼")
 	forward.modulate.a = 0.0
 	reveal.tween_property(forward,"modulate:a",1.0,0.24).set_delay(0.32*rows.size())
 	GameState.save_checkpoint("daytime")
 
 func _next() -> void:
-	if not leaving:
+	if not leaving and last_step!=Engine.get_process_frames():
+		last_step = Engine.get_process_frames()
 		GameState.story.run.page += 1
 		_show_page()
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("interact") or event.is_action_pressed("ui_accept") or event.is_action_pressed("point_move"):
+	if (event is InputEventKey and event.pressed and not event.echo and event.keycode==KEY_SPACE) or event.is_action_pressed("interact") or event.is_action_pressed("ui_accept") or event.is_action_pressed("point_move"):
 		_next()
 	elif event.is_action_pressed("ui_cancel"):
 		get_tree().change_scene_to_file("res://main_menu.tscn")

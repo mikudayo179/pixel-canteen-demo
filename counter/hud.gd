@@ -26,7 +26,8 @@ var bag: Button
 
 func _ready() -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
-	var strip := _panel(self, Rect2(0,0,1152,46), "141524f5",0)
+	var strip := _panel(self, Rect2(0,0,1152,46), "101c2bf5",0)
+	_panel(strip,Rect2(0,45,1152,1),"415462",0).mouse_filter = MOUSE_FILTER_IGNORE
 	clock_label = _label(strip,Rect2(24,0,547,45),18,"ffe4b0")
 	tray_label = _label(strip,Rect2(466,0,320,45),16,"91e7d7")
 	bag = _button(strip,Rect2(790,5,104,35),tr("随身背包"))
@@ -48,8 +49,9 @@ func _ready() -> void:
 		var button := _button(self,bounds,tr(GameState.Catalog.STATION_NAMES[key]))
 		button.add_theme_font_size_override("font_size",15)
 		button.pressed.connect(tool_clicked.emit.bind(key))
+		button.tooltip_text = tr(GameState.Catalog.STATION_NAMES[key])
 		kitchen[key] = button
-	active = _panel(self,Rect2(80,524,992,110),"211c29fa")
+	active = _panel(self,Rect2(80,524,992,110),"132334fa")
 	heading = _label(active,Rect2(24,8,550,35),19,"ffd089")
 	line = _label(active,Rect2(24,42,571,60),17,"f5e9d9")
 	line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

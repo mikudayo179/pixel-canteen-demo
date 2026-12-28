@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="24" viewBox="0 0 60 12" shape-rendering="crispEdges">
+  <!-- Map pin, clock, energy, coin and menu, 12 px each. -->
+  <path fill="#ffad68" fill-rule="evenodd" d="M4 0H8V1H10V3H11V7H10V8H9V9H8V10H7V12H5V10H4V9H3V8H2V7H1V3H2V1H4zM4 3V7H8V3z"/>
+  <g transform="translate(12)">
+    <path fill="#a4c8da" fill-rule="evenodd" d="M3 0H9V1H11V3H12V9H11V11H9V12H3V11H1V9H0V3H1V1H3zM3 2V3H2V9H3V10H9V9H10V3H9V2z"/>
+    <path fill="#e7f2fe" d="M5 3H6V6H9V7H5z"/>
+  </g>
+  <path fill="#76e4c5" transform="translate(24)" d="M5 0H10V1H9V3H8V4H7V5H11V6H10V7H9V8H8V9H7V10H6V11H5V12H3V10H4V7H1V6H2V5H3V3H4V2H5z"/>
+  <g transform="translate(36)">
+    <path fill="#de7a38" d="M3 0H9V1H11V3H12V9H11V11H9V12H3V11H1V9H0V3H1V1H3z"/>
+    <path fill="#ffd46c" d="M3 0H9V1H11V3H12V8H11V9H9V10H3V9H1V8H0V3H1V1H3z"/>
+    <path fill="#fff2ae" d="M3 1H7V2H3zM1 3H3V5H1z"/>
+    <path fill="#cc7336" d="M5 3H7V8H5z"/>
+  </g>
+  <g transform="translate(48)">
+    <path fill="#ffb474" d="M1 0H10V1H11V12H1z"/>
+    <path fill="#582e39" d="M3 3H9V4H3zM3 6H8V7H3zM2 9H10V11H2z"/>
+    <path fill="#ffe9bb" d="M3 9H10V10H3z"/>
+  </g>
+</svg>

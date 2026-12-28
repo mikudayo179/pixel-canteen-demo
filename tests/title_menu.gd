@@ -29,6 +29,14 @@ func _run() -> void:
 	if not _check(wordmark.texture.resource_path == "res://assets/brand/title_en.svg" and get_window().title.begins_with("The Diner Between Floors"), "English title and window"): return
 	await _press(menu.content.get_node("SettingsButton"))
 	await _capture("settings-en")
+	await _press(menu.settings.get_node("Reading"))
+	await _capture("type-en")
+	if not _check(menu.reading.visible and menu.reading.sliders.speed.has_focus(),"reading settings on title"):return
+	menu.reading.sliders.effects.value = 65
+	_key(KEY_ESCAPE)
+	await _frames(4)
+	if not _check(int(menu.get_node("Settings/Volume/effects").value)==65,"reading volume syncs settings"):return
+	if not _check(not menu.reading.visible and menu.settings.get_node("Reading").has_focus(),"return to settings"):return
 	_key(KEY_ESCAPE)
 	await _frames(5)
 	if not _check(menu.content.get_node("SettingsButton").has_focus(),"Esc restores settings focus"): return

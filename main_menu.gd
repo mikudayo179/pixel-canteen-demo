@@ -10,13 +10,25 @@ extends Control
 @onready var settings: VBoxContainer = $Settings
 @onready var fullscreen: CheckButton = $Settings/Fullscreen
 
+@onready var reading := preload("res://counter/reader.gd").new()
+
 func _ready() -> void:
+	reading.standalone = true
+	add_child(reading)
+	reading.hit.hide()
+	reading.band.hide()
+	reading.hide()
+	reading.visibility_changed.connect(_reading_closed)
+	$Settings/Reading.pressed.connect(func():
+		reading.show()
+		reading.open_options())
 	$BuildInfo.text = "Development Build v%s   /   %s" % [
 		ProjectSettings.get_setting("application/config/version"),
 		ProjectSettings.get_setting("application/config/build_date")]
 	GameState.sound.change_theme("title")
 	GameState.sound.set_weather("clear")
 	GameState.saving_enabled = false
+	GameState.transcript.clear()
 	$Language.pressed.connect(_switch_language)
 	new_game_button.pressed.connect(_on_new_game_pressed)
 	continue_button.pressed.connect(_on_continue_pressed)
@@ -58,7 +70,13 @@ func _show_settings(showing: bool) -> void:
 		else:
 			continue_button.grab_focus()
 
+func _reading_closed() -> void:
+	if settings.is_visible_in_tree() and not reading.visible:
+		$Settings/Volume._sync()
+		$Settings/Reading.grab_focus()
+
 func _unhandled_input(event: InputEvent) -> void:
+	if reading.visible:return
 	if settings.visible and event.is_action_pressed("ui_cancel"):
 		_show_settings(false)
 

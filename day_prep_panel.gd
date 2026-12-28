@@ -8,6 +8,8 @@ signal title_requested
 
 var autosave := false
 var panel_kind: String = ""
+var _inset := Control.new()
+var _menu_strip := HBoxContainer.new()
 var _heading: Label
 var _subtitle: Label
 var _note: Label
@@ -28,6 +30,13 @@ func _ready() -> void:
 
 func open_panel(kind: String) -> void:
 	panel_kind = kind
+	var paused := kind == "pause"
+	_inset.anchor_left = 0.25 if paused else 0.12
+	_inset.anchor_right = 1.0 - _inset.anchor_left
+	_inset.anchor_top = 0.16 if paused else 0.09
+	_inset.anchor_bottom = 1.0 - _inset.anchor_top
+	_menu_strip.visible = kind == "menu"
+	_rows.add_theme_constant_override("separation", 18 if paused else 7)
 	_note.text = ""
 	for child in _rows.get_children():
 		_rows.remove_child(child)
@@ -70,23 +79,22 @@ func _build_layout() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 
 	var dim := ColorRect.new()
-	dim.color = Color(0.08, 0.10, 0.09, 0.83)
+	dim.color = Color("05091ac9")
 	add_child(dim)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
-	var inset := Control.new()
-	add_child(inset)
-	inset.anchor_left = 0.12
-	inset.anchor_right = 0.88
-	inset.anchor_top = 0.09
-	inset.anchor_bottom = 0.91
-	inset.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_inset)
+	_inset.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	var panel := PanelContainer.new()
-	inset.add_child(panel)
+	_inset.add_child(panel)
 	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	panel.add_theme_stylebox_override("panel", _card_style(Color("#2d342b"), Color("#908456")))
+	var frame := _card_style(Color("10192b"), Color("405570"))
+	frame.border_width_top = 3
+	frame.shadow_size = 10
+	frame.shadow_color = Color("04081699")
+	panel.add_theme_stylebox_override("panel", frame)
 	var padding := MarginContainer.new()
 	padding.add_theme_constant_override("margin_left", 26)
 	padding.add_theme_constant_override("margin_right", 26)
@@ -107,10 +115,23 @@ func _build_layout() -> void:
 	header.add_child(close_button)
 	close_button.pressed.connect(close_panel)
 
-	_subtitle = _label("", 17, Color("#e6d6ae"))
+	_subtitle = _label("", 17, Color("#b7cbdf"))
 	_subtitle.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	column.add_child(_subtitle)
-	column.add_child(HSeparator.new())
+	_menu_strip.add_theme_constant_override("separation", 8)
+	column.add_child(_menu_strip)
+	for i in GameState.MENU_LIMIT:
+		var slot := _button("")
+		slot.clip_text = true
+		slot.expand_icon = true
+		slot.texture_filter = TEXTURE_FILTER_NEAREST
+		slot.add_theme_constant_override("icon_max_width", 26)
+		slot.custom_minimum_size.y = 40
+		slot.size_flags_horizontal = SIZE_EXPAND_FILL
+		slot.add_theme_font_size_override("font_size", 15)
+		slot.add_theme_stylebox_override("normal", _card_style(Color("194443"), Color("4a9688")))
+		slot.pressed.connect(_remove_slot.bind(i))
+		_menu_strip.add_child(slot)
 
 	_scroll = ScrollContainer.new()
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -119,7 +140,6 @@ func _build_layout() -> void:
 
 	_rows = VBoxContainer.new()
 	_rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_rows.add_theme_constant_override("separation", 7)
 	_scroll.add_child(_rows)
 
 	_note = _label("", 16, Color("#ffcf85"))
@@ -146,9 +166,9 @@ func _build_bag() -> void:
 		var empty := id.is_empty()
 		slot.focus_mode = Control.FOCUS_NONE if empty else Control.FOCUS_ALL
 		slot.disabled = empty
-		slot.add_theme_stylebox_override("disabled", _card_style(Color("#262e29"), Color("#424c3b")))
-		slot.add_theme_stylebox_override("hover", _card_style(Color("#576141"), Color("#e1bd75")))
-		slot.add_theme_stylebox_override("pressed", _card_style(Color("#65563d"), Color("#ffcc78")))
+		slot.add_theme_stylebox_override("disabled", _card_style(Color("#131d2d"), Color("#263649")))
+		slot.add_theme_stylebox_override("hover", _card_style(Color("#3b516b"), Color("#ffbc6a")))
+		slot.add_theme_stylebox_override("pressed", _card_style(Color("#21354e"), Color("#ffcc78")))
 		if empty:
 			continue
 		slot.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -164,7 +184,7 @@ func _build_bag() -> void:
 		if quantity == 0:
 			icon.modulate.a = 0.32
 		slot.add_child(icon)
-		var count := _label("×%d" % quantity, 16, Color("#ffe5a2"))
+		var count := _label("×%d" % quantity, 16, Color("9bdacb" if quantity>0 else "e9ad87"))
 		count.position = Vector2(4, 58)
 		count.size = Vector2(76, 24)
 		count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -184,9 +204,9 @@ func _build_bag() -> void:
 	_detail_icon.custom_minimum_size = Vector2(64, 64)
 	info.add_child(_detail_icon)
 	_detail_title = _label("", 25, Color("#ffe5a2"))
-	_detail_stock = _label("", 16, Color("#e1d7bc"))
-	_detail_tags = _label("", 17, Color("#d8eec8"))
-	_detail_source = _label("", 17, Color("#d8eec8"))
+	_detail_stock = _label("", 16, Color("#d7e2ed"))
+	_detail_tags = _label("", 17, Color("#a8dcd8"))
+	_detail_source = _label("", 17, Color("#a8dcd8"))
 	for field in [_detail_title, _detail_stock, _detail_tags, _detail_source]:
 		field.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		info.add_child(field)
@@ -208,15 +228,15 @@ func _inspect_slot(id: String) -> void:
 	for key in _bag_slots:
 		var selected: bool = key == id
 		_bag_slots[key].add_theme_stylebox_override("normal", _card_style(
-				Color("#515839") if selected else Color("#3b473a"),
-				Color("#ffce79") if selected else Color("#667052")))
+				Color("#314457") if selected else Color("#1e3046"),
+				Color("#ffce79") if selected else Color("#364d69")))
 
 func _populate_shop() -> void:
 	for key in GameState.catalog.ingredients.keys():
 		var id: String = str(key)
 		var ingredient: Dictionary = GameState.catalog.ingredients[id]
 		var row := _add_row(id, tr(ingredient["name"]), _tag_caption(ingredient))
-		var stock := _label("", 16, Color("#d4dab9"))
+		var stock := _label("", 16, Color("#bcd1de"))
 		stock.custom_minimum_size.x = 162.0
 		row.add_child(stock)
 		_stock_labels[id] = stock
@@ -257,7 +277,7 @@ func _populate_recipes(for_menu: bool) -> void:
 			row.add_child(menu_button)
 			_action_buttons[id] = menu_button
 		elif not GameState.is_recipe_unlocked(id):
-			row.add_child(_label(tr("第 %d 天解锁") % int(recipe["unlock_day"]), 16, Color("#d4dab9")))
+			row.add_child(_label(tr("第 %d 天解锁") % int(recipe["unlock_day"]), 16, Color("#bcd1de")))
 
 func _tag_caption(entry: Dictionary) -> String:
 	var tags: PackedStringArray = []
@@ -268,14 +288,20 @@ func _tag_caption(entry: Dictionary) -> String:
 	return " / ".join(tags)
 
 func _populate_pause() -> void:
-	var controls := _label(tr("WASD / 方向键移动  ·  E 互动\nB 背包  ·  R 菜谱  ·  M 今晚菜单"), 22, Color("#fff3d6"))
+	var controls := _label(tr("WASD / 方向键移动  ·  E 互动\nB 背包  ·  R 菜谱  ·  M 今晚菜单"), 18, Color("#c1d9e8"))
+	controls.add_theme_constant_override("line_spacing", 7)
 	controls.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_rows.add_child(controls)
-	_rows.add_child(preload("res://restaurant/audio_controls.gd").new())
+	var volume := preload("res://restaurant/audio_controls.gd").new()
+	volume.theme = preload("res://restaurant/title_theme.tres")
+	_rows.add_child(volume)
 	var resume := _button(tr("继续准备"))
+	resume.custom_minimum_size.y = 46
+	resume.add_theme_stylebox_override("normal", _card_style(Color("863e2b"), Color("ed9b59")))
 	resume.pressed.connect(close_panel)
 	_rows.add_child(resume)
 	var title_button := _button(tr("保存并返回主菜单") if autosave else tr("返回标题"))
+	title_button.custom_minimum_size.y = 42
 	title_button.pressed.connect(func():
 		if not autosave and title_button.text != tr("确认返回标题"):
 			title_button.text = tr("确认返回标题")
@@ -286,7 +312,7 @@ func _populate_pause() -> void:
 
 func _add_row(id: String, row_title: String, detail: String) -> HBoxContainer:
 	var card := PanelContainer.new()
-	card.add_theme_stylebox_override("panel", _card_style(Color("#394438"), Color("#4d5c46")))
+	card.add_theme_stylebox_override("panel", _card_style(Color("#1a293f"), Color("#2e435d")))
 	_rows.add_child(card)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
@@ -308,10 +334,29 @@ func _add_row(id: String, row_title: String, detail: String) -> HBoxContainer:
 	row.add_child(details)
 	details.add_child(_label(row_title, 19, Color("#fff3d6")))
 	if not detail.is_empty():
-		var caption := _label(detail, 15, Color("#d4dab9"))
+		var caption := _label(detail, 15, Color("#bcd1de"))
 		caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		details.add_child(caption)
 	return row
+
+func _remove_slot(index: int) -> void:
+	if panel_kind == "menu" and index < GameState.active_menu.size():
+		_toggle_recipe(GameState.active_menu[index])
+
+func _refresh_menu_strip() -> void:
+	for i in _menu_strip.get_child_count():
+		var slot := _menu_strip.get_child(i) as Button
+		slot.disabled = i >= GameState.active_menu.size()
+		if slot.disabled:
+			slot.text = "—"
+			slot.icon = null
+			slot.tooltip_text = ""
+		else:
+			var id: String = GameState.active_menu[i]
+			var dish := tr(GameState.catalog.recipes[id].name)
+			slot.text = dish + "  ×"
+			slot.icon = GameState.catalog.icon(id)
+			slot.tooltip_text = tr("移出菜单") + "  ·  " + dish
 
 func _refresh_rows() -> void:
 	match panel_kind:
@@ -322,6 +367,7 @@ func _refresh_rows() -> void:
 		"recipes":
 			_subtitle.text = tr("查看食材、厨具、制作时间和售价")
 		"menu":
+			_refresh_menu_strip()
 			_subtitle.text = tr("已选 %d / %d  ·  至少保留 1 道菜") % [GameState.active_menu.size(), GameState.MENU_LIMIT]
 		"pause":
 			if autosave:
@@ -331,6 +377,7 @@ func _refresh_rows() -> void:
 
 	for key in _stock_labels:
 		var stock: Label = _stock_labels[key]
+		stock.add_theme_color_override("font_color",Color("8fd8c5" if GameState.inventory.get(key,0)>0 else "ecb88c"))
 		stock.text = tr("持有 %d  /  余货 %d") % [GameState.inventory.get(key, 0), GameState.market_stock.get(key, 0)]
 
 	for key in _action_buttons:
@@ -340,6 +387,8 @@ func _refresh_rows() -> void:
 			var price: int = int(ingredient["buy_price"])
 			var sold_out := int(GameState.market_stock.get(key, 0)) <= 0
 			button.disabled = sold_out or GameState.money < price
+			button.add_theme_color_override("font_disabled_color",Color("9dabbc" if sold_out else "efad82"))
+			button.add_theme_color_override("font_color",Color("ffcf89"))
 			var action: String = tr("余额不足") if button.disabled else tr("购买")
 			button.text = "%s · $%d" % [tr("售罄") if sold_out else action, price]
 		else:
@@ -350,7 +399,10 @@ func _refresh_rows() -> void:
 				button.text = tr("第 %d 天解锁") % int(recipe["unlock_day"])
 			else:
 				button.text = tr("移出菜单") if selected else tr("加入菜单")
-				button.modulate = Color("#b6ffbe") if selected else Color.WHITE
+				# Recipes already on the menu match their pinned slot.
+				var fill := Color("194443") if selected else Color("293c53")
+				var border := Color("4a9688") if selected else Color("506785")
+				button.add_theme_stylebox_override("normal", _card_style(fill, border))
 
 func _buy_ingredient(id: String) -> void:
 	var ingredient: Dictionary = GameState.catalog.ingredients[id]
@@ -400,16 +452,18 @@ func _button(value: String) -> Button:
 	var button := Button.new()
 	button.text = value
 	button.custom_minimum_size = Vector2(118.0, 34.0)
-	button.focus_mode = Control.FOCUS_NONE
+	button.size_flags_vertical = SIZE_SHRINK_CENTER
+	button.focus_mode = Control.FOCUS_ALL
+	button.add_theme_stylebox_override("focus",_card_style(Color("00000000"),Color("ffce88")))
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	button.add_theme_font_size_override("font_size", 16)
 	button.add_theme_color_override("font_color", Color("#fff3d6"))
 	button.add_theme_color_override("font_hover_color", Color.WHITE)
-	button.add_theme_color_override("font_disabled_color", Color("#b5b2a1"))
-	button.add_theme_stylebox_override("normal", _card_style(Color("#664a2e"), Color("#9f784b")))
-	button.add_theme_stylebox_override("hover", _card_style(Color("#805736"), Color("#c6a268")))
-	button.add_theme_stylebox_override("pressed", _card_style(Color("#513b26"), Color("#c6a268")))
-	button.add_theme_stylebox_override("disabled", _card_style(Color("#45483d"), Color("#626354")))
+	button.add_theme_color_override("font_disabled_color", Color("#91a1b8"))
+	button.add_theme_stylebox_override("normal", _card_style(Color("#293c53"), Color("#506785")))
+	button.add_theme_stylebox_override("hover", _card_style(Color("#3c5771"), Color("#ffb768")))
+	button.add_theme_stylebox_override("pressed", _card_style(Color("#1e2e47"), Color("#ffb768")))
+	button.add_theme_stylebox_override("disabled", _card_style(Color("#162338"), Color("#293951")))
 	return button
 
 func _card_style(fill: Color, border: Color) -> StyleBoxFlat:
@@ -417,7 +471,8 @@ func _card_style(fill: Color, border: Color) -> StyleBoxFlat:
 	style.bg_color = fill
 	style.border_color = border
 	style.set_border_width_all(1)
-	style.set_corner_radius_all(0)
+	style.set_corner_radius_all(4)
+	style.corner_detail = 1
 	style.content_margin_left = 10.0
 	style.content_margin_right = 10.0
 	style.content_margin_top = 4.0

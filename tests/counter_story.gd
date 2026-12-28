@@ -117,7 +117,7 @@ func _run() -> void:
 	await _capture("cups")
 	if not _check(room.cast.size()==5 and room.seated==3 and room.bar.spare_cup and room.cast.owner.pose==room.Person.Pose.TURN_AWAY,"three seats, two staff, extra cup, owner turns away"):
 		return
-	if not _check(room.captions.get_node("Panel").get_global_rect().end.y<=648 and room.captions.get_node("Panel").position.y>=515,"dialogue below faces and inside viewport"):
+	if not _check(room.captions.reader.band.get_global_rect().end.y<=648 and room.captions.reader.band.position.y>=478 and room.cast.values().all(func(person):return person.position.y*3+120 < room.captions.reader.band.position.y),"dialogue below faces and inside viewport"):
 		return
 	await _read()
 	await _capture("room")

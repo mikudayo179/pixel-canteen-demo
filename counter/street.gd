@@ -14,8 +14,8 @@ func _ready() -> void:
 	$Map/Merchant/MerchantLabel.text = tr("地下市场")
 	$Map/Merchant/PricesLabel.text = tr("楼梯")
 	$Map/CanteenEntrance/EntranceLabel.text = tr("进店")
-	$HUD/HeaderBand.color = Color("#15202e")
-	$HUD/FooterBand.color = Color("#15202e")
+	$HUD/HeaderBand.color = Color("#10192b")
+	$HUD/FooterBand.color = Color("#10192b")
 	for label in $Map.get_children():
 		if label is Label:
 			label.text = tr("菌房") if label.position.x < 500 else tr("旧货棚")
@@ -23,6 +23,7 @@ func _ready() -> void:
 	neighbor.scale = Vector2(2,2)
 	get_node(GameState.world.maps[GameState.world.npcs.neighbor.scene].node).add_child(neighbor)
 	$HUD.add_child(choice)
+	choice.visibility_changed.connect(_sync_footer)
 	choice.answered.connect(_answer)
 	if GameState.stamina >= 0:
 		stamina = mini(GameState.stamina,max_stamina)
@@ -33,6 +34,11 @@ func _ready() -> void:
 	if GameState.player_position != Vector2.ZERO:
 		player.position = GameState.player_position
 	_save()
+
+func _sync_footer() -> void:
+	# The dialogue covers the middle of the footer, leaving both ends exposed.
+	status_label.visible = not choice.visible
+	$HUD/QuickBar.visible = not choice.visible
 
 func _process(delta: float) -> void:
 	if choice.visible:
@@ -189,10 +195,7 @@ func _on_panel_closed() -> void:
 	GameState.save_options()
 
 func _refresh_hud() -> void:
-	inventory_label.text = tr("第 %d 天") % GameState.day_number + "    /    " + GameState.time_text()
-	inventory_label.text += "    /    " + GameState.place_name("daytime",GameState.current_map)
-	inventory_label.text += "          " + tr("体力 %d/%d     $%d     菜单 %d/%d") % [
-		stamina,max_stamina,GameState.money,GameState.active_menu.size(),GameState.MENU_LIMIT]
+	$HUD/InventoryLabel.refresh(stamina, max_stamina)
 
 func _change_scene(path: String) -> void:
 	if _transitioning:

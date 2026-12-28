@@ -35,7 +35,9 @@ func _ready() -> void:
 
 func _new_message() -> bool:
 	if not story.run.is_empty():
-		return story.mail_read.size()<story.contacts().size()
+		for id in story.contacts():
+			if id not in story.mail_read:return true
+		return false
 	return GameState.has_seen_story_event("archive_unlocked") and "record" not in story.mail_read
 
 func _leave_home() -> void:
@@ -60,6 +62,7 @@ func _update_hint() -> void:
 
 func _process(delta: float) -> void:
 	super(delta)
+	if terminal.visible:return
 	if PHOTO.has_point(get_local_mouse_position()/3) or links.photo.is_hovered() or (choice.visible and choice.title.text==tr("旧照片")):
 		room.focus = "photo"
 		links.photo.modulate = Color.WHITE
@@ -132,6 +135,7 @@ func _build_terminal() -> void:
 		tabs = device.tabs
 		device.closed.connect(_close_terminal)
 		device.read_changed.connect(_read_note)
+		terminal.visibility_changed.connect(_terminal_visibility)
 		return
 	super()
 	terminal.position = Vector2(48,83)
@@ -151,6 +155,18 @@ func _build_terminal() -> void:
 	page.vertical_alignment = VERTICAL_ALIGNMENT_TOP
 	page.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	page.add_theme_constant_override("line_spacing",6)
+
+func _terminal_visibility() -> void:
+	var on := terminal.visible
+	for node in links.values():node.visible = not on
+	$Header.visible = not on
+	hint.visible = not on
+	if on:
+		device.close.grab_focus()
+	elif is_visible_in_tree():
+		links.pc.focus_mode = Control.FOCUS_ALL
+		links.pc.grab_focus()
+		_update_hint()
 
 func _read_note() -> void:
 	links.pc.text = tr("电脑") if not _new_message() else "• " + tr("对话记录")
@@ -209,4 +225,5 @@ func _save() -> bool:
 	GameState.home_x = cook.position.x
 	var saved := GameState.save_checkpoint(GameState.stage)==OK
 	_update_hint()
+	if device!=null and terminal.visible:device.refresh_status()
 	return saved

@@ -185,12 +185,21 @@ func _new_later() -> void:
 	await _press(home.links.pc)
 	if not await _until(func():return home.terminal.visible,"new device"):return
 	if not _check(home.device.contacts.has("jiang")== (continuous or route!="A"),"only met contacts"):return
+	await _capture("terminal-home")
 	for key in home.device.contacts:
 		await _press(home.device.contacts[key])
 		if not _check_inbox_faces(home.device,key):return
 		if key in ["jiang","tao"]:await _capture(key+"-messages")
+	for tab in ["quest","stock","profile","inbox"]:
+		await _press(home.tabs[tab])
+		await _capture("terminal-"+tab)
+	if not _check(not home.get_node("Header").visible and not home.links.bed.visible and home.device.shade.visible,"device covers apartment"):return
+	_click(Vector2(140,565))
+	await _frames(4)
+	if not _check(home.terminal.visible and not home.choice.visible and home.target=="","no click through terminal"):return
 	_key(KEY_ESCAPE)
 	await _frames(8)
+	if not _check(home.links.pc.has_focus() and home.links.bed.visible and not home.device.shade.visible,"device restores apartment controls"):return
 	await _press(home.links.bed)
 	if not await _until(func():return home.choice.visible,"sleep"):return
 	await _press(home.choice.buttons.sleep)
@@ -551,7 +560,7 @@ func _nights_only() -> void:
 		var retry: bool = scene.flow.page.get("end","")=="暂歇"
 		var complete: bool = scene.flow.page.has("end") and not retry
 		var home_button = scene.buttons[1 if retry else 0]
-		if not _check((scene._interlude() or complete or retry) and home_button.text.contains("关灯回家"),"one way home "+last):return
+		if not _check((scene._interlude() or complete or retry) and home_button.text.contains(tr("关灯回家")),"one way home "+last):return
 		if not _check(balance==[GameState.money,GameState.inventory,GameState.completed_order_count],"no double service"):return
 		if complete:
 			if not pause_route.is_empty() and not _check(saw_pause_route and retried,"retried via "+pause_route):return

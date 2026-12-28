@@ -12,6 +12,7 @@ var book: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(PATH))
 var state: Dictionary
 var page: Dictionary
 var lines: Array[String] = []
+var thoughts: Array[int] = []
 var actions: Array[Dictionary] = []
 
 func open(saved: Dictionary, tuesday: Dictionary) -> void:
@@ -91,13 +92,18 @@ func _enter(id: String, restoring := false) -> void:
 		page.lines[0] = "他从车窗背后朝我晃了晃饭盒。"
 		page.lines[1] = "隔壁的租还差一截。我拿抹布揩掉杯底那圈水。"
 	lines.clear()
+	thoughts.clear()
+	var original := -1
 	for text: String in page.lines:
+		original += 1
 		# A gated line may contain a speaker as well as the actual words.
 		if text.begins_with("?"):
 			var gate := text.split("|",true,1)
 			if not matches(gate[0].substr(1)):
 				continue
 			text = gate[1]
+		for cue in page.get("thoughts",[]):
+			if int(cue)==original:thoughts.append(lines.size())
 		lines.append(text)
 	state.line = clampi(state.line if state.get("line") is int else 0,0,lines.size()-1)
 	if not state.get("seen") is Array or not at_last_line():

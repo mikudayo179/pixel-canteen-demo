@@ -23,7 +23,7 @@ func _run() -> void:
 	if not await _prepared_only():return
 	if not await _read_ahead():return
 	for branch in [false,true]:
-		if not await _pickup(branch) or not await _fans(branch):return
+		if not await _pickup(branch) or not await _pickup(branch,false) or not await _fans(branch):return
 	if not await _late_pickup() or not await _last_piece():return
 	print("SERVICE_STORY_PASS ",_assertions)
 	_exit(0)
@@ -261,9 +261,12 @@ func _late_pickup() -> bool:
 	if not await _until(func():return shop.states.mint=="eating","late handoff"):return false
 	return _check(shop.runtime.held and GameState.minute==now+2,"two minutes from actual pickup, never reset the clock")
 
-func _pickup(delayed: bool) -> bool:
+func _pickup(delayed: bool, reload_after := true) -> bool:
+	var posted := func():
+		return GameState.transcript.filter(func(entry):return entry.kind=="choice" and entry.text in ["找盖子拖两分","递饭，退钱"])
 	var tag := "wait" if delayed else "deliver"
 	if not await _open_shift(4,"payment",0,18):return false
+	var count: int = posted.call().size()
 	if not await _until(func():return shop.states.get("mint")=="waiting","the runner is at the counter"):return false
 	await _frames(2)
 	if not _check(shop.data.cast.mint.id=="meal_runner" and shop.boxes.kind=="offer","same pickup position and offer prop"):return false
@@ -286,6 +289,8 @@ func _pickup(delayed: bool) -> bool:
 	await _select("mint")
 	if not _check(shop.hud.chat.visible and not shop.runtime.has("held"),"saved tray still needs the choice"):return false
 	var money := GameState.money
+	if not _check(posted.call().size()==count,"no logged choice for chat, focus, cancel or tray restore"):return false
+	var actual: String = shop.hud.chat.text if delayed else shop.hud.action.text
 	await _press(shop.hud.chat if delayed else shop.hud.action)
 	if not await _until(func():return shop.states.mint=="eating","handoff commits once "+tag):return false
 	if not _check(shop.runtime.held==delayed and shop.cast.mint.standing and shop.cast.mint.dish.is_empty() and GameState.money==money and not shop.captions.visible,"handoff does not book the money under the cup"):return false
@@ -293,7 +298,10 @@ func _pickup(delayed: bool) -> bool:
 	var pickup_time := "18:17" if delayed else "18:15"
 	if not _check(GameState.time_text()==pickup_time and pickup_time in shop.hud.clock_label.text and shop.markers.mint.text=="取餐中","takeaway label and exact time "+pickup_time):return false
 	await _capture("pickup-result-"+tag)
-	if not await _restore_shift("committed pickup"):return false
+	if not _check(posted.call().size()==count+1 and posted.call().back().text==actual,"delivered choice in current log "+tag):return false
+	if reload_after:
+		if not await _restore_shift("committed pickup"):return false
+		if not _check(posted.call().is_empty(),"loading starts a new read-only history"):return false
 	if not _check(shop.runtime.held==delayed and shop.cast.mint.standing and shop.cast.mint.dish.is_empty(),"restored takeaway stays a takeaway"):return false
 	if not await _until(func():return shop.shift.payments.has("mint"),"one ticket paid "+tag):return false
 	await _frames(3)
@@ -306,6 +314,14 @@ func _pickup(delayed: bool) -> bool:
 	var scene := get_tree().current_scene as StoryRoom
 	await _frames(22)
 	await _capture("pickup-story-"+tag)
+	if not reload_after:
+		if not _check(posted.call().size()==count+1 and posted.call().back().text==actual,"only delivered choice in story history "+tag):return false
+		_key(KEY_L)
+		await _frames(6)
+		if not _check(scene.reading.modal!=null,"read actual pickup decision after closing"):return false
+		await _capture("pickup-log-"+tag)
+		_key(KEY_ESCAPE)
+		await _frames(3)
 	return _check(scene.flow.matches("served_runner") and scene.flow.matches("sold")==delayed and scene.flow.state.id==("sell" if delayed else "stop"),"one decision, no repeated fork "+tag)
 
 func _fans(lent: bool) -> bool:

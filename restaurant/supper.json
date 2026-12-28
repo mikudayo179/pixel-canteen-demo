@@ -47,8 +47,8 @@
     "expressions": {
       "saeki": "淡答"
     },
-    "text": "陶叔，要接着干？门外能听见。",
-    "en": "Still working, Uncle Tao? Try outside."
+    "text": "陶叔，还接活啊？到门外就有信号。",
+    "en": "Still taking jobs, Tao? You’ll get a signal outside."
   },
   {
     "n": 44,
@@ -89,8 +89,8 @@
       "player": "疑问",
       "tao": "挑眉"
     },
-    "text": "……老样子是什么？",
-    "en": "...What's the usual?"
+    "text": "您这老样子……是哪碗？",
+    "en": "And which bowl is your usual, sir?"
   },
   {
     "n": 62,
@@ -277,8 +277,8 @@
       "tao": "parcel",
       "saeki": "settle"
     },
-    "text": "陶叔从工具箱里拎出一只密封餐盒。恒膳。盖子上闪着「配送失败」。",
-    "en": "Tao lifts a sealed Hengshan meal box out of his toolbox. DELIVERY FAILED flashes on the lid.",
+    "text": "陶叔从工具箱里拎出一只密封餐盒。盖子上，恒膳的商标底下闪着「配送失败」。",
+    "en": "Tao pulls a sealed meal box from his toolbox. DELIVERY FAILED flashes below the Hengshan logo.",
     "requires_choice": "parcel"
   },
   {
@@ -529,8 +529,8 @@
   },
   {
     "n": 153,
-    "text": "修一的桶已经递到了。",
-    "en": "Saeki’s already there with a bucket.",
+    "text": "我刚转身，修一已经把桶递过来了。",
+    "en": "By the time I turn around, Saeki’s already holding out a bucket.",
     "gestures": {
       "saeki": "pail"
     }
@@ -577,8 +577,8 @@
     "gestures": {
       "jiang": "readout"
     },
-    "text": "……怎么灰了？还停在七点十二。",
-    "en": "…Why’s it grey? Still says 7:12.",
+    "text": "咦，手环怎么灰了？时间还停在七点十二。",
+    "en": "Oh. Why’s my wrist display grey? It still says 7:12.",
     "alias": "撑伞的客人"
   },
   {
@@ -587,8 +587,8 @@
     "gestures": {
       "jiang": "numbers"
     },
-    "text": "那会儿还差七克蛋白质。您看，我能吃什么？",
-    "en": "I was seven grams short on protein. What can I have?",
+    "text": "它刚才还说我差七克蛋白质。您看，我能吃什么？",
+    "en": "It said I was seven grams short on protein. What would you suggest?",
     "alias": "撑伞的客人"
   },
   {
@@ -630,8 +630,8 @@
     "expressions": {
       "jiang": "歉意"
     },
-    "text": "……平常都是它替我挑。那就汤面吧，加个蛋。",
-    "en": "…It usually picks for me. Noodle soup, then. With an egg.",
+    "text": "平时都是它替我挑的。那就……汤面吧。再加个蛋。",
+    "en": "It usually chooses for me. Then… noodle soup, please. With an egg.",
     "alias": "撑伞的客人"
   },
   {
@@ -641,8 +641,8 @@
     "expressions": {
       "jiang": "追问"
     },
-    "text": "这个估算的依据是？",
-    "en": "What's that estimate based on?",
+    "text": "七克？您是怎么算的？",
+    "en": "Seven grams? How did you work that out?",
     "alias": "撑伞的客人"
   },
   {
@@ -686,8 +686,8 @@
     "expressions": {
       "jiang": "解释"
     },
-    "text": "我见过的都已经是圆的了。",
-    "en": "The ones I’ve seen are already round.",
+    "text": "我见过的，打开盒子就是圆的。",
+    "en": "The ones I’ve seen are already round when you open the pack.",
     "alias": "撑伞的客人"
   },
   {
@@ -1144,8 +1144,8 @@
   {
     "n": 368,
     "who": "violet",
-    "text": "林澄，街口诊所的。我以前常来借。",
-    "en": "Lin Cheng, from the clinic. I used to borrow it.",
+    "text": "我叫林澄，在街口诊所上班。以前常来借这机器。",
+    "en": "Lin Cheng. I work at the clinic down the street. Used to borrow that reader.",
     "alias": "白衣客人"
   },
   {
@@ -1198,8 +1198,8 @@
   {
     "n": 376,
     "who": "violet",
-    "text": "今晚别开。明早我来了，帮我看看号就行。",
-    "en": "Leave it off tonight. When I come back tomorrow, just check the number for me."
+    "text": "今晚先别开。明早等我来，只读个号。",
+    "en": "Leave it off tonight. Wait for me tomorrow. Just read the number."
   },
   {
     "n": 383,
@@ -1308,8 +1308,8 @@
   {
     "n": 405,
     "who": "violet",
-    "text": "谁说给你的？替我催催那口锅。",
-    "en": "Who says it’s for you? Tell that pot to hurry up."
+    "text": "谁说给你的？给那口锅的。下回快点。",
+    "en": "Who said it’s for you? It’s for the pot. Faster next time."
   },
   {
     "n": 406,
@@ -1363,9 +1363,9 @@
       },
       {
         "value": "B",
-        "label": "（看一眼门外）「等一下，没留联系方式。」",
+        "label": "追出去，问她怎么联系。",
         "flag": "chase",
-        "en": "Look outside. “Wait, how do I reach you?”"
+        "en": "Go after her and ask how to reach her."
       },
       {
         "value": "C",
@@ -1389,8 +1389,8 @@
   {
     "n": 418,
     "when": "chip:B",
-    "text": "我推开门，一声「林医生」全叫雨盖过去了。街上哪还有她的影子。",
-    "en": "I open the door. The rain drowns out my “Dr. Lin!” She's already out of sight."
+    "text": "我推开门，喊了声「林医生」。雨声盖了过去，街上已经看不见她了。",
+    "en": "I push open the door. “Dr Lin!” The rain drowns me out. She’s already gone."
   },
   {
     "n": 421,

@@ -48,6 +48,25 @@ var minute := 480
 var language := "en"
 var catalog := Catalog.new()
 var last_save_error := OK
+# Local reading preferences and a bounded, session-only transcript. Neither
+# contains a story cursor. Replay / Continue start with a fresh transcript.
+var reading := {"speed":0, "pace":100, "opacity":92}
+var transcript: Array[Dictionary] = []
+
+func remember_line(who: String, text: String, kind := "line", where := "") -> void:
+	if text.is_empty():return
+	var row := {"who":who, "text":text, "kind":kind, "where":where}
+	if not transcript.is_empty() and transcript.back()==row:return
+	transcript.append(row)
+	if transcript.size()>300:transcript.pop_front()
+
+func read_preferences(config: ConfigFile) -> void:
+	for key in reading:
+		var value = config.get_value("reading",key,reading[key])
+		if value is int or value is float:
+			var bounds: Array = {"speed":[0,90],"pace":[50,200],"opacity":[75,100]}[key]
+			reading[key] = clampi(int(value),bounds[0],bounds[1])
+
 var sound := preload("res://restaurant/soundscape.gd").new()
 
 var inventory: Dictionary[String, int] = {}
@@ -93,6 +112,7 @@ func _ready() -> void:
 		get_tree().auto_accept_quit = false
 	var config := ConfigFile.new()
 	if config.load("user://bar_story_settings.cfg") == OK:
+		read_preferences(config)
 		for key in ["music","effects"]:
 			sound.set_volume(key,clampf(config.get_value("options",key,sound.get(key)),0,1))
 		if OS.get_name() == "Windows" and config.get_value("options","fullscreen",false):
@@ -122,10 +142,15 @@ func save_options() -> void:
 	if checkpoint_path != Checkpoint.PATH:
 		return
 	var config := ConfigFile.new()
+	store_preferences(config)
+	config.save("user://bar_story_settings.cfg")
+
+func store_preferences(config: ConfigFile) -> void:
 	config.set_value("options","fullscreen",get_window().mode == Window.MODE_FULLSCREEN)
 	for key in ["music","effects"]:
 		config.set_value("options",key,sound.get(key))
-	config.save("user://bar_story_settings.cfg")
+	for key in reading:
+		config.set_value("reading",key,reading[key])
 
 # Keep the original labels as the Chinese source. No font files are taken from the OS.
 func set_language(code: String) -> void:
@@ -162,6 +187,7 @@ func start_edition() -> void:
 		market_stock[id] = int(catalog.ingredients[id].get("market_stock",8))
 
 func start_new_game() -> void:
+	transcript.clear()
 	catalog = Catalog.new()
 	story = Chapter.new()
 	last_save_error = OK

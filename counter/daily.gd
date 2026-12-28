@@ -278,6 +278,9 @@ func _after_plate(key: String) -> void:
 		if evening.state.id=="payment":
 			# Neither focus, selecting a plate, nor cancellation commits the answer.
 			runtime.held = delay_plate
+			# This fork can be answered at service instead of in the reading scene.
+			# Only an actual handoff belongs in the read-only history.
+			GameState.remember_line("",_pickup_label(delay_plate),"choice",tr("佐伯食堂"))
 			boxes.present("offer",1)
 			_notice(tr("『车都走了。』他看着我，把找好的零钱推了回来。") if delay_plate else tr("他接过饭盒往车站跑。杯底下只剩一圈水。"))
 		else:
@@ -353,8 +356,11 @@ func _focus(key: String) -> void:
 		if GameState.minute>1095:
 			hud.line.text = tr("『上一班没赶上。这班我得走了。』\n工头点点杯底的钱。『让我跟他说两分钟。』")
 		hud.chat.show()
-		hud.chat.text = tr("找盖子拖两分")
-		hud.action.text = tr("递饭，退钱")
+		hud.chat.text = _pickup_label(true)
+		hud.action.text = _pickup_label(false)
+
+func _pickup_label(waiting: bool) -> String:
+	return tr("找盖子拖两分" if waiting else "递饭，退钱")
 
 func _wrist_chat(key: String) -> bool:
 	return key in ["mint","amber"] and data.cast.mint.id=="tao" and data.cast.amber.id=="lin" \
@@ -425,6 +431,7 @@ func _talk() -> void:
 	captions.play(lines)
 
 func _conversation_ended() -> void:
+	captions.reader.set_auto(false)
 	for tool in bar.jobs.values():tool.set_process(true)
 	for person in cast.values():
 		person.speaking = false

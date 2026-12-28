@@ -8,8 +8,8 @@ var serving_first := false
 var ending := false
 var auto_button: Button
 var save_button: Button
-var time_on_line := 0.0
-var autoplay := false
+var autoplay: bool:
+	get:return captions.reader.auto
 var ticket: Panel
 var diner_name: Label
 var dish_title: Label
@@ -117,14 +117,10 @@ func _ready() -> void:
 	var reading := Control.new()
 	reading.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	$UI.add_child(reading)
-	auto_button = hud._button(reading,Rect2(800,5,133,35),tr("自动阅读"))
-	save_button = hud._button(reading,Rect2(941,5,191,35),tr("保存并返回主菜单"))
-	auto_button.hide()
+	auto_button = captions.reader.auto_button
+	save_button = hud._button(reading,Rect2(1008,12,118,32),tr("存档退出"))
+	save_button.add_theme_font_size_override("font_size",15)
 	save_button.hide()
-	auto_button.pressed.connect(func():
-		autoplay = not autoplay
-		time_on_line = 0
-		auto_button.text = tr("停止自动") if autoplay else tr("自动阅读"))
 	save_button.pressed.connect(_title)
 	if not preparing and story.can_play():
 		opened = true
@@ -207,12 +203,8 @@ func _process(delta: float) -> void:
 		if preparing and cast.cook.position.y <= COUNTER_END.y:
 			cast.cook.z_index = 0
 		return
-	auto_button.visible = captions.visible
-	save_button.visible = captions.visible or prompt.visible
-	if captions.visible and autoplay:
-		time_on_line += delta
-		if time_on_line>=1.15+captions.body_label.text.length()*0.105:
-			captions._advance_dialogue()
+	hud.modulate.a = 0.0 if captions.visible or prompt.visible else 1.0
+	save_button.visible = (captions.visible and not captions.reader.concealed and captions.reader.modal==null) or (prompt.visible and not prompt.concealed and not prompt.reviewing())
 	_seconds += delta
 	_update_edge()
 
@@ -242,13 +234,26 @@ func _run_script() -> void:
 			if row.choice=="window":
 				runtime.outside = true
 				props.window_caption({})
+			captions.reader.set_auto(false)
 			decision = row.choice
+			prompt.left_side = decision in ["order","parcel","cache"]
 			prompt.required = true
 			var options := {}
 			for option in row.options:
-				var prefix: String = "" if row.has("prompt") else option.value+"    "
-				options[option.value] = prefix+_local(option.en if GameState.language=="en" else option.label)
-			prompt.present("",row.get("prompt_en" if GameState.language=="en" else "prompt",""),options)
+				options[option.value] = _local(option.en if GameState.language=="en" else option.label)
+			var context: String = row.get("prompt_en" if GameState.language=="en" else "prompt","")
+			var speaker := ""
+			# Rebuild from the last selected row also on a direct load at a choice.
+			if context.is_empty():
+				for i in range(run.cursor-1,-1,-1):
+					var prev: Dictionary = script_rows[i]
+					if not prev.has("text") or not _selected(prev):continue
+					context = _local(prev.en if GameState.language=="en" else prev.text)
+					if prev.has("alias"):speaker = tr(prev.alias)
+					elif not prev.get("who","").is_empty():speaker = _name_of(prev.who)
+					break
+			prompt.present(speaker,context,options)
+			GameState.remember_line(speaker,context)
 			_save()
 			return
 		if row.has("text"):
@@ -259,14 +264,13 @@ func _run_script() -> void:
 			_scene = "tuesday"
 			captions.play([{"id":who,"speaker":speaker,"text":words,
 				"pitch":data.cast.get(who,{}).get("pitch",0.9),"tone":int(who=="amber"),"event":""}])
-			captions.step_label.text = ""
 			_save()
 			return
 		var action: PackedStringArray = row.act.split(" ")
 		if row.act in ["last_call","close_shop"]:
-			autoplay = false
-			auto_button.text = tr("自动阅读")
+			captions.reader.set_auto(false)
 			decision = row.act
+			prompt.left_side = false
 			prompt.required = true
 			if decision=="last_call":
 				prompt.present(tr("只剩一锅热汤"),tr("陶叔走了。雨棚下有人朝店里张望。"),{"last":tr("再接一碗"),"stay":tr("先理理食材")})
@@ -275,6 +279,7 @@ func _run_script() -> void:
 			_save()
 			return
 		if action[0] in ["serve","cook"]:
+			captions.reader.set_auto(false)
 			target = action[1]
 			shift.take(target)
 			meal_icon.texture = GameState.catalog.icon(shift.orders[target].recipe_id)
@@ -330,6 +335,7 @@ func _answer(id: String) -> void:
 	var row: Dictionary = script_rows[story.run.cursor]
 	for option in row.options:
 		if option.value==id:
+			GameState.remember_line("",_local(option.en if GameState.language=="en" else option.label),"choice")
 			story.run.choices[decision] = id
 			if option.has("flag"):
 				story.run.flags[option.flag] = true
@@ -340,7 +346,6 @@ func _answer(id: String) -> void:
 			return
 
 func _line_started(row: Dictionary) -> void:
-	time_on_line = 0
 	if _scene=="handover":
 		hud.hide()
 		super(row)
@@ -391,12 +396,12 @@ func _at_keys() -> void:
 	locked = false
 	cast.cook.look = 1
 	captions.next_button.disabled = false
-	captions.next_button.grab_focus()
 
 func _conversation_ended() -> void:
 	if cast.owner.owner_art:
 		cast.owner.owner_art.end_caption()
 	if _scene=="handover":
+		captions.reader.set_auto(false)
 		GameState.minute = 1065
 		super()
 		return
@@ -420,7 +425,8 @@ func _build_orders() -> void:
 	hud.finish.text = tr("暂停")
 	hud.tray_label.hide()
 	hud.show_actions(false)
-	ticket = hud._panel(hud,Rect2(308,536,536,86),"211b28fc")
+	ticket = hud._panel(hud,Rect2(288,532,576,90),"101e2dfc")
+	hud._panel(ticket,Rect2(0,0,4,88),"e3af69",0).mouse_filter = Control.MOUSE_FILTER_IGNORE
 	ticket.hide()
 	# The kitchen pauses this scene before its next frame, so clear the ticket immediately.
 	recipes.visibility_changed.connect(func():
@@ -434,18 +440,19 @@ func _build_orders() -> void:
 	dish_title = hud._label(ticket,Rect2(86,36,264,37),21,"fff0d8")
 	for button: Button in [hud.kitchen.pot,hud.kitchen.wok,hud.kitchen.grill,hud.action]:
 		button.reparent(ticket,false)
-		button.position = Vector2(358,19)
-		button.size = Vector2(158,48)
+		button.position = Vector2(367,20)
+		button.size = Vector2(188,50)
 		button.add_theme_font_size_override("font_size",18)
-		button.add_theme_stylebox_override("normal",hud._style("804027","ce8342",2))
+		button.add_theme_stylebox_override("normal",hud._style("164a48" if button==hud.action else "1e3140","7cd4bb" if button==hud.action else "516674",1))
 		button.add_theme_stylebox_override("hover",hud._style("a4552b","ffcc83",2))
 		button.add_theme_stylebox_override("disabled",hud._style("3b3036","624136",1))
 		button.add_theme_color_override("font_disabled_color",Color("edd0a6"))
 	hud.action.text = tr("上菜")
+	hud.action.add_theme_color_override("font_color",Color("c9ffea"))
 	timing = ProgressBar.new()
 	timing.show_percentage = false
-	timing.position = Vector2(3,79)
-	timing.size = Vector2(530,4)
+	timing.position = Vector2(4,84)
+	timing.size = Vector2(570,4)
 	timing.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	timing.add_theme_stylebox_override("background",hud._style("41313b","41313b",0))
 	timing.add_theme_stylebox_override("fill",hud._style("92dcc2","92dcc2",0))
@@ -468,7 +475,10 @@ func _update_orders() -> void:
 	timing.visible = not stove.job.is_empty()
 	timing.value = 100.0*stove.progress_ratio()
 	pot.disabled = not _pending.is_empty() or (timing.visible and not stove.can_time_heat())
-	if stove.is_idle() and station!="pot":
+	if not stove.ready_meal.is_empty():
+		pot.text = tr("取餐")
+		pot.disabled = not _pending.is_empty()
+	elif stove.is_idle() and station!="pot":
 		pot.text = tr(GameState.Catalog.STATION_NAMES[station]) + " · " + tr("开火")
 	elif stove.is_idle():
 		pot.text = tr("汤锅 · 选盐量") if recipes.choose_salt else tr("汤锅 · 烹饪")

@@ -128,10 +128,12 @@ func _run() -> void:
 	if continuous and not _check(get_tree().current_scene==first and not GameState.story.early(),"open without a second room"):return
 	if current_edition and not continuous and not await _early_table():return
 	if not _check(GameState.story.can_play() and GameState.minute==(1080 if continuous else 1180) and GameState.story.weather()=="rain","gated Tuesday rain"):return
+	if not await _until(func():return first.captions.visible,"auto available only on text"):return
 	await _press(first.auto_button)
 	if not _check(first.autoplay,"enable auto reading"):return
 	var opening_cursor: int = GameState.story.run.cursor
 	if not await _until(func(): return GameState.story.run.cursor>opening_cursor,"auto advances narration"):return
+	if not await _until(func():return first.captions.visible,"next spoken line"):return
 	await _capture("tuesday")
 	await _press(first.auto_button)
 	if not _check(not first.autoplay,"manual reading"):return
@@ -167,8 +169,19 @@ func _run() -> void:
 				await _press(first.prompt.buttons["B" if ask else "A"])
 				continue
 			if first.decision=="order":
+				var before_choice: int = GameState.story.run.cursor
+				var shown: String = first.prompt.text.text
+				_key(KEY_L)
+				await _frames(5)
+				_key(KEY_2)
+				_key(KEY_E)
+				await _frames(2)
+				if not _check(first.prompt.reviewing() and GameState.story.run.cursor==before_choice,"choice history consumes number and E"):return
+				_key(KEY_ESCAPE)
+				await _frames(5)
+				if not _check(not first.prompt.reviewing() and first.prompt.visible and not shown.is_empty() and first.prompt.text.text==shown,"resume same prompt"):return
 				await _frames(180)
-				if not _check(first.autoplay and first.prompt.visible and not GameState.story.run.choices.has("order"),"auto waits at choice"):return
+				if not _check(not first.autoplay and first.prompt.visible and not GameState.story.run.choices.has("order"),"auto waits at choice"):return
 			if not _check(first.prompt.buttons.has(route),"choice "+first.decision):return
 			await _capture(first.decision)
 			await _press(first.prompt.buttons[route])
@@ -216,7 +229,7 @@ func _run() -> void:
 			if room.shift.assigned.is_empty():
 				if key=="mint":
 					await _frames(180)
-					if not _check(first.autoplay and first.target==key and room.shift.assigned.is_empty(),"auto waits at pot"):return
+					if not _check(not first.autoplay and first.target==key and room.shift.assigned.is_empty(),"auto waits at pot"):return
 				if not _check(first.ticket.visible and not room.hud.hint.visible and not room.hud.orders_button.visible and first.cards.is_empty() and first.markers.is_empty(),"single ticket "+key):return
 				if not _check(first.ticket.get_global_rect().encloses(room.hud.kitchen.pot.get_global_rect()),"pot within ticket"):return
 				await _capture("ticket-"+key)

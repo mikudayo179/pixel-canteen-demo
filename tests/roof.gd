@@ -151,12 +151,23 @@ func _inspection() -> bool:
 	return _check(not roof.visible and stage.get_node("Stage/Prop").kind=="meals","outside the roof generic prop resumes")
 
 func _pending(file: String) -> void:
+	if file=="09-short":
+		for i in 2:
+			var option: Button = stage.buttons[i]
+			if not _check(option.is_visible_in_tree() and option.get_global_rect().end.x<746,"answer clears table and both stubs "+str(i)):return
 	if _capture_dir.is_empty():return
 	await _capture(file)
-	# Check the complete environment independently of the idle animation.
+	# Compare the same environment without either decision UI or idle animation.
+	# One route has an extra pair of answers over the deck.
+	_key(KEY_H)
+	await _frames(2)
+	if not _check(stage.reading.concealed,"hide choices for pixel comparison"):return
 	stage.map_actors.Cook.hide()
 	await _capture(file+"-empty")
 	stage.map_actors.Cook.show()
+	_key(KEY_H)
+	await _frames(2)
+	if not _check(not stage.reading.concealed,"input restores the same shot"):return
 
 # Export a fresh 1:1 viewport. Keeping the original canvas origin makes all PNG
 # layers stack directly, including the front riser and the independently held stubs.

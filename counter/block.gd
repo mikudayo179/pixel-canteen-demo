@@ -73,7 +73,8 @@ func _show_map(id: String, restoring := false) -> void:
 			$Map/CanteenEntrance/EntranceLabel.text = tr("见林澄")
 			status_label.text = story.objective()
 		else:
-			status_label.text = story.objective() + "    /    " + tr("北边采购，南边开店。")
+			var objective := story.objective()
+			status_label.text = tr("北边采购，南边开店。") if objective==tr("备好食材，回食堂营业。") else objective
 
 	# Returning with a purchase need not replace the appointment objective.
 	if GameState.requests.get(ERRAND)=="in_progress":

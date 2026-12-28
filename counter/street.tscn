@@ -3,6 +3,31 @@
 [ext_resource type="PackedScene" path="res://daytime.tscn" id="day"]
 [ext_resource type="Script" path="res://counter/street.gd" id="script"]
 [ext_resource type="Script" path="res://counter/street_art.gd" id="art"]
+[ext_resource type="Script" path="res://counter/street_header.gd" id="header"]
+
+[sub_resource type="StyleBoxEmpty" id="map_name"]
+content_margin_left = 76.0
+
+[sub_resource type="StyleBoxFlat" id="bar"]
+bg_color = Color(0.13, 0.2, 0.29, 1)
+border_width_bottom = 2
+border_color = Color(0.28, 0.4, 0.49, 1)
+content_margin_left = 12.0
+content_margin_right = 12.0
+
+[sub_resource type="StyleBoxFlat" id="highlight"]
+bg_color = Color(0.24, 0.31, 0.39, 1)
+border_width_bottom = 2
+border_color = Color(1, 0.72, 0.4, 1)
+content_margin_left = 12.0
+content_margin_right = 12.0
+
+[sub_resource type="Theme" id="shortcuts"]
+Button/styles/normal = SubResource("bar")
+Button/styles/hover = SubResource("highlight")
+Button/styles/pressed = SubResource("highlight")
+Button/colors/font_color = Color(0.87, 0.94, 1, 1)
+Button/colors/font_hover_color = Color(1, 0.83, 0.59, 1)
 
 [node name="Street" instance=ExtResource("day")]
 script = ExtResource("script")
@@ -10,3 +35,31 @@ script = ExtResource("script")
 [node name="Block" type="Node2D" parent="Map" index="5"]
 scale = Vector2(3, 3)
 script = ExtResource("art")
+
+[node name="InventoryLabel" parent="HUD" index="1"]
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1152.0
+offset_bottom = 64.0
+theme_override_styles/normal = SubResource("map_name")
+vertical_alignment = 1
+script = ExtResource("header")
+
+[node name="StatusLabel" parent="HUD" index="3"]
+offset_left = 42.0
+offset_top = 584.0
+offset_right = 1110.0
+theme_override_colors/font_color = Color(1, 0.83, 0.59, 1)
+vertical_alignment = 1
+
+[node name="QuickBar" parent="HUD" index="4"]
+offset_left = 42.0
+offset_top = 613.0
+offset_right = 1110.0
+offset_bottom = 644.0
+theme = SubResource("shortcuts")
+
+[node name="ControlsHint" parent="HUD/QuickBar" index="4"]
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.68, 0.79, 0.86, 1)
+horizontal_alignment = 2

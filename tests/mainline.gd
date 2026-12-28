@@ -65,7 +65,7 @@ func _terminal(result: String, label: String) -> bool:
 	await _press(apt.links.pc)
 	if not await _until(func():return apt.terminal.visible,"local terminal available"):return false
 	await _press(apt.tabs.quest)
-	var words: String = apt.device.feed.get_child(1).text
+	var words: String = apt.device.task_note.text
 	if not _check(label in words and "委托待续" not in words,"serial note matches "+result):return false
 	await _capture("serial-"+result)
 	_key(KEY_ESCAPE)

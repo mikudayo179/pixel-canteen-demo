@@ -1,0 +1,97 @@
+<!doctype html><html lang=zh-CN><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>第二轮运行回执</title><style>
+:root{color-scheme:dark;--gold:#ffce88;--teal:#8edbca;--line:#2e4253}
+*{box-sizing:border-box}body{margin:0;background:#0b1521;color:#e4e6df;font:17px/1.9 'Microsoft YaHei UI',sans-serif}main,.row{max-width:1160px;padding-inline:4%;margin:auto}nav{position:sticky;top:0;background:#122132f7;z-index:2;border-top:4px solid var(--gold);border-bottom:1px solid var(--line)}.row{display:flex;align-items:center;gap:23px;overflow:auto;padding-block:13px;font-size:15px;white-space:nowrap}.row strong{letter-spacing:3px;margin-right:auto}main{padding-block:42px 82px}h1,h2,h3,strong{color:#fff3df}h1{font-size:clamp(26px,3.6vw,42px);line-height:1.32;margin:6px 0 22px}h2{font-size:25px;color:var(--gold);border-top:1px solid var(--line);margin:42px 0 8px;padding-top:22px}h3{font-size:20px}p{margin:14px 0}a{color:var(--teal);text-decoration:underline;text-underline-offset:.28em;text-decoration-color:#49746d}a:hover,a:focus-visible{color:var(--gold)}nav a{text-decoration:none}.scroll{overflow:auto;margin:22px 0;border:1px solid var(--line);border-radius:8px}table{font-size:15px;line-height:1.8;border-collapse:collapse;width:100%;min-width:650px}th,td{text-align:left;padding:12px 15px;vertical-align:top;border-bottom:1px solid var(--line)}th{font-weight:500;color:#ffcf8e;background:#233649}td:first-child{min-width:110px;color:var(--teal)}tr:nth-child(odd){background:#111e2c}tr:nth-child(even){background:#142638}tr:hover{background:#1e3544}tr:last-child td{border-bottom:none}.lines table{table-layout:fixed}.lines th:first-child{width:18%}.lines td:nth-child(2){color:#a9bdc7}.checks td{word-break:break-word}.checks td:last-child{font-size:14px;font-family:Consolas,monospace}.checks table{min-width:765px}.checks th{min-width:115px}.num{display:flex;gap:16px}.num b{color:var(--gold);font-size:19px}.num span{flex:1}main>p:nth-child(2){font-size:14px;color:#adc2d1}small{color:#9ab0c0;letter-spacing:.13em}
+@media(max-width:680px){.row{gap:18px;font-size:14px}main{padding-top:22px}body{font-size:16px}h2{font-size:21px}.lines table{min-width:auto;table-layout:auto}.lines tr{display:grid;grid-template-columns:1fr}.lines tr:first-child{display:none}.lines td{border-bottom:0}.lines td:first-child{padding-bottom:0}.lines td:nth-child(2):before{content:'原稿　'}.lines td:last-child:before{content:'实装　';color:var(--gold)}}
+@media print{body{background:white;color:black}nav{display:none}h1,h2,h3,strong,th,td,td:first-child,a{color:black!important}tr{break-inside:avoid}.scroll{overflow:visible}table{min-width:0}}
+</style></head><body class="checks"><nav><div class=row><strong>层间食堂</strong><a href="report.html">验收报告</a><a href="index.html">截图对照</a><a href="lines.html">逐句改稿</a><a href="checks.html">运行回执</a></div></nav><main><h1>第二轮运行回执</h1>
+<p><a href="report.html">集中报告</a> · <a href="index.html">截图对比</a> · <a href="../TESTING.md">复测步骤</a></p>
+<p>2026-12-28 · Windows · Godot 4.8.stable.steam.6b1d9928d · GL Compatibility · NVIDIA GeForce RTX 4080 SUPER。以下只收每个组合最后一次有通过标志的运行，按场景名排序。重复路线不累计成独立断言。检查过程里的失败与修复见集中报告。</p>
+<p>无窗口及图形回归通常使用 --fixed-fps 30、Dummy 音频和隔离用户目录。live 一项用系统时钟，单独限帧 60。图形列按实际截图尺寸记录。窗口装饰可能令请求的 1080 高度缩短，只有 reading 加 --fit-window 处理了这种限制。--fullscreen 为真正全屏。</p>
+<div class=scroll><table><tr><th>场景</th><th>场景选项</th><th>运行与实际画幅</th><th>最后通过标志</th></tr>
+<tr><td>annex</td><td>默认</td><td>无窗口</td><td>ANNEX_PASS 28 checks</td></tr>
+<tr><td>bridge</td><td>默认</td><td>无窗口</td><td>BRIDGE_PASS 9 checks</td></tr>
+<tr><td>chapter</td><td>默认</td><td>无窗口</td><td>CHAPTER_PASS accept 64 checks, day 2</td></tr>
+<tr><td>chapter_cast</td><td>默认</td><td>无窗口</td><td>CHAPTER_CAST_PASS 586 checks</td></tr>
+<tr><td>cinema</td><td>默认</td><td>无窗口</td><td>CINEMA_PASS 44 checks</td></tr>
+<tr><td>continuity</td><td>默认</td><td>无窗口</td><td>CONTINUITY_PASS 101 scenes / 795 lines including variants</td></tr>
+<tr><td>counter_story</td><td>默认</td><td>窗口 1152 × 648</td><td>COUNTER_PASS 62   day=2 wallet=86 sales=59 map=underground</td></tr>
+<tr><td>counter_story</td><td>默认</td><td>无窗口</td><td>COUNTER_PASS 62   day=2 wallet=86 sales=59 map=underground</td></tr>
+<tr><td>depot</td><td>默认</td><td>无窗口</td><td>DEPOT_PASS 41 checks</td></tr>
+<tr><td>diners</td><td>--en</td><td>无窗口</td><td>DINERS_PASS 697 checks</td></tr>
+<tr><td>diners</td><td>默认</td><td>无窗口</td><td>DINERS_PASS 697 checks</td></tr>
+<tr><td>dining</td><td>默认</td><td>无窗口</td><td>DINING_PASS 61 checks</td></tr>
+<tr><td>district</td><td>--en</td><td>无窗口</td><td>DISTRICT_PASS 38 en</td></tr>
+<tr><td>district</td><td>默认</td><td>无窗口</td><td>DISTRICT_PASS 38 zh</td></tr>
+<tr><td>drydock</td><td>默认</td><td>无窗口</td><td>DRYDOCK_PASS 3 checks</td></tr>
+<tr><td>east</td><td>默认</td><td>无窗口</td><td>EAST_PASS 35 checks</td></tr>
+<tr><td>east_tail</td><td>默认</td><td>无窗口</td><td>EAST_TAIL_PASS 22 checks</td></tr>
+<tr><td>entrance</td><td>默认</td><td>无窗口</td><td>ENTRANCE_PASS 133 checks</td></tr>
+<tr><td>first_shift</td><td>默认</td><td>无窗口</td><td>FIRST_SHIFT_PASS</td></tr>
+<tr><td>flashbacks</td><td>默认</td><td>无窗口</td><td>FLASHBACKS_PASS 1332 checks</td></tr>
+<tr><td>flat</td><td>默认</td><td>无窗口</td><td>FLAT_PASS 18 checks</td></tr>
+<tr><td>immersion</td><td>--A</td><td>无窗口</td><td>IMMERSION_PASS A 349</td></tr>
+<tr><td>immersion</td><td>--route=B --ask --pause=ask</td><td>无窗口</td><td>IMMERSION_PASS B nights 21 灯火依旧 494</td></tr>
+<tr><td>immersion</td><td>--route=B --ask --pause=short</td><td>无窗口</td><td>IMMERSION_PASS B nights 21 灯火依旧 494</td></tr>
+<tr><td>immersion</td><td>--route=B --ask --pause=stop</td><td>无窗口</td><td>IMMERSION_PASS B nights 21 灯火依旧 494</td></tr>
+<tr><td>immersion</td><td>--route=B --ask --pause=sublet</td><td>无窗口</td><td>IMMERSION_PASS B nights 21 灯火依旧 494</td></tr>
+<tr><td>immersion</td><td>--route=B --ask --trade</td><td>无窗口</td><td>IMMERSION_PASS B nights 20 最后一晚 480</td></tr>
+<tr><td>immersion</td><td>--route=B --ask</td><td>无窗口</td><td>IMMERSION_PASS B nights 21 灯火依旧 491</td></tr>
+<tr><td>immersion</td><td>--route=B --en</td><td>无窗口</td><td>IMMERSION_PASS B nights 21 自己的名字 487</td></tr>
+<tr><td>immersion</td><td>--route=B --ask --trade</td><td>窗口 1886 × 1061</td><td>IMMERSION_PASS B nights 20 最后一晚 480</td></tr>
+<tr><td>immersion</td><td>--route=B --ask</td><td>窗口 1280 × 720</td><td>IMMERSION_PASS B nights 21 灯火依旧 491</td></tr>
+<tr><td>immersion</td><td>--route=B --en</td><td>窗口 1152 × 648</td><td>IMMERSION_PASS B nights 21 自己的名字 487</td></tr>
+<tr><td>immersion</td><td>--route=B</td><td>窗口 1152 × 648</td><td>IMMERSION_PASS B nights 21 自己的名字 487</td></tr>
+<tr><td>immersion</td><td>--route=B --line=263</td><td>无窗口</td><td>SUPPER_PASS 263 B 290</td></tr>
+<tr><td>immersion</td><td>--route=B --line=272</td><td>无窗口</td><td>SUPPER_PASS 272 B 290</td></tr>
+<tr><td>immersion</td><td>--route=B --line=408</td><td>无窗口</td><td>SUPPER_PASS 408 B 290</td></tr>
+<tr><td>immersion</td><td>--route=B --trade</td><td>无窗口</td><td>IMMERSION_PASS B nights 17 没有招牌的交易所 459</td></tr>
+<tr><td>immersion</td><td>--route=B --v1</td><td>无窗口</td><td>IMMERSION_PASS B nights 21 自己的名字 310</td></tr>
+<tr><td>immersion</td><td>--route=B --v2</td><td>无窗口</td><td>IMMERSION_PASS B nights 21 自己的名字 520</td></tr>
+<tr><td>immersion</td><td>--route=B</td><td>无窗口</td><td>IMMERSION_PASS B nights 21 自己的名字 487</td></tr>
+<tr><td>immersion</td><td>--route=C --trade</td><td>无窗口</td><td>IMMERSION_PASS C 348</td></tr>
+<tr><td>immersion</td><td>--route=C</td><td>无窗口</td><td>IMMERSION_PASS C 356</td></tr>
+<tr><td>jiang</td><td>--route=B</td><td>无窗口</td><td>SAEKI_PASS B 780</td></tr>
+<tr><td>ladder</td><td>默认</td><td>无窗口</td><td>LADDER_PASS 15 checks</td></tr>
+<tr><td>ledger_cast</td><td>默认</td><td>无窗口</td><td>LEDGER_CAST_PASS 581 checks</td></tr>
+<tr><td>lin</td><td>--route=B</td><td>无窗口</td><td>SAEKI_PASS B 328</td></tr>
+<tr><td>mainline</td><td>默认</td><td>无窗口</td><td>MAINLINE_PASS 101 scenes / 70 assertions</td></tr>
+<tr><td>map_links</td><td>默认</td><td>无窗口</td><td>MAP_LINKS_PASS 53</td></tr>
+<tr><td>office</td><td>默认</td><td>无窗口</td><td>OFFICE_PASS 47 checks</td></tr>
+<tr><td>pointer_shift</td><td>默认</td><td>无窗口</td><td>POINTER_SHIFT_PASS 81</td></tr>
+<tr><td>reading</td><td>--en --fit-window</td><td>窗口 1920 × 1080</td><td>READING_PASS 29</td></tr>
+<tr><td>reading</td><td>--en</td><td>窗口 1886 × 1061</td><td>READING_PASS 29</td></tr>
+<tr><td>reading</td><td>默认</td><td>窗口 1280 × 720</td><td>READING_PASS 29</td></tr>
+<tr><td>reading</td><td>默认</td><td>全屏 1920 × 1080</td><td>READING_PASS 29</td></tr>
+<tr><td>reading</td><td>--live</td><td>窗口 实速计时</td><td>LIVE_PASS 5  short=1766ms  long=5873ms</td></tr>
+<tr><td>reading</td><td>默认</td><td>窗口 1152 × 648</td><td>READING_PASS 29</td></tr>
+<tr><td>reading</td><td>默认</td><td>无窗口</td><td>READING_PASS 29</td></tr>
+<tr><td>residence</td><td>默认</td><td>无窗口</td><td>RESIDENCE_PASS 37 checks</td></tr>
+<tr><td>restaurant_smoke</td><td>默认</td><td>无窗口</td><td>CANTEEN_SMOKE_PASS: 142 assertions; 3 complete shifts.</td></tr>
+<tr><td>roof</td><td>默认</td><td>窗口 1152 × 648</td><td>ROOF_PASS 135 checks</td></tr>
+<tr><td>roof</td><td>默认</td><td>无窗口</td><td>ROOF_PASS 83 checks</td></tr>
+<tr><td>saeki</td><td>--route=B --en</td><td>无窗口</td><td>SAEKI_PASS B 204</td></tr>
+<tr><td>saeki</td><td>--route=B</td><td>窗口 1152 × 648</td><td>SAEKI_PASS B 204</td></tr>
+<tr><td>saeki</td><td>--route=B</td><td>无窗口</td><td>SAEKI_PASS B 204</td></tr>
+<tr><td>saeki</td><td>--route=C</td><td>无窗口</td><td>SAEKI_PASS C 206</td></tr>
+<tr><td>saeki</td><td>默认</td><td>无窗口</td><td>SAEKI_PASS A 206</td></tr>
+<tr><td>service_story</td><td>默认</td><td>窗口 1152 × 648</td><td>SERVICE_STORY_PASS 452</td></tr>
+<tr><td>service_story</td><td>默认</td><td>无窗口</td><td>SERVICE_STORY_PASS 452</td></tr>
+<tr><td>shuichi</td><td>--route=B</td><td>无窗口</td><td>SAEKI_PASS B 882</td></tr>
+<tr><td>station</td><td>默认</td><td>无窗口</td><td>STATION_PASS 14 checks</td></tr>
+<tr><td>story_cast</td><td>默认</td><td>无窗口</td><td>STORY_CAST_PASS 2140 checks</td></tr>
+<tr><td>story_resume</td><td>默认</td><td>无窗口</td><td>STORY_RESUME_PASS 44</td></tr>
+<tr><td>street_ui</td><td>--en</td><td>窗口 1152 × 648</td><td>STREET_UI_PASS 26 en</td></tr>
+<tr><td>street_ui</td><td>默认</td><td>窗口 1152 × 648</td><td>STREET_UI_PASS 26 zh</td></tr>
+<tr><td>street_ui</td><td>默认</td><td>无窗口</td><td>STREET_UI_PASS 26 zh</td></tr>
+<tr><td>supper_cast</td><td>默认</td><td>无窗口</td><td>SUPPER_CAST_PASS 632 checks</td></tr>
+<tr><td>tao</td><td>--route=B</td><td>无窗口</td><td>SAEKI_PASS B 961</td></tr>
+<tr><td>title_menu</td><td>默认</td><td>窗口 1152 × 648</td><td>TITLE_MENU_PASS 28</td></tr>
+<tr><td>title_menu</td><td>默认</td><td>无窗口</td><td>TITLE_MENU_PASS 28</td></tr>
+<tr><td>trio</td><td>默认</td><td>无窗口</td><td>TRIO_PASS 500 checks</td></tr>
+<tr><td>upstairs</td><td>默认</td><td>无窗口</td><td>UPSTAIRS_PASS 31 checks</td></tr>
+<tr><td>verification</td><td>默认</td><td>无窗口</td><td>VERIFICATION_PASS 8 checks</td></tr>
+<tr><td>window_cast</td><td>默认</td><td>无窗口</td><td>WINDOW_CAST_PASS 587 checks</td></tr>
+</table></div>
+<p>共 45 个测试场景，83 个运行组合，其中图形 17 个。另有一次无错误的资源导入。roof_walk 单独启动是手动场景，不计入通过数。屋顶往返另由 roof 自动检查。</p>
+<p>修复后的记录包括图形 roof 像素检查。基线图来自修改前同一工作区的副本。自动测试中用的长数字行号会被实际分场长度钳制到最后一句，不表示该场有 99 句。</p>
+<p><a href="index.html">查看实机对照 ↗</a></p></main></body></html>

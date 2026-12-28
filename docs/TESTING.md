@@ -31,6 +31,8 @@ function Invoke-BarStoryTest([string]$Name,[string]$Scene,[string[]]$Options=@()
     if ($LASTEXITCODE -ne 0) { throw "$Name failed" }
 }
 Invoke-BarStoryTest menu title_menu
+Invoke-BarStoryTest streetZh street_ui
+Invoke-BarStoryTest streetEn street_ui @('--en')
 Invoke-BarStoryTest mainA saeki @('--route=A')
 Invoke-BarStoryTest mainB saeki @('--route=B','--en')
 Invoke-BarStoryTest mainC saeki @('--route=C')
@@ -77,7 +79,7 @@ Select-String -Path "$qa\*.log" -Pattern 'SCRIPT ERROR|ERROR:|WARNING:|FAIL|_PAS
 |jiang|[三种姿势、步态、收取伞和读档](character-art/jiang.md)。专项测 108 组、快速翻页和 30/60/120 Hz 过渡。完整路线按实际选择逐句核对，再从终端走到跨日换客与回看|专项 `JIANG_LIBRARY_PASS`，另查 240 次翻页和 120 Hz 检查。完整路线还要有 `JIANG_SCENE_PASS` 与 `SAEKI_PASS`|
 |tao|[四种姿势、拖箱转身与交接](character-art/tao.md)。专项检查 144 组表演、180 个翻页时刻以及 30/60/120 Hz 的入座与起身。三条完整路线覆盖三种盐量、取餐盒、喝汤、续玩和跨日换客|专项查 `TAO_LIBRARY_PASS` 和最后的 120 Hz 检查。完整路线还要有 `TAO_SCENE_PASS` 与 `SAEKI_PASS`|
 |shuichi|[佐伯的账本、低凳、擦布与转身](character-art/shuichi.md)。专项检查 144 组表演和 30/60/120 Hz 往返。完整路线覆盖交接、分支动作、九处专项续玩、终端和日常营业。图形采集可加 `--steps=已有目录`|专项查 `SHUICHI_LIBRARY_PASS` 及 120 Hz 往返。完整路线还要有 `SHUICHI_SCENE_PASS` 和 `SAEKI_PASS`|
-|diners|[日常食客](character-art/diners.md) 的四套名单、三座位三帧率、低分、等待超时、空菜单、交餐、暂停和用餐中续玩。测试只用独立临时存档|中英文分别查 `DINERS_PASS`、12 条 `VISIT_PASS` 和完整日志。当前每轮 427 项|
+|diners|[日常食客](character-art/diners.md) 的四套名单、三座位三帧率、低分、等待超时、空菜单、交餐、暂停和用餐中续玩。测试只用独立临时存档|中英文分别查 `DINERS_PASS`、12 条 `VISIT_PASS` 和完整日志。本轮 697 项/语言|
 |luwen|[步态、持盘、出餐和住所](LuWen.md)，包括端着菜说话时不能被空手表情抢掉|`LUWEN_PASS`|
 |luwen_expressions|两套衣服与左右朝向、说听不符、暂停和动作优先级。完整路线逐条核对本分支的提示，检查 382 续玩后持有芯片且恢复回避。见[图形采集命令](LuWen.md#复现与验收)|专项 `LUWEN_EXPRESSIONS_PASS`，完整路线还要有 `LUWEN_SCENE_PASS` 与 `SAEKI_PASS`|
 |chapter|旧章接受、两种拒绝、暂缓、延期，跨进程保存与恢复|`CHAPTER_PASS`，分段先找 `CHAPTER_SAVE_PASS`|
@@ -120,3 +122,20 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\aseprite\diners\
 2. 抽查图形截图，确认中英界面和主要交互。混音测量与作者对音量的判断分别记录。
 3. 按[构建步骤](Build.md)导出，在干净解压目录启动 EXE，核对日期与版本，进入黑屏独白。检查包中许可证、哈希、试玩数据目录与玩家原件。
 4. 归档本地提交、结果、已知问题、截图和空白验收表。任何外发和推送都要单独授权。
+
+## 第二轮阅读、终端与场景检查
+
+沿用上方隔离工程、单独 user 目录和 Steam Godot 4.8。复制当前工作区的未跟踪脚本与数据，排除 .godot 缓存。用本地 override.cfg 指向新的 app_userdata 名称，检查后先 --headless --import。每个图形进程单独建截图目录，不要同时跑多个图形进程。下列命令只针对隔离副本 $qa，$g 沿用本页定义。
+
+```powershell
+$shots = Join-Path $qa 'reading'
+New-Item -ItemType Directory -Force -Path $shots
+& $g --path "$qa\project" --resolution 1152x648 --audio-driver Dummy --fixed-fps 30 --quit-after 60000 res://tests/reading.tscn -- "--capture=$shots"
+& $g --path "$qa\project" --resolution 1152x648 --audio-driver Dummy --max-fps 60 res://tests/reading.tscn -- --live
+& $g --path "$qa\project" --headless --audio-driver Dummy --fixed-fps 30 --quit-after 60000 res://tests/immersion.tscn -- --route=B --ask --trade
+```
+
+- reading 需要 READING_PASS，确认逐字补完、双击、H 恢复、L 不改分支、R 调节与配置读回、A 在选择和查物前停下、试演不存档。--live 需要 LIVE_PASS，用系统时钟测自动停留与转场，不能加 --fixed-fps。窗口另跑 1280x720、1920x1080，后者可在场景参数加 --fit-window 使用无边框精确尺寸。全屏用 --fullscreen 替代 --resolution。以日志 WINDOW 和实际 PNG 尺寸为准。
+- immersion B 从新档先经营再续主线。依次测无附加参数、--ask、--trade、--ask --trade。暂歇单独用 --ask 加 --pause=stop、sublet、ask、short 中的一项。--route=C --trade 测赴约。--v1 和 --v2 分开跑，saeki 的 A/B/C 测更早的 tuesday。--line=263、272、408 分别检查汤碗、姓名与冷运箱恢复。--en 检查英文界面，中文主线保持原文。
+- 对照[实机图](ui-review/index.html)检查首单人物、选择上下文、终端遮罩、到账与库存状态、底层点击、关闭焦点。roof 图形模式同时验证票据、选项和两条分支的无 UI 像素。测试以退出码 0、有对应 PASS、无脚本错误为准。roof_walk 是手动场景，单独打开到帧上限不能算通过。
+- 结果与局限看[第二轮报告](Story-Polish.md)。测试只在独立目录写临时存档。自动操作、定位截帧与作者亲自试玩分别记录。

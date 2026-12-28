@@ -70,6 +70,9 @@ func _ready() -> void:
 	hud.orders_requested.connect(_tickets)
 	captions.dialogue_finished.connect(_conversation_ended)
 	captions.line_started.connect(_line_started)
+	captions.visibility_changed.connect(func():
+		hud.modulate.a = 0.0 if captions.visible else 1.0)
+
 	recipes.cook_requested.connect(_start)
 	recipes.close_requested.connect(_close_recipes)
 	pantry.closed.connect(_unlock)
@@ -144,9 +147,24 @@ func _update_edge() -> void:
 			label = tr("火候")
 		elif not tool.job.is_empty():
 			label = tr("制作中")
-		hud.kitchen[key].text = label
-	if opened and _seconds >= _notice_until and not captions.visible:
-		hud.hint.text = _hint()
+		var stove: Button = hud.kitchen[key]
+		if not stove.has_meta("action_label") or stove.get_meta("action_label")!=label:
+			stove.set_meta("action_label",label)
+			var ready: bool = not tool.ready_meal.is_empty()
+			if not ready and not tool.can_time_heat():
+				hud._skin(stove)
+			else:
+				stove.add_theme_stylebox_override("normal",hud._style("164a48" if ready else "6a4029","7cd4bb" if ready else "ffbc72",1))
+		stove.text = label
+	if GameState.last_save_error!=OK:
+		hud.hint.text = tr("暂时无法存档，请检查磁盘。")
+		hud.hint.modulate = Color("ffb5a3")
+	elif opened and not captions.visible:
+		if _seconds >= _notice_until:
+			hud.hint.text = _hint()
+			hud.hint.modulate = Color.WHITE
+		else:
+			hud.hint.modulate.a = clampf((_notice_until-_seconds)/0.35,0.0,1.0)
 
 func _owner_arrived() -> void:
 	cast.owner.alert = false
@@ -177,6 +195,7 @@ func _hint() -> String:
 	return tr("点一位客人听听，或看看前任老板。")
 
 func _notice(value: String) -> void:
+	hud.hint.modulate = Color.WHITE
 	hud.hint.text = value
 	_notice_until = _seconds+3.2
 
@@ -206,7 +225,7 @@ func _hit(point: Vector2) -> String:
 func _unhandled_input(event: InputEvent) -> void:
 	if captions.visible:
 		if event.is_action_pressed("interact"):
-			captions._advance_dialogue()
+			captions.reader.step()
 		return
 	if not opened or get_tree().paused:
 		return
@@ -499,7 +518,9 @@ func _escape() -> void:
 	elif pause.visible:
 		_resume()
 	elif captions.visible:
-		captions._advance_dialogue()
+		if captions.reader.modal:captions.reader.dismiss()
+		elif captions.reader.concealed:captions.reader._conceal(false)
+		else:captions.reader.set_auto(false)
 	elif hud.active.visible or hud.orders.visible:
 		_clear()
 	elif opened:

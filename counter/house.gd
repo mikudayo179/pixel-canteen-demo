@@ -146,17 +146,24 @@ func _update_orders() -> void:
 					status = tr("取餐") if not bar.jobs[tool].ready_meal.is_empty() else tr("制作中")
 				elif shift.carrying==key:
 					status = tr("上菜")
+				var ready: bool = shift.carrying==key or (tool!=null and not bar.jobs[tool].ready_meal.is_empty())
+				var tint := "174746" if ready else ("402f24" if tool==null else "1e3140")
+				if card.get_meta("tint","")!=tint:
+					card.set_meta("tint",tint)
+					card.add_theme_stylebox_override("normal",hud._style(tint,"79dbbb" if ready else ("d3a664" if tool==null else "486576"),1))
+					card.tooltip_text = _name_of(key)+"    /    "+_order_text(key)
 				if GameState.language=="en":
 					card.text = "#%d  %s  ·  %s" % [shift.people.find(key)+1,order.recipe_name,status]
 				else:
 					card.text = "#%d  %s  /  %s  ·  %s" % [shift.people.find(key)+1,_name_of(key),order.recipe_name,status]
 				badges[key].visible = GameState.day_number>1
 				badges[key].value = 100.0*(1.0-order.wait_elapsed/float(data.cast[key].get("patience",120)))
-			elif not heard.has(key) and (not story.note(data.cast[key].id).met or (
-					GameState.relationships.get(data.cast[key].id,0)>=2 and "bond" not in story.note(data.cast[key].id).seen)):
-				_mark(key,"!")
 			else:
-				_mark(key,tr("接单") if shift.orders.has(key) else "•••")
+				var id: String = data.cast[key].id
+				var note := story.note(id)
+				var new_chat: bool = not heard.has(key) and (not note.met or (GameState.relationships.get(id,0)>=2 and "bond" not in note.seen))
+				var verb := tr("接单") if shift.orders.has(key) else tr("交谈")
+				_mark(key,verb+"  •" if new_chat else verb)
 	if hud.orders.visible:
 		_refresh_tickets()
 
@@ -220,6 +227,9 @@ func _restore_seats() -> void:
 	hud.show_actions(true)
 
 func _escape() -> void:
+	if prompt.visible and prompt.reviewing():
+		prompt.reader.dismiss()
+		return
 	if locked:
 		return
 	super()

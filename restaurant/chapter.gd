@@ -41,6 +41,13 @@ func contacts() -> Dictionary:
 			entries.jiang.lines = [263,264,314,315]
 		entries.tao.lines = [60,61,62,63]
 		entries.lin.lines = [392,393,394]
+	# The directory is populated from settled visits, including old first nights.
+	if not run.is_empty():
+		for id in entries.keys():
+			if id=="saeki" and GameState.has_seen_story_event("bar_handover"):continue
+			if id in run.log or GameState.has_seen_story_event("tuesday_end"):continue
+			if id=="lin" and run.tasks.has("serial"):continue
+			entries.erase(id)
 	return entries
 
 func begin() -> void:

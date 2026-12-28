@@ -82,7 +82,7 @@ func _preview_route() -> bool:
 		if not seen.has(id):
 			seen[id] = true
 			await _frames(3)
-			if id=="cinema" and not _check(scene.heading.text=="下午场" and "售票窗" in scene.place.text,"film has started"):return false
+			if id=="cinema" and not _check(scene.flow.page.title=="下午场" and "售票窗" in scene.place.text,"film has started"):return false
 			await _capture("start-"+id)
 		if id=="after_c":
 			var day_label: String = {3:"第七天",4:"后来",5:"后来"}.get(scene.flow.state.line,"第六天")
@@ -101,7 +101,7 @@ func _preview_route() -> bool:
 			last[id] = true
 			if id in ["thursday","cinema","bridge"]:
 				var destination: String = {"thursday":"影院售票窗","cinema":"平桥","bridge":"旧港货栈"}[id]
-				if not _check(destination in scene.hint.text and scene.forward.visible,"branch hint "+id):return false
+				if not _check(destination in scene._arrival_label(scene.flow.automatic_target()) and not scene.hint.visible and scene.forward.visible,"branch hint "+id):return false
 			await _capture("end-"+id)
 		if scene.work.visible and id=="ribs":
 			await _press(scene.objects[[2,0,1][scene.flow.state.seen.size()]])

@@ -40,6 +40,8 @@ func _ready() -> void:
 	lin.seated.connect(_arrived)
 	var hud := $HUD
 	var band: Panel = hud._panel(hud,Rect2(0,0,1152,46),"161929",0)
+	captions.visibility_changed.connect(func():
+		band.visible = not captions.visible or not save_error.text.is_empty())
 	var stamp: String = story.tuesday.quest.time if replay else GameState.time_text()
 	hud._label(band,Rect2(25,0,830,46),19,"ffda9d").text = tr("周三  %s     /     营业前     ·     序列号") % stamp
 	hud._button(band,Rect2(941,5,191,35),tr("返回主菜单") if replay else tr("保存并返回主菜单")).pressed.connect(_title)
@@ -98,6 +100,7 @@ func _memory(number: int, who: String) -> Dictionary:
 	return {}
 
 func _enter_lin() -> void:
+	captions.reader.set_auto(false)
 	step = "arriving"
 	GameState.chime("open")
 	lin.show()
@@ -130,6 +133,7 @@ func _play_memories(resume_warning := false) -> void:
 	captions.play(lines)
 
 func _show_result() -> void:
+	captions.reader.set_auto(false)
 	step = "result"
 	result.show()
 
@@ -142,7 +146,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_leave(true)
 	elif event.is_action_pressed("interact"):
 		if captions.is_playing:
-			captions._advance_dialogue()
+			captions.reader.step()
 		elif meet.visible:
 			_greet()
 		elif result.visible:
@@ -160,6 +164,7 @@ func _title() -> void:
 		story.run.visit_step = "warning" if step=="memory" and captions.current_line==1 and captions.is_playing else step
 		if GameState.save_checkpoint("daytime")!=OK:
 			save_error.text = tr("暂时无法存档，请检查磁盘。")
+			save_error.get_parent().show()
 			return
 	get_tree().change_scene_to_file("res://main_menu.tscn")
 
