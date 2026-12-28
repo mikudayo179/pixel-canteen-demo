@@ -380,6 +380,9 @@ func _talk() -> void:
 	var memory := story.note(profile.id)
 	var words := ""
 	var lines: Array[Dictionary] = []
+	var comeback := ""
+	if not story.early() and shift.assigned.is_empty() and shift.tray.is_empty() and shift.carrying.is_empty():
+		comeback = story.notebook.reply(story.run,profile.id)
 	# Formal events run in saeki.gd. During open service, new tasks take
 	# precedence over a one-time bond line and rotating everyday lines.
 	if key=="owner":
@@ -392,6 +395,8 @@ func _talk() -> void:
 		elif story.run.flags.has("consult_owner") and story.run.get("mainline",{}).get("serial","")=="" and story.run.tasks.has("serial") and "serial" not in memory.seen:
 			words = story.edition.owner_task
 			memory.seen.append("serial")
+		elif comeback!="":
+			words = comeback
 		else:
 			memory.last = (int(memory.last)+1)%remarks.size()
 			words = remarks[memory.last]
@@ -405,7 +410,11 @@ func _talk() -> void:
 	elif profile.id=="jiang" and runtime.has("repaid"):
 		words = "这回我带了两份钱。今天那份，等吃完再给你。"
 	elif profile.id=="guest_green" and GameState.day_number==2 and story.run.get("served_first",false):
+		if story.run.has("notebook"):story.run.notebook.visits["green_stir"] = "heard"
 		words = "昨儿那碗，葱都沉底了。今天我先拌两下。" if story.continuous() else "昨天我第一个来的。今天还是头一个？"
+	elif comeback!="":
+		# Leave any unspoken bond line and rotation for another visit.
+		words = comeback
 	elif not memory.met:
 		words = profile.first
 	elif GameState.relationships.get(profile.id,0)>=2 and "bond" not in memory.seen:
@@ -416,6 +425,11 @@ func _talk() -> void:
 		words = profile.talk[memory.last]
 	if key==featured_seat and feature=="meal_runner" and GameState.minute>1095:
 		words = "下一班就到。这回我可得赶上。"
+	if comeback!="" and words!=comeback:
+		# The repayment, Saeki's task hint and the wrist exchange take priority.
+		if lines.is_empty():
+			lines.append({"id":key,"speaker":_name_of(key),"text":tr(words),"pitch":profile.pitch,"tone":0,"event":""})
+		lines.append({"id":key,"speaker":_name_of(key),"text":comeback,"pitch":profile.pitch,"tone":0,"event":""})
 	memory.met = true
 	memory.day = GameState.day_number
 	runtime.visits[key] = words
@@ -527,6 +541,8 @@ func _go_home() -> void:
 	# A restart opens the story directly and never rebuilds paid tickets.
 	if runtime.get("packed",false) and feature=="apprentice_short" and evening.state.id=="boxes":
 		evening.state.flags.packed = true
+	elif feature=="apprentice_short" and evening.state.id=="boxes" and states.has(featured_seat) and not shift.orders.has(featured_seat):
+		evening.state.flags.short_pantry = true
 	if runtime.has("held") and evening.state.id=="payment":
 		# Same authored fork as a closed kitchen or a daytime read. The ledger
 		# records only the actual sale, never the money under the cup.

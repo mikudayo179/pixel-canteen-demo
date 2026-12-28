@@ -242,6 +242,7 @@ func _skipped(stock: int) -> bool:
 		if not _check("没豆腐" in shop.hud.line.text and not shop.shift.orders.has("violet"),"unavailable dish never turns into a different order"):return false
 	elif not _check(shop.states.is_empty(),"close before anyone arrives"):return false
 	if not await _closing(false):return false
+	if not _check(get_tree().current_scene.flow.matches("short_pantry")==(stock==0),"no ingredients distinct from never served"):return false
 	return _check(not GameState.story.note("apprentice_short").has("packed_day") and GameState.run_completed_orders==0 and GameState.inventory.tofu==stock,"zero deliveries, zero invented payments")
 
 func _read_ahead() -> bool:

@@ -80,7 +80,10 @@ func _enter(id: String, restoring := false) -> void:
 		# The handoff happened at the counter. Don't ask to pack it again.
 		page = page.duplicate(true)
 		page.erase("items")
-		page.lines[0] = "两个年轻人来吃饭。高个子捧着第三盒没动筷子。师傅在家试衣裳，要叫人一眼看出她是带班的。"
+		page.lines[0] = "两个年轻人来吃饭，师傅还在家试衣裳。小的去揭师傅那盒的盖，高个子拿胳膊肘一挡。"
+	elif id=="boxes" and matches("short_pantry"):
+		page = page.duplicate(true)
+		page.lines[0] = "两个年轻人没吃上煎豆腐，店里缺了料。小的把三个空盒套好，说改天叫上师傅再来。"
 	elif id=="eleven" and matches("packed"):
 		page = page.duplicate(true)
 		page.lines[0] = "小徒弟|老板，上回我那份，那俩辣椒你给我搁哪儿了？"

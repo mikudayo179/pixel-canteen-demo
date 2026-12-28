@@ -156,22 +156,16 @@ func _early_table() -> bool:
 	return _check(first!=null and not GameState.story.early(),"manual late shift")
 
 func _check_inbox_faces(device, key: String) -> bool:
-	var portraits: Array = device.feed.find_children("*","Node2D",true,false)
-	var owners := 0
-	for face in portraits:
-		var ok := false
-		match face.role:
-			"owner":
-				owners += 1
-				ok = face.profile.get("id")=="saeki" and face.owner_art and face.owner_art.track.name=="idle_left"
-			"violet":ok = face.lin_art != null
-			"amber":ok = face.jiang_art != null
-			"mint":ok = face.tao_art != null
-			"cook":ok = face.visual != null
-		if not _check(ok,key+" speaker portrait "+face.role):return false
-	if key in ["jiang","tao"]:
-		return _check(owners==2,key+" shows Saeki in the directory and in the conversation")
-	return true
+	var portraits: Array = device.entries["p."+key].find_children("*","Node2D",true,false)
+	if not _check(portraits.size()==1,"one profile "+key):return false
+	var face = portraits[0]
+	if key=="guest_green":return _check(face.identity=="guest_green","green identity")
+	match key:
+		"saeki":return _check(face.profile.id=="saeki" and face.owner_art and face.owner_art.track.name=="idle_left","owner portrait")
+		"lin":return _check(face.lin_art!=null,"Lin portrait")
+		"jiang":return _check(face.jiang_art!=null,"Jiang portrait")
+		"tao":return _check(face.tao_art!=null,"Tao portrait")
+	return _check(face.profile.id==key,"seat independent portrait")
 
 func _new_later() -> void:
 	if checkpoint_line>=0:
@@ -184,12 +178,13 @@ func _new_later() -> void:
 	await _frames(20)
 	await _press(home.links.pc)
 	if not await _until(func():return home.terminal.visible,"new device"):return
-	if not _check(home.device.contacts.has("jiang")== (continuous or route!="A"),"only met contacts"):return
 	await _capture("terminal-home")
-	for key in home.device.contacts:
-		await _press(home.device.contacts[key])
+	var pending: Array = home.device.notes.unread.duplicate()
+	await _press(home.tabs.profile)
+	if not _check(home.device.entries.has("p.jiang")== (continuous or route!="A"),"only met contacts"):return
+	for key in home.device.notes.people:
 		if not _check_inbox_faces(home.device,key):return
-		if key in ["jiang","tao"]:await _capture(key+"-messages")
+	if not _check(pending==home.device.notes.unread,"no directory reads on load"):return
 	for tab in ["quest","stock","profile","inbox"]:
 		await _press(home.tabs[tab])
 		await _capture("terminal-"+tab)

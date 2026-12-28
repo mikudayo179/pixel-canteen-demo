@@ -11,6 +11,81 @@ var report_nodes := []
 const Device = preload("res://home/device.gd")
 var device: Device
 
+var notice: Button
+var light: Panel
+var burst: Array = []
+var delay := 0.45
+var remaining := 0.0
+var clock_check := 0.0
+var last_facts := 0
+
+func _init_notice() -> void:
+	notice = _button(self,Rect2(239,70,674,48),"")
+	notice.hide()
+	notice.pressed.connect(_review)
+	light = _panel(self,Rect2(975,267,10,10),"8ff5c9",0)
+	light.mouse_filter = MOUSE_FILTER_IGNORE
+	move_child(device,-1)
+	move_child(choice,-1)
+	_refresh_notebook()
+
+func _review() -> void:
+	if not terminal.visible and not choice.visible and not leaving:_approach("pc")
+
+func _facts_hash() -> int:
+	return hash([story.run.tasks,story.run.memory,story.run.ledger,story.run.log,story.run.get("mainline"),story.run.get("skipped_meeting"),GameState.has_seen_story_event("serial_met")])
+
+func _refresh_notebook() -> void:
+	last_facts = _facts_hash()
+	device.notes.sync(story)
+	device.refresh_status()
+	_pc_marker()
+
+func _pc_marker() -> void:
+	var pending := _new_message()
+	links.pc.text = ("•  " if pending else "")+tr("电脑")
+	light.visible = pending and not terminal.visible
+
+func _summary(keys: Array) -> String:
+	if keys.size()==1:
+		var key: String = keys[0]
+		if key=="quest":return tr("《序列号》有新进展")
+		if device.section(key)=="profile":return tr("人物档案有更新")
+		return tr("%s 有一则新闲聊") % device._name(device.notes.episodes[key].cast[0])
+	var totals := {"inbox":0,"profile":0,"quest":0}
+	for key in keys:totals[device.section(key)] += 1
+	var words := []
+	if totals.inbox:words.append(tr("%d 则新闲聊")%totals.inbox)
+	if totals.profile:words.append(tr("%d 份人物档案更新")%totals.profile)
+	if totals.quest:words.append(tr("委托有进展"))
+	return "   ·   ".join(words)
+
+func _notify(delta: float) -> void:
+	clock_check -= delta
+	if clock_check<=0:
+		clock_check = 0.5
+		if _facts_hash()!=last_facts:
+			_refresh_notebook()
+			if terminal.visible and not device.notes.fresh.is_empty():
+				_read_note()
+	light.visible = not terminal.visible and _new_message()
+	if terminal.visible or choice.visible or leaving:
+		notice.hide()
+		return
+	delay -= delta
+	if delay<=0 and not device.notes.fresh.is_empty() and target=="":
+		burst = device.notes.fresh.duplicate()
+		notice.text = _summary(burst)+"      "+tr("查看")+"  ›"
+		device.notes.notify(burst)
+		remaining = 4.6
+		_save()
+	# Resolve a click against the visible batch even if the walk to the PC
+	# would take longer than the last few frames of the notice.
+	if target!="pc":remaining = maxf(0,remaining-delta)
+	notice.visible = remaining>0 and target!="pc"
+
+
+
 func _ready() -> void:
 	super()
 	for i in 3:
@@ -28,16 +103,16 @@ func _ready() -> void:
 		outside = _button(strip,Rect2(680,5,214,35),tr("前往街区"))
 		outside.pressed.connect(_leave_home)
 		links.bed.disabled = true
+	if device!=null:
+		_init_notice()
 	elif _new_message():
-		links.pc.text = "• " + (tr("新消息") if story.run.is_empty() else tr("对话记录"))
+		links.pc.text = "• " + tr("新消息")
 		links.pc.modulate = Color("81ffcb")
 	_update_hint()
 
 func _new_message() -> bool:
 	if not story.run.is_empty():
-		for id in story.contacts():
-			if id not in story.mail_read:return true
-		return false
+		return device!=null and not device.notes.unread.is_empty()
 	return GameState.has_seen_story_event("archive_unlocked") and "record" not in story.mail_read
 
 func _leave_home() -> void:
@@ -49,7 +124,7 @@ func _update_hint() -> void:
 	if GameState.last_save_error != OK:
 		return
 	if not story.run.is_empty():
-		hint.text = story.objective()+"    /    "+tr("点击右上角前往街区。") if morning else tr("电脑可查看对话记录与委托。点击床睡到明天。")
+		hint.text = story.objective()+"    /    "+tr("点击右上角前往街区。") if morning else tr("电脑里有闲聊和账本。点击床睡到明天。")
 		return
 	if _new_message():
 		hint.text = tr("电脑收到一封新消息。打开收件箱，查看旧资料。")
@@ -62,6 +137,7 @@ func _update_hint() -> void:
 
 func _process(delta: float) -> void:
 	super(delta)
+	if device!=null:_notify(delta)
 	if terminal.visible:return
 	if PHOTO.has_point(get_local_mouse_position()/3) or links.photo.is_hovered() or (choice.visible and choice.title.text==tr("旧照片")):
 		room.focus = "photo"
@@ -114,7 +190,18 @@ func _arrive() -> void:
 			cook.visual.activity = "pc"
 			cook.look = 1
 			terminal.show()
-			_show_page("inbox")
+			if device!=null:
+				_refresh_notebook()
+				var keys: Array = burst.filter(func(id):return id in device.notes.unread) if remaining>0 else []
+				var direct := not keys.is_empty()
+				if not direct:keys = device.notes.unread.duplicate()
+				device.notes.notify(keys)
+				remaining = 0.0
+				notice.hide()
+				light.hide()
+				device.landing(keys,direct)
+			else:
+				_show_page("inbox")
 			GameState.chime("open")
 		_:
 			return
@@ -169,7 +256,10 @@ func _terminal_visibility() -> void:
 		_update_hint()
 
 func _read_note() -> void:
-	links.pc.text = tr("电脑") if not _new_message() else "• " + tr("对话记录")
+	# New instalments unlocked while the list is in front of the player
+	# get their dots here, never a second toast on closing the lid.
+	if terminal.visible:device.notes.notify(device.notes.fresh.duplicate())
+	_pc_marker()
 	_save()
 
 func _show_page(id: String) -> void:

@@ -334,23 +334,20 @@ func _later() -> void:
 			if not await _until(func():return home.terminal.visible,"open device"):return
 			await _frames(6)
 			if not _check(home.cook.visual.track.name=="use_pc_right","typing behind device"):return
-			var portraits: Array = home.device.contacts.lin.find_children("*","Node2D",true,false)
+			await _press(home.tabs.profile)
+			var portraits: Array = home.device.entries["p.lin"].find_children("*","Node2D",true,false)
 			if not _check(portraits.size()==1 and portraits[0].lin_art and portraits[0].lin_art.track.name=="visit_right","Lin contact reuses her face"):return
 			await _capture("device")
-			await _press(home.device.contacts.jiang)
-			if not _check(home.device.current=="jiang" and "jiang" in GameState.story.mail_read,"read transcript"):return
-			# The contact button and both transcript bubbles are children of feed.
-			var jiang_faces: Array = home.device.feed.find_children("*","Node2D",true,false).filter(func(face):return face.profile.get("id")=="jiang")
-			if not _check(jiang_faces.size()==3 and jiang_faces.all(func(face):return face.jiang_art and face.jiang_art.track.name=="idle_right"),"Jiang portrait and transcript use the same dry outfit"):return
-			await _capture("jiang-device")
-			await _press(home.device.contacts.tao)
-			var tao_faces: Array = home.device.feed.find_children("*","Node2D",true,false).filter(func(face):return face.profile.get("id")=="tao")
-			if not _check(tao_faces.size()==4 and tao_faces.all(func(face):return face.tao_art and face.tao_art.track.name=="idle_left"),"Tao contact and three replies use his empty-handed portrait"):return
-			await _capture("tao-device")
-			await _press(home.device.contacts.saeki)
-			var faces: Array = home.device.feed.find_children("*","Node2D",true,false).filter(func(face):return face.profile.get("id")=="saeki")
-			if not _check(faces.size()==3 and faces.all(func(face):return face.owner_art and face.owner_art.track.name=="idle_left"),"Saeki portrait and two replies"):return
-			await _capture("saeki-device")
+			for id in ["jiang","tao","saeki"]:
+				var key: String = "p."+id
+				var faces: Array = home.device.entries[key].find_children("*","Node2D",true,false)
+				if not _check(faces.size()==1 and faces[0].profile.id==id,"one actual identity "+key):return
+				var art = {"jiang":faces[0].jiang_art,"tao":faces[0].tao_art,"saeki":faces[0].owner_art}[id]
+				if not _check(art and art.track.name==("idle_right" if id=="jiang" else "idle_left"),"dry portrait "+key):return
+				await _press(home.device.entries[key])
+				if not _check(home.device.opened==key and home.device.notes.done(key),"only this profile read "+key):return
+				await _capture(id+"-device")
+				await _press(home.tabs.profile)
 			await _press(home.tabs.quest)
 			await _capture("quest")
 			await _press(home.tabs.stock)

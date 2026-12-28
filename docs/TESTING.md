@@ -139,3 +139,18 @@ New-Item -ItemType Directory -Force -Path $shots
 - immersion B 从新档先经营再续主线。依次测无附加参数、--ask、--trade、--ask --trade。暂歇单独用 --ask 加 --pause=stop、sublet、ask、short 中的一项。--route=C --trade 测赴约。--v1 和 --v2 分开跑，saeki 的 A/B/C 测更早的 tuesday。--line=263、272、408 分别检查汤碗、姓名与冷运箱恢复。--en 检查英文界面，中文主线保持原文。
 - 对照[实机图](ui-review/index.html)检查首单人物、选择上下文、终端遮罩、到账与库存状态、底层点击、关闭焦点。roof 图形模式同时验证票据、选项和两条分支的无 UI 像素。测试以退出码 0、有对应 PASS、无脚本错误为准。roof_walk 是手动场景，单独打开到帧上限不能算通过。
 - 结果与局限看[第二轮报告](Story-Polish.md)。测试只在独立目录写临时存档。自动操作、定位截帧与作者亲自试玩分别记录。
+
+## 第三轮人物与终端
+
+在上面建好的独立工程、独立 user 目录内运行。每组图另建一个空目录。先做导入，实时时段不要加 --fixed-fps。
+
+~~~powershell
+& $g --path "$qa\project" --headless --audio-driver Dummy --fixed-fps 30 res://tests/terminal.tscn
+& $g --path "$qa\project" --headless --audio-driver Dummy --fixed-fps 30 res://tests/evenings.tscn -- --route=B --nochat
+& $g --path "$qa\project" --headless --audio-driver Dummy --fixed-fps 30 res://tests/evenings.tscn -- --route=B --trade --late
+& $g --path "$qa\project" --resolution 1152x648 --audio-driver Dummy --max-fps 30 res://tests/evenings.tscn -- --route=B --live --capture="$qa\live"
+~~~
+
+- terminal 用针对性布景和真实存读测关机、重进、跳读、旧档和保密。图形模式加 --capture 和可选 --en。查 TERMINAL_PASS。要验进程重启，在同一隔离工程先以 --first 启动，再以 --resume 启动，查 RESTART_SAVED 和 RESTART_PASS。
+- evenings 继承 immersion。默认每晚读完并选第一项。--other 改第二项，--ask 与 --trade 组合可达四个结尾。--nochat 不读，--skip 正常阅读但周四周五提前收店，--late 到第九天才打开。查 IMMERSION_PASS、READ 与末尾全日志。--live 原速从新档到回店，再切换免存的周日报价片段，查 LIVE_PASS 和试演前后存档相同。
+- 复核[实机界面](third/index.html)与[分支清单](third/Tests.md)。只在日志无错误、退出成功且有正确终点时计入。

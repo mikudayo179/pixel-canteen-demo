@@ -32,22 +32,18 @@ func paced() -> bool:
 func early() -> bool:
 	return paced() and GameState.day_number==1 and run.get("early",false) == true
 
+const Notebook = preload("res://restaurant/notebook.gd")
+var notebook := Notebook.new()
+
 func contacts() -> Dictionary:
-	var entries: Dictionary = edition.directory.duplicate(true)
-	if paced():
-		if not run.log.has("jiang"):
-			entries.erase("jiang")
-		else:
-			entries.jiang.lines = [263,264,314,315]
-		entries.tao.lines = [60,61,62,63]
-		entries.lin.lines = [392,393,394]
-	# The directory is populated from settled visits, including old first nights.
-	if not run.is_empty():
-		for id in entries.keys():
-			if id=="saeki" and GameState.has_seen_story_event("bar_handover"):continue
-			if id in run.log or GameState.has_seen_story_event("tuesday_end"):continue
-			if id=="lin" and run.tasks.has("serial"):continue
-			entries.erase(id)
+	var entries := {}
+	if run.is_empty():return entries
+	for id in edition.directory:
+		var known: bool = run.log.has(id)
+		if id=="saeki":known = GameState.has_seen_story_event("bar_handover")
+		if id=="lin" and run.tasks.has("serial"):known = true
+		# Old branches need positive evidence too. A seat is never a name.
+		if known:entries[id] = edition.directory[id]
 	return entries
 
 func begin() -> void:
@@ -232,6 +228,7 @@ func restore(data: Dictionary) -> void:
 		# Keep the V4 field for older readers, never reuse a custom name.
 		if not run.is_empty():
 			run.name = tr("陆闻")
+			if run.has("notebook"):Notebook.repair(run)
 			run.page = mini(run.page,edition.prologue.size()-1) if not paced() else run.page
 		# A damaged optional bookmark must not strand the rest of a V4 save.
 		if not run.get("mainline",{}) is Dictionary:

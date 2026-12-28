@@ -577,8 +577,8 @@
     "gestures": {
       "jiang": "readout"
     },
-    "text": "咦，手环怎么灰了？时间还停在七点十二。",
-    "en": "Oh. Why’s my wrist display grey? It still says 7:12.",
+    "text": "咦，怎么灰了？刚才进门的时候还好好的。",
+    "en": "Huh? Why’s it grey? It was fine at the door.",
     "alias": "撑伞的客人"
   },
   {
@@ -708,8 +708,8 @@
     "expressions": {
       "jiang": "迟疑"
     },
-    "text": "营养课上考过这个。头一回见真的。",
-    "en": "We had this on a nutrition test. Never seen it happen before.",
+    "text": "考试那张图，一半白，一半还是清的。就刚才那一下。",
+    "en": "In the exam picture it was half white, half clear. Just like that, a second ago.",
     "alias": "撑伞的客人"
   },
   {
@@ -763,8 +763,8 @@
       "jiang": "愣住",
       "player": "打趣"
     },
-    "text": "你已经弄开了。",
-    "en": "You've already broken it."
+    "text": "我说晚了。",
+    "en": "I should’ve said that earlier."
   },
   {
     "n": 227,
@@ -827,8 +827,8 @@
   {
     "n": 269,
     "who": "cook",
-    "text": "这里刷不了。收现金，或者记账。",
-    "en": "Can't scan here. Cash or a tab."
+    "text": "这儿刷不了。你有现金吗？",
+    "en": "It won’t work in here. Do you have cash?"
   },
   {
     "n": 272,
@@ -1138,8 +1138,8 @@
     "expressions": {
       "saeki": "点头"
     },
-    "text": "修一朝我偏了偏头。",
-    "en": "Saeki tilts his head my way."
+    "text": "修一张口要答，朝我这边偏了偏头。她跟着转过来。",
+    "en": "Saeki starts to answer, then tips his head my way. She turns to me."
   },
   {
     "n": 368,
@@ -1151,8 +1151,8 @@
   {
     "n": 370,
     "who": "cook",
-    "text": "旧读头还在。没接网。",
-    "en": "The old reader’s still here. Offline."
+    "text": "在。那台我用过，没接网。",
+    "en": "Still here. I’ve used it. It’s offline."
   },
   {
     "n": 371,

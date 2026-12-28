@@ -2,6 +2,8 @@
 
 只读本页，再按任务搜一个场名或事件键。新裁定优先，改完同步本页中变化的句子。验证记录留在报告里。
 
+第三轮接续见[可玩稿与实机图](../third/index.html)和[逐集条件](../third/Stories.md)。新增日常待作者审阅。五章入口和四结局不变。终端按本档真实经历开放本机小剧场，不产生联络权限。内容改 restaurant/evenings.json，条件、版本和续读看 restaurant/notebook.gd，住所提示看 home/apartment.gd，目录看 home/device.gd，手空时主动回访看 counter/daily.gd。改了重跑 tests/terminal、evenings 和原分支回归。不要用天数、座位、旧信箱已读或试演替代事件。改主线行首同时核 restaurant/story_directions.json。
+
 主工程运行 `python tools/map_context.py noodles --lines` 可只看一场对白与演出，把 noodles 换成分场键。用 `Select-String -Path docs/immersion/flow.md -Pattern "\bnoodles\b"` 查对应的入口和去向。
 
 ## 作者已定
@@ -18,7 +20,7 @@
 
 - 场次与进出看[逐场索引](map-scenes.md)和[地图关系](../Map-Flow.md)。南门可先备货或营业，赴约回街保留脚下位置。automatic_target 只管实际去向，正常阅读不再常驻下一幕预告。改动后跑 tests/map_links.tscn。
 
-- [第二轮验收](../Story-Polish.md) · [实机对照](../ui-review/index.html) · [阅读规范](../UI-GUIDELINES.md)。首夜、日常与五章共用 counter/reader.gd。空姓名不补标题，跨时空提示短显，thoughts 按原始行号维护。终端仅收已见之人的本地摘记。改文后加跑 tests/reading.tscn，屋顶验两张票不能被选项挡住。以下调整仍待作者试玩。
+- [第二轮验收](../Story-Polish.md) · [实机对照](../ui-review/index.html) · [阅读规范](../UI-GUIDELINES.md)。首夜、日常与五章共用 counter/reader.gd。空姓名不补标题，跨时空提示短显，thoughts 按原始行号维护。首夜现场对白只留在阅读历史。改文后加跑 tests/reading.tscn，屋顶验两张票不能被选项挡住。以下调整仍待作者试玩。
 - 英文名暂用 The Diner Between Floors。主菜单标志见 `restaurant/title_logo.tscn` 和 `assets/brand/`，随语言切换。旧存档目录和文件名保持不变。
 - 最短入口看[32 项与两路实测](service-review.md)，按动机查[每场一句](player-scenes.md)。本地对照影片在 `E:\Game_1205\PlayDriven_a74\验收\index.html`。上次入口中的 214 条和 177 条均为历史版。
 - 做完这一单，再想下一顿。客人同意吃饭、见人、付费、交取饭号分别判断。用餐时不抢按钮。营业里的真交付优先，收店接没做的部分。灶上与托盘均不等于交付，交付也不等于收款。周四加豆腐看开火时有无余料，三只自带饭盒只煎一盘。预订不编造辣椒。借桌不占吧台。提饭人只在交餐时决定拖不拖，杯底钱不并入餐费。

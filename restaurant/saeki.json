@@ -5,12 +5,12 @@
       "Three weeks ago I came to Saeki’s for noodles.\n“Lu Wen, can you cover half a day tomorrow?”"
     ],
     [
-      "昨天，送豆腐的进门就冲我喊。\n“陆闻，明天几板？”",
-      "Yesterday the tofu man called straight to me.\n“Lu Wen, how many trays tomorrow?”"
+      "昨天，送豆腐的隔着窗喊我。\n“陆闻，往后给你留几板？”\n我说两板。他记了个二，没再问老爷子。",
+      "Yesterday the tofu man called through the window.\n“Lu Wen! How many trays should I keep for you from now on?”\nI said two. He wrote it down without checking with Saeki."
     ],
     [
-      "昨晚老爷子问我，以后这店交给我，接不接。\n我算了半宿的账。今早回了他一个字。\n“接。”",
-      "Last night Saeki asked if I’d take over the diner.\nI spent half the night doing sums. This morning I answered.\n“Yes.”"
+      "昨晚老爷子问我，这店接不接。\n算了半宿的账。快睡着了，还在想两板够不够。\n今早我跟他说，接。",
+      "Last night Saeki asked if I’d take the place.\nI did the sums till I dozed off. Would two trays be enough?\nThis morning I said yes."
     ]
   ],
   "handover": [
@@ -37,8 +37,8 @@
     ],
     [
       "cook",
-      "八点半得去拿豆腐。九点吧。",
-      "I’ve got to pick up the tofu at eight thirty. Nine, I’d say."
+      "八点半我得去拿豆腐。九点开。",
+      "I have to pick up the tofu at eight thirty. We open at nine."
     ],
     [
       "owner",
@@ -346,46 +346,27 @@
     ]
   ],
   "owner": [
-    "尝尝汤。上头那层油，吹不凉。",
-    "抹布放着。我手还湿着，顺手的事。",
-    "坐这儿好。你一偷吃豆腐，我就看得见。"
+    "我那碗先别下。你什么时候吃，给我也下一碗。",
+    "把抹布给……算了。给我拿双筷子。",
+    "我也要刚出锅的。你站这儿吃过多少回，让我也尝尝。"
   ],
   "owner_task": "那天我说店里别开。侧门外有块干台，擦干净了。",
   "directory": {
     "lin": {
       "role": "violet",
-      "name": "林澄",
-      "lines": [
-        392,
-        393,
-        394,
-        395
-      ]
+      "name": "林澄"
     },
     "jiang": {
       "role": "amber",
-      "name": "江岚",
-      "lines": [
-        309,
-        310,
-        311,
-        312
-      ]
+      "name": "江岚"
     },
     "tao": {
       "role": "mint",
-      "name": "陶叔",
-      "lines": [
-        54,
-        55,
-        56,
-        58
-      ]
+      "name": "陶叔"
     },
     "saeki": {
       "role": "owner",
-      "name": "佐伯修一",
-      "lines": []
+      "name": "佐伯修一"
     }
   },
   "friday": {
@@ -399,10 +380,10 @@
     "dish": "noodle_soup",
     "first": "上回站在外头，菜单没看清，倒看中了这张凳子。",
     "talk": [
-      "伞放外边了。这回不滴水。",
-      "今天我自己点。"
+      "今天我自己点。您先别说，我看看。上回连菜单都没来得及翻。",
+      "那边也有空位。我还是坐这儿。下雨的时候，玻璃上有两块招牌。"
     ],
-    "bond": "蛋黄留软一点。我想试试，能不能整个儿舀起来。",
+    "bond": "上回蛋黄碰一下就破了。今天我把勺子垫底下，再碰。",
     "budget": 22,
     "patience": 122
   },
@@ -425,8 +406,8 @@
       "first": "我可没提醒你啊。老样子。",
       "talk": [
         "我可没提醒你啊。老样子。",
-        "我看见你数豆腐了。",
-        "今儿下班早。吃完我再坐会儿。"
+        "别问老佐。他说淡了，回头又要舀我的汤。",
+        "借你窗边那块亮地方，行不行？我这儿有个死结，跟了我一路。"
       ],
       "bond": "我在街口就闻着了。还以为老佐又上灶了。",
       "budget": 22,
@@ -443,9 +424,9 @@
       "dish": "noodle_soup",
       "first": "今天不赶时间。慢慢做。",
       "talk": [
-        "今天不赶时间。慢慢做。",
-        "今天可没跑出汗。盐少点。",
-        "门口那把伞谁的？我给往里挪了挪。"
+        "先把你嘴里那口咽了。我又没催你。",
+        "醋给我。嗯，这个瓶子我认得。",
+        "那把伞有个倒钩。我把它转过去了，别又挂你围裙。"
       ],
       "bond": "有个病人问我这儿几点关门。我说你去看看，灶上还冒气就敲门。",
       "budget": 22,
