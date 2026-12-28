@@ -1,6 +1,6 @@
 # 从周三开始的主线与地图核查
 
-2026-12-27 · [地图总表](Story-Map-Audit.md) · [逐场人物与进出](immersion/map-scenes.md) · [实机对照](map-review/index.html) · R186 中文游戏改编稿 · [剧情来源和存档](STORY.md) · [分场数据](../restaurant/mainline.json)
+2026-12-27 · [地图总表](Story-Map-Audit.md) · [六处人物落脚与遮挡复查](map-review/clearance/README.md) · [逐场人物与进出](immersion/map-scenes.md) · [实机对照](map-review/index.html) · R186 中文游戏改编稿 · [剧情来源和存档](STORY.md) · [分场数据](../restaurant/mainline.json)
 
 **现在能读完五章、抵达四种尾声。通关需要新增的可行走地图为 0 张。** [屋顶装卸台](roof/README.md)已接入八个固定横景分场，另有独立试走场景。[佐伯食堂门外与侧门雨棚](entrance/README.md)有正门、侧门干台和末晚反打三个机位。[旧港货栈](depot/README.md)在代理线切换工作区和核账桌，收条跟着原有翻页翻面。
 

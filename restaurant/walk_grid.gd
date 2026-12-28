@@ -49,6 +49,15 @@ func _nearest(point: Vector2, origin: Vector2, reach: float) -> Vector2i:
 				score = cost
 	return best
 
+# Recover only positions physically inside a fixture. The extra two pixels
+# used for routing must not snap a legal keyboard stop on every load.
+func restore_position(point: Vector2, entry: Vector2) -> Vector2:
+	for rect in obstacles:
+		if rect.grow(-2.01).has_point(point):
+			var cell := _nearest(point, point, 0)
+			return grid.get_point_position(cell) if cell.x >= 0 else entry
+	return point
+
 func path(origin: Vector2, destination: Vector2, reach: float) -> PackedVector2Array:
 	if reach > 0 and origin.distance_to(destination) <= reach:
 		return PackedVector2Array([origin])

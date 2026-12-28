@@ -426,8 +426,8 @@ func _stage_map_actors(advancing := false) -> void:
 # re-reading it. Packing food uses the same saved cursor and no shop stock.
 func _show_objects() -> void:
 	var page := flow.page
-	# Keep the left edge clear of the cart, both tickets and Lu Wen on the roof.
-	work.position = Vector2(836,91) if page.shot=="roof" else Vector2(808,92)
+	# Keep the cart and the two passengers by the rear door clear of the panel.
+	work.position = Vector2(836,91) if page.shot=="roof" or flow.state.id=="heads" else Vector2(808,92)
 	var index := flow.pending_item()
 	var packing: bool = page.get("packing",false)
 	item_order.assign([1,2,0] if packing else [0,1])

@@ -120,16 +120,20 @@ func _routes() -> bool:
 	stage._forward()
 	if not _check(theater.uses==2 and theater.shot=="landing","start with both marks"):return false
 	await _frames(9)
+	var clerk = cast.actors.ticket_clerk
+	if not _check(clerk.position.x==16 and clerk.position.y+clerk.crop_bottom==82 and clerk.get_index()<theater.get_node("Glass").get_index(),"clerk stays inside the shifted booth"):return false
 	await _capture("05-two")
 	if not await _until(func():return theater.uses==1,"one mark left"):return false
 	await _capture("06-one")
 	stage._previous()
+	if not _check(cast.actors.ticket_clerk.position.x==34,"rewind to wide booth"):return false
 	if not _check(theater.uses==2 and theater.elapsed>=1.32 and theater.sticker=="pad","previous cancels animation"):return false
 	stage._forward()
 	if not await _until(func():return theater.uses==0,"marks exhausted"):return false
 	if not _check(a.visible and b.visible and theater.sticker=="leg" and not theater.get_node("Pass").visible,"tickets and only one patch"):return false
 	await _capture("07-leg")
 	_open("cinema",2)
+	if not _check(cast.actors.ticket_clerk.position.x==16,"restore at landing"):return false
 	if not _check(theater.uses==0 and theater.sticker=="leg" and not theater.is_processing(),"resume does not spend again"):return false
 	stage._forward()
 	await _frames(8)

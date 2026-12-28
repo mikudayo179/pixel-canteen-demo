@@ -61,6 +61,7 @@ func _run() -> void:
 	for i in 3:
 		await _frames([3,7,10][i])
 		if not _check(room.get_node("Commute").visible and room.zoom==i,"zoom "+str(i)):return
+		if not _check(cast.actors.port_guide.position.x+12<room.TAPE_X,"guide clears the tape"):return
 		await _capture("04-map"+str(i))
 	stage._forward()
 	if not _check(room.zoom==2 and not room.enlarging,"hold"):return

@@ -1,6 +1,7 @@
 extends Node2D
 
 const Pixels = preload("res://counter/pixels.gd")
+const TAPE_X := 289
 var elapsed := 0.0
 var zoom := 0
 var age := 0.0
@@ -139,12 +140,12 @@ func _room(p: Pixels) -> void:
 	p.box(179,66,2,10,"f8b763")
 	p.glow(167,74,46,64,"ffbb583c")
 	# Short tape left by the next viewers.
-	p.box(264,121,52,2,"3b2a39")
-	p.box(264,119,50,3,"ffd179")
-	for i in 16:p.box(265+3*i,119,1,1+i%2,"945142")
-	p.cut(309,112,14,11,"372939",2)
-	p.cut(311,113,10,8,"c76c41",2)
-	p.box(314,115,4,4,"613e48")
+	p.box(TAPE_X,121,52,2,"3b2a39")
+	p.box(TAPE_X,119,50,3,"ffd179")
+	for i in 16:p.box(TAPE_X+1+3*i,119,1,1+i%2,"945142")
+	p.cut(TAPE_X+45,112,14,11,"372939",2)
+	p.cut(TAPE_X+47,113,10,8,"c76c41",2)
+	p.box(TAPE_X+50,115,4,4,"613e48")
 
 func _paper(p: Pixels) -> void:
 	var lift := 3+roundi(2*sin(elapsed*3)+sin(elapsed*5))

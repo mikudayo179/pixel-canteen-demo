@@ -57,6 +57,9 @@ func _run() -> void:
 	if not _check(room.get_node("Locker").visible and not room.get_node("Cable").visible and cast.actors.mei._walking,"remote unit"):return
 	await _frames(29)
 	if not _check(room.get_node("Cable").visible and not room.get_node("Light").visible,"connected"):return
+	var visitor = cast.actors.mei
+	if not _check(visitor.get_parent()==room and room.get_node("Roster").get_index()<visitor.get_index()
+			and visitor.get_index()<room.get_node("Shelf").get_index() and visitor.get_index()<room.get_node("Water").get_index(),"walk behind shelf and both cups"):return
 	await _capture("05-cable")
 	await _frames(22)
 	if not _check(not room.get_node("Locker").visible and not room.get_node("Light").visible,"receipt in transit"):return

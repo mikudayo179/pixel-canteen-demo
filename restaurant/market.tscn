@@ -8,6 +8,9 @@ size = Vector2(256, 104)
 [sub_resource type="RectangleShape2D" id="rack"]
 size = Vector2(100, 250)
 
+[sub_resource type="RectangleShape2D" id="back_wall"]
+size = Vector2(768, 64)
+
 [sub_resource type="RectangleShape2D" id="wall_h"]
 size = Vector2(768, 16)
 
@@ -31,8 +34,8 @@ position = Vector2(576, 480)
 collision_layer = 2
 
 [node name="Top" type="CollisionShape2D" parent="Fixtures"]
-position = Vector2(576, 104)
-shape = SubResource("wall_h")
+position = Vector2(576, 112)
+shape = SubResource("back_wall")
 
 [node name="Bottom" type="CollisionShape2D" parent="Fixtures"]
 position = Vector2(576, 544)

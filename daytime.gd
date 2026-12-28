@@ -114,7 +114,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _route_click(point: Vector2) -> void:
 	if market.visible:
-		if Rect2(436,130,280,124).has_point(point):
+		if Rect2(436,92,280,162).has_point(point):
 			player.walk_to(vendor.position, vendor, MARKET_REACH)
 		elif Rect2(486,458,180,44).has_point(point):
 			player.walk_to(exit_gate.position, exit_gate, 56)

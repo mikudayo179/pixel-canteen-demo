@@ -52,6 +52,7 @@ func present(flow, advancing: bool, cast) -> void:
 	if clerk:
 		clerk.reparent(self,false)
 		move_child(clerk,$Glass.get_index())
+		if shot=="landing":clerk.position.x += Room.LANDING_SHIFT
 		clerk.crop_bottom = 82-int(clerk.position.y)
 	var father = cast.actors.get("saeki")
 	_son = cast.actors.get("minato")

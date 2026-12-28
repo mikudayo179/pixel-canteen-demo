@@ -6,6 +6,11 @@ const SITES := {
 	"home":[Rect2(161,84,225,48), Vector2(274,122), "住所"],
 	"transit":[Rect2(766,84,225,48), Vector2(878,122), "中层换乘站"]
 }
+# Full and harvested racks share a footprint. Keep a walkable row at y=296
+# between the left rack and the neighbor, even with the player hull inflated.
+const RACKS := [Rect2(144,160,348,122),Rect2(656,160,348,122)]
+const STAIR_SIGN := Rect2(504,78,144,30)
+const DOOR := Rect2(488,486,176,82)
 var markers := {}
 var story_button: Button
 var story := GameState.story
@@ -19,16 +24,31 @@ func _draw_weather() -> void:
 
 func _ready() -> void:
 	# Build physical walls before the existing walk grid reads the collision shapes.
+	# Keep the north passage continuous between the wall sign and the top step.
+	var stairs := RectangleShape2D.new()
+	stairs.size = Vector2(104,72)
+	$Map/Merchant/CollisionShape2D.shape = stairs
+	$Map/Merchant/CollisionShape2D.position.y = -5
+	$Map/Merchant/MerchantLabel.position.y = STAIR_SIGN.position.y+2-merchant.position.y
+	var fixtures := StaticBody2D.new()
+	$Map.add_child(fixtures)
+	var areas := RACKS + [DOOR,Rect2(96,80,960,30),
+		Rect2(NEIGHBOR_POSITION-Vector2(13,16),Vector2(26,32))]
 	for key in ["repair","clinic"]:
-		var area: Rect2 = SITES[key][0]
-		var wall := StaticBody2D.new()
-		wall.position = area.get_center() - Vector2(0,16)
+		var site: Rect2 = SITES[key][0]
+		# The shop steps and the pavement in front of the diner meet at y=472.
+		areas.append(site.grow_individual(-5,-4,-5,-50))
+	for area: Rect2 in areas:
 		var collider := CollisionShape2D.new()
 		var bounds := RectangleShape2D.new()
-		bounds.size = area.size - Vector2(10,40)
+		bounds.size = area.size
+		collider.position = area.get_center()
 		collider.shape = bounds
-		wall.add_child(collider)
-		$Map.add_child(wall)
+		fixtures.add_child(collider)
+	# The interaction anchors still identify the ingredients in old saves.
+	# Both aisles (y=144 and y=296) must reach the trays centered at y=228.
+	collect_distance = 88
+	return_distance = 68
 	super()
 	_draw_weather()
 	if story.mainline_available():
@@ -112,6 +132,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _route_click(point: Vector2) -> void:
 	if not market.visible:
+		if STAIR_SIGN.has_point(point):
+			player.walk_to(merchant.position,merchant,MERCHANT_DISTANCE)
+			return
 		for key: String in SITES:
 			if SITES[key][0].has_point(point):
 				player.walk_to(markers[key].position,markers[key],44)
@@ -127,6 +150,8 @@ func _on_arrival(target: Node2D) -> void:
 func _hint_position() -> Vector2:
 	# Keep the door, seal and name visible even on approach from the west.
 	if not market.visible:
+		if player.position.y<170 and _is_near(merchant,MERCHANT_DISTANCE):
+			return Vector2(_usual_hint.x,22)
 		for key in ["home","transit"]:
 			if _is_near(markers[key],52):
 				var x := 404 if key=="home" else 980

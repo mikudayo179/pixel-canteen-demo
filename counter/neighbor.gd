@@ -1,6 +1,7 @@
 extends "res://restaurant/street_actor.gd"
 
 var nearby := false
+var _marker_blocked := false
 var _talking := false
 
 func _init() -> void:
@@ -19,6 +20,10 @@ func wants_rice() -> bool:
 	return GameState.requests.rice_run in ["unaccepted","in_progress"]
 
 func watch_player(point: Vector2) -> void:
+	var blocked := Rect2(position-Vector2(16,56),Vector2(32,50)).has_point(point)
+	if blocked!=_marker_blocked:
+		_marker_blocked = blocked
+		queue_redraw()
 	var distance := position.distance_to(point)
 	if distance > 150 or not is_visible_in_tree():
 		nearby = false
@@ -31,6 +36,6 @@ func _draw() -> void:
 	draw_rect(Rect2(-6,6,12,3),Color("12172788"))
 	draw_rect(Rect2(-7,7,14,1),Color("12172788"))
 	super()
-	if wants_rice():
+	if wants_rice() and not _marker_blocked:
 		draw_rect(Rect2(-1,-18,2,4),Color("ffe49a"))
 		draw_rect(Rect2(-1,-13,2,1),Color("ffe49a"))

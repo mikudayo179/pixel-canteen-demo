@@ -57,6 +57,7 @@ func _run() -> void:
 	await _capture("07-call")
 	stage._forward()
 	if not _check(stage.work.visible and stage.objects[1].disabled and pair.gaze=="turn","door first"):return
+	if not _check(stage.work.get_global_rect().position.x>=278*3 and stage.work.get_global_rect().end.x<=1152,"rear passenger clear of panel"):return
 	await _capture("08-panel")
 	stage._inspect(1)
 	if not _check(stage.flow.state.seen.is_empty(),"no rear first"):return

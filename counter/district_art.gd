@@ -91,34 +91,34 @@ func _north(home: bool) -> void:
 		box(door-1,30,3,2,"eb7350")
 
 func _stairs() -> void:
-	cut(168,35,48,41,"151e2e",3)
-	box(169,36,46,10,"123442")
-	box(170,36,44,1,"7bcdcb")
-	box(172,46,40,28,"162637")
-	for i in 7:
-		var w := 18+i*3
-		var x := 192-floori(w*0.5)
-		var y := 49+i*4
-		box(x,y,w,4,"203949" if i<4 else "2a5361")
-		box(x,y,w,2,"457b83" if i<4 else "659599")
-		box(x,y,w,1,"63a5a8" if i<4 else "9ad6c8")
+	cut(168,26,48,10,"151e2e",2)
+	box(169,27,46,8,"123442")
+	box(170,27,44,1,"7bcdcb")
+	cut(175,53,34,24,"162637",2)
+	for i in 6:
+		var w := 16+i*2
+		var x := 192-w/2
+		var y := 54+i*4
+		box(x,y,w,4,"203949" if i<3 else "2a5361")
+		box(x,y,w,2,"457b83" if i<3 else "659599")
+		box(x,y,w,1,"63a5a8" if i<3 else "9ad6c8")
 		box(x+4+i,y+1,3,1,"396578")
 	for side in [-1,1]:
-		for n in 4:
-			var post: int = 191+side*(12+n*3)
-			box(post,48+n*6,2,9,"234651")
-			box(post,48+n*6,1,9,"5b9697")
-		for i in 12:
-			var x: int = 190+side*(11+i)
-			box(x,46+i*2,4,7,"142936")
-			box(x+1,46+i*2,2,3,"56d9cd")
-			box(x+1,46+i*2,1,2,"b1ffe5")
-		var u: int = 189+side*22
+		for n in 3:
+			var post: int = 191+side*(10+n*2)
+			box(post,55+n*6,2,9,"234651")
+			box(post,55+n*6,1,9,"5b9697")
+		for i in 7:
+			var x: int = 190+side*(9+i)
+			box(x,53+i*3,4,6,"142936")
+			box(x+1,53+i*3,2,4,"56d9cd")
+			box(x+1,53+i*3,1,3,"b1ffe5")
+		var u: int = 189+side*15
 		cut(u,68,6,9,DARK)
 		box(u+1,69,4,6,"41757d")
 		box(u+1,69,4,2,"99f9e2")
 		glow(u+3,71,13,13,"4cead454")
-	box(173,76,38,1,"94d8c7")
+	box(178,77,28,1,"94d8c7")
 
 func _shop(clinic: bool) -> void:
 	var x := 216 if clinic else 45
@@ -205,10 +205,10 @@ func _diner() -> void:
 		box(x,167,8,12+i%2,"254066")
 		box(x+1,168,4,10+i%2,"3c577b")
 		box(x,177+i%2,8,1,"93aaa6")
-	box(162,164,60,4,"452536")
+	box(162,166,60,2,"452536")
 	for i in 15:
-		box(163+i*4,163,3,3,"a04e3a")
-		box(163+i*4,163,3,1,"e7884a")
+		box(163+i*4,165,3,3,"a04e3a")
+		box(163+i*4,165,3,1,"e7884a")
 	for x in [160,217]:
 		cut(x-1,168,8,15,"382035",2)
 		cut(x,169,6,12,"e86c33",2)

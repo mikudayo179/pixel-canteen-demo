@@ -20,6 +20,7 @@ func _run() -> void:
 	if not _capture_dir.is_empty():
 		await _proofs()
 		if not await _layers():return
+	if not await _clearance():return
 	if not await _routes():return
 	if not await _harvest():return
 	if not await _meeting():return
@@ -36,7 +37,7 @@ func _proofs() -> void:
 	var marks := Node2D.new()
 	day.add_child(marks)
 	marks.draw.connect(func():
-		for rect in [NORTH,SOUTH,Rect2(373,273,60,78)]:
+		for rect in [NORTH,District.STAIR_SIGN,SOUTH,Rect2(373,273,60,78)]:
 			marks.draw_rect(rect,Color("ffe499"),false,2)
 		for key in District.SITES:
 			var site: Array = District.SITES[key]
@@ -91,6 +92,47 @@ func _layers() -> bool:
 	vp.queue_free()
 	return true
 
+func _clearance() -> bool:
+	var actor := day.player
+	var start := actor.position
+	_click(Vector2(310,324))
+	var passed := false
+	for tick in 100:
+		await _frames(1)
+		var offset := (actor.position-day.neighbor.position).abs()
+		if offset.x<22 and offset.y<26:return _check(false,"walked through neighbor")
+		if offset.x<4 and not passed:
+			passed = true
+			if not _check(day.neighbor._marker_blocked,"marker clear of passing face"):return false
+			await _capture("14-passing")
+		if not actor.walking():break
+	if not _check(passed and actor.position.x<320,"crossing remains open"):return false
+	Input.action_press("move_up")
+	await _frames(24)
+	Input.action_release("move_up")
+	await _frames(2)
+	if not _check(actor.position.y>=291 and actor.position.y<300,"keyboard stops at rack"):return false
+	for point in [Vector2(318,228),Vector2(830,228),day.neighbor.position,day.canteen_entrance.position]:
+		var free := actor._navigation.restore_position(point,SPAWN)
+		if not _check(point!=free and actor._navigation.restore_position(free,SPAWN)==free,"restore outside fixture "+str(point)):return false
+	actor.position = Vector2(318,228)
+	if not day._save():return false
+	day = await _reload_at_title() as Street
+	if not _check(day and day.player.position.distance_to(Vector2(318,228))<=day.collect_distance
+			and not District.RACKS[0].has_point(day.player.position),"loaded on pavement beside tray"):return false
+	day.player.walk_to(Vector2(576,128))
+	if not await _until(func():return not day.player.walking(),"cross above stairs"):return false
+	var foot := day.player.position
+	if not _check(absf(foot.x-576)<1 and foot.y-18>=District.STAIR_SIGN.end.y and foot.y+18<159,"between sign and stair"):return false
+	await _capture("15-crossing")
+	await _go(day.player,District.STAIR_SIGN.get_center())
+	if not _check(day.market.visible,"sign goes to market"):return false
+	await _frames(20)
+	await _go(day.player,day.exit_gate.position)
+	await _frames(20)
+	day.player.position = start
+	return true
+
 func _routes() -> bool:
 	var start := GameState.minute
 	await _go(day.player,NORTH.get_center())
@@ -133,6 +175,8 @@ func _harvest() -> bool:
 		day.stamina = day.max_stamina
 		await _go(day.player,point)
 		if not _check(point in GameState.harvested and day.collection_spots.get_child_count()==6-GameState.harvested.size(),"harvest "+str(i)):return false
+		for rack in District.RACKS:
+			if not _check(not rack.has_point(day.player.position),"harvest from aisle"):return false
 		if i==3:
 			await _capture("08-partial")
 			var pos := day.player.position
@@ -161,6 +205,7 @@ func _meeting() -> bool:
 	await _go(day.player,SOUTH.get_center())
 	if not _check(day.choice.visible and day.choice.buttons.has("wait_for_lin"),"no side quest needed"):return false
 	var doorstep := day.player.position
+	if not _check(doorstep.y+18<495,"feet on pavement above awning"):return false
 	if not _check(day.get_node("Map/CanteenEntrance/EntranceLabel").text==tr("见林澄") and day.choice.text.text.contains(tr("继续备货")),"door identifies appointment and cancel"):return false
 	await _capture("12-meeting")
 	await _press(day.choice.buttons.wait_for_lin)

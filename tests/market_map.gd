@@ -86,6 +86,18 @@ func _run() -> void:
 	if not _check(seller.track.name=="idle_down","no repeated parcel"):return
 	day = await _reload_at_title()
 	if not _check(day and day.market.visible and GameState.market_stock.rice==0 and not day.market._purchased,"reload sold stock"):return
+	# Recreate a pre-fix save in the gap between the counter and back wall.
+	day.player.position = Vector2(576,128)
+	if not day._save():return
+	day = await _reload_at_title()
+	if not _check(day and day.market.visible and day.player.position==ENTRY and GameState.market_stock.rice==0,"resume clear of awning"):return
+	await _go(day.player,Vector2(400,156))
+	if not _check(day.player.position.x<430,"left aisle accessible"):return
+	await _go(day.player,Vector2(576,124))
+	if not _check(day.prep_panel.visible and day.player.position.y>252,"approach sign from in front"):return
+	_key(KEY_ESCAPE)
+	await _frames(5)
+	await _capture("10-awning")
 	if not _capture_dir.is_empty() and not await _export_layers():return
 	print("MARKET_MAP_PASS ",_assertions," ",GameState.language)
 	_exit(0)

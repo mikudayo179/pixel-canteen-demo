@@ -8,7 +8,7 @@ var gap := 0
 var dusk := false
 
 func _ready() -> void:
-	for key in ["Sky","Hall","Prints","Letter","Roster","Badge","Light","Water","Locker","Cable","Hatch","Shoes","Left","Right","Lace"]:
+	for key in ["Sky","Hall","Prints","Letter","Roster","Shelf","Badge","Light","Water","Locker","Cable","Hatch","Shoes","Left","Right","Lace"]:
 		var part := Pixels.new()
 		part.name = key
 		add_child(part)
@@ -18,6 +18,10 @@ func _ready() -> void:
 func present(row: Dictionary, advancing: bool, visitor) -> void:
 	beat = row.get("station","")
 	mei = visitor
+	# The approach is behind the drinks and in front of the wall roster.
+	if mei and beat=="check":
+		mei.reparent(self,false)
+		move_child(mei,$Shelf.get_index())
 	age = 0.0 if advancing else 9.0
 	dusk = beat in ["lace","quote"]
 	$Sky.queue_redraw()
@@ -100,6 +104,10 @@ func _paint(p: Pixels) -> void:
 			for j in 6:
 				p.box(266,46+j*5,59,3,"283645")
 				p.box(274,46+j*5,1,3,"617181")
+		"Shelf":
+			p.box(251,114,114,12,"342539")
+			p.box(252,114,112,3,"eda667")
+			p.box(255,117,107,5,"925246")
 		"Badge":
 			p.cut(260,87,38,29,"211e32",3)
 			p.cut(262,89,34,24,"c6a776",2)
@@ -209,9 +217,6 @@ func _hall(p: Pixels) -> void:
 	p.cut(5,78,115,9,"312336")
 	p.box(7,79,111,3,"f2b26e")
 	p.box(7,82,111,2,"a86347")
-	p.box(251,114,114,12,"342539")
-	p.box(252,114,112,3,"eda667")
-	p.box(255,117,107,5,"925246")
 
 func _locker(p: Pixels) -> void:
 	p.cut(4,24,114,109,"1d1c30",3)

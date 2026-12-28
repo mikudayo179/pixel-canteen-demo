@@ -1,12 +1,15 @@
 extends "res://counter/pixels.gd"
 
+# Keep the clerk and all three layers of her booth on the same camera offset.
+const LANDING_SHIFT := -18
+
 func _draw() -> void:
 	var close: bool = get_parent().shot=="landing"
 	match name:
 		"Lobby": _lobby(close)
-		"Window": _window(-47 if close else 0)
-		"Glass": _glass(-47 if close else 0)
-		"Board": _board(-47 if close else 0)
+		"Window": _window(LANDING_SHIFT if close else 0)
+		"Glass": _glass(LANDING_SHIFT if close else 0)
+		"Board": _board(LANDING_SHIFT if close else 0)
 		"Stairs": _stairs(close)
 		"Slide": _slide(close)
 		"Scanner": _scanner(close)

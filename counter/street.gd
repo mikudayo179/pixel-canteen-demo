@@ -1,5 +1,6 @@
 extends "res://daytime.gd"
 
+const NEIGHBOR_POSITION := Vector2(403,327)
 const ERRAND := "rice_run"
 @onready var choice := preload("res://counter/choice.gd").new()
 @onready var neighbor := preload("res://counter/neighbor.gd").new()
@@ -19,7 +20,8 @@ func _ready() -> void:
 	for label in $Map.get_children():
 		if label is Label:
 			label.text = tr("菌房") if label.position.x < 500 else tr("旧货棚")
-	neighbor.position = Vector2(403,327)
+	neighbor.position = NEIGHBOR_POSITION
+	neighbor.z_index = 2
 	neighbor.scale = Vector2(2,2)
 	get_node(GameState.world.maps[GameState.world.npcs.neighbor.scene].node).add_child(neighbor)
 	$HUD.add_child(choice)
@@ -32,7 +34,8 @@ func _ready() -> void:
 			spot.queue_free()
 	_show_map(GameState.current_map, true)
 	if GameState.player_position != Vector2.ZERO:
-		player.position = GameState.player_position
+		var entry: Array = GameState.world.maps[GameState.current_map].entry
+		player.position = player._navigation.restore_position(GameState.player_position,Vector2(entry[0],entry[1]))
 	_save()
 
 func _sync_footer() -> void:
