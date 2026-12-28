@@ -86,6 +86,8 @@ func _exit_guest(key: String) -> void:
 	var person := cast[key]
 	if states[key] not in ["door","walking"]:
 		seated = maxi(0,seated-1)
+	if states[key] in ["waiting","rated"] and not person.standing:
+		person.rise_from_stool()
 	states[key] = "gone"
 	cast.erase(key)
 	person.leaving = true
@@ -214,6 +216,7 @@ func _restore_seats() -> void:
 		var at_door: bool = states[key]=="door"
 		var x: float = 38 if at_door else bar.seats[shift.seat_index(key)]
 		_add_person(key,Vector2(x,90 if key=="amber" else 88),true)
+		if not at_door:cast[key].position.y = cast[key].stool_height()
 		cast[key].standing = at_door
 		if states[key]=="walking":
 			states[key] = "waiting"

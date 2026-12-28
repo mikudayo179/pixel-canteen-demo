@@ -22,6 +22,10 @@ var role := ""
 var profile := {}
 var pose := Pose.IDLE
 var guest := false
+var at_counter := false
+var aisle_depth := 0
+var _seat_end := 0.0
+var _rising: RefCounted
 var standing := false
 var leaving := false
 var destination := 0.0
@@ -76,11 +80,26 @@ func setup(key: String, data: Dictionary, at: Vector2, customer := false, outfit
 		texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 
 func move_to(x: float, via := Vector2.ZERO) -> void:
+	if at_counter:
+		_seat_end = maxf(position.x,x)
 	_corner = via
 	destination = x
 	pose = Pose.WALK
 
+# Returning customers have no first-night stage cue to get up. Only the
+# departing sprite waits for its own clip. The ticket is already released.
+func rise_from_stool() -> void:
+	for art in [lin_art,jiang_art,tao_art]:
+		if art:
+			_rising = art.track
+			_rising.select("rise",true)
+			return
+
 func _process(delta: float) -> void:
+	if _rising:
+		queue_redraw()
+		if not _rising.advance(delta):return
+		_rising = null
 	var before := position
 	moment += delta
 	if pose == Pose.WALK:
@@ -97,7 +116,7 @@ func _process(delta: float) -> void:
 			pose = Pose.IDLE
 			look = 0
 			if guest and not leaving:
-				position.y = 88 if role != "amber" else 90
+				position.y = stool_height()
 				seated.emit()
 			else:
 				reached.emit()
@@ -117,11 +136,23 @@ func _process(delta: float) -> void:
 		owner_art.update(self,delta,dx,pose==Pose.WALK,pose==Pose.TURN_AWAY)
 	elif diner_art:
 		diner_art.update(self,delta,dx,pose==Pose.WALK,pose==Pose.EAT)
+	if at_counter:
+		var x := position.x + (diner_art._draw_x if diner_art else 0.0)
+		var outgoing := destination<_seat_end
+		aisle_depth = preload("res://counter/countertop.gd").aisle_depth(x,_seat_end,outgoing) if pose==Pose.WALK else 0
+		z_index = aisle_depth
 	queue_redraw()
+
+func stool_height() -> int:
+	# The Friday and Thursday visits don't use the original night’s slots.
+	if jiang_art:return 90
+	if lin_art or tao_art:return 88
+	return 90 if role=="amber" else 88
 
 func _draw() -> void:
 	if profile.is_empty():
 		return
+	if aisle_depth:draw_set_transform(Vector2(0,aisle_depth))
 	var walking := pose == Pose.WALK
 	var bob := roundi(absf(sin(_step))*2) if walking else int(sin(moment*2)>0.6)
 	var sip := pose == Pose.EAT and fmod(moment,3.7)<1.15
@@ -139,7 +170,7 @@ func _draw() -> void:
 	elif owner_art:
 		owner_art.draw_body(self)
 	elif diner_art:
-		diner_art.draw(self,show_meal)
+		diner_art.draw(self,show_meal,aisle_depth)
 	elif lin_art:
 		if lin_art.on_floor():
 			cut(-16,79,32,4,"19132088")
@@ -147,7 +178,7 @@ func _draw() -> void:
 			_draw_meal(lin_art.bowl_position(moment))
 		lin_art.draw_body(self)
 	elif jiang_art:
-		draw_set_transform(Vector2(0,jiang_art.entrance_offset(position.x)))
+		draw_set_transform(Vector2(0,aisle_depth+jiang_art.entrance_offset(position.x)))
 		if jiang_art.on_floor():
 			cut(-16,79,32,4,"19132088")
 		if show_meal:
@@ -157,7 +188,7 @@ func _draw() -> void:
 	elif tao_art:
 		# Two pixels between the doorway and this diner's floor.
 		if tao_art.track.name=="enter_right":
-			draw_set_transform(Vector2(0,roundi(clampf((position.x-28)/14.0,0,2))))
+			draw_set_transform(Vector2(0,aisle_depth+roundi(clampf((position.x-28)/14.0,0,2))))
 		if tao_art.on_floor():
 			cut(-17,79,34,4,"19132088")
 		if show_meal:
@@ -167,12 +198,12 @@ func _draw() -> void:
 	else:
 		if walking or standing:
 			_legs()
-		draw_set_transform(Vector2(0,-bob))
+		draw_set_transform(Vector2(0,aisle_depth-bob))
 		_coat(gesture)
 		if guest and not standing and not walking and not leaving:
 			draw_set_transform(Vector2.ZERO)
 			_sitting(sip,gesture)
-		draw_set_transform(Vector2(_gaze*2,-bob+int(sip)))
+		draw_set_transform(Vector2(_gaze*2,aisle_depth-bob+int(sip)))
 		_head()
 		draw_set_transform(Vector2.ZERO)
 	if show_meal and not diner_art and not lin_art and not jiang_art and not tao_art:

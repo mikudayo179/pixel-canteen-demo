@@ -4,6 +4,12 @@ const TOOLS := ["wok", "grill", "pot", "prep"]
 const CENTERS := [302, 334, 366, 276]
 # Arrival order runs from the far end to the door. The aisle stays open.
 const SEATS := [250, 192, 134]
+# Stand up at the stool, pass in front of its base (y=173), and meet
+# the threshold at x=55. Incoming and outgoing guests use different depths.
+static func aisle_depth(x: float, seat: float, outgoing: bool) -> int:
+	var clearance := minf(x-55.0,seat-x)
+	return roundi(clampf(clearance/44.0,0.0,1.0)*(31 if outgoing else 21))
+
 var seats := SEATS.duplicate()
 var jobs := {}
 var highlighted := ""

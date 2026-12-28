@@ -51,6 +51,7 @@ var _runtime: Dictionary
 var _dialogue: Control
 var _seat_x := 0.0
 var _leaving := false
+var _was_seated := false
 var _last_x := 0.0
 var _draw_x := 0.0
 var _draw_y := 0
@@ -108,7 +109,7 @@ func _depart(actor, dx: float) -> void:
 		_seat_x = actor.position.x-dx
 		_last_x = _seat_x
 	var x: float = actor.position.x
-	if track.name=="walk_right" or _seat_x<100.0:
+	if actor.standing or track.name=="walk_right" or _seat_x<100.0:
 		_seat_x = 0.0
 	else:
 		var path: float = _seat_x-actor.destination
@@ -197,10 +198,17 @@ func update(actor, delta: float, dx: float, walking: bool, eating: bool) -> void
 		if not is_zero_approx(dx):_walk("walk_right" if dx>0 else "walk_left",absf(dx))
 		return
 	if actor.standing:
+		# A takeaway is collected before the guest leaves. Never replay
+		# getting up on departure or when restoring a standing customer.
+		if _was_seated:
+			track.select("rise")
+			if not track.advance(delta):return
+			_was_seated = false
 		if _perform("stand",delta):return
 		track.select("idle")
 		track.advance(delta)
 		return
+	_was_seated = true
 	if eating and actor.dish!="":
 		if actor.delivery and actor.delivery.transferring(actor.get_instance_id()):
 			track.select("wait")
@@ -231,8 +239,8 @@ func bowl_position() -> Vector2:
 	var at: Array = track.clip.bowl[track.index]
 	return Vector2(at[0],at[1])
 
-func draw(actor: Node2D, show_meal: bool) -> void:
-	actor.draw_set_transform(Vector2(roundf(_draw_x),_draw_y))
+func draw(actor: Node2D, show_meal: bool, depth: int) -> void:
+	actor.draw_set_transform(Vector2(roundf(_draw_x),_draw_y+depth))
 	if not track.clip.has("support") or track.clip.support[track.index]==79:
 		actor.cut(-16,79,32,4,"19132088")
 	if _can_eat and show_meal:actor._draw_meal(bowl_position())

@@ -32,11 +32,11 @@ func _run() -> void:
 	if not _folder.is_empty():
 		DirAccess.make_dir_recursive_absolute(_folder)
 		RenderingServer.frame_post_draw.connect(_record_frame)
-	if not _check_models():return
+	if not _check_models() or not _returning_guests():return
 	for n in 4:
 		await _open(n)
 		if not await _service():return
-	if not await _extras():return
+	if not await _extras() or not await _crossing():return
 	print("DINERS_PASS ",_assertions," checks ",_visited," visits ",_count)
 	_exit(0)
 
@@ -56,6 +56,7 @@ func _check_models() -> bool:
 func _motion(id: String, seat: int, hz: int) -> bool:
 	var actor := Room.ActorScene.instantiate() as Room.Person
 	actor.setup("amber",{"id":id},Vector2(28,86),true)
+	actor.at_counter = true
 	var art := actor.diner_art
 	var track := art.track
 	var positions := []
@@ -66,11 +67,13 @@ func _motion(id: String, seat: int, hz: int) -> bool:
 		actor._process(1.0/hz)
 		if positions.is_empty() or positions.back()!=track.name:positions.append(track.name)
 		if track.name=="walk_right":
+			if absf(actor.position.x-134)<8 and seat>134:
+				aligned = aligned and actor.aisle_depth>=18 and actor.z_index>0
 			var phase := (actor.position.x-28)*16.0/58.0+14.0
 			var error := fposmod(phase-track.index,16.0)
 			aligned = aligned and (error<1.001 or error>15.999)
 		else:
-			aligned = aligned and is_equal_approx(actor.position.x,float(seat)) and actor.position.y+art._draw_y==88
+			aligned = aligned and actor.aisle_depth==0 and is_equal_approx(actor.position.x,float(seat)) and actor.position.y+art._draw_y==88
 		if track.name=="wait_right":break
 	var expected := ["walk_right","sit_right"]
 	if id=="regular_brown":expected.append("brim_right")
@@ -82,13 +85,62 @@ func _motion(id: String, seat: int, hz: int) -> bool:
 		actor._process(1.0/hz)
 		var x := actor.position.x+art._draw_x
 		if track.name!=positions.back():positions.append(track.name)
-		if track.name=="rise_right":aligned = aligned and is_equal_approx(x,float(seat))
+		if track.name=="rise_right":aligned = aligned and actor.aisle_depth==0 and is_equal_approx(x,float(seat))
 		if track.name=="walk_left":visible[track.cell] = true
 		aligned = aligned and x<=previous+0.001 and previous-x<=140.0/hz
 		previous = x
 		if actor.position.x==18:break
 	actor.free()
 	return _check(aligned and positions==expected and is_equal_approx(previous,18.0) and visible.size()>=12,"motion %s x%d %d Hz"%[id,seat,hz])
+
+# Service rotations put Lin and Jiang in different slots from the first night.
+func _returning_guests() -> bool:
+	for row in [["lin","amber",88],["jiang","violet",90],["tao","mint",88]]:
+		var guest := Room.ActorScene.instantiate() as Room.Person
+		guest.setup(row[1],{"id":row[0]},Vector2(28,86),true)
+		guest.at_counter = true
+		guest.move_to(192)
+		for i in 111:guest._process(1.0/30)
+		var art = guest.lin_art if guest.lin_art else (guest.jiang_art if guest.jiang_art else guest.tao_art)
+		var good := guest.position==Vector2(192,row[2]) and guest.aisle_depth==0
+		guest.rise_from_stool()
+		guest.leaving = true
+		guest.move_to(18)
+		for i in 8:guest._process(1.0/30)
+		good = good and art.track.name.begins_with("rise") and guest.position.x==192 and guest.aisle_depth==0
+		for i in 100:guest._process(1.0/30)
+		good = good and guest.position.x==18 and guest.aisle_depth==0
+		guest.free()
+		if not _check(good,"returning guest gets up before moving "+row[0]):return false
+	for id in ["meal_runner","fan_box"]:
+		var guest := Room.ActorScene.instantiate() as Room.Person
+		guest.setup("mint",{"id":id},Vector2(250,88),true)
+		guest._process(0.03)
+		guest.standing = true
+		guest._process(0.03)
+		var rose := guest.diner_art.track.name=="rise_right"
+		for i in 20:guest._process(0.03)
+		guest.leaving = true
+		guest.move_to(18)
+		guest._process(0.03)
+		var left := guest.diner_art.track.name=="walk_left"
+		guest.free()
+		if not _check(rose and left,"no second rise after pickup "+id):return false
+	return true
+
+func _crossing() -> bool:
+	await _open(0)
+	if not await _until(func():return daily.seated==3,"all stools occupied"):return false
+	await _frames(42)
+	var guest := daily.cast.mint
+	daily.hud.hide()
+	daily._exit_guest("mint")
+	for key in ["amber","violet"]:
+		var seated := daily.cast[key]
+		if not await _until(func():return guest.position.x+guest.diner_art._draw_x<=seated.position.x,"passes "+key):return false
+		if not _check(guest.z_index>seated.z_index and guest.aisle_depth>=26 and seated.aisle_depth==0,"near side of occupied stool "+key):return false
+		await _capture("cross-"+key)
+	return await _until(func():return not is_instance_valid(_subjects.mint),"clears doorway")
 
 func _open(n: int, mode := "") -> void:
 	_tracking = false

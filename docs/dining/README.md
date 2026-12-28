@@ -1,5 +1,7 @@
 # 07　佐伯食堂内场、窗桌与水槽
 
+[进出、落座与起身实机对照](motion/README.md)
+
 《吧台故事》 · R186 · [地图总表](../Mainline-Maps.md) · [正门与侧门](../entrance/README.md) · [剧情依据](../STORY.md)
 
 | [无字构图](01-composition.png) | [实机对白与人物](02-overlay.png) |

@@ -52,7 +52,7 @@ func _run() -> void:
 	prop = stage.get_node("Stage/Prop")
 	if not _capture_dir.is_empty():
 		await _plates()
-	if not await _support():return
+	if not await _support() or not await _aisle():return
 	if not await _service():return
 	if not await _dishes():return
 	if not await _window():return
@@ -136,6 +136,31 @@ func _save_layer(port, part, key: String) -> void:
 	var frame: Image = port.get_texture().get_image()
 	_check(frame.get_used_rect().has_area() and frame.save_png(_capture_dir.path_join("layers/"+key+".png"))==OK,"layer "+key)
 	part.hide()
+
+func _aisle() -> bool:
+	_open("partner",7)
+	stage._show_scene(true)
+	var mate = cast.actors.wei_partner
+	if not await _until(func():return mate.position.x>=crew.actors.wei.position.x,"reach occupied stool"):return false
+	if not _check(mate.position.y>=108,"partner walks in front of Wei"):return false
+	stage.ui.hide()
+	await _capture("37-passing")
+	if not await _until(func():return not mate._walking,"reach middle stool"):return false
+	if not _check(mate.position==Vector2(192,88) and mate.track.name=="sit_right","sit on original seat"):return false
+	stage.ui.show()
+	await _capture("38-sitting")
+	_open("partner",7)
+	if not _check(not cast.actors.wei_partner._walking and cast.actors.wei_partner.position==Vector2(192,88),"rewind stays seated"):return false
+	_open("stop")
+	stage._show_scene(true)
+	var runner = cast.actors.meal_runner
+	if not await _until(func():return runner.position.x<=134,"reach end stool"):return false
+	if not _check(runner.position.y>=104 and runner.visible,"runner and cases clear stool"):return false
+	stage.ui.hide()
+	await _capture("39-cases")
+	stage.ui.show()
+	_open("stop")
+	return _check(not cast.actors.meal_runner.visible,"rewind does not replay exit")
 
 func _support() -> bool:
 	var bar = stage.bar.get_node("Counter")

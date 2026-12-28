@@ -23,6 +23,8 @@ var _target := 0.0
 var _walking := false
 var _depart := false
 var _travel := 0.0
+var _floor_y := 0.0
+var _aisle_end := 0.0
 var _left := false
 var _hold := false
 var _sit_first := false
@@ -74,6 +76,8 @@ func play(row: Dictionary, at: Vector2, body: String, left: bool, advancing := f
 	_hold = _hold or identity in row.get("hold",[])
 	_sit_first = advancing and pose=="seat" and identity in row.get("sit_first",[]) and track.view.events.has("sit")
 	_target = at.x
+	_floor_y = at.y
+	_aisle_end = 0.0
 	var steps: int = row.get("steps",{}).get(identity,0)
 	if advancing and identity in row.get("enter_from",{}):
 		steps = int(_target)-row.enter_from[identity]
@@ -82,6 +86,8 @@ func play(row: Dictionary, at: Vector2, body: String, left: bool, advancing := f
 		scale.x = signi(steps)
 		position.x -= steps
 		_travel = position.x
+		if row.get("stage","") in ["old_workmates","rush_out"]:
+			_aisle_end = maxf(_target,position.x)
 	var stride := pose+"_walk"
 	if not track.view.events.has(stride):stride = "walk_right"
 	if _walking:track.select(stride,true)
@@ -103,6 +109,9 @@ func _process(delta: float) -> void:
 		var last := position.x
 		_travel = move_toward(_travel,_target,delta*track.clip.stride*1000.0/track.period)
 		position.x = roundf(_travel)
+		if _aisle_end:
+			# Move the hand anchor too, so the two lunch stacks follow the runner.
+			position.y = _floor_y + preload("res://counter/countertop.gd").aisle_depth(position.x,_aisle_end,_depart)
 		track.advance(delta,absf(position.x-last))
 		if is_equal_approx(position.x,_target):
 			_walking = false
@@ -144,7 +153,7 @@ func across_table(back: Texture2D, front: Texture2D) -> void:
 	add_child(_front)
 
 func _draw() -> void:
-	if crop_bottom==0 and pose in ["stand","haul","desk","bench","hook"]:
+	if crop_bottom==0 and ((_walking and _aisle_end>0) or pose in ["stand","haul","desk","bench","hook"]):
 		draw_rect(Rect2(-12,78,24,2),Color("160f2780"))
 	var region := track.region()
 	if crop_bottom>0:region.size.y = minf(region.size.y,crop_bottom-_offset.y)

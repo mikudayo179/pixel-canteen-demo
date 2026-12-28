@@ -109,6 +109,7 @@ func _add_person(key: String, at: Vector2, guest := false) -> void:
 	person.name = key
 	cast[key] = person
 	if guest:
+		person.at_counter = true
 		$Stage/Diners.add_child(person)
 		person.seated.connect(_seated)
 	else:
