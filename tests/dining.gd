@@ -52,6 +52,7 @@ func _run() -> void:
 	prop = stage.get_node("Stage/Prop")
 	if not _capture_dir.is_empty():
 		await _plates()
+	if not await _support():return
 	if not await _service():return
 	if not await _dishes():return
 	if not await _window():return
@@ -135,6 +136,48 @@ func _save_layer(port, part, key: String) -> void:
 	var frame: Image = port.get_texture().get_image()
 	_check(frame.get_used_rect().has_area() and frame.save_png(_capture_dir.path_join("layers/"+key+".png"))==OK,"layer "+key)
 	part.hide()
+
+func _support() -> bool:
+	var bar = stage.bar.get_node("Counter")
+	for row in [["no_wash",2,"minato"],["qiu",1,"qiu"],["ribs",0,"wei_partner"],
+			["dumpling",1,"open_collar"],["name",3,"minato"],["payment",7,"meal_runner"],
+			["uniform",0,"reader_clerk"],["uniform",1,"fan_box"],["talk",1,"courier"]]:
+		_open(row[0],row[1],{"lent":true})
+		var guest = cast.actors[row[2]]
+		var view: Dictionary = guest.track.view
+		var sole := int(guest.position.y)+int(view.foot[1])-int(view.origin[1])
+		if not _check(sole>=160 and sole<=174,"boots on the aisle floor "+row[0]+str(row[1])):return false
+		if row[0]=="no_wash":
+			for x in bar.seats:
+				if not _check(absf(guest.position.x-x)>16,"standing clear of the stool"):return false
+			await _capture("35-standing")
+			stage.ui.hide()
+			await _capture("36-floor")
+			stage.ui.show()
+			stage._previous()
+			if not _check(cast.actors.minato.position==guest.position,"same place after rewind"):return false
+	_open("eleven")
+	for guest in crew.actors.values():
+		if not _check(int(guest.position.x) in bar.seats,"crew seats follow the gap"):return false
+	_open("dumpling",3)
+	for actor in cast.actors.values():
+		if not _check(int(actor.position.x) in bar.seats,"shared plate has both stools"):return false
+	_open("boxes",0)
+	if not _check(room_view.side_chairs.size()==6,"two apprentices and four fans have seats"):return false
+	_open("boxes",3)
+	if not _check(room_view.side_chairs.size()==4,"standing apprentices free their seats"):return false
+	_open("uniform",2,{"lent":true})
+	if not _check(room_view.side_chairs.size()==1 and room_view.get_node("WindowTable").is_visible_in_tree()
+		and room_view.get_node("Stools").is_visible_in_tree(),"late guest has a seat, overturned stools stay on the table"):return false
+	_open("after_b",2)
+	if not _check(room_view.get_node("Water").position.y==room_view.get_node("WindowTable").position.y
+		and cast.actors.advance_guest.position.y+54==room_view.get_node("Seats").position.y+110,"window table, water and guest stay together"):return false
+	_open("rent")
+	var vendor = cast.actors.frozen_vendor
+	if not _check(vendor.position.y+vendor.track.view.foot[1]-vendor.track.view.origin[1]==147,"door measurement reaches the sill"):return false
+	_open("no_wash",2)
+	return _check(bar.seats==bar.SEATS and room_view.side_chairs.is_empty()
+		and room_view.get_node("Seats").position.y==0,"restore ordinary bar without special furniture")
 
 func _service() -> bool:
 	_open("reader",99,{"read":true},[0])

@@ -24,18 +24,14 @@ func _draw() -> void:
 	if _layout in ["turn_over","claim_line","claim_return"]:
 		for actor in actors.values():_depot_insert(int(actor.position.x))
 	if _layout in ["account_pair","rush_out","cash_table"]:
-		_table(237,108,27)
-		box(246,118,6,31,DARK)
-		box(247,119,3,29,"9d654c")
-		cut(263,119,31,6,DARK,2)
-		box(265,120,27,3,"aa4936")
-		box(276,125,5,24,DARK)
-		box(266,139,24,2,"cf935a")
-	if _layout in ["inspection","takeout"]:
-		var threshold := 151 if _layout=="inspection" else 157
-		cut(threshold-16,126,33,9,DARK,2)
-		box(threshold-15,127,31,5,"513947")
-		box(threshold-14,132,29,1,"bd7654")
+		# Use the right-hand stool, keeping the cup at the guest's hand.
+		_table(208,125,27)
+		box(217,135,6,37,DARK)
+		box(218,136,3,35,"9d654c")
+	if _layout=="route":
+		_tray(134,131)
+	if _layout in ["account","account_pair","rush_out","cash_table"]:
+		_tray(192,135)
 	if _layout in ["supper","share"]:
 		var x := int(actors.ahe.position.x)-25
 		_table(x-12,109,24)
@@ -58,6 +54,12 @@ func _depot_insert(x: int) -> void:
 	box(x-30,105,61,24,"52414a")
 	box(x-30,106,61,2,"806155")
 	cut(x-19,124,39,4,"2b2331",2)
+
+# A tray on the spare stool keeps the objects at the hand's height.
+func _tray(x: int, y: int) -> void:
+	cut(x-20,y-1,40,141-y,DARK,2)
+	box(x-19,y,38,139-y,"884134")
+	box(x-18,y,36,2,"e7a15d")
 
 func _table(x: int, y: int, width: int) -> void:
 	cut(x-1,y-1,width+2,13,DARK,2)
@@ -178,7 +180,9 @@ func show_line(flow, prop: Node2D, detail: bool, advancing := false) -> void:
 			prop.position = Vector2(241,97)
 		"doorstep":
 			prop.position.x = 290
-		"arrival","loaded","route","seated","bar","collars","twoplates","shoulders":
+		"arrival":prop.position.x = 148
+		"route":prop.position = Vector2(134,130)
+		"loaded","seated","bar","collars","twoplates","shoulders":
 			prop.position.x = 176
 	for id in actors:
 		if id=="saeki":continue

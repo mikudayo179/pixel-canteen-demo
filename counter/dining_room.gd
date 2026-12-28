@@ -13,8 +13,11 @@ func _draw() -> void:
 		"Board":_board(179)
 		"Sink":_basin()
 		"Seats":
-			_chair(134,110 if d.close_view else 142)
-			_chair(250,110 if d.close_view else 142)
+			if d.side_chairs.is_empty():
+				_chair(134+d.TABLE_SHIFT,110 if d.close_view else 142)
+				_chair(250+d.TABLE_SHIFT,110 if d.close_view else 142)
+			else:
+				for seat in d.side_chairs:_chair(seat.x,seat.y)
 		"WindowTable":_table(150,92 if d.close_view else 123,85)
 		"Stools":
 			for x in [176,210]:

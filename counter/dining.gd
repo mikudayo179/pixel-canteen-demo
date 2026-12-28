@@ -2,12 +2,15 @@ extends Node2D
 
 # Two inserts in the existing room. No persistent state: reconstruct the
 # furniture, hands and dishes even on a backwards jump or a restored choice.
+const StoryActor = preload("res://counter/story_actor.gd")
 const Room = preload("res://counter/dining_room.gd")
 const Items = preload("res://counter/dining_items.gd")
 const FIXTURES := ["Bay","Aisle","Shutter","Rack","Sink","Board","Seats","Stools","WindowTable"]
 const ITEMS := ["Uniform","Spatulas","Water","Shoes","Meals","Seeds","Packing","Menu","Dish","Spill"]
 const PAN := 100
 const TABLE_SHIFT := -98
+const WINDOW_DROP := 16
+const CHAIR_CENTER := Vector2i(0,54)
 const BASIN_SHIFT := 244
 const MINATO_X := 304
 var annex := preload("res://counter/annex.gd").new()
@@ -20,6 +23,7 @@ var seeds := 0
 var packed := 0
 var turned := false
 var close_view := false
+var side_chairs: Array[Vector2i] = []
 
 func _ready() -> void:
 	annex.name = "Annex"
@@ -28,7 +32,7 @@ func _ready() -> void:
 		var part: Node2D = Room.new() if key in FIXTURES else Items.new()
 		part.name = key
 		add_child(part)
-		if key in ["WindowTable","Seats","Meals","Stools","Uniform","Menu","Seeds"]:
+		if key in ["WindowTable","Meals","Stools","Uniform","Menu","Seeds"]:
 			part.position.x = TABLE_SHIFT
 		if key=="Sink":part.position.x = BASIN_SHIFT
 		if key=="Spill":
@@ -46,13 +50,17 @@ func _reset() -> void:
 	packed = 0
 	turned = false
 	close_view = false
+	side_chairs.clear()
 	for key in FIXTURES+ITEMS:
+		get_node(key).position.y = 0
 		get_node(key).hide()
 		get_node(key).queue_redraw()
 	hide()
 
 func present(stage,flow,cast,chapter,prop) -> void:
 	_reset()
+	var counter = stage.bar.get_node("Counter")
+	counter.seats = counter.SEATS
 	stage.bar.position.x = 0
 	var cook = stage.bar.get_node("Cook")
 	cook.position = Vector2(200,56)
@@ -61,17 +69,34 @@ func present(stage,flow,cast,chapter,prop) -> void:
 	if not stage.bar.visible:return
 	var row: Dictionary = cast.direction(flow)
 	var layout: String = row.get("stage","")
+	# Keep the plate and hand fixed. Pull the stools in for the shared meal.
+	if layout in ["collars","twoplates","shoulders"]:
+		counter.seats = [222,178,134]
 	var actor = cast.actors.get("minato")
 	var last: bool = flow.at_last_line()
 	var seen: Array = flow.state.seen
 	match page:
+		"eleven":
+			if chapter.actors.size()==3:
+				counter.seats = chapter.actors.values().map(func(guest):return int(guest.position.x))
 		"kitchen","rent","sublet":
 			annex.present(page,last)
 			prop.present("",0)
 			show()
 			return
 		"boxes","football","together":
-			# The existing night table sits in front of the original counter.
+			# Use the actual seated positions, including the shift for the apprentices.
+			for fan in cast.actors.values():
+				if fan is StoryActor and fan.pose=="seat":
+					side_chairs.append(Vector2i(fan.position)+CHAIR_CENTER)
+			if page=="boxes":
+				for guest in chapter.actors.values():
+					if not guest.standing:
+						side_chairs.append(Vector2i(guest.position)+CHAIR_CENTER)
+			# The table hides the bar stools. Wei still has his place at the end.
+			counter.seats = [int(chapter.actors.wei.position.x)] if chapter.actors.has("wei") else []
+			$Seats.visible = not side_chairs.is_empty()
+			visible = $Seats.visible
 			if page=="boxes" and not chapter.direction(flow).is_empty():prop.present("",0)
 			return
 		"uniform":
@@ -177,12 +202,20 @@ func present(stage,flow,cast,chapter,prop) -> void:
 	$Shutter.visible = sink or camera=="threshold"
 	$Sink.visible = sink
 	$Board.visible = window and page!="close"
-	$WindowTable.visible = window and layout!="last_stool"
-	$Seats.visible = $WindowTable.visible
+	$WindowTable.visible = window
+	if layout=="last_stool":
+		side_chairs.append(Vector2i(cast.actors.fan_box.position)+CHAIR_CENTER)
+	$Seats.visible = window
 	$Dish.visible = plate in ["basin","rack","tilt"]
 	$Meals.visible = not meals.is_empty()
 	$Seeds.visible = seeds>0
 	if window:
+		# Keep the close-up chair legs on the floor and the cup under the hand.
+		if close_view:
+			for part in [$WindowTable,$Seats,$Meals,$Water]:
+				part.position.y = WINDOW_DROP
+			for guest in cast.actors.values():
+				guest.position.y += WINDOW_DROP
 		stage.bar.position.x = PAN
 		cook.position.x = 121
 		return

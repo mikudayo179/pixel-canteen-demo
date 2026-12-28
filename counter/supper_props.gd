@@ -98,18 +98,19 @@ func _draw() -> void:
 	if _on_shelf:
 		for x in [258,277]:_bundle(x,81)
 	if layout=="freezer":
-		# Low threshold under the boots and two jambs to sight the tape on.
+		# Measure down to the existing sill, not a second raised step.
 		for x in [14,61]:
-			box(x,28,5,107,DARK)
-			box(x+1,28,3,106,"7c4642")
-			box(x+1,28,1,106,"cc8156")
-		box(12,132,57,3,"482836")
-		box(14,132,52,1,"dc9358")
-		box(14,133,52,1,"75433a")
+			box(x,28,5,120,DARK)
+			box(x+1,28,3,119,"7c4642")
+			box(x+1,28,1,119,"cc8156")
+		box(12,147,57,3,"482836")
+		box(14,147,52,1,"dc9358")
+		box(14,148,52,1,"75433a")
 	if layout in ["account","account_pair"] and "meal_runner" in _actors and not _actors.meal_runner._depart:
-		_bundle(172,106)
+		var lid := Vector2i(_actors.meal_runner.position) + Vector2i(23,31)
+		_bundle(lid.x,lid.y)
 		if receipt:
-			box(167,109,14,4,"5b3428")
-			box(168,109,13,3,"ffd47b")
-			box(177,110,3,2,"b05948")
-			box(170,110,6,1,"a95c30")
+			box(lid.x-5,lid.y+3,14,4,"5b3428")
+			box(lid.x-4,lid.y+3,13,3,"ffd47b")
+			box(lid.x+5,lid.y+4,3,2,"b05948")
+			box(lid.x-2,lid.y+4,6,1,"a95c30")
