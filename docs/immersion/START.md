@@ -4,6 +4,8 @@
 
 第三轮接续见[可玩稿与实机图](../third/index.html)和[逐集条件](../third/Stories.md)。新增日常待作者审阅。五章入口和四结局不变。终端按本档真实经历开放本机小剧场，不产生联络权限。内容改 assets/story/evenings.json，条件、版本和续读看 restaurant/notebook.gd，住所提示看 home/apartment.gd，目录看 home/device.gd，手空时主动回访看 counter/daily.gd。改了重跑 tests/terminal、evenings 和原分支回归。不要用天数、座位、旧信箱已读或试演替代事件。改主线行首同时核 assets/story/story_directions.json。
 
+[住所私信首稿与审读意见](../终端闲聊工作语料/README.md)已归档。远程消息、联络方式和回店回应均待确认与接入，核对现行游戏时仍按上段的本机片段处理。
+
 主工程运行 `python tools/map_context.py noodles --lines` 可只看一场对白与演出，把 noodles 换成分场键。用 `Select-String -Path docs/immersion/flow.md -Pattern "\bnoodles\b"` 查对应的入口和去向。
 
 ## 作者已定
