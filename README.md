@@ -1,8 +1,8 @@
 # 层间食堂 · The Diner Between Floors
 
-**V3.2.1 开发试玩版 · 2026.12.30**
+**V3.2.1 开发试玩版 · 住所私信更新 · 2026.12.30**
 
-[下载 Windows x64 试玩包](https://github.com/mikudayo179/pixel-canteen-demo/releases/download/v3.2.1-playtest.20261230/TheDinerBetweenFloors-V3.2.1-Windows-x64.zip) · [版本说明与校验值](https://github.com/mikudayo179/pixel-canteen-demo/releases/tag/v3.2.1-playtest.20261230) · [美术、音乐与剧本](assets/) · [开发文档](docs/)
+[下载 Windows x64 试玩包（独立存档，推荐）](https://github.com/mikudayo179/pixel-canteen-demo/releases/download/v3.2.1-playtest.20261230.2/TheDinerBetweenFloors-V3.2.1-Mail-fb4dbb3-Windows-x64.zip) · [标准包、版本说明与校验值](https://github.com/mikudayo179/pixel-canteen-demo/releases/tag/v3.2.1-playtest.20261230.2) · [美术、音乐与剧本](assets/) · [开发文档](docs/)
 
 《层间食堂》是一款用 Godot 4.8 制作的像素叙事经营游戏。你扮演陆闻，白天在街区采购、备菜，晚上在吧台接单、掌火、给客人上菜。收店后，在住所的电脑上查看账本、委托和记录。有些客人下次回来时，会提起你上一次替他们做的事。
 
@@ -10,13 +10,16 @@
 
 ## 开始游戏
 
-**Windows 试玩**　完整解压 ZIP，保留同一目录中的 EXE 和 PCK，双击 `TheDinerBetweenFloors.exe`。
+**Windows 试玩**　任选一个 ZIP，完整解压到新的空文件夹，双击 `TheDinerBetweenFloors.exe`。请勿混放两个包。每个版本只有一个存档，确认开新档会覆盖该版本的进度。
+
+- **想体验新私信**　下载独立存档包，保留 EXE 旁的 `override.cfg`，选择「开始游戏」。进度单独保存在 `Diner_Mail_20261230_fb4dbb3`，与原试玩档分开。
+- **想继续上次的游戏**　下载[标准包](https://github.com/mikudayo179/pixel-canteen-demo/releases/download/v3.2.1-playtest.20261230.2/TheDinerBetweenFloors-V3.2.1-Windows-x64.zip)，选择「继续游戏」。沿用 `Bar Story Playtest`，旧档保留原有的本机片段。
 
 **从源码运行**　用 Godot 4.8 导入根目录的 [project.godot](project.godot)，等待资源导入完成后按 F5。自行导出见[构建与归档说明](docs/Build.md)。
 
 从主菜单选择「开始游戏」。接过钥匙、检查食堂，做出陶叔要的第一碗少盐汤面。次日可先赴约，也可先备货开店。
 
-可从主菜单切换中英文界面。主线文本以中文为主。「主线试演」从周三进入，不写入正式存档。Windows 试玩预设使用 `Bar Story Playtest`，编辑器使用 `食堂经营 Demo`。在同一目录有进度时，可选「继续游戏」。确认开新档会覆盖该目录的当前进度。
+可从主菜单切换中英文界面。主线文本以中文为主，私信正文为中文。「主线试演」从周三进入，不写入正式存档。Windows 存档目录位于 `%APPDATA%\Godot\app_userdata\` 下，编辑器使用其中的 `食堂经营 Demo`。
 
 ## 怎么玩
 
@@ -29,12 +32,17 @@
 
 ## 本版改动
 
+- 新档首夜收店后，在住所电脑查看修一的私信。周三江岚会问周五吃面要不要预订。周五还款后，空手点她聊聊，她会接着你的回复往下说。
+- 私信共有 7 位来信人、11 个话题，双方都显示头像。不读、不回也能继续营业。
+
+本版沿用此前的经营调整。
+
 - 首夜在烹饪时保留客人的盐量要求。缩短两次换客的空等，保留尝第一口与人物反应。
 - 日常营业取餐后选中对应顾客。确认送餐后，可以看另一桌或安排下一锅。双锅并行、错送、取消收店和在途存档均已复测。
 - 食材预览与实际扣料使用相同的预留判断。分装交付与只留预订会得到不同的回访。
 - 调整街区交互热区、人物递餐与外带动作、出锅与到账提示音。保留当前五章、四个尾声及 15 首配乐。
 
-本次 Windows 构建以 `1704120` 为源码基准。Godot 4.8 下 49 组回归通过，其中一条新档路线在图形窗口中按正常时钟完成主线，并在第 23 天继续营业。四个尾声均已验证。剧情、操作手感和混音待作者试玩确认。详见[本版开发记录](docs/Main-20261230.md)和[隔离测试规范](docs/TESTING.md)。
+本次 Windows 构建基于 [fb4dbb3](https://github.com/mikudayo179/pixel-canteen-demo/commit/fb4dbb349454ad1ad80449683b6fe3b3c887ad84)。Godot 4.8 工程副本通过 32 组隔离复测，覆盖四个尾声。导出后另测了启动、私信回复和重启续玩。剧情、操作手感和混音待作者试玩确认。详见[私信说明](docs/终端闲聊工作语料/README.md)、[前版开发记录](docs/Main-20261230.md)和[隔离测试规范](docs/TESTING.md)。
 
 ## 仓库导航
 
@@ -58,6 +66,8 @@
 
 ## English
 
-[Windows x64 playtest](https://github.com/mikudayo179/pixel-canteen-demo/releases/tag/v3.2.1-playtest.20261230) · [Game assets](assets/)
+[Windows x64 playtest](https://github.com/mikudayo179/pixel-canteen-demo/releases/tag/v3.2.1-playtest.20261230.2) · [Game assets](assets/)
+
+For a fresh playthrough with private messages in Chinese, extract the **Mail** ZIP into an empty folder and keep `override.cfg` beside the EXE. To resume a previous playtest save, extract the standard ZIP into a separate folder and select **Continue**.
 
 The Diner Between Floors is a narrative cooking and restaurant management game. Shop and plan the menu by day, then take orders, cook and serve at the counter. Customers remember what you actually served. Import `project.godot` in Godot 4.8 and press **F5**. Use the title screen to switch the interface to English.
