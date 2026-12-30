@@ -1,66 +1,47 @@
 # 层间食堂 · The Diner Between Floors
 
-**V3.2.1 · 2026-12-19**　[开发报告](docs/V3.2.1.md) · [作者试玩表](docs/Playtest-V3.2.1.md) · [测试规范](docs/TESTING.md) · [归档方法](docs/Build.md)
+**V3.2.1 开发试玩版 · 2026.12.30**
 
-[路线图](docs/ROADMAP.md) · [待办](docs/TODO.md) · [版本记录](docs/CHANGELOG.md) · [问题跟踪](docs/BUGS.md) · [玩法](docs/GAME_DESIGN.md) · [剧情](docs/STORY.md) · [主线试玩与地图核查](docs/Mainline-Maps.md) · [人物](docs/CHARACTERS.md) · [角色制作档案](docs/character-art/README.md)
+《层间食堂》是一款用 Godot 4.8 制作的像素叙事经营游戏。你扮演陆闻，白天在街区采购、备菜，晚上在吧台接单、掌火、给客人上菜。收店后，在住所的电脑上查看账本、委托和记录。有些客人下次回来时，会提起你上一次替他们做的事。
 
-![A night at the counter](docs/screenshots/saeki-tuesday.png)
+![营业中的食堂与吧台食客](docs/screenshots/mainline-dining.png)
 
-## Project Overview
+## 开始游戏
 
-The Diner Between Floors is a narrative restaurant game built in Godot 4.8. Explore a city block from above, spend an evening behind a shared counter, then wind down in a side-view apartment. The game uses one continuous save across all three spaces.
+1. 用 **Godot 4.8** 导入仓库根目录的 `project.godot`，按 **F5** 启动。
+2. 从主菜单选择「开始游戏」。接过钥匙、检查食堂，做出陶叔要的第一碗少盐汤面。次日可先赴约，也可先备货开店。
+3. 如已有 Windows x64 试玩包，解压整个目录后运行 `TheDinerBetweenFloors.exe`。将 EXE 和 PCK 留在同一目录。自行导出见[构建与归档说明](docs/Build.md)。
 
-## Gameplay
+可从主菜单切换中英文界面。主线文本以中文为主。「主线试演」从周三进入，不写入正式存档。Windows 试玩预设使用 `Bar Story Playtest`，编辑器使用 `食堂经营 Demo`。在同一目录有进度时，可选「继续游戏」。确认开新档会覆盖该目录的当前进度。
 
-- **First night** — As Lu Wen, read the journal, take the keys and inspect the fridge, tools, menu and stools. Open the diner. The first evening follows the supplied Chinese script. Choose how to answer guests, season the first bowl, collect each dish at the pot and serve it at the right seat.
-- **After hours** — The apartment terminal keeps excerpts of conversations, the ledger and the Serial Number request. Sleep and go south on Wednesday for a provisional meeting with Lin Cheng at 10:50. You can wait if early. Choose **接着谈** to handle the chip, or return to the street and press **J** later.
-- **Main story** — The Chinese [R186 adaptation](docs/Mainline-Maps.md) continues through chapter five. Recheck the serial, pack three rib lunches and decide who can hear a message. Four different endings follow the Sunday negotiations. The title's **主线试演** starts on Wednesday without saving.
-- **Free service** — Shop in the north or gather ingredients. Set up to four dishes and enter the diner in the south. Take multiple orders. Three stations can work at once. Guests eat before paying. Extra ingredients change the dish’s tags.
+## 怎么玩
 
-![The photograph after closing, Chinese interface](docs/screenshots/ch1-photo.png)
-
-## Controls
-
-| Place | Controls |
+| 场景 | 操作 |
 | --- | --- |
-| City | WASD or arrows to move, E to interact, or click a destination. B for inventory, R for recipes, M for the menu. Esc backs out. |
-| Main story | E / Enter or click to advance. Use 1–3 or click a choice or object. Esc saves and exits during normal play. Returning to the street resumes the paused business day. |
-| Diner | Click people and tools. E or Enter advances dialogue. Auto read stops at choices and cooking. B opens the pantry, O shows orders. Keys 1–3 select the wok, grill and pot. Key 4 selects the prep board from day three. Space can time the heat. |
-| Apartment | Click an object or walk with A/D and press E. Close the terminal with Esc or ×. Confirm Sleep to start the next day. |
+| 街区 | WASD 或方向键移动，E 互动，也可点地面移动。B 查看背包，R 查看菜谱，M 配置今晚菜单，Esc 返回。 |
+| 营业 | 点击客人接单、点击厨具备菜，可并行烹饪。点做好的一锅取餐，再按「上菜」。O 查看订单，空格把握火候。 |
+| 对话 | E、Enter 或鼠标推进，数字键或鼠标选择。自动阅读会停在需要决定或动手的地方。 |
+| 住所 | 点击物件，或用 A / D 移动后按 E 互动。Esc 或 × 关闭电脑。确认睡觉进入次日。 |
 
-## Technical Features
+## 本版改动
 
-- [GameState](game_state.gd) owns the phase, clock, maps, ledger and save slot. Travel, purchases, gathering and service advance the clock. Reading dialogue never costs a game hour.
-- [Tuesday](restaurant/tuesday.json) contains ordered stage cues, dialogue, branch conditions and choice records. [House data](restaurant/saeki.json) supplies the editable opening, pantry additions, weather and visitor rotation. [Chapter state](restaurant/chapter.gd) keeps personal names separate from internal IDs.
-- [Service](counter/service.gd) reserves ingredients against the [recipe catalog](restaurant/catalog.json), runs concurrent station jobs and saves each guest’s order, plate and payment. Reloading does not charge for ingredients twice.
+- 首夜在烹饪时保留客人的盐量要求。缩短两次换客的空等，保留尝第一口与人物反应。
+- 日常营业取餐后选中对应顾客。确认送餐后，可以看另一桌或安排下一锅。双锅并行、错送、取消收店和在途存档均已复测。
+- 食材预览与实际扣料使用相同的预留判断。分装交付与只留预订会得到不同的回访。
+- 调整街区交互热区、人物递餐与外带动作、出锅与到账提示音。保留当前五章、四个尾声及 15 首配乐。
 
-## How to Run
+本次 Windows 构建以 `1704120` 为源码基准。Godot 4.8 下 49 组回归通过，其中一条新档路线在图形窗口中按正常时钟完成主线，并在第 23 天继续营业。四个尾声均已验证。剧情、操作手感和混音待作者试玩确认。详见[本版开发记录](docs/Main-20261230.md)和[隔离测试规范](docs/TESTING.md)。
 
-Import `project.godot` in Godot 4.8 and press F5. For Windows, extract the complete ZIP and launch `TheDinerBetweenFloors.exe` beside its PCK (archived builds use `BarStory.exe`). For Web, serve the extracted folder over HTTP. See [build notes](docs/Build.md).
+## 项目资料
 
-V3.2.1 defaults to Chinese on Windows. Switch to English from the title screen. New Game opens the new story. The Windows playtest uses its own `Bar Story Playtest` data directory. The editor retains the original `食堂经营 Demo` directory. Within each directory Continue can resume an older mode if `user://bar_story_v32.cfg` is absent. New Game replaces that directory's current slot after confirmation.
+- [游戏设计](docs/GAME_DESIGN.md) · [剧情与原型区分](docs/STORY.md) · [主线与地图](docs/Mainline-Maps.md) · [人物](docs/CHARACTERS.md)
+- [路线图](docs/ROADMAP.md) · [版本记录](docs/CHANGELOG.md) · [待办](docs/TODO.md) · [问题跟踪](docs/BUGS.md)
+- [历史 V3.2.1 开发报告](docs/V3.2.1.md) · [作者试玩表](docs/Playtest-V3.2.1.md)
 
-Replay the first night through Friday with an isolated test save. Use A, B or C for the five choices and the three salt settings. Add `--en` for English.
+## 鸣谢
 
-```sh
-godot --headless --fixed-fps 30 res://tests/saeki.tscn -- --route=A
-```
+作者提供首夜原始剧本，确定人物、场景与玩法方向。OpenAI Codex 协助实现、测试与整理文档。音乐由乌鸦Producer 提供。界面使用 Noto Sans SC 字体子集。[音乐说明](docs/Music.md) · [音乐鸣谢](鸣谢.txt) · [字体授权](assets/fonts/NotoSansSC-OFL.txt) · [Godot 授权](https://godotengine.org/license/)
 
-## Development Status
+## English
 
-The supplied V1.0 script covers Tuesday night. The handover and four checks are a provisional substitute for SC-1-02. Wednesday opens with Tuesday memories, then offers the R186 story draft. Its calendar runs separately from free service. Existing V3.2.1 packages predate this addition. The prior [chapter build](docs/Chapter-One.md) and its power module quest remain available for compatibility testing. See the [historical V3.2 test notes](docs/V3.2.md).
-
-### Development workspace
-
-As of 2026-12-19 all code changes, tests and local commits use `main` in `E:\Game_1205\食堂经营-demo`. The 1216 conversation tracks planning and acceptance. Keep its local checkout and the previous `stonefish` checkout for reference. The switch to `stonefish` on 2026-12-16 is recorded in `9540399` (based on `b1b82e1`).
-
-## Contributions
-
-The author supplied the Chinese Tuesday script and chose the three spaces, visual perspectives, character constraints, day structure and interactions, and tested earlier prototypes. OpenAI Codex assisted with implementation, temporary graphics and text, localization, tests, packaging and documentation. [Author exercises](docs/Author-lab.md) remain proposed work.
-
-## Credits
-
-- [Godot Engine](https://godotengine.org/license/) and its contributors, MIT. Local release archives include the matching engine license and bundled dependency notices.
-- [Godot logo](https://github.com/godotengine/godot/blob/master/LOGO_LICENSE.md) by Andrea Calabró, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The default icon is retained for early study scenes only. The game uses a project-specific bowl icon.
-- Project art includes the existing player placeholder, geometric sprites and scripted scenery. Temporary city, dinner and radio loops, dialogue sounds and short cues are synthesized in GDScript. No external music, sample packs, font files or plugins were added. UI text uses available system fonts or Godot's fallback.
-- Restaurant management games including *Touhou Mystia's Izakaya* informed the design brief. No assets, characters, dialogue or code from that game are included.
+The Diner Between Floors is a narrative cooking and restaurant management game. Shop and plan the menu by day, then take orders, cook and serve at the counter. Customers remember what you actually served. Import `project.godot` in Godot 4.8 and press **F5**. Use the title screen to switch the interface to English.
