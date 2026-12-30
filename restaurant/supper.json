@@ -31,8 +31,8 @@
       "tao": "反问",
       "saeki": "倾听"
     },
-    "text": "老佐，刚进门，耳机又哑了。",
-    "en": "Saeki, one step in and my earpiece goes dead again.",
+    "text": "老佐，你这儿真灵。耳机一进门就哑了。",
+    "en": "Works every time, Saeki. My earpiece went dead the second I came in.",
     "alias": "背箱子的客人",
     "gestures": {
       "tao": "signal"
@@ -47,8 +47,8 @@
     "expressions": {
       "saeki": "淡答"
     },
-    "text": "陶叔，还接活啊？到门外就有信号。",
-    "en": "Still taking jobs, Tao? You’ll get a signal outside."
+    "text": "陶叔，还接活啊？往外退一步就有信号。",
+    "en": "Still taking jobs, Tao? One step back and you'll have a signal."
   },
   {
     "n": 44,
@@ -176,8 +176,8 @@
   },
   {
     "n": 84,
-    "text": "陶叔没动那块豆腐，先尝了口汤。",
-    "en": "Tao leaves the tofu alone and tries the broth first.",
+    "text": "陶叔先抿了口汤。豆腐浮上来，他拿勺背又给按了下去。",
+    "en": "Tao sips the broth. When the tofu floats up, he nudges it back down with his spoon.",
     "gestures": {
       "tao": "taste"
     }
@@ -366,8 +366,8 @@
     "expressions": {
       "tao": "解释"
     },
-    "text": "红灯一直闪，我哪知道那是什么。",
-    "en": "Red, blinking. How would I know what it meant?",
+    "text": "红灯一闪一闪的。我还当它催我修呢。",
+    "en": "A red one kept blinking. Thought it wanted me to hurry up and fix it.",
     "requires_choice": "parcel"
   },
   {
@@ -377,8 +377,8 @@
     "expressions": {
       "player": "认真"
     },
-    "text": "那就不好说了。",
-    "en": "Hard to say, then.",
+    "text": "您别又回去看啊。面还没吃完呢。",
+    "en": "Don't go back to check. You've still got noodles to eat.",
     "requires_choice": "parcel"
   },
   {
@@ -399,8 +399,8 @@
   },
   {
     "n": 130,
-    "text": "陶叔拿勺子在碗底捞了两下，捞起最后一块豆腐。",
-    "en": "Tao fishes the last piece of tofu from the bottom of the bowl.",
+    "text": "陶叔拿勺子沿着碗底兜了一圈。捞着了。",
+    "en": "Tao sweeps his spoon around the bottom of the bowl. There it is.",
     "gestures": {
       "tao": "spoon"
     }
@@ -503,8 +503,8 @@
     "gestures": {
       "jiang": "ceiling"
     },
-    "text": "雨伞一进门就嘀了一声，伞尖又往下滴水了。",
-    "en": "An umbrella chirps as it comes in. Water starts dripping off the tip again."
+    "text": "绿夹克刚让开，伞尖就探了进来。嘀。水滴了一地。",
+    "en": "The green jacket steps aside. An umbrella pokes in. Beep. Water patters on the floor."
   },
   {
     "n": 145,
@@ -577,8 +577,8 @@
     "gestures": {
       "jiang": "readout"
     },
-    "text": "咦，怎么灰了？刚才进门的时候还好好的。",
-    "en": "Huh? Why’s it grey? It was fine at the door.",
+    "text": "咦？连腕屏也灰了。",
+    "en": "Oh. My wrist screen's gone grey, too.",
     "alias": "撑伞的客人"
   },
   {
@@ -619,8 +619,8 @@
     "n": 178,
     "when": "nutrition:A",
     "who": "amber",
-    "text": "那就这样。",
-    "en": "That'll do.",
+    "text": "好。蛋放在上头行吗？我想先尝一口。",
+    "en": "All right. Could you put the egg on top? I want to try it first.",
     "alias": "撑伞的客人"
   },
   {
@@ -805,8 +805,8 @@
     "expressions": {
       "saeki": "宽慰"
     },
-    "text": "剩下也行。",
-    "en": "Leave it if you like."
+    "text": "想搁筷子就搁。碗往前一推，我来收。",
+    "en": "Whenever you're done, just slide the bowl over. I'll get it."
   },
   {
     "n": 262,
@@ -837,8 +837,8 @@
       "jiang": "歉意",
       "saeki": "思量"
     },
-    "text": "我没带现金。我叫江岚，山风那个岚。",
-    "en": "No cash on me. My name’s Jiang Lan. Lan as in mountain mist.",
+    "text": "没带。要记名字吗？江岚，山风那个岚。",
+    "en": "No. Do you need my name? Jiang Lan. Lan as in mountain mist.",
     "alias": "撑伞的客人"
   },
   {
@@ -1046,13 +1046,13 @@
     "expressions": {
       "saeki": "端详"
     },
-    "text": "白外套湿透了。冷运箱上的绿灯还亮着。",
-    "en": "Her white coat is soaked. The light on the cold case is still green."
+    "text": "红围巾刚走，门铃又响了。白外套湿透了，冷运箱上亮着绿灯。",
+    "en": "The red scarf goes out. Another chime. A drenched white coat, a cold case, a green light."
   },
   {
     "n": 341,
-    "text": "她在门边放下箱子，轻轻往吧台底下一推。",
-    "en": "She sets the case down by the door and nudges it under the counter.",
+    "text": "她把箱子放在门边，转了半圈。坐下也能看见那盏灯。",
+    "en": "She sets the case by the door and turns it so she can see the light from her seat.",
     "gestures": {
       "lin": "stow"
     }
@@ -1144,15 +1144,15 @@
   {
     "n": 368,
     "who": "violet",
-    "text": "我叫林澄，在街口诊所上班。以前常来借这机器。",
-    "en": "Lin Cheng. I work at the clinic down the street. Used to borrow that reader.",
+    "text": "林澄，街口诊所的。老佐以前肯借我。你呢？",
+    "en": "Lin Cheng, from the clinic down the street. Saeki used to lend it to me. Would you?",
     "alias": "白衣客人"
   },
   {
     "n": 370,
     "who": "cook",
-    "text": "在。那台我用过，没接网。",
-    "en": "Still here. I’ve used it. It’s offline."
+    "text": "能借。还是那台，没接网。",
+    "en": "Sure. Same one. Still offline."
   },
   {
     "n": 371,
@@ -1180,8 +1180,8 @@
     "expressions": {
       "lin": "低头"
     },
-    "text": "她摸出一枚芯片。背面刻号的地方，一道道全是划痕。",
-    "en": "She takes out a chip. The engraving on the back is scored all over."
+    "text": "她摸出一枚芯片，拇指在背面蹭了两下。",
+    "en": "She takes out a chip and rubs the back with her thumb."
   },
   {
     "n": 375,
@@ -1189,8 +1189,8 @@
   },
   {
     "n": 375,
-    "text": "她把芯片放在台面上，划痕朝上。",
-    "en": "She lays the chip on the counter, scratched side up.",
+    "text": "她松开手。芯片搁在台面上，刻号的地方全是划痕。",
+    "en": "She lets go. The chip lies on the counter, the engraving scratched all over.",
     "gestures": {
       "lin": "place"
     }
@@ -1251,8 +1251,8 @@
       "lin": "警告",
       "player": "倾听"
     },
-    "text": "我还得跑两趟夜诊，揣着怕丢。先放你这儿。",
-    "en": "Two more house calls. I don’t want to lose it. Keep it here for me."
+    "text": "还得跑两趟夜诊。怕丢。替我收一晚，行吗？",
+    "en": "Two more house calls. I can't risk losing it. Could you keep it overnight?"
   },
   {
     "n": 393,
@@ -1313,8 +1313,8 @@
   },
   {
     "n": 406,
-    "text": "她撑着台面站起身。",
-    "en": "She leans on the counter to stand.",
+    "text": "她撑着台面站起来，先往门边看了一眼。",
+    "en": "She pushes herself up, her eyes already on the door.",
     "gestures": {
       "lin": "rise"
     }

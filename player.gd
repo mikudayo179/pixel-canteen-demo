@@ -114,7 +114,10 @@ func _update_walk(motion: Vector2) -> void:
 		else:
 			_facing = 1 if motion.y < 0.0 else 0
 	_track.select(("move_" if moving else "stopped_") + FACING[_facing])
+	var previous := _track.index
 	_track.advance(0.0,motion.length())
+	if moving and is_visible_in_tree():
+		GameState.sound.stride(_track,previous)
 	character_sprite.frame = _track.cell
 
 func set_interaction_hint(text: String) -> void:

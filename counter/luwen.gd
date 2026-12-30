@@ -128,4 +128,25 @@ func draw_hands(counter: Node2D, at: Vector2) -> void:
 	else:
 		# A second stove is available even while a finished dish is held.
 		counter.draw_rect(Rect2(at+hold-Vector2(8,0),Vector2(17,2)),Color("d5bc94"))
-	counter.draw_texture_rect(GameState.catalog.icon(meal),Rect2(at+hold-Vector2(7,13),Vector2(14,14)),false)
+	var pos := at+hold-Vector2(7,13)
+	var size := 14.0
+	if _once=="collect" and track.index==0:
+		# The ready icon belongs to the station until the collect event.
+		var t := smoothstep(0.0,float(track.clip.ms[0]),track.elapsed)
+		var stove := Vector2(at.x+6,87 if at.x!=270 else 91)
+		size = roundf(lerpf(18,14,t))
+		pos = stove.lerp(pos+Vector2(7,7),t)-Vector2.ONE*size*0.5
+	elif _once=="served" and track.index>=1 and is_instance_id_valid(_recipient):
+		var guest := instance_from_id(_recipient) as Node2D
+		if guest and guest.is_inside_tree():
+			# Lower the one live dish from the tray to the counter. The next
+			# cel transfers drawing to the guest, without a second timer.
+			var last := int(track.clip.release)-1
+			var remaining := float(track.clip.ms[track.index])-track.elapsed
+			var duration := 0.0
+			for i in range(1,last+1):
+				duration += track.clip.ms[i]
+				if i>track.index:remaining += track.clip.ms[i]
+			var target := Vector2(guest.position.x-27,102)
+			pos = pos.lerp(target,smoothstep(0.0,duration,duration-remaining))
+	counter.draw_texture_rect(GameState.catalog.icon(meal),Rect2(pos.round(),Vector2.ONE*size),false)

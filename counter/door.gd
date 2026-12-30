@@ -3,7 +3,9 @@ extends "res://counter/panel_ui.gd"
 var enter: Button
 
 func _ready() -> void:
-	GameState.sound.change_theme("day")
+	# Let the rain lead into the handover instead of starting the street song.
+	GameState.sound.change_theme("")
+	GameState.sound.set_weather(GameState.story.tuesday.weather)
 	modulate.a = 0.0
 	create_tween().tween_property(self,"modulate:a",1.0,0.48)
 	var actor := preload("res://counter/person.tscn").instantiate()

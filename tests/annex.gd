@@ -84,6 +84,10 @@ func _run() -> void:
 			await _capture("09-sublet")
 			stage._forward()
 			if not _check(room.get_node("Carton").visible,"one loose carton"):return
+			var paper: Node2D = room.get_node("Recount")
+			var carton: Node2D = room.get_node("Carton")
+			if not _check(paper.position==carton.position,"strike-through aligned to paper"):return
+			if not _check(stage.buttons[0].visible and paper.to_global(Vector2(252,123)).y<stage.buttons[0].global_position.y,"whole order above exit choices"):return
 			await _capture("10-carton")
 			_open("sublet",0,{"expand":true,"sold":true})
 			if not _check(room.get_node("Opening").visible and not room.get_node("Carton").visible,"restore open wall"):return

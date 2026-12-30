@@ -115,6 +115,10 @@ func _clearance() -> bool:
 	for point in [Vector2(318,228),Vector2(830,228),day.neighbor.position,day.canteen_entrance.position]:
 		var free := actor._navigation.restore_position(point,SPAWN)
 		if not _check(point!=free and actor._navigation.restore_position(free,SPAWN)==free,"restore outside fixture "+str(point)):return false
+	for tray in [Vector2(312,149),Vector2(838,149)]:
+		actor.position = tray
+		var spot := day._find_nearest_spot()
+		if not _check(spot!=null and day._get_interaction_hint().contains(tr(day._ingredient_at(spot).name)),"tray wins over north door "+str(tray)):return false
 	actor.position = Vector2(318,228)
 	if not day._save():return false
 	day = await _reload_at_title() as Street
@@ -202,6 +206,14 @@ func _meeting() -> bool:
 	day = get_tree().current_scene
 	if not _check(day.player.position==Vector2(274,122) and GameState.story.visit_pending(),"Wednesday old coordinate"):return false
 	await _capture("11-wednesday")
+	for lamp in [Vector2(488,522),Vector2(660,522)]:
+		await _go(day.player,lamp)
+		if not _check(day.choice.visible and day.choice.buttons.has("wait_for_lin"),"lamp opens appointment"):return false
+		if not _check(day.choice.panel.get_global_rect().end.y<day.player.position.y-18,"doorstep visible"):return false
+		var before := day.player.position
+		_key(KEY_ESCAPE)
+		await _frames(3)
+		if not _check(not day.choice.visible and day.choice.position.y==0 and day.player.position==before,"cancel restores choice layout and position"):return false
 	await _go(day.player,SOUTH.get_center())
 	if not _check(day.choice.visible and day.choice.buttons.has("wait_for_lin"),"no side quest needed"):return false
 	var doorstep := day.player.position

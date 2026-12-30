@@ -52,6 +52,8 @@ var _dialogue: Control
 var _seat_x := 0.0
 var _leaving := false
 var _was_seated := false
+var _packed := false
+var _picking_up := false
 var _last_x := 0.0
 var _draw_x := 0.0
 var _draw_y := 0
@@ -60,6 +62,7 @@ var _wait_time := 0.0
 var _window := 5.0
 var _bites := 0.0
 var _can_eat: bool
+var _aside: Track
 
 var _identity: String
 var _context: String
@@ -122,7 +125,14 @@ func _depart(actor, dx: float) -> void:
 			track.select("rise")
 			track.advance(absf(dx)/85.0)
 			return
-		x = _seat_x-path*(travel-lift)/(path-lift)
+		# Roll weight off the planted foot. Integrate a short speed ramp,
+		# then cruise. Keep the original door tick and distance-driven stride.
+		var run := path-lift
+		if run>0.0:
+			var ramp := minf(16.0,run*0.16)
+			var step := travel-lift
+			var distance := step*step/(2.0*ramp) if step<ramp else step-ramp*0.5
+			x = _seat_x-path*distance/(run-ramp*0.5)
 	_draw_x = x-actor.position.x
 	_walk("walk_left",absf(_last_x-x))
 	_last_x = x
@@ -142,6 +152,16 @@ func _waiting(actor,delta: float) -> void:
 		event = "speak"
 	elif _dialogue and _dialogue.visible and actor.look!=0:
 		event = "listen" if actor.look>0 else "watch"
+	elif not track.view.events.has("glance") and actor.at_counter and track.view.events.has("listen"):
+		# A neighbour's dish draws a brief glance, staggered by seat.
+		for key in _runtime.get("meal",{}):
+			if _states.get(key)!="eating":continue
+			var age: float = 5.0-float(_runtime.meal[key])-0.0015*actor.position.x
+			if age>=0.28 and age<1.42:
+				var seats := preload("res://counter/service.gd").PEOPLE
+				if key in seats and actor.role in seats:
+					event = "watch" if seats.find(key)>seats.find(actor.role) else "listen"
+				break
 	elif track.view.events.has("glance"):
 		_wait_time += delta
 		if _wait_time>=3.4:
@@ -178,6 +198,7 @@ func _perform(pose: String, delta: float) -> bool:
 	return true
 
 func update(actor, delta: float, dx: float, walking: bool, eating: bool) -> void:
+	if not eating or actor.leaving:_aside = null
 	var rated: bool = _can_eat and _states.get(actor.role)=="rated"
 	eating = _can_eat and eating
 	if actor.leaving or walking or eating or rated:
@@ -195,15 +216,34 @@ func update(actor, delta: float, dx: float, walking: bool, eating: bool) -> void
 		_depart(actor,dx)
 		return
 	if walking:
-		if not is_zero_approx(dx):_walk("walk_right" if dx>0 else "walk_left",absf(dx))
+		var previous := _draw_x
+		_draw_x = 0.0
+		if actor.at_counter and dx>0.0:
+			# Ease the last half step to rest. Only the drawn anchor moves.
+			var t := clampf(1.0-(actor.destination-actor.position.x)/22.0,0.0,1.0)
+			_draw_x = 22.0*t*t*(1.0-t)
+		if not is_zero_approx(dx):_walk("walk_right" if dx>0 else "walk_left",absf(dx+_draw_x-previous))
 		return
+	_draw_x = 0.0
 	if actor.standing:
 		# A takeaway is collected before the guest leaves. Never replay
 		# getting up on departure or when restoring a standing customer.
+		if _identity in ["meal_runner","fan_box"] and _states.get(actor.role) in ["eating","rated"]:
+			_packed = true
 		if _was_seated:
+			_picking_up = _packed
 			track.select("rise")
 			if not track.advance(delta):return
 			_was_seated = false
+		if _packed and _identity=="meal_runner":
+			# A restored standing guest already holds both cases.
+			if _picking_up:
+				track.select("collect")
+				if not track.advance(delta):return
+				_picking_up = false
+			track.select("loadwait")
+			if track.advance(delta):track.select("loadwait",true)
+			return
 		if _perform("stand",delta):return
 		track.select("idle")
 		track.advance(delta)
@@ -218,7 +258,24 @@ func update(actor, delta: float, dx: float, walking: bool, eating: bool) -> void
 		var elapsed := maxf(0.0,_window-left)
 		if not hot:
 			elapsed = minf(elapsed*maxf(1.0,_bites/_window),_bites-0.001)
-		_timed("warm" if hot else "eat",elapsed)
+		var event := "warm" if hot else "eat"
+		_timed(event,elapsed)
+		# The kitchen clock and resumable sip stay paused. Let bystanders
+		# lower the utensils instead of holding a bite in mid-air.
+		if not _aside and _dialogue and _dialogue.visible and not actor.speaking:
+			_aside = Track.new("side",_atlases[_identity])
+			_aside.select(event)
+			_aside.index = track.index
+			_aside.elapsed = track.elapsed
+		if _aside:
+			if _aside.name==track.name:
+				if _aside.index==_aside.clip.cells.size()-1:
+					_aside.select("wait")
+				else:
+					_aside.advance(delta)
+			else:
+				_aside.advance(delta)
+				if not _dialogue.visible and not hot and track.index==0:_aside = null
 		return
 	if rated:
 		_timed("happy" if actor.smiling else "calm",2.4-float(_runtime.meal[actor.role]))
@@ -235,8 +292,9 @@ func update(actor, delta: float, dx: float, walking: bool, eating: bool) -> void
 	if not _perform("seat",delta):_waiting(actor,delta)
 
 func bowl_position() -> Vector2:
-	if not track.clip.has("bowl"):return BOWL
-	var at: Array = track.clip.bowl[track.index]
+	var shown := _aside if _aside else track
+	if not shown.clip.has("bowl"):return BOWL
+	var at: Array = shown.clip.bowl[shown.index]
 	return Vector2(at[0],at[1])
 
 func draw(actor: Node2D, show_meal: bool, depth: int) -> void:
@@ -244,6 +302,52 @@ func draw(actor: Node2D, show_meal: bool, depth: int) -> void:
 	if not track.clip.has("support") or track.clip.support[track.index]==79:
 		actor.cut(-16,79,32,4,"19132088")
 	if _can_eat and show_meal:actor._draw_meal(bowl_position())
-	var region := track.region()
-	actor.draw_texture_rect_region(_sheet,Rect2(_offset,region.size),region)
+	var region := _aside.region() if _aside else track.region()
+	if _packed and track.name=="rise_right":
+		# Keep the cases on the counter until the hands reach them.
+		var progress: float = (track.index+track.elapsed/track.clip.ms[track.index])/track.clip.cells.size()
+		var dest := Vector2(-20,31) if _identity=="meal_runner" else Vector2(1,52)
+		_cases(actor,Vector2(-30,12).lerp(dest,smoothstep(0.25,1.0,progress)).round())
+	if _packed and track.name=="walk_left":
+		# Keep the loaded arms and replace only the stride below the coat.
+		var fan := _identity=="fan_box"
+		var loaded: Dictionary = track.view.clips[track.view.events["idle" if fan else "loadwait"]]
+		var body := _cell(int(loaded.cells[0]))
+		body.size.y = 56 if fan else 69
+		region.position.y += 53
+		region.size.y -= 53
+		actor.draw_texture_rect_region(_sheet,Rect2(_offset+Vector2(0,53),region.size),region)
+		var bounce := 1 if track.index%8 in [0,1,7] else 0
+		actor.draw_texture_rect_region(_sheet,Rect2(_offset+Vector2(0,bounce),Vector2(-body.size.x,body.size.y)),body)
+		if fan:_cases(actor,Vector2(-2,52+bounce))
+	else:
+		var rect := Rect2(_offset,region.size)
+		if _packed and track.name in ["collect_right","loadwait_right"]:
+			rect.size.x *= -1
+		actor.draw_texture_rect_region(_sheet,rect,region)
+		if _packed and _identity=="fan_box" and track.name!="rise_right":
+			_cases(actor,Vector2(1,52+int(track.index==2)))
 	actor.draw_set_transform(Vector2.ZERO)
+
+func _cell(index: int) -> Rect2:
+	var view := track.view
+	var cols := int(view.columns)
+	var size := Vector2(view.cell[0],view.cell[1])
+	return Rect2(Vector2(index%cols,floori(float(index)/cols))*size,size)
+
+func _cases(actor: Node2D, center: Vector2) -> void:
+	# Loop each handle under the fan's fist, clear of the fingertips.
+	if _identity=="fan_box" and track.name!="rise_right":
+		for side in [-1,1]:
+			var grip := center+Vector2(12*side,-3)
+			actor.draw_rect(Rect2(grip-Vector2(2,0),Vector2(5,5)),Color("211d2a"))
+			actor.draw_rect(Rect2(grip-Vector2(1,0),Vector2(3,1)),Color("accec5"))
+			for edge in [-2,2]:
+				actor.draw_rect(Rect2(grip+Vector2(edge,1),Vector2(1,4)),Color("769895"))
+	# Reuse the two packed tins from the runner's carry cel.
+	if not _atlases.has("meal_runner"):
+		_atlases.meal_runner = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/meal_runner.json"))
+	var view: Dictionary = _atlases.meal_runner.side
+	var cell := int(view.clips[view.events.loadwait].cells[0])
+	var src := Vector2(cell%int(view.columns),floori(float(cell)/view.columns))*Vector2(view.cell[0],view.cell[1])
+	actor.draw_texture_rect_region(SHEETS.meal_runner,Rect2(center-Vector2(18,0),Vector2(36,17)),Rect2(src+Vector2(24,52),Vector2(36,17)))

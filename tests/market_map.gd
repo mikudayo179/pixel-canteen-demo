@@ -48,6 +48,13 @@ func _run() -> void:
 	await _frames(4)
 	if not _check(get_tree().current_scene==day and day.market.visible,"J disabled below"):return
 	if not _geometry():return
+	day.player.position = Vector2(576,448)
+	await _frames(3)
+	var captions := day.market.get_node("Captions")
+	if not _check(captions.at_exit and day.player.interaction_hint.text==tr("[E] 返回街区"),"single exit prompt"):return
+	day.player.position = ENTRY
+	await _frames(3)
+	if not _check(not captions.at_exit,"restore exit sign when leaving"):return
 	await _go(day.player,day.vendor.position)
 	if not _check(day.prep_panel.visible and day.prep_panel.panel_kind=="shop" and day.player.position.y>252 and absf(day.player.position.x-576)<10,"mat to shop"):return
 	await _capture("04-shop")

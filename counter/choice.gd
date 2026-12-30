@@ -73,7 +73,6 @@ func present(heading: String, body: String, options: Dictionary = {}) -> void:
 		bottom -= height+7
 	opened_frame = Engine.get_process_frames()
 	show()
-	GameState.chime("open")
 
 func finish(id := "") -> void:
 	if not visible or concealed or reviewing() or (required and id.is_empty()):return

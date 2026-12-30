@@ -187,7 +187,9 @@ func _show_scene(advancing := false) -> void:
 	var shot: String = page.shot
 	if flow.state.id == "reader" and flow.matches("consult_owner"):
 		shot = "awning"
-	GameState.sound.change_theme(_scene_music(shot))
+	# Keep a single bed from the plate through the shared meal, on both branches.
+	var reunion: bool = flow.state.id in ["dumpling","wait","name","ten"]
+	GameState.sound.change_theme(_scene_music(shot),0.4 if reunion else 1.0,0.45 if shot=="home" else 1.0)
 	indoor = shot in ["lin","owner","bar","day","dark"]
 	bar.visible = indoor
 	bar.get_node("Counter").daytime_visit = shot in ["day","lin"]

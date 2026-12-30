@@ -94,8 +94,7 @@ func _ready() -> void:
 	links.photo.pressed.connect(_photo)
 	move_child(choice,-1)
 	room.station = story.radio
-	if room.station:
-		GameState.sound.change_theme("home")
+	GameState.sound.change_theme("home" if room.station else "",1.0,0.45)
 	if morning:
 		var strip := get_node("Header")
 		var title := tr("第 %d 天") % GameState.day_number + "    /    " + GameState.time_text()
@@ -175,7 +174,7 @@ func _arrive() -> void:
 			cook.look = -1
 			story.radio = not story.radio
 			room.station = story.radio
-			GameState.sound.change_theme("home" if story.radio else "")
+			GameState.sound.change_theme("home" if story.radio else "",1.0,0.45)
 			choice.present(tr("旧收音机"),tr("拧过一阵杂音，慢拍的曲子从窗边传来。") if story.radio else tr("音乐停了。"))
 		"bed":
 			if morning:

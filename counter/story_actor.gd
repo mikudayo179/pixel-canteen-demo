@@ -29,6 +29,7 @@ var _left := false
 var _hold := false
 var _sit_first := false
 var crop_bottom := 0
+var plate_tilt := -1.0
 var _sequence: Array = []
 var _exit_to
 var _front: Sprite2D
@@ -62,6 +63,7 @@ func _event(row: Dictionary) -> String:
 	return REST[pose]
 
 func play(row: Dictionary, at: Vector2, body: String, left: bool, advancing := false) -> void:
+	plate_tilt = -1.0
 	set_process(true)
 	show()
 	_depart = identity in row.get("depart",[])
@@ -158,4 +160,15 @@ func _draw() -> void:
 	var region := track.region()
 	if crop_bottom>0:region.size.y = minf(region.size.y,crop_bottom-_offset.y)
 	if _front:_front.region_rect = region
-	draw_texture_rect_region(_sheet,Rect2(_offset,region.size),region)
+	if plate_tilt<0.0:
+		draw_texture_rect_region(_sheet,Rect2(_offset,region.size),region)
+		return
+	# Minato's extended carry cel. His face and boots stay fixed. Step the
+	# sleeve, gripping fingers and rim together in whole pixel columns.
+	for part in [Rect2(0,0,80,31),Rect2(0,31,42,15),Rect2(0,46,80,46)]:
+		draw_texture_rect_region(_sheet,Rect2(_offset+part.position,part.size),Rect2(region.position+part.position,part.size))
+	for x in range(42,71):
+		var dy := roundf(plate_tilt*clampf((57-x)*0.24,-3.0,3.0)*smoothstep(42.0,47.0,x))
+		var top := 31.0-maxf(dy,0.0)
+		var piece := Rect2(region.position+Vector2(x,top),Vector2(1,15+absf(dy)))
+		draw_texture_rect_region(_sheet,Rect2(_offset+Vector2(x,top+dy),piece.size),piece)

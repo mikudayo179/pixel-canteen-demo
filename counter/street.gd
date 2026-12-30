@@ -155,7 +155,10 @@ func _show_map(id: String, restoring := false) -> void:
 		GameState.spend_minutes(10)
 		GameState.transition(GameState.place_name("daytime",id))
 		GameState.chime("open")
-	GameState.sound.change_theme("underground" if id == "underground" else "day")
+	if id == "underground":
+		GameState.sound.change_theme("underground",1.0,0.12)
+	else:
+		GameState.sound.change_theme("day")
 	for key: String in maps:
 		get_node(maps[key].node).visible = key == id
 	var spec: Dictionary = maps[id]

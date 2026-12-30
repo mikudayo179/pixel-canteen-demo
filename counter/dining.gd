@@ -17,6 +17,8 @@ var annex := preload("res://counter/annex.gd").new()
 var camera := ""
 var page := ""
 var plate := ""
+var _holder: StoryActor
+var _spill_time := 0.0
 var meals := ""
 var shutter := 0
 var seeds := 0
@@ -40,7 +42,19 @@ func _ready() -> void:
 			part.scale.x = -1
 	hide()
 
+func _process(delta: float) -> void:
+	if not is_instance_valid(_holder):
+		set_process(false)
+		return
+	_spill_time += delta
+	_holder.plate_tilt = smoothstep(0.0,0.18,_spill_time)
+	_holder.queue_redraw()
+	$Spill.queue_redraw()
+	if _spill_time>=0.62:set_process(false)
+
 func _reset() -> void:
+	set_process(false)
+	_holder = null
 	annex.present("")
 	camera = ""
 	plate = ""
@@ -58,6 +72,7 @@ func _reset() -> void:
 	hide()
 
 func present(stage,flow,cast,chapter,prop) -> void:
+	var was_shared := plate=="shared"
 	_reset()
 	var counter = stage.bar.get_node("Counter")
 	counter.seats = counter.SEATS
@@ -134,11 +149,16 @@ func present(stage,flow,cast,chapter,prop) -> void:
 					if actor.event=="rinse":
 						plate = "held"
 						actor._hold = true
-					elif actor.event=="carry" or plate in ["shared","take"]:
+					elif actor.event=="carry" or plate in ["shared","take","tilt"]:
 						# Use the actual carry frame through the whole exchange,
 						# including the two questions between the reaches.
 						actor.track.select("carry",true)
-						actor.track.advance(0.63 if plate=="shared" else 0.08)
+						actor.track.advance(0.63 if plate in ["shared","tilt"] else 0.08)
+						if plate=="tilt":
+							_holder = actor
+							_spill_time = 0.0 if was_shared else 0.62
+							actor.plate_tilt = 0.0 if was_shared else 1.0
+							set_process(was_shared)
 						actor.set_process(false)
 						if plate=="basin":plate = "held"
 				else:
@@ -206,7 +226,7 @@ func present(stage,flow,cast,chapter,prop) -> void:
 	if layout=="last_stool":
 		side_chairs.append(Vector2i(cast.actors.fan_box.position)+CHAIR_CENTER)
 	$Seats.visible = window
-	$Dish.visible = plate in ["basin","rack","tilt"]
+	$Dish.visible = plate in ["basin","rack"]
 	$Meals.visible = not meals.is_empty()
 	$Seeds.visible = seeds>0
 	if window:
@@ -223,7 +243,7 @@ func present(stage,flow,cast,chapter,prop) -> void:
 	$Aisle.show()
 	cook.hide()
 	stage._place(cook,$WindowTable,Vector2(MINATO_X-46,48),1)
-	if plate=="shared":
+	if plate in ["shared","tilt"]:
 		var lu = stage.map_actors.Cook
 		lu.position.y = 43
 		lu.visual.track.select("explain_right",true)

@@ -142,13 +142,14 @@ func start(tool: String, id: String, extra: String) -> String:
 	GameState.chime("cook")
 	return ""
 
-func collect(tool: String) -> bool:
+func collect(tool: String, manual := true) -> bool:
 	if not tray.is_empty() or stations[tool].ready_meal.is_empty():
 		return false
 	tray = stations[tool].take_meal()
 	carrying = assigned[tool]
 	assigned.erase(tool)
-	GameState.chime("pick")
+	if manual:
+		GameState.chime("collect")
 	return true
 
 func serve(key: String) -> bool:
@@ -203,7 +204,11 @@ func settle(key: String, credit := false) -> void:
 		GameState.queue_gift(profile)
 	ratings[key] = rating
 	payments[key] = price + tip
-	GameState.chime("happy" if rating >= 4 else "serve")
+	if house:
+		if payments[key] > 0:
+			GameState.chime("paid")
+	else:
+		GameState.chime("happy" if rating >= 4 else "serve")
 
 # Store values only. Orders have to be reconstructed from their original recipe
 # IDs, not re-rolled from inventory that has already paid for meals.

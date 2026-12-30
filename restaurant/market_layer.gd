@@ -1,6 +1,12 @@
 extends "res://counter/pixels.gd"
 
 # Full viewport coordinates. The shelf displays are independent of stock.
+var at_exit := false:
+	set(value):
+		if at_exit==value:return
+		at_exit = value
+		queue_redraw()
+
 func _init(id: String) -> void:
 	name = id
 
@@ -21,8 +27,9 @@ func _draw() -> void:
 		"Captions":
 			_caption(tr("地下市场"),120,18)
 			_caption(tr("采购食材"),241,17)
-			cut(514,466,124,26,"192e3ee0",4)
-			_caption(tr("返回街区"),486,16)
+			if not at_exit:
+				cut(514,466,124,26,"192e3ee0",4)
+				_caption(tr("返回街区"),486,16)
 
 func _caption(label: String,y: int,size: int) -> void:
 	draw_string(ThemeDB.fallback_font,Vector2(450,y),label,HORIZONTAL_ALIGNMENT_CENTER,252,size,Color("fff0c4"))

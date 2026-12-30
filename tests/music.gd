@@ -59,6 +59,31 @@ func _ready() -> void:
 	var resumed := sound.tracks.night.get_playback_position()
 	print("rain return ",cursor," -> ",resumed)
 	_check(resumed>=cursor and resumed<cursor+0.8,"resume rain")
+	sound.change_theme("day")
+	await get_tree().create_timer(1.55).timeout
+	var street := sound.tracks.day.get_playback_position()
+	sound.change_theme("underground",1.0,0.12)
+	await get_tree().create_timer(1.55).timeout
+	sound.change_theme("day")
+	await get_tree().create_timer(0.25).timeout
+	var returned := sound.tracks.day.get_playback_position()
+	_check(returned>=street and returned<street+0.8, "return to street without restarting")
+	sound.change_theme("night")
+	await get_tree().create_timer(1.5).timeout
+	var same := sound.tracks.night.get_playback_position()
+	var before := sound.music
+	sound.change_theme("night",0.4)
+	await get_tree().create_timer(0.9).timeout
+	_check(sound.tracks.night.get_playback_position()>same and sound.music==before and is_equal_approx(sound._trim,0.4), "quiet scene keeps cursor and slider")
+	sound.play("ready")
+	sound.play("collect")
+	_check(sound._alert.playing and not sound._cue.playing, "instant pickup leaves the ready cue clear")
+	sound.play("paid")
+	sound.play("heat")
+	_check(sound._alert.playing and sound._till.playing and sound._cue.playing,"independent kitchen, ready and payment")
+	sound.set_volume("effects",0.0)
+	for channel: AudioStreamPlayer in [sound._alert,sound._till,sound._cue,sound._feet]:
+		_check(channel.volume_db<=-99.0,"mute active cues")
 	sound.change_theme("case")
 	sound.change_theme("")
 	await get_tree().create_timer(1.55).timeout

@@ -125,7 +125,10 @@ func _process(delta: float) -> void:
 	if visual and before.y != position.y:
 		dx = signf(dx) * position.distance_to(before)
 	if visual:
+		var previous := visual.track.index
 		visual.update(delta,position,dx,pose==Pose.WALK,look,speaking)
+		if pose==Pose.WALK and not is_zero_approx(dx) and is_visible_in_tree():
+			GameState.sound.stride(visual.track,previous)
 	elif lin_art:
 		lin_art.update(self,delta,dx,pose==Pose.WALK,pose==Pose.EAT)
 	elif jiang_art:

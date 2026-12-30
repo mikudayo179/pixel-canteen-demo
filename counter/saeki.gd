@@ -508,7 +508,7 @@ func _ready_dish(tool: Node) -> void:
 	# The two walk-ins have a single fixed order. The ticket changes directly
 	# from heat to serve, without opening a menu or asking for a second pickup.
 	if target in ["green","red"] and shift.assigned.get(tool.station_id)==target:
-		if shift.collect(tool.station_id):
+		if shift.collect(tool.station_id,false):
 			cast.cook.visual.perform("collect")
 	super(tool)
 	_update_orders()
@@ -710,7 +710,6 @@ func _stage(action: PackedStringArray) -> float:
 			GameState.mark_story_event_seen("serial_unlocked")
 			runtime.erase("chip")
 			runtime.erase("return_chip")
-			GameState.chime("pick")
 		"dim":
 			create_tween().tween_property(dim,"color:a",0.35,1.2)
 		_:

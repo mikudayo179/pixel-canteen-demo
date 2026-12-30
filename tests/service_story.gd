@@ -112,7 +112,9 @@ func _runner_boxes() -> bool:
 	await _frames(3)
 	if not _check(shop.cast.mint.standing and not shop.boxes.visible,"runner takes both cases"):return false
 	await _capture("runner-served")
+	if not await _until(func():return shop.cast.mint.diner_art.track.name=="collect_right","lift cases after rising"):return false
 	if not await _restore_shift("runner has the cases"):return false
+	if not _check(shop.cast.mint.diner_art.track.name=="loadwait_right","restored with both cases in hand"):return false
 	return _check(not shop.boxes.visible,"handed over cases do not reappear")
 
 func _two_stoves() -> bool:
@@ -210,6 +212,9 @@ func _tao(extra: bool) -> bool:
 	if not await _tray("mint") or not await _hand_over("mint"):return false
 	var observation: Dictionary = GameState.story.note("tao").tofu
 	if not _check(observation.extra==extra and observation.day==3 and ("少块" in shop.hud.hint.text)!=extra,"response follows chosen garnish"):return false
+	await _frames(28)
+	var gesture := "spoon_left" if extra else "indicate_left"
+	if not _check(shop.cast.mint.tao_art.track.name==gesture,"tofu reaction "+gesture):return false
 	await _capture("tao-added" if extra else "tao-missing")
 	if not await _until(func():return shop.shift.payments.has("mint"),"pay Tao's bill"):return false
 	if not await _restore_shift("Tao's memory"):return false

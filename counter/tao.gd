@@ -27,6 +27,11 @@ var _sitting_down := false
 var _seat_x := 0
 var _last_sip := ""
 var _restoring := false
+var _garnish := ""
+
+# Live service only. Restoring the order does not issue a second cue.
+func notice_tofu(extra: bool) -> void:
+	_garnish = "spoon" if extra else "indicate"
 
 func _init(context: String) -> void:
 	_portrait = context=="portrait"
@@ -106,6 +111,13 @@ func update(actor, delta: float, dx: float, walking: bool, dining: bool) -> void
 	if _context=="":
 		_seat_x = roundi(actor.position.x)
 	var served: bool = dining and not (actor.delivery and actor.delivery.transferring(actor.get_instance_id()))
+	if not dining:_garnish = ""
+	if served and not _garnish.is_empty():
+		track.select(_garnish)
+		if track.advance(delta):
+			_garnish = ""
+			track.select("eat",true)
+		return
 	var event: String = PLAIN[_context][1 if actor.speaking else 0]
 	if _gesture!="" and (_gesture not in FOOD or served):
 		event = _gesture

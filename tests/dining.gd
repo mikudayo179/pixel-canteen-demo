@@ -125,6 +125,7 @@ func _plates() -> void:
 	art.seeds = 2
 	art.packed = 2
 	art.plate = "basin"
+	art._spill_time = 0.37 # Include both the stream and the first splash in the layer export.
 	for key in art.FIXTURES+art.ITEMS:
 		await _save_layer(port,art.get_node(key),key)
 	port.queue_free()
@@ -290,9 +291,14 @@ func _dishes() -> bool:
 		stage._forward()
 		stage._forward()
 		if not _check(room_view.plate=="tilt" and room_view.get_node("Spill").visible,"water on shoes"):return false
+		await _frames(12)
+		if not _check(not room_view.get_node("Dish").visible and cast.actors.minato.plate_tilt>0.9 and cast.actors.minato.track.name=="carry_right","one tilted plate, fingers stay on rim"):return false
 		await _capture("27-spill")
 		stage._forward()
 		if not _check(room_view.plate=="take","take home after truth"):return false
+		stage._previous()
+		if not _check(room_view.plate=="tilt" and room_view._spill_time>=0.62 and not room_view.is_processing(),"rewind restores spill without a second pour"):return false
+		stage._forward()
 		_open("return_plate",0,stage.flow.state.flags)
 		if not _check(room_view.plate=="held" and not room_view.get_node("Dish").visible,"returned once"):return false
 		await _capture("28-return")

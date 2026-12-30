@@ -119,19 +119,32 @@ func _follow_story() -> void:
 		if not _transitioning:
 			status_label.text = tr("无法进入食堂，请重试。")
 
+# The north passage has a wall side and a tray side. Keep the same
+# target for the hint and E, including after harvesting the last tray.
+func _near_site(key: String) -> bool:
+	if not _is_near(markers[key],52):return false
+	if key in ["home","transit"] and player.position.y>144:
+		return _find_nearest_spot()==null
+	return true
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_J:
 		_follow_story()
 		return
 	if not (_transitioning or market.visible or choice.visible or letter.visible or prep_panel.visible) and event.is_action_pressed("interact"):
 		for key: String in markers:
-			if _is_near(markers[key],52):
+			if _near_site(key):
 				_visit(key)
 				return
 	super(event)
 
 func _route_click(point: Vector2) -> void:
 	if not market.visible:
+		# The two lit lanterns project beyond the central door. The area
+		# between them and the two shop steps remains walkable.
+		if Rect2(477,504,24,45).has_point(point) or Rect2(648,504,24,45).has_point(point):
+			player.walk_to(canteen_entrance.position,canteen_entrance,return_distance)
+			return
 		if STAIR_SIGN.has_point(point):
 			player.walk_to(merchant.position,merchant,MERCHANT_DISTANCE)
 			return
@@ -147,23 +160,35 @@ func _on_arrival(target: Node2D) -> void:
 	else:
 		super(target)
 
+func _process(delta: float) -> void:
+	super(delta)
+	if market.visible:
+		market.get_node("Captions").at_exit = _is_near(exit_gate,56)
+
 func _hint_position() -> Vector2:
+	if market.visible and _is_near(exit_gate,56):
+		# Keep the action on the mat, clear of the head at both ends of the steps.
+		return Vector2(_usual_hint.x+exit_gate.position.x,360)-player.position
 	# Keep the door, seal and name visible even on approach from the west.
 	if not market.visible:
 		if player.position.y<170 and _is_near(merchant,MERCHANT_DISTANCE):
 			return Vector2(_usual_hint.x,22)
 		for key in ["home","transit"]:
-			if _is_near(markers[key],52):
+			if _near_site(key):
 				var x := 404 if key=="home" else 980
 				return Vector2(_usual_hint.x+x,76)-player.position
+		if player.position.y<160 and _find_nearest_spot():
+			return Vector2(_usual_hint.x,22)
 	return super()
 
 func _get_interaction_hint() -> String:
+	if not market.visible and _is_near(merchant,MERCHANT_DISTANCE):
+		return "[E] " + tr("地下市场")
 	if not market.visible and story.visit_pending() and _is_near(canteen_entrance,return_distance):
 		return tr("[E] 赴约  ·  林澄  %s") % story.tuesday.quest.time
 	if not market.visible:
 		for key: String in markers:
-			if _is_near(markers[key],52):
+			if _near_site(key):
 				return "[E] " + tr(SITES[key][2])
 	return super()
 
@@ -192,6 +217,7 @@ func _visit(key: String) -> void:
 				choice.present(title,tr("手术灯亮着。请在门外等候。") + legacy_hint)
 
 func _answer(id: String) -> void:
+	choice.position.y = 0
 	if id=="evening":
 		player.controls_enabled = true
 		story.run.skipped_meeting = true
@@ -236,6 +262,8 @@ func _enter_canteen() -> void:
 				{"wait_for_lin":tr("等到 %s") % story.tuesday.quest.time,"":tr("继续备货")})
 		else:
 			_meet_lin()
+		# Let the player keep sight of the doorstep while deciding.
+		if choice.visible:choice.position.y = -238
 		return
 	GameState.chime("open")
 	_change_scene("res://nighttime.tscn")

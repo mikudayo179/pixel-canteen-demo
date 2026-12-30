@@ -65,7 +65,7 @@ func _special(id: String) -> Dictionary:
 		"fan_box":
 			spec.name = "拎空盒的熟客"
 			spec.dish = "scallion"
-			spec.first = "老四不等了。给我带走，车上分。"
+			spec.first = "这碗给我带走。今儿换我去车站等老四。"
 		"fan_four":
 			spec.name = "老四"
 			spec.dish = "noodle_soup"
@@ -265,6 +265,7 @@ func _after_plate(key: String) -> void:
 	if id=="tao" and plate.id=="noodle_soup" and runtime.get("can_add",false):
 		var extra: bool = plate.extra=="tofu"
 		story.note("tao").tofu = {"day":GameState.day_number,"extra":extra}
+		if cast[key].tao_art:cast[key].tao_art.notice_tofu(extra)
 		if extra:
 			_notice(tr("陶叔捞起豆腐。『老佐！……没事，你吃你的。』") if cast.has("owner") else tr("陶叔捞起豆腐，冲我竖了下拇指。"))
 		else:
@@ -289,7 +290,7 @@ func _after_plate(key: String) -> void:
 	if key==featured_seat and feature=="fan_box":
 		cast[key].standing = true
 		cast[key].dish = ""
-		_notice(tr("他把空盒摞好。『往后要验件，提前跟老四说声。』"))
+		_notice(tr("他扣好饭盒。『下回要验件，提前跟老四说声啊。』"))
 		return
 	if key==featured_seat and feature=="fan_four":
 		_notice(tr("老四一边吃，一边伸长了筷子往旁边够。"))
@@ -352,9 +353,9 @@ func _focus(key: String) -> void:
 		hud.line.text = _feedback(key)
 	hud.chat.visible = not heard.has(key) and states.get(key) not in ["eating","rated"]
 	if _pickup_choice(key):
-		hud.line.text = tr("饭装好了。他盯着车站。杯底压着钱。\n工头朝我比了个二。『让我跟他说两分钟。』")
+		hud.line.text = tr("『我赶车，今天不见。』杯底还压着钱。\n工头朝我比了个二。『让我跟他说两分钟。』")
 		if GameState.minute>1095:
-			hud.line.text = tr("『上一班没赶上。这班我得走了。』\n工头点点杯底的钱。『让我跟他说两分钟。』")
+			hud.line.text = tr("『上一班没赶上。这回不见，我得走。』\n工头点点杯底的钱。『让我跟他说两分钟。』")
 		hud.chat.show()
 		hud.chat.text = _pickup_label(true)
 		hud.action.text = _pickup_label(false)

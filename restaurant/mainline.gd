@@ -86,9 +86,9 @@ func _enter(id: String, restoring := false) -> void:
 		page.lines[0] = "两个年轻人没吃上煎豆腐，店里缺了料。小的把三个空盒套好，说改天叫上师傅再来。"
 	elif id=="eleven" and matches("packed"):
 		page = page.duplicate(true)
-		page.lines[0] = "小徒弟|老板，上回我那份，那俩辣椒你给我搁哪儿了？"
-		page.lines[1] = "陆闻|带走那盒里。"
-		page.lines[2] = "小徒弟|我就知道。还骗我说这家没辣椒。"
+		page.lines[0] = "小徒弟|老板，上回我带的那俩辣椒呢？"
+		page.lines[1] = "陆闻|师傅那盒。压在底下了。"
+		page.lines[2] = "小徒弟|听见没，师傅？您还说我记错了，就一只。"
 	elif id=="stop" and matches("served_runner"):
 		page = page.duplicate(true)
 		page.place = "车站发车时　·　食堂"

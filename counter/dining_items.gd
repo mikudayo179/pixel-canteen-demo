@@ -99,15 +99,15 @@ func _draw() -> void:
 					var at := Vector2(360,65)
 					draw_set_transform(at,0,Vector2(1,-1))
 					_dish(0,4)
-				"tilt":
-					draw_set_transform(Vector2(d.MINATO_X-21,92),0.29)
-					_dish(0,0)
 		"Spill":
-			for i in 13:
-				box(152-int(i/3.0),95+i*2,2,2,"87cad9")
-				if i%3:box(154-int(i/2.0),96+i*2,1,2,"c3e9d5")
-			for i in 6:
-				box(142+i*3,121+i%3,1,2,"a1d7dc")
+			# Follow the low edge of the held plate down to the shoes.
+			var phase: float = d._spill_time
+			for i in range(clampi(int((phase-0.31)*80),0,21),clampi(int((phase-0.09)*80),0,21)):
+				box(151-int(i/5.0),85+i*2,2,2,"87cad9")
+				if i%3:box(153-int(i/4.0),86+i*2,1,2,"c3e9d5")
+			if phase<0.35:return
+			if phase<0.56:
+				for i in 6:box(142+i*3,121+i%3,1,2,"a1d7dc")
 			box(136,128,22,1,"80a4b6")
 			box(146,129,18,1,"508198")
 

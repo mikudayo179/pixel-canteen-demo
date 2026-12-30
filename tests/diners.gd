@@ -69,7 +69,9 @@ func _motion(id: String, seat: int, hz: int) -> bool:
 		if track.name=="walk_right":
 			if absf(actor.position.x-134)<8 and seat>134:
 				aligned = aligned and actor.aisle_depth>=18 and actor.z_index>0
-			var phase := (actor.position.x-28)*16.0/58.0+14.0
+			var drawn := actor.position.x+art._draw_x
+			aligned = aligned and drawn<=seat and absf(art._draw_x)<3.3
+			var phase := (drawn-28)*16.0/58.0+14.0
 			var error := fposmod(phase-track.index,16.0)
 			aligned = aligned and (error<1.001 or error>15.999)
 		else:
@@ -343,6 +345,7 @@ func _extras() -> bool:
 	daily._talk()
 	await _frames(20)
 	if not _check(daily.captions.visible and art.track.index==phase and daily.runtime.meal.amber==left,"other conversation holds soup"):return false
+	if not _check(art._aside!=null and art._aside.index!=phase,"bystander finishes sip while clock stays frozen"):return false
 	await _read()
 	if not await _resume():return false
 	art = daily.cast.amber.diner_art

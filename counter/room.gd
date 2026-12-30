@@ -297,7 +297,10 @@ func _focus(key: String) -> void:
 	hud.focus_person(title,words,action,heard.has(key))
 	_highlight()
 	cast[key].look = signi(int(cast.cook.position.x-cast[key].position.x))
-	GameState.sound.blip(data.cast[key].pitch,0)
+	if shift.pending(key) and not shift.tray.is_empty() and shift.carrying!=key and shift.house:
+		GameState.chime("miss")
+	else:
+		GameState.sound.blip(data.cast[key].pitch,0)
 
 func _order_text(key: String) -> String:
 	var order = shift.orders[key]
@@ -377,6 +380,7 @@ func _at_tool(key: String) -> void:
 	var tool = bar.jobs[key]
 	if not tool.ready_meal.is_empty():
 		if not shift.collect(key):
+			GameState.chime("miss")
 			_notice(tr("请先交付托盘里的餐品。"))
 		else:
 			cast.cook.visual.perform("collect")
@@ -384,6 +388,7 @@ func _at_tool(key: String) -> void:
 	elif not tool.job.is_empty():
 		var timed: bool = tool.try_heat_timing()
 		if timed:
+			GameState.chime("heat")
 			cast.cook.visual.perform("heat")
 		_notice(tr("火候恰好！") if timed else tr("餐品还在制作。"))
 	elif shift.tickets().is_empty():
@@ -397,6 +402,7 @@ func _at_tool(key: String) -> void:
 func _start(id: String, extra: String) -> void:
 	var problem := shift.start(_active_tool,id,extra)
 	if problem != "":
+		GameState.chime("miss")
 		recipes.set_feedback(problem)
 		return
 	cast.cook.visual.perform("start")

@@ -14,6 +14,9 @@ func _ready() -> void:
 		part.name = key
 		add_child(part)
 		part.draw.connect(_paint.bind(part))
+	# Keep the paper, strike-through and carton together above the choices at y=356.
+	$Recount.position.y = -6
+	$Carton.position.y = -6
 	present("")
 
 func present(page: String, last := false) -> void:
