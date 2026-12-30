@@ -8,7 +8,7 @@
 
 【已有内容与补画范围】
 周二沿用作者原稿。周三起使用游戏改编稿。吧台、人物与物件有现成机位，窗桌与水槽是补充角度。第 02、18 份也有使用食堂底图的分场。
-另含首夜 restaurant/tuesday.json 和周三约见。
+另含首夜 assets/story/tuesday.json 和周三约见。
 主分场　第1章 noodles / wrist / reader / giveback  第2章 boxes / eleven / leaflet / partner / oldbill  第3章 curtain / tell / confide / quiet / father / lend / uniform / football / ribs / projector / together  第4章 dumpling / wait / name / distant / ten / child / father_msg / invite / safe  第5章 qiu / handoff / relay / leave_msg / tickets / safe_msg / no_wash / wash / water / plate / price / noodle / number / limit / return_plate / sunday / hour / refuse / sit / meal / clock / thursday / after_a / after_b / tang / talk / shoe / payment / sell / stop / close
 相关分场　outside / delivery / mei / page / call / own / terms / last / kitchen / rent / sublet / first / fish
 
@@ -45,8 +45,8 @@ ribs（按人装盒）高个徒弟 · 脆骨  /  魏师傅 · 浇汁  /  老搭�
 
 【工程核对】
 周二沿用作者首夜稿，周三起以 R186 游戏改编为制作依据。通读稿补景和具体摆位均待作者审阅。只做本地点的环境与分层，保留已有角色、剧情、交互与存档。
-交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 restaurant/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
-本图核对　counter/interior.gd、counter/countertop.gd、counter/chapter_cast.gd、restaurant/cast_directions.json、restaurant/tuesday.json、docs/chapter-cast/story.png、counter/appointment.gd
+交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 assets/story/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
+本图核对　assets/maps/diner/interior.gd、assets/maps/diner/countertop.gd、counter/chapter_cast.gd、assets/story/cast_directions.json、assets/story/tuesday.json、docs/chapter-cast/story.png、counter/appointment.gd
 
 ━━━━━━━━  可单独复制的空景提示词  ━━━━━━━━
 

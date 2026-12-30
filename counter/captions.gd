@@ -1,4 +1,4 @@
-extends "res://dialogue_box.gd"
+extends "res://restaurant/shared/dialogue_box.gd"
 
 signal line_started(row: Dictionary)
 

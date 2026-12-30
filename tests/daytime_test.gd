@@ -18,6 +18,6 @@ func _start_test() -> void:
 	print("Daytime test balance: %d" % starting_money)
 
 	# 切换到正式白天场景，直接使用实际游戏逻辑。
-	var result := get_tree().change_scene_to_file("res://daytime.tscn")
+	var result := get_tree().change_scene_to_file("res://restaurant/shifts/daytime.tscn")
 	if result != OK:
 		push_error("Daytime test could not load scene: %s" % error_string(result))

@@ -6,17 +6,17 @@ const ITEM := "item_old_power_module"
 const DOCTOR := "npc_doctor"
 const STATES := ["unaccepted","in_progress","carrying","delivered","completed","refused"]
 const CHECKS := ["fridge","tools","menu","seats"]
-var book: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/chapter.json"))
-var edition: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/saeki.json"))
-var tuesday: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/tuesday.json"))
+var book: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/story/chapter.json"))
+var edition: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/story/saeki.json"))
+var tuesday: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/story/tuesday.json"))
 # Empty on legacy saves. Keys in flags and memory never depend on a display name.
 var run: Dictionary = {}
 # V4 saves without this marker keep their original event indices.
-var supper: Array = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/supper.json"))
+var supper: Array = JSON.parse_string(FileAccess.get_file_as_string("res://assets/story/supper.json"))
 
 # Never reinterpret an in-progress first night against a reordered event list.
-var supper_v2: Array = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/supper_v2.json"))
-var supper_v1: Array = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/supper_v1.json"))
+var supper_v2: Array = JSON.parse_string(FileAccess.get_file_as_string("res://assets/story/supper_v2.json"))
+var supper_v1: Array = JSON.parse_string(FileAccess.get_file_as_string("res://assets/story/supper_v1.json"))
 
 func continuous() -> bool:
 	return paced() and run.get("continuous",false)==true

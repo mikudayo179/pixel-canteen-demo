@@ -43,8 +43,8 @@ reader（依次操作）放平芯片  →  照原样再读
 
 【工程核对】
 周二沿用作者首夜稿，周三起以 R186 游戏改编为制作依据。通读稿补景和具体摆位均待作者审阅。只做本地点的环境与分层，保留已有角色、剧情、交互与存档。
-交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 restaurant/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
-本图核对　counter/door.tscn、restaurant/storefront.gd、counter/interior.gd、counter/mainline.gd、counter/story_views.gd、docs/screenshots/mainline-reader.png、restaurant/saeki.json、restaurant/tuesday.json、counter/door.gd、counter/prologue.tscn、counter/prologue.gd、counter/appointment.gd
+交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 assets/story/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
+本图核对　counter/door.tscn、restaurant/storefront.gd、assets/maps/diner/interior.gd、counter/mainline.gd、assets/maps/story/story_views.gd、docs/screenshots/mainline-reader.png、assets/story/saeki.json、assets/story/tuesday.json、counter/door.gd、counter/prologue.tscn、counter/prologue.gd、counter/appointment.gd
 
 ━━━━━━━━  可单独复制的空景提示词  ━━━━━━━━
 

@@ -27,7 +27,7 @@ func _run() -> void:
 		port.transparent_bg = true
 		port.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 		add_child(port)
-		var art := preload("res://counter/station.gd").new()
+		var art := preload("res://assets/maps/story/station.gd").new()
 		port.add_child(art)
 		await _pixel("01-empty")
 		await _capture("02-overlay")

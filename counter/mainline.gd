@@ -55,7 +55,7 @@ func _ready() -> void:
 
 func _setup_stage() -> void:
 	$Stage/ChapterCast.screen_moved.connect($Stage/View.office.move_screen)
-	var cast: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/counter.json")).cast
+	var cast: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/story/counter.json")).cast
 	cast.violet.id = story.tuesday.quest.contact
 	cast.owner.id = "saeki"
 	bar.get_node("Cook").setup("cook",cast.cook,Vector2(200,56))

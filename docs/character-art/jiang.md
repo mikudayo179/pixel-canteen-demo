@@ -9,7 +9,7 @@
 | 项目 | 记录 |
 |---|---|
 | 身份 | 江岚，稳定 ID `jiang`。周二第二位客人，首夜席位键 `amber`。门外先出现剪影，收店后可见终端头像 |
-| 版本与依据 | 2026-12-20，V1，基线 `bb7778a`。作者本次文字卡、[首夜原文与分支](../../restaurant/tuesday.json)、[人物资料](../CHARACTERS.md)。本次没有另附江岚立绘，比例参照陆闻与林澄的游戏实录 |
+| 版本与依据 | 2026-12-20，V1，基线 `bb7778a`。作者本次文字卡、[首夜原文与分支](../../assets/story/tuesday.json)、[人物资料](../CHARACTERS.md)。本次没有另附江岚立绘，比例参照陆闻与林澄的游戏实录 |
 | 作者指定 | 约 34 岁的东亚女性，上层城区大型企业的管理人员。理性、礼貌、克制，对陌生环境稍拘谨，对没见过的事会好奇 |
 | 本版选用 | 黑色中长发束成整齐的低马尾。蓝灰长外套、浅灰衬衫、深炭灰长裤和平底皮鞋。左腕小终端，右手折合自洁伞。没有企业徽标、夸张鞋跟或成片发光装饰 |
 | 范围 | 只画现有餐馆横向视角、玻璃门和终端裁切。周五询问保留原文，没有为她安排新来访、街区或住所剧情。出场以[实际身份](../../counter/saeki.gd)为准 |
@@ -29,15 +29,15 @@
 
 ## 源稿和接入位置
 
-[可编辑 Aseprite](../../tools/aseprite/jiang/side.aseprite) · [原始帧表](../../tools/aseprite/jiang/side.json) · [透明图集](../../assets/characters/jiang/side.png) · [桶中伞](../../assets/characters/jiang/umbrella.png) · [运行时映射](../../restaurant/jiang.json) · [绘制](../../tools/aseprite/jiang/side.lua) · [脸](../../tools/aseprite/jiang/face.lua) · [表演](../../tools/aseprite/jiang/acting.lua) · [色板](../../tools/aseprite/jiang/palette.lua)
+[可编辑 Aseprite](../../assets/aseprite/jiang/side.aseprite) · [原始帧表](../../assets/aseprite/jiang/side.json) · [透明图集](../../assets/characters/jiang/side.png) · [桶中伞](../../assets/characters/jiang/umbrella.png) · [运行时映射](../../assets/characters/jiang/atlas.json) · [绘制](../../assets/aseprite/jiang/side.lua) · [脸](../../assets/aseprite/jiang/face.lua) · [表演](../../assets/aseprite/jiang/acting.lua) · [色板](../../assets/aseprite/jiang/palette.lua)
 
 源稿 17 层，945 帧，138 个标签。80×88 透明格，行优先，24 列 40 行，图集 1920×3520，末行留空 15 格。身高约 79 像素，约 4 头身。图层分离双腿、前后手臂、发尾、头发、五官、外套、终端、手、伞、水滴和餐具。Godot 无损导入，人物最近邻采样。只在游戏内画地影、食物、提示和玻璃色。
 
 | 场景和入口 | 基准与遮挡 |
 |---|---|
 | [首夜角色选择](../../counter/person.gd)与[播放](../../counter/jiang.gd) | Stage 放大 3 倍，Diners 在吧台前。格内原点 (40,4)，足底 (40,83)，椅面 (40,53)。店内节点 y=90，足底 y=169，坐稳后椅面 y=139、脚踏 y=158。手中餐具随人物，碗从相对位置 (-27,12) 绘制一次，接触点约 (-20,20) |
-| [门窗和伞桶](../../counter/props.gd) | 玻璃后以 (32,69) 为原点单独着色。进店后角色从 (28,86) 走到 (56,90)，折返停在 (55,90)。右手握伞时平常相对位置约 (-13,40)，放下最后一帧为 (+21,41)。桶中伞由最后持有帧的独立层裁出 9×28，落在 (73,125) |
-| [私人终端](../../home/device.gd) | 依据[联系人目录](../../restaurant/saeki.json)的身份与发言人裁切同一套空手站姿，52×52 窗口，最近邻放大 2 倍，向右偏 5 像素容纳发尾。联系人和两条江岚发言均核对 |
+| [门窗和伞桶](../../assets/maps/diner/props.gd) | 玻璃后以 (32,69) 为原点单独着色。进店后角色从 (28,86) 走到 (56,90)，折返停在 (55,90)。右手握伞时平常相对位置约 (-13,40)，放下最后一帧为 (+21,41)。桶中伞由最后持有帧的独立层裁出 9×28，落在 (73,125) |
+| [私人终端](../../home/device.gd) | 依据[联系人目录](../../assets/story/saeki.json)的身份与发言人裁切同一套空手站姿，52×52 窗口，最近邻放大 2 倍，向右偏 5 像素容纳发尾。联系人和两条江岚发言均核对 |
 
 ## 已接入动作与实机证据
 
@@ -62,7 +62,7 @@
 
 ## 写稿和续玩
 
-[表情说明](expressions.md)列出 36 个提示和适用语境，按[词表](../../restaurant/expressions.json)与[动作配置](../../tools/aseprite/jiang/acting.json)展开为 108 组。首夜 62 个表情提示覆盖 33 种，另有 17 个动作提示，227 同时使用两项，合计涉及 78 条事件。认同、倾听、失落可在试演页选用，目前没有分配给原稿。用基线比对，去掉江岚新增的两个字段项后，原 353 条事件、分支、中英文和顺序全部相同。
+[表情说明](expressions.md)列出 36 个提示和适用语境，按[词表](../../assets/characters/expressions.json)与[动作配置](../../assets/aseprite/jiang/acting.json)展开为 108 组。首夜 62 个表情提示覆盖 33 种，另有 17 个动作提示，227 同时使用两项，合计涉及 78 条事件。认同、倾听、失落可在试演页选用，目前没有分配给原稿。用基线比对，去掉江岚新增的两个字段项后，原 353 条事件、分支、中英文和顺序全部相同。
 
 翻页时按手中伞层决定当帧归属。按继续时只重建已选择分支的已完成交接，恢复在门边的对应位置。收取伞本句直接显示交接结果。起身后读档恢复站姿，付款演出不修改账目。原存档结构不变。下一次若调整事件顺序，先检查电脑摘记、测试取景点和旧存档游标。
 
@@ -71,7 +71,7 @@
 工程根目录重导已保存的源稿。新建或修改表情后更新试演索引。`-RebuildSource` 会覆盖同名源稿，使用前先另存手修。
 
 ```powershell
-.\tools\aseprite\export.ps1 -Character jiang
+.\assets\aseprite\export.ps1 -Character jiang
 python tools\check_expressions.py --refresh
 ```
 

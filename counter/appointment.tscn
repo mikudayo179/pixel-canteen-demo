@@ -1,10 +1,10 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://counter/appointment.gd" id="visit"]
-[ext_resource type="Script" path="res://counter/interior.gd" id="back"]
-[ext_resource type="Script" path="res://counter/countertop.gd" id="bar"]
+[ext_resource type="Script" path="res://assets/maps/diner/interior.gd" id="back"]
+[ext_resource type="Script" path="res://assets/maps/diner/countertop.gd" id="bar"]
 [ext_resource type="PackedScene" path="res://counter/person.tscn" id="actor"]
-[ext_resource type="PackedScene" path="res://dialogue_box.tscn" id="dialogue"]
+[ext_resource type="PackedScene" path="res://restaurant/shared/dialogue_box.tscn" id="dialogue"]
 [ext_resource type="Script" path="res://counter/captions.gd" id="captions"]
 [ext_resource type="Script" path="res://counter/panel_ui.gd" id="ui"]
 

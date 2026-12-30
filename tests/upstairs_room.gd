@@ -1,4 +1,4 @@
-extends "res://counter/dining_room.gd"
+extends "res://assets/maps/diner/dining_room.gd"
 
 # Optional reverse, no player or borrowed equipment upstairs.
 func _draw() -> void:

@@ -2,15 +2,15 @@
 
 2026-12-27 · [五人对照](../ledger-cast/lineup.png) · [逐帧试演](../ledger-cast/preview.html) · [角色清单](roster.md) · [制作速查](start.md)
 
-本次按[实装主线](../../restaurant/mainline.json)的在场人物接入，沿用四个现有场次和支线条件。每人一份 80×92 侧视分层稿。下表中的发型、衣着、体型、配色和道具细节是本轮美术选择，尚待作者看图确认。剧本、营业名单、价格和存档格式保持原样。
+本次按[实装主线](../../assets/story/mainline.json)的在场人物接入，沿用四个现有场次和支线条件。每人一份 80×92 侧视分层稿。下表中的发型、衣着、体型、配色和道具细节是本轮美术选择，尚待作者看图确认。剧本、营业名单、价格和存档格式保持原样。
 
 | 角色与可编辑源稿 | 帧 / 动画 | 客人看到的动作 | 实机画面 |
 |---|---:|---|---|
-| [蓝衣验件员](../../tools/aseprite/reader_clerk/side.aseprite) | 211 / 28 | 蓝制服、额前翘发、黄线胸袋。一手提箱，另一手将读头收进胸袋。后一句换成提饭盒的球迷 | [窗桌](../ledger-cast/reader.png) · [收读头](../ledger-cast/reader.gif) |
-| [旧经手人](../../tools/aseprite/bookkeeper/side.aseprite) | 255 / 32 | 退发际、全框镜、赭色背心。先招手，指着收条让陆闻翻面，认签字时把眼镜拿下来 | [招手](../ledger-cast/beckon.png) · [翻面提示](../ledger-cast/turn.gif) · [摘镜](../ledger-cast/sign.gif) |
-| [另一位申请人](../../tools/aseprite/claimant/side.aseprite) | 208 / 28 | 短发、铜发夹、绿短衣和砖红围巾。等候时反复捏照片的边，退件后换拿收条 | [合照与签名](../ledger-cast/sign.png) · [退件](../ledger-cast/return.gif) · [举收条](../ledger-cast/claim.gif) |
-| [退垫款的来客](../../tools/aseprite/advance_guest/side.aseprite) | 267 / 32 | 低发髻、紫红便服、袖口的小珠子。拿出凭据，坐稳问利钱，听陆闻划界限，用筷子蘸水写、划、补 | [凭据](../ledger-cast/voucher.gif) · [落座](../ledger-cast/interest.gif) · [倾听](../ledger-cast/boundary.gif) · [水迹](../ledger-cast/water.gif) |
-| [送餐员](../../tools/aseprite/courier/side.aseprite) | 207 / 28 | 短檐头盔、橙色防雨衣、墨绿保温袋。停步时袋子晃回身侧，问话时指两把锅铲，另一手仍提着袋子 | [停下](../ledger-cast/brake.gif) · [锅铲](../ledger-cast/pans.png) · [问话](../ledger-cast/pans.gif) |
+| [蓝衣验件员](../../assets/aseprite/reader_clerk/side.aseprite) | 211 / 28 | 蓝制服、额前翘发、黄线胸袋。一手提箱，另一手将读头收进胸袋。后一句换成提饭盒的球迷 | [窗桌](../ledger-cast/reader.png) · [收读头](../ledger-cast/reader.gif) |
+| [旧经手人](../../assets/aseprite/bookkeeper/side.aseprite) | 255 / 32 | 退发际、全框镜、赭色背心。先招手，指着收条让陆闻翻面，认签字时把眼镜拿下来 | [招手](../ledger-cast/beckon.png) · [翻面提示](../ledger-cast/turn.gif) · [摘镜](../ledger-cast/sign.gif) |
+| [另一位申请人](../../assets/aseprite/claimant/side.aseprite) | 208 / 28 | 短发、铜发夹、绿短衣和砖红围巾。等候时反复捏照片的边，退件后换拿收条 | [合照与签名](../ledger-cast/sign.png) · [退件](../ledger-cast/return.gif) · [举收条](../ledger-cast/claim.gif) |
+| [退垫款的来客](../../assets/aseprite/advance_guest/side.aseprite) | 267 / 32 | 低发髻、紫红便服、袖口的小珠子。拿出凭据，坐稳问利钱，听陆闻划界限，用筷子蘸水写、划、补 | [凭据](../ledger-cast/voucher.gif) · [落座](../ledger-cast/interest.gif) · [倾听](../ledger-cast/boundary.gif) · [水迹](../ledger-cast/water.gif) |
+| [送餐员](../../assets/aseprite/courier/side.aseprite) | 207 / 28 | 短檐头盔、橙色防雨衣、墨绿保温袋。停步时袋子晃回身侧，问话时指两把锅铲，另一手仍提着袋子 | [停下](../ledger-cast/brake.gif) · [锅铲](../ledger-cast/pans.png) · [问话](../ledger-cast/pans.gif) |
 
 ## 复用和画面边界
 
@@ -26,12 +26,12 @@ Aseprite 检查五份分层源稿，共 1,148 帧、148 段。四组说话和四
 
 [Godot 专项](../../tests/ledger_cast.gd)使用独立存档。中文和英文换菜各通过 536 项。旧经手人和退垫款的来客仅在验收时临时安排[烤鱼](../ledger-cast/bookkeeper-meal.gif)和[汤面](../ledger-cast/advance_guest-meal.gif)，再互换成[旧经手人喝汤](../ledger-cast/bookkeeper-soup.gif)和[来客吃鱼](../ledger-cast/advance_guest-fish.gif)。另三位按访客处理。共用的[检查方法](../../tests/actor_checks.gd)覆盖站坐表情、步态、点餐、评价、离店和续读。[连续性](../../tests/continuity.gd)核对 101 场、795 个含条件分支的对白位置。
 
-在[隔离工程](../TESTING.md)运行。导出和录制使用[现有批处理](../../tools/aseprite/README.md#验件收条与价目表)，实机录制用全新的空目录。
+在[隔离工程](../TESTING.md)运行。导出和录制使用[现有批处理](../../assets/aseprite/README.md#验件收条与价目表)，实机录制用全新的空目录。
 
 ```powershell
 python tools/character_brief.py --check
-python tools/aseprite/actor_card.py --check reader_clerk bookkeeper claimant advance_guest courier
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/aseprite/export-story-cast.ps1 -Ledger
+python assets/aseprite/actor_card.py --check reader_clerk bookkeeper claimant advance_guest courier
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File assets/aseprite/export-story-cast.ps1 -Ledger
 godot --headless --path . --fixed-fps 30 res://tests/ledger_cast.tscn
 godot --headless --path . --fixed-fps 30 res://tests/ledger_cast.tscn -- --en --swap
 godot --headless --path . --fixed-fps 30 res://tests/continuity.tscn

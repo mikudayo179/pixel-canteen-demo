@@ -1,13 +1,13 @@
 # 五章 101 场的空间与人物
 
-[地图总表](../Story-Map-Audit.md) · [触发与停点](flow.md) · [营业事实](night.md) · [剧情原表](../../restaurant/mainline.json)
+[地图总表](../Story-Map-Audit.md) · [触发与停点](flow.md) · [营业事实](night.md) · [剧情原表](../../assets/story/mainline.json)
 
 这里按新档第一次有机会看见的顺序排，互斥支路并列，包含结局。章节各有 5、10、20、12、54 场。22 个选择场与 8 组查物在 cargo 这场有重叠。经营已发生的交付优先，个别选择和查物会省掉。
 
 - 地点是故事时间。镜头栏按舞台和人物调度复核，箭头表示场内换位。02 出现在 07 旁边时同属一家店。人物按一场内先后出现的人列，不代表同时可见。除标明观众视角、童年及父子独处的镜头外，以陆闻为默认视点，书信、回述和来电另标。不能从画外称呼推断陆闻已经知情。
 - 前场列出剧情图的来源。白天返回和夜间续接都可能从中段恢复。出口中的「选」由玩家决定，「＋」写进路线标记，「需」为额外条件。其余按顺序取第一项满足的出口。legacy_table 与 legacy_door 只承接旧存档。invite 和 safe 在新档去 mei，在旧档若有 legacy_door 则改去 flat。
 - 「可停」表示有 break_after，正常白天可回街区，收店可以关灯。「夜停」只在收店生效。停点都在交互之后，主菜单试演连续看。收店续到 thursday 时，已从暂歇重谈或扩店但没约电影，可按 bridge 同一组条件直接去对应经营后续。正式结局前的三处暂歇重谈仍从 sunday 开始。
-- 逐场按 [流程](../../restaurant/mainline.gd)、[舞台](../../counter/mainline.gd)、[门口](../../counter/entrance.gd)、[食堂](../../counter/dining.gd)、[章节演出](../../restaurant/cast_directions.json)和[故事演出](../../restaurant/story_directions.json)核对。地点栏取故事表，实际顶部文字还会随早晚、机位、回忆和收店状态调整。回归入口见 [tests/continuity.gd](../../tests/continuity.gd)。
+- 逐场按 [流程](../../restaurant/mainline.gd)、[舞台](../../counter/mainline.gd)、[门口](../../assets/maps/diner/entrance.gd)、[食堂](../../assets/maps/diner/dining.gd)、[章节演出](../../assets/story/cast_directions.json)和[故事演出](../../assets/story/story_directions.json)核对。地点栏取故事表，实际顶部文字还会随早晚、机位、回忆和收店状态调整。回归入口见 [tests/continuity.gd](../../tests/continuity.gd)。
 
 ## 第1章　重新开门
 

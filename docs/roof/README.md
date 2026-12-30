@@ -20,7 +20,7 @@
 
 ## 画面与分层
 
-[底图](../../counter/roof_scenery.gd)、[独立物件](../../counter/roof_layers.gd)和[切换逻辑](../../counter/roof.gd)按 384 × 216 逻辑像素绘制。主线沿用三倍舞台。成图顶栏占 y0–61，对白框从 y406 开始。查物面板预留逻辑 x278–372、y30–98。车格在面板左边，票根从 x260 和 x287 起，平放 y108，查阅时仅对应的一张抬到 y101。
+[底图](../../assets/maps/story/roof_scenery.gd)、[独立物件](../../assets/maps/story/roof_layers.gd)和[切换逻辑](../../assets/maps/story/roof.gd)按 384 × 216 逻辑像素绘制。主线沿用三倍舞台。成图顶栏占 y0–61，对白框从 y406 开始。查物面板预留逻辑 x278–372、y30–98。车格在面板左边，票根从 x260 和 x287 起，平放 y108，查阅时仅对应的一张抬到 y101。
 
 `RoofLayers.zip` 内含三张原尺寸合成图和 30 张同原点 PNG。按下表顺序叠放，时段前缀 0、1、2 依次表示白天、傍晚和夜里。同一物件的状态择一显示。
 
@@ -34,7 +34,7 @@
 | Ledge、Terminal、First、Second | 近沿、终端和两张独立票。票与对应车格共用凹槽图样，不依赖号码或颜色。 |
 | ReturnPipe | 散热片前方回水管和阀门，靠近最右端时遮住身体的一小部分。 |
 
-**复用**　沿用 [像素绘制工具](../../counter/pixels.gd)、[主线舞台和界面](../../counter/mainline.gd)、[章节流程](../../restaurant/mainline.gd)、[分场数据](../../restaurant/mainline.json)、[人物层](../../counter/chapter_cast.gd)和陆闻原有横向动作。仅在屋顶停用通用饭盒和通用票据，其他地点仍走 [story_props.gd](../../counter/story_props.gd)。周二首夜、相关分场的剧情和存档格式均保留。
+**复用**　沿用 [像素绘制工具](../../assets/maps/pixels.gd)、[主线舞台和界面](../../counter/mainline.gd)、[章节流程](../../restaurant/mainline.gd)、[分场数据](../../assets/story/mainline.json)、[人物层](../../counter/chapter_cast.gd)和陆闻原有横向动作。仅在屋顶停用通用饭盒和通用票据，其他地点仍走 [story_props.gd](../../assets/maps/story/story_props.gd)。周二首夜、相关分场的剧情和存档格式均保留。
 
 ## 八个分场
 

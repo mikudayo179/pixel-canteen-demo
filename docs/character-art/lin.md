@@ -28,15 +28,15 @@
 
 ![从 6 段实机录制中截取的对白反应，短片段在末帧停留](../lin/scenes/expressions.gif)
 
-**下次复用。** 同座高优先试用[关节关键帧](../../tools/aseprite/stool.lua)，按步态、身高、衣摆和扶凳习惯调姿势。查看[双脚交接检查](../../tools/aseprite/check_stool.lua)、[复用说明](../../tools/aseprite/README.md#落座与起身复用)和[第 07～09 项案例](cases.md)。保留旧版提交作为反测样本。
+**下次复用。** 同座高优先试用[关节关键帧](../../assets/aseprite/stool.lua)，按步态、身高、衣摆和扶凳习惯调姿势。查看[双脚交接检查](../../assets/aseprite/check_stool.lua)、[复用说明](../../assets/aseprite/README.md#落座与起身复用)和[第 07～09 项案例](cases.md)。保留旧版提交作为反测样本。
 
 ## 角色卡与取舍
 
-**作者提供的设定。** 林澄，约 33 岁的东亚女性，在下层城区经营地下义体诊所。身材偏瘦，身体健康。常工作到深夜，注意力很集中，说话直接。她记得陶叔的手腕不能再扛重物。职业、气质和服装依据本轮文字角色卡，行为顺序核对[周二剧本](../../restaurant/tuesday.json)。本轮没有林澄的独立参考图。头像、身材比例和朝向参照陆闻修订版在同一场景的显示密度。
+**作者提供的设定。** 林澄，约 33 岁的东亚女性，在下层城区经营地下义体诊所。身材偏瘦，身体健康。常工作到深夜，注意力很集中，说话直接。她记得陶叔的手腕不能再扛重物。职业、气质和服装依据本轮文字角色卡，行为顺序核对[周二剧本](../../assets/story/tuesday.json)。本轮没有林澄的独立参考图。头像、身材比例和朝向参照陆闻修订版在同一场景的显示密度。
 
 **本版画面选择，待作者看图。** 黑发松松挽在颈后，用几缕散发打破轮廓。眉眼收窄，眼下留一层暖灰阴影。卷起的袖口和磨旧的衣摆保留深浅差。用笔和左腰工具包说明工作环境。左手背贴白色止血贴，进出门时右手提旧式冷运箱，箱上一点绿光表示设备仍在运行。人物转向后这些特征仍归同一侧。保留深灰工作服、长裤和工作鞋。未采用护士裙、武器、装甲或装饰性义体。
 
-- 站姿可见高度 79 像素，发顶到下巴约 19 像素，约 4.16 头身。用[色板](../../tools/aseprite/lin/palette.lua)中的墨色 `#141421`、旧白 `#E4DFCE`、衣褶灰绿 `#9DA9A9`、深灰 `#333646` 和箱灯绿 `#64F597` 区分材质。
+- 站姿可见高度 79 像素，发顶到下巴约 19 像素，约 4.16 头身。用[色板](../../assets/aseprite/lin/palette.lua)中的墨色 `#141421`、旧白 `#E4DFCE`、衣褶灰绿 `#9DA9A9`、深灰 `#333646` 和箱灯绿 `#64F597` 区分材质。
 - 稳定 ID 为 `lin`。首夜键 `violet` 只标记当晚的席位。角色绘制依据 `profile.id`。未把旧原型 `npc_doctor`、同名人物、其他营业日的同席顾客或相同外观模板当作林澄。街区目前只有赴约入口，没有新增街区精灵、诊所内景或看诊动作。
 - 周二有明确提箱文本。周三赴约没有携箱提示，本版空手到店。回看使用同一赴约场景。终端复用空手站姿的头肩。会面内容和芯片来历仍按原剧本，未增写对白或任务。
 - **收箱和取箱的时机。** 341 在门边 x=56，林澄把箱子轻推至吧台端部遮挡处。345 空手走到中间座位 x=192。原文 406 写“她提起冷运箱。”，此时角色还在凳前。画面先起身，407 转身说话，408 到达门边 x=55 后才取箱。409 门铃响起时仍手持，410 离开。这样保留了原文、走位和到达信号。快速翻页会缩短可见动作。
@@ -47,13 +47,13 @@
 |---|---|---|
 | [首夜](../../counter/saeki.gd)继承 [house](../../counter/house.gd)、[chapter_room](../../counter/chapter_room.gd) 和 [room](../../counter/room.gd) | 首夜人物表将 `violet` 映射为 `lin`。Stage/Diners 在吧台前，3 倍，入场 (28,86)，中间凳子 (192,88) | 原点在发顶附近。地面 y=79，椅面 y=51，脚踏 y=70，均相对原点。门边处理箱子。走向座位、落座、用餐、起身和走回门口全程空手 |
 | [赴约与回看](../../counter/appointment.gd) | 用任务 `quest.contact` 确认身份。Stage/Lin 从 (30,85) 走到 (165,88)，3 倍 | 仍用原来的 `seated` 信号确认到达，`standing` 保持为真。回忆不触发现场口型 |
-| [终端](../../home/device.gd) | 用[联系人目录](../../restaurant/saeki.json)同时核对联系人 ID 和说话人。头像位置 (31,0) | 2 倍，裁切为 52×52，后方给发髻留出 5 像素。联系人和对话记录共用 |
+| [终端](../../home/device.gd) | 用[联系人目录](../../assets/story/saeki.json)同时核对联系人 ID 和说话人。头像位置 (31,0) | 2 倍，裁切为 52×52，后方给发髻留出 5 像素。联系人和对话记录共用 |
 
-[人物入口](../../counter/person.gd)选择身体，保留原提示、食物、蒸汽和高亮。[林澄显示层](../../counter/lin.gd)把事件交给[共用帧序列](../../restaurant/pixel_track.gd)。[台面道具](../../counter/props.gd)负责放下后的芯片。显示层只读事件，不负责结账、发货、写存档或推进时间。
+[人物入口](../../counter/person.gd)选择身体，保留原提示、食物、蒸汽和高亮。[林澄显示层](../../counter/lin.gd)把事件交给[共用帧序列](../../restaurant/pixel_track.gd)。[台面道具](../../assets/maps/diner/props.gd)负责放下后的芯片。显示层只读事件，不负责结账、发货、写存档或推进时间。
 
 ## 动作与证据
 
-下表的动作均已制作、接入并经 Godot 实机验证。首夜专项观察到 32 个标签。周三复用空手步态，另查赴约待机、续玩、终端和回看。逐帧毫秒数见[运行映射](../../restaurant/lin.json)。
+下表的动作均已制作、接入并经 Godot 实机验证。首夜专项观察到 32 个标签。周三复用空手步态，另查赴约待机、续玩、终端和回看。逐帧毫秒数见[运行映射](../../assets/characters/lin/atlas.json)。
 
 | 场景与触发 | 标签与帧数 | 播放和退出 | 实机证据 |
 |---|---|---|---|
@@ -61,7 +61,7 @@
 | 341 收箱，342、344 问话 | `stow_right` 21、`idle_right` 3、`talk_right` 4 | 放下、脚尖轻推后进入空手站姿，说话或走动切换 | [收箱](../lin/scenes/stow.png) · [点餐](../lin/scenes/ask.png) |
 | 345 走到凳前落座 | `walk_right` 16、`sit_right` 22、`wait_right` 4 | 位移驱动步态，抵达后落座一次，坐稳再按当前对白或待机播放 | [全程](../lin/scenes/seat.gif) · [扶凳](../lin/scenes/lower.png) · [坐稳](../lin/scenes/seated.png) |
 | 347 问候老板，351 提醒陶叔，353 简短回应 | `greet_right` 4、`care_right` 7、`dry_right` 5 | 身体朝右，先转头向左问候，再看右侧陶叔。停在尾帧直到下一句。365、396 复用挑眉 | [老板](../lin/scenes/n347.png) · [留意手腕](../lin/scenes/talk.png) · [你扛了](../lin/scenes/dry.png) |
-| 350、352 等听人说话，368 询问终端 | `listen_right` 4、`speak_right` 5 | 普通对话按发言人与视线切换，结束后按餐碗和剧情状态恢复 | [分层源稿](../../tools/aseprite/lin/side.aseprite) · [路线断言](../../tests/lin.gd) |
+| 350、352 等听人说话，368 询问终端 | `listen_right` 4、`speak_right` 5 | 普通对话按发言人与视线切换，结束后按餐碗和剧情状态恢复 | [分层源稿](../../assets/aseprite/lin/side.aseprite) · [路线断言](../../tests/lin.gd) |
 | 359 交付成功，366 推碗，398 继续吃面 | `eat_right` 10、`bowl_right` 5 | 陆闻松手后显示一碗。3.7 秒一个取食周期，前 1.15 秒举筷。推碗单次，399 撤碗 | [取食](../lin/scenes/eat.gif) · [筷尖](../lin/scenes/bite.png) · [推碗](../lin/scenes/bowl.png) |
 | 361 “咸。”，363 “正好。” | `taste_right` 5、`ease_right` 8 | 前一句面对碗，后一句抬眼回应。各演一次，停在尾帧，翻页退出 | [咸](../lin/scenes/taste.png) · [正好](../lin/scenes/ease.png) |
 | 371、381 追问，392 叮嘱 | `probe_right` 7、`warn_right` 7 | 提问时抬眉前倾，叮嘱时收紧眉眼，下一句重选 | [追问](../lin/scenes/probe.png) · [别联网](../lin/scenes/warn.png) |
@@ -73,14 +73,14 @@
 
 ## 源稿与重导
 
-[分层源稿](../../tools/aseprite/lin/side.aseprite) · [透明图集](../../assets/characters/lin/side.png) · [帧矩形与时长](../../tools/aseprite/lin/side.json) · [配置](../../tools/aseprite/lin/config.json) · [绘制模块](../../tools/aseprite/lin/side.lua) · [工具说明](../../tools/aseprite/README.md)
+[分层源稿](../../assets/aseprite/lin/side.aseprite) · [透明图集](../../assets/characters/lin/side.png) · [帧矩形与时长](../../assets/aseprite/lin/side.json) · [配置](../../assets/aseprite/lin/config.json) · [绘制模块](../../assets/aseprite/lin/side.lua) · [工具说明](../../assets/aseprite/README.md)
 
 画布 80×88，原点 (40,4)，地面 (40,83)，椅面 (40,55)。右手提柄点进场 (−13,48)，离场 (−9,48)，相对原点。15 层、266 帧、33 个标签。表情独立在 `Expression` 层。`Cooler` 仅在配置列出的 6 个门口动作中出现。图集 960×2024，每行 12 格，最后 10 格透明，运行映射不索引空格。最近邻显示，无损导入，关闭 mipmaps。
 
 工程根目录下的普通重导命令会保留手修源稿。只有确定要从绘制代码覆盖源稿时才使用 `-RebuildSource`。
 
 ```powershell
-.\tools\aseprite\export.ps1 -Character lin
+.\assets\aseprite\export.ps1 -Character lin
 ```
 
 ## 验收与后续
@@ -91,7 +91,7 @@
 - 回归通过陆闻 73 项、旧章五路线 64 / 61 / 62 / 63 / 71、旧吧台 62、餐馆 142、指针 81、首班两种节奏及旧章和旧吧台跨进程续玩。两个旧场景各启动 240 帧，仅验证入口。
 - 本次使用模拟输入和实机画面抽查。未做发行包构建或全程人工试玩。落座和表情已获作者认可。门口取箱与旁白的时间差仍待评价。后续按[案例 05～10](cases.md)复查。
 
-副本中选取同一表情的两个不同位置作[代表帧](../../tools/aseprite/README.md#比较对白表情)，再将提箱入场动作从道具允许列表中移除。两次错误配置均被拒绝，恢复配置后通过。
+副本中选取同一表情的两个不同位置作[代表帧](../../assets/aseprite/README.md#比较对白表情)，再将提箱入场动作从道具允许列表中移除。两次错误配置均被拒绝，恢复配置后通过。
 
 按[测试说明](../TESTING.md)准备含当前文件的隔离副本并定义 `Invoke-BarStoryTest` 后执行。图形录制用独立空目录，`--steps` 可省略。
 

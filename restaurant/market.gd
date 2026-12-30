@@ -1,6 +1,6 @@
 extends Node2D
 
-const Art = preload("res://restaurant/market_layer.gd")
+const Art = preload("res://assets/maps/district/market_layer.gd")
 const LAYERS := ["Hall","Mat","Rice","Tofu","Greens","Fish","Pork","Eggs","Stairs","Stall","Awning","Front"]
 
 var actor := preload("res://restaurant/street_actor.gd").new("seller",preload("res://assets/characters/seller/street.png"))

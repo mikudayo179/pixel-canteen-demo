@@ -2,7 +2,7 @@ extends "res://tests/counter_story.gd"
 
 const Regular = preload("res://counter/daily.gd")
 const Art = preload("res://counter/diner.gd")
-const Counter = preload("res://counter/countertop.gd")
+const Counter = preload("res://assets/maps/diner/countertop.gd")
 var daily: Regular
 var _folder := ""
 var _row := -1

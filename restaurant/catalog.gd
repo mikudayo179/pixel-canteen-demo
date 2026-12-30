@@ -1,6 +1,6 @@
 extends RefCounted
 
-const DATA_PATH := "res://restaurant/catalog.json"
+const DATA_PATH := "res://assets/data/catalog.json"
 const STATION_NAMES := {"wok": "炒锅", "grill": "烤架", "pot": "汤锅", "prep": "冷拌台"}
 
 var ingredients: Dictionary = {}

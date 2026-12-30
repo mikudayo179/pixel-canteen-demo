@@ -3,7 +3,7 @@ extends "res://counter/house.gd"
 # The cursor denotes the first unconfirmed event. Skipped branches have no effects.
 var target := ""
 var script_rows: Array
-var props := preload("res://counter/props.gd").new()
+var props := preload("res://assets/maps/diner/props.gd").new()
 var serving_first := false
 var ending := false
 var auto_button: Button

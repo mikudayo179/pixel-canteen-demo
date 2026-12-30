@@ -39,7 +39,7 @@ func _init(id: String) -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	_sheet = YOUNG.get(id,Diner.SHEETS.get(id))
 	if not atlases.has(id):
-		atlases[id] = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/%s.json" % id))
+		atlases[id] = JSON.parse_string(FileAccess.get_file_as_string("res://assets/characters/%s/atlas.json" % id))
 	track = Track.new("side",atlases[id])
 	_offset = -Vector2(track.view.origin[0],track.view.origin[1])
 
@@ -113,7 +113,7 @@ func _process(delta: float) -> void:
 		position.x = roundf(_travel)
 		if _aisle_end:
 			# Move the hand anchor too, so the two lunch stacks follow the runner.
-			position.y = _floor_y + preload("res://counter/countertop.gd").aisle_depth(position.x,_aisle_end,_depart)
+			position.y = _floor_y + preload("res://assets/maps/diner/countertop.gd").aisle_depth(position.x,_aisle_end,_depart)
 		track.advance(delta,absf(position.x-last))
 		if is_equal_approx(position.x,_target):
 			_walking = false

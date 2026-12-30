@@ -9,7 +9,7 @@ var runtime := {}
 var locked := false
 
 func _profiles() -> Dictionary:
-	var profiles: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/counter.json"))
+	var profiles: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/story/counter.json"))
 	profiles.scenes = story.book.scenes.duplicate(true)
 	profiles.after = {}
 	profiles.cast.cook.name = story.run.name

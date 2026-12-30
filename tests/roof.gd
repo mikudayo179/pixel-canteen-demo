@@ -1,7 +1,7 @@
 extends "res://tests/counter_story.gd"
 
 const Stage = preload("res://counter/mainline.tscn")
-const Roof = preload("res://counter/roof.gd")
+const Roof = preload("res://assets/maps/story/roof.gd")
 var stage
 var roof: Roof
 
@@ -304,7 +304,7 @@ func _north() -> bool:
 	port.transparent_bg = true
 	port.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	add_child(port)
-	var art := preload("res://counter/north_photo.gd").new()
+	var art := preload("res://assets/maps/story/north_photo.gd").new()
 	art.framed = false
 	port.add_child(art)
 	for key in ["pot","table","boxes"]:

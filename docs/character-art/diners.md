@@ -12,15 +12,15 @@
 
 ## 把谁放到哪个座位
 
-只在 [daily.tscn](../../counter/daily.tscn) 的日常营业中使用。由 [saeki.json](../../restaurant/saeki.json) 的 `guests` 和 `rosters` 决定顾客身份。美术卡中的职业联想只用于造型。没有增加剧情、经营规则、奖励或存档字段。
+只在 [daily.tscn](../../counter/daily.tscn) 的日常营业中使用。由 [saeki.json](../../assets/story/saeki.json) 的 `guests` 和 `rosters` 决定顾客身份。美术卡中的职业联想只用于造型。没有增加剧情、经营规则、奖励或存档字段。
 
 | 人物与分层源稿 | 识别和节奏 | 帧数 / 标签数 | 映射、图集和实机用餐 |
 |---|---|---|---|
-| [绿夹克](../../tools/aseprite/guest_green/side.aseprite) | 方下巴、短寸、宽肩补片、识别扣。重心靠前，夹菜快，提早放低筷子 | 119 / 12 | [guest_green](../../restaurant/guest_green.json) · [PNG](../../assets/characters/guest_green/side.png) · [实机](../diners/scenes/guest_green-meal.png) |
-| [红围巾](../../tools/aseprite/guest_red/side.aseprite) | 高马尾、单侧围巾结、旧通行夹。进食稍快，等待时回头看门 | 126 / 13 | [guest_red](../../restaurant/guest_red.json) · [PNG](../../assets/characters/guest_red/side.png) · [实机](../diners/scenes/guest_red-meal.png) |
-| [灰衬衫](../../tools/aseprite/guest_grey/side.aseprite) | 齐耳直发、窄框镜腿模块、溜肩。坐稳后放松，聊天时轻点头，小口慢吃 | 119 / 12 | [guest_grey](../../restaurant/guest_grey.json) · [PNG](../../assets/characters/guest_grey/side.png) · [实机](../diners/scenes/guest_grey-meal.png) |
-| [蓝外套](../../tools/aseprite/regular_blue/side.aseprite) | 灰鬓、高领内衬、温控扣，双手拢在身前。只对实际汤品暖手、低头喝汤 | 137 / 13 | [regular_blue](../../restaurant/regular_blue.json) · [PNG](../../assets/characters/regular_blue/side.png) · [实机](../diners/scenes/regular_blue-meal.png) |
-| [棕帽子](../../tools/aseprite/regular_brown/side.aseprite) | 低帽檐、磨白布标、短卷发和帆布背心。落座后扶一次帽檐，再看灶台 | 130 / 13 | [regular_brown](../../restaurant/regular_brown.json) · [PNG](../../assets/characters/regular_brown/side.png) · [实机](../diners/scenes/regular_brown-meal.png) |
+| [绿夹克](../../assets/aseprite/guest_green/side.aseprite) | 方下巴、短寸、宽肩补片、识别扣。重心靠前，夹菜快，提早放低筷子 | 119 / 12 | [guest_green](../../assets/characters/guest_green/atlas.json) · [PNG](../../assets/characters/guest_green/side.png) · [实机](../diners/scenes/guest_green-meal.png) |
+| [红围巾](../../assets/aseprite/guest_red/side.aseprite) | 高马尾、单侧围巾结、旧通行夹。进食稍快，等待时回头看门 | 126 / 13 | [guest_red](../../assets/characters/guest_red/atlas.json) · [PNG](../../assets/characters/guest_red/side.png) · [实机](../diners/scenes/guest_red-meal.png) |
+| [灰衬衫](../../assets/aseprite/guest_grey/side.aseprite) | 齐耳直发、窄框镜腿模块、溜肩。坐稳后放松，聊天时轻点头，小口慢吃 | 119 / 12 | [guest_grey](../../assets/characters/guest_grey/atlas.json) · [PNG](../../assets/characters/guest_grey/side.png) · [实机](../diners/scenes/guest_grey-meal.png) |
+| [蓝外套](../../assets/aseprite/regular_blue/side.aseprite) | 灰鬓、高领内衬、温控扣，双手拢在身前。只对实际汤品暖手、低头喝汤 | 137 / 13 | [regular_blue](../../assets/characters/regular_blue/atlas.json) · [PNG](../../assets/characters/regular_blue/side.png) · [实机](../diners/scenes/regular_blue-meal.png) |
+| [棕帽子](../../assets/aseprite/regular_brown/side.aseprite) | 低帽檐、磨白布标、短卷发和帆布背心。落座后扶一次帽檐，再看灶台 | 130 / 13 | [regular_brown](../../assets/characters/regular_brown/atlas.json) · [PNG](../../assets/characters/regular_brown/side.png) · [实机](../diners/scenes/regular_brown-meal.png) |
 
 座位表按进店顺序从右向左读。`tests/diners.tscn` 在独立测试档设置日期、库存和菜单，加载实际营业场景，让现有控制器完成进店、聊天、烹饪、交付、评分和离店。四套组合通过测试直接进入，各轮均验证三次正常付款。图中日期不代表从头自然游玩到当天。
 
@@ -54,12 +54,12 @@
 在开发仓库根目录运行。两条命令分别用于整批和单人，都会保留 Aseprite 手修。
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\aseprite\export-diners.ps1
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\aseprite\export.ps1 -Character regular_blue
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\assets\aseprite\export-diners.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\assets\aseprite\export.ps1 -Character regular_blue
 ```
 
-1. 先确认新顾客已有业务身份和出场位置。检查 `restaurant/<id>.json` 没有同名剧情。顾客轮换、数值和对白由玩法数据负责。
-2. 在 `tools/aseprite/<id>/` 增加 `config.json`、`palette.lua` 和 `side.lua`。从 [公共动作](../../tools/aseprite/diners/motion.lua) 继承帧格和节奏，从 [共用绘制](../../tools/aseprite/diners/rig.lua) 继承步态、坐姿和手臂。重画头脸、衣领、肩线和小配件，调整身材、手长、坐姿和停顿。填好 `visible_details`，单独看灰度遮挡图。
+1. 先确认新顾客已有业务身份和出场位置。检查 `assets/characters/<id>/atlas.json` 没有同名剧情。顾客轮换、数值和对白由玩法数据负责。
+2. 在 `assets/aseprite/<id>/` 增加 `config.json`、`palette.lua` 和 `side.lua`。从 [公共动作](../../assets/aseprite/diners/motion.lua) 继承帧格和节奏，从 [共用绘制](../../assets/aseprite/diners/rig.lua) 继承步态、坐姿和手臂。重画头脸、衣领、肩线和小配件，调整身材、手长、坐姿和停顿。填好 `visible_details`，单独看灰度遮挡图。
 3. 新 ID 首次建稿可在确认目录里没有源稿后使用 `export.ps1 -Character 新ID -RebuildSource`。已有母版始终用上方普通重导。提交 `side.aseprite`、`side.json`、PNG、Godot 生成的 `.import`、动作映射和预览。按稳定 ID 在 `counter/diner.gd` 的 `SHEETS` 登记，批量导出和对照图会读取 `guests`。
 4. 把新增的真实出场组合加入 [营业测试](../../tests/diners.gd)。特有动作要单独验证进入、打断、退出和读档。新增汤品若不沿用 `_soup` 命名，要同步检查动作选择。改变场景布局时重新量门口、座位和脚踏。
 

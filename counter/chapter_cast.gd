@@ -1,4 +1,4 @@
-extends "res://counter/pixels.gd"
+extends "res://assets/maps/pixels.gd"
 
 signal screen_moved(x: int)
 
@@ -8,7 +8,7 @@ const Person = preload("res://counter/person.tscn")
 const TALL := "apprentice_tall"
 const SHORT := "apprentice_short"
 const NAMES := {"魏师傅":"wei","小徒弟":SHORT,"高个子":TALL,"韩启明":"han"}
-const DIRECTIONS := "res://restaurant/cast_directions.json"
+const DIRECTIONS := "res://assets/story/cast_directions.json"
 const NEXT_DESK := 136
 const SHARED_DESK := 158
 static var directions: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DIRECTIONS))

@@ -33,7 +33,7 @@
 
 | 阶段 | 入口与对象 | 何时离开 |
 | --- | --- | --- |
-| DAY | `counter/street.tscn` 继承 `daytime.tscn`，同一位玩家往返街道 Map 和独立实例 `restaurant/market.tscn`。 | 北侧楼梯与市场出口双向连通。南门检查菜单和可用食材后进入餐馆。 |
+| DAY | `counter/street.tscn` 继承 `restaurant/shifts/daytime.tscn`，同一位玩家往返街道 Map 和独立实例 `restaurant/market.tscn`。 | 北侧楼梯与市场出口双向连通。南门检查菜单和可用食材后进入餐馆。 |
 | NIGHT | `counter/room.tscn` 保留主角、前任老板和三个独立席位。人物有行走、停留、进食、转身的表现。接单和对话独立。 | 玩家主动收店。可提前回家，也可保存当晚后离开游戏。 |
 | HOME | 新建 `home/home.tscn`，复用吧台主角，增加室内步行、桌面电脑、旧收音机和床。 | 只有确认睡觉才回到次日 08:00。回标题保留深夜状态。 |
 
@@ -43,8 +43,8 @@
 
 ### 地图、人物、委托
 
-- [world.json](../restaurant/world.json) 的 maps 记录地图名、节点、进入坐标、碰撞层和相邻出口。切图切换可见区域、玩家碰撞层和既有移动网格。扩展区域还需添加对应场景和入口交互。
-- 白天人物以字典键作为 ID，定义显示名称、所在地图、初始状态、可交互开关和对白键。[counter.json](../restaurant/counter.json) 的 cast 定义五位餐馆人物，greetings、after 和 scenes 独立存对白。运行状态由人物的 pose、heard 和订单进度共同决定。
+- [world.json](../assets/maps/world.json) 的 maps 记录地图名、节点、进入坐标、碰撞层和相邻出口。切图切换可见区域、玩家碰撞层和既有移动网格。扩展区域还需添加对应场景和入口交互。
+- 白天人物以字典键作为 ID，定义显示名称、所在地图、初始状态、可交互开关和对白键。[counter.json](../assets/story/counter.json) 的 cast 定义五位餐馆人物，greetings、after 和 scenes 独立存对白。运行状态由人物的 pose、heard 和订单进度共同决定。
 - 委托定义按 ID 提供名称、描述、发布人、条件、奖励和剧情开关。GameState.visit 更新到访条件，respond 校验背包并防止重复领奖。状态为 unaccepted、accepted、in_progress、completed、refused。现阶段只实现一件访问市场后交货的测试委托。拒绝后本局不会重复招揽。
 
 ### 游戏状态与兼容性
@@ -61,13 +61,13 @@
 
 | 变化 | 路径 |
 | --- | --- |
-| 新场景与脚本 | `home/home.tscn`、`home/home.gd`、`home/interior.gd` |
+| 新场景与脚本 | `home/home.tscn`、`home/home.gd`、`assets/maps/home/interior.gd` |
 | 新交互和界面脚本 | `counter/choice.gd`、`counter/neighbor.gd`、`counter/panel_ui.gd`。五个新脚本都有 Godot 生成的 UID。 |
 | 修改场景与入口 | `main_menu.tscn`、`main_menu.gd`、`project.godot`、`export_presets.cfg` |
-| 修改白天和标题表现 | `counter/street.gd`、`day_prep_panel.gd`、`restaurant/market.gd`、`restaurant/storefront.gd` |
-| 修改餐馆 | `counter/room.gd`、`counter/service.gd`、`counter/person.gd`、`counter/countertop.gd`、`counter/hud.gd` |
+| 修改白天和标题表现 | `counter/street.gd`、`restaurant/shared/day_prep_panel.gd`、`restaurant/market.gd`、`restaurant/storefront.gd` |
+| 修改餐馆 | `counter/room.gd`、`counter/service.gd`、`counter/person.gd`、`assets/maps/diner/countertop.gd`、`counter/hud.gd` |
 | 修改存档 | `game_state.gd`、`restaurant/checkpoint.gd` |
-| 数据 | 新增 `restaurant/world.json`，更新 `restaurant/counter.json`、`restaurant/english.json` |
+| 数据 | 新增 `assets/maps/world.json`，更新 `assets/story/counter.json`、`assets/story/english.json` |
 | 测试 | 更新 `tests/counter_story.gd`。原 `tests/restaurant_smoke.gd`、`tests/first_shift.gd`、`tests/pointer_shift.gd` 改为显式启动保留的旧经营场景，继续覆盖旧逻辑。 |
 | 文档 | 更新 README、Build 和历史试玩文档的入口说明，增加本报告、测试输出与 `docs/screenshots/bar-*.png`。 |
 

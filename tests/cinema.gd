@@ -1,7 +1,7 @@
 extends "res://tests/counter_story.gd"
 
 const Stage = preload("res://counter/mainline.tscn")
-const Cinema = preload("res://counter/cinema.gd")
+const Cinema = preload("res://assets/maps/story/cinema.gd")
 var stage
 var theater: Cinema
 var port: SubViewport

@@ -14,8 +14,8 @@
 
 ## 复用和新画
 
-- [机位](../../counter/east.gd) 读取[演出表](../../restaurant/story_directions.json)的 tail 提示。保留 05 的门柱、铜边、隔板比例和[刷子摆动](../../counter/east_goods.gd)。开市仍回 05，只有开市才出现货箱、落架和水花。
-- [新画](../../counter/east_tail.gd)沿用 384×216 原点。[11 张分层图](layers/) 按 Cabin、Canopy、Brush、Partition、Rack、Seats、乘客、Palm、Rail 叠放。乘客从 down、lift、turn 选一层，掌心光可关闭。两位无名乘客用独立的坐姿和视线层，不在空景上固定人头。
+- [机位](../../assets/maps/story/east.gd) 读取[演出表](../../assets/story/story_directions.json)的 tail 提示。保留 05 的门柱、铜边、隔板比例和[刷子摆动](../../assets/maps/story/east_goods.gd)。开市仍回 05，只有开市才出现货箱、落架和水花。
+- [新画](../../assets/maps/story/east_tail.gd)沿用 384×216 原点。[11 张分层图](layers/) 按 Cabin、Canopy、Brush、Partition、Rack、Seats、乘客、Palm、Rail 叠放。乘客从 down、lift、turn 选一层，掌心光可关闭。两位无名乘客用独立的坐姿和视线层，不在空景上固定人头。
 - 复用童年陆闻与湊的原角色和动作。[看小猫](04-before.png)后陆闻[挪步](05-step.png)，从 x149 走到 x185。最后一段步程触发[抬眼](05b-glance.png)，陆闻先[招手](06-wave.png)，湊随后举手。[棚下喊声](07-call.png)后两人转身。谁听见了仍留在原剧情里。
 - [角色播放](../../counter/story_actor.gd) 在已有 settled 标记下恢复终点。回退、读档、快进和查看详情均不重复走位。未修改剧情、查物顺序、音频和存档格式。
 

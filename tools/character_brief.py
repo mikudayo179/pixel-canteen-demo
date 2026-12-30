@@ -6,9 +6,10 @@ from collections import defaultdict
 from functools import cache
 
 from map_context import ROOT, data
-from preview_chapter_cast import WINDOW, LEDGER, NAMES, NIGHT, STORY, SUPPER, TRIO
+from preview_chapter_cast import WINDOW, LEDGER, NAMES, NIGHT, STORY, SUPPER, TRIO, read as read_art
 
 read = cache(data)
+art = cache(read_art)
 CORE = {"luwen": "陆闻", "shuichi": "佐伯修一", "lin": "林澄", "jiang": "江岚", "tao": "陶叔"}
 BATCHES = {"chapter_cast": NAMES, "story_cast": STORY, "night_cast": NIGHT, "supper_cast": SUPPER,
            "window_cast": WINDOW, "ledger_cast": LEDGER, "trio": TRIO, "street_people": {"seller": "摊主", "neighbor": "街坊"},
@@ -85,22 +86,22 @@ def lookup(query):
 
 
 def check():
-    for name, tags in read("flashbacks").items():
-        folder = ROOT / "tools" / "aseprite"
+    for name, tags in art("flashbacks.json").items():
+        folder = ROOT / "assets" / "aseprite"
         for path in (folder / name / "past.aseprite", folder / "past" / (name + ".lua"),
                      ROOT / "assets" / "characters" / name / "past.png"):
             if not path.is_file():
                 raise ValueError(f"缺少 {path}")
-        if missing := tags.keys() - read(name)["side"]["clips"].keys():
+        if missing := tags.keys() - art(f"{name}/atlas.json")["side"]["clips"].keys():
             raise ValueError(f"{name} 回忆版动作缺少原型 {sorted(missing)}")
     for _, sheets, _ in LAYERS:
         if extra := sheets.keys() - BOOK.keys():
             raise ValueError(f"已移除的场次 {sorted(extra)}")
     for name, title in TITLES.items():
-        folder = ROOT / "tools" / "aseprite" / name
+        folder = ROOT / "assets" / "aseprite" / name
         if not (folder / "config.json").is_file() or lookup(title) != name:
             raise ValueError(f"核对 {name} 身份或导出配置")
-        for view in read(name):
+        for view in art(f"{name}/atlas.json"):
             for path in (folder / f"{view}.aseprite", ROOT / "assets" / "characters" / name / f"{view}.png"):
                 if not path.is_file():
                     raise ValueError(f"缺少 {path}")
@@ -143,7 +144,7 @@ def brief(query, pages, labels):
     if name:
         actor = CUE_ID.get(name, name)
         batch = next((b for b, group in BATCHES.items() if name in group), name)
-        atlas = read(name)
+        atlas = art(f"{name}/atlas.json")
         info = "  ".join(f'{k} {v["cell"][0]}×{v["cell"][1]} {v["count"]}帧/{len(v["clips"])}段'
                          for k, v in atlas.items())
         print(f"{TITLES[name]}  {name}  演出键 {actor}  {info}")
@@ -152,9 +153,9 @@ def brief(query, pages, labels):
             print(f"档案 docs/character-art/{ref}.md")
         elif name == "luwen":
             print("档案 docs/LuWen.md · 在家用 home，检查眼白、面颊和说话尾帧，见案例 11、17")
-        print(f"源稿 tools/aseprite/{name}/  导出 ./tools/aseprite/export.ps1 -Character {name}")
-        if name in read("flashbacks"):
-            print(f"回忆版 tools/aseprite/{name}/past.aseprite · ./tools/aseprite/export-flashbacks.ps1 · tests/flashbacks.tscn")
+        print(f"源稿 assets/aseprite/{name}/  导出 ./assets/aseprite/export.ps1 -Character {name}")
+        if name in art("flashbacks.json"):
+            print(f"回忆版 assets/aseprite/{name}/past.aseprite · ./assets/aseprite/export-flashbacks.ps1 · tests/flashbacks.tscn")
         seen = defaultdict(list)
         for key, _, row, marks in cues(pages):
             if actor in marks and row["stage"] not in seen[key]:
@@ -162,12 +163,12 @@ def brief(query, pages, labels):
         if seen:
             print("演出表", "  ".join(f'{k}({",".join(v)})' for k, v in seen.items()))
         elif batch == "street_people":
-            print("街区 restaurant/world.json，实机检查招手和交接是否被界面挡住，见案例 18")
+            print("街区 assets/maps/world.json，实机检查招手和交接是否被界面挡住，见案例 18")
         elif batch == "diners":
-            print("日常轮换 restaurant/saeki.json，按 profile.id 查 counter/daily.gd")
+            print("日常轮换 assets/story/saeki.json，按 profile.id 查 counter/daily.gd")
         else:
             print("演出表无匹配。另查首夜、经营、地图或回忆层。")
-        words = read("expressions").get(actor, {})
+        words = art("expressions.json").get(actor, {})
         for field, title in (("gestures", "动作"), ("speaker", "说话"), ("listener", "倾听")):
             if words.get(field) and (labels or field == "gestures"):
                 print(title, " / ".join(words[field]))

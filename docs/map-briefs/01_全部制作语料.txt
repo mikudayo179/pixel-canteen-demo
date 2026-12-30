@@ -70,8 +70,8 @@ cargo（先后可换）看第一张票  /  看第二张票
 
 【工程核对】
 周二沿用作者首夜稿，周三起以 R186 游戏改编为制作依据。通读稿补景和具体摆位均待作者审阅。只做本地点的环境与分层，保留已有角色、剧情、交互与存档。
-交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 restaurant/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
-本图核对　counter/story_views.gd、counter/story_props.gd、docs/screenshots/mainline-roof.png
+交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 assets/story/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
+本图核对　assets/maps/story/story_views.gd、assets/maps/story/story_props.gd、docs/screenshots/mainline-roof.png
 
 ━━━━━━━━  可单独复制的空景提示词  ━━━━━━━━
 
@@ -130,8 +130,8 @@ reader（依次操作）放平芯片  →  照原样再读
 
 【工程核对】
 周二沿用作者首夜稿，周三起以 R186 游戏改编为制作依据。通读稿补景和具体摆位均待作者审阅。只做本地点的环境与分层，保留已有角色、剧情、交互与存档。
-交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 restaurant/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
-本图核对　counter/door.tscn、restaurant/storefront.gd、counter/interior.gd、counter/mainline.gd、counter/story_views.gd、docs/screenshots/mainline-reader.png、restaurant/saeki.json、restaurant/tuesday.json、counter/door.gd、counter/prologue.tscn、counter/prologue.gd、counter/appointment.gd
+交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 assets/story/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
+本图核对　counter/door.tscn、restaurant/storefront.gd、assets/maps/diner/interior.gd、counter/mainline.gd、assets/maps/story/story_views.gd、docs/screenshots/mainline-reader.png、assets/story/saeki.json、assets/story/tuesday.json、counter/door.gd、counter/prologue.tscn、counter/prologue.gd、counter/appointment.gd
 
 ━━━━━━━━  可单独复制的空景提示词  ━━━━━━━━
 
@@ -188,8 +188,8 @@ reader（依次操作）放平芯片  →  照原样再读
 
 【工程核对】
 周二沿用作者首夜稿，周三起以 R186 游戏改编为制作依据。通读稿补景和具体摆位均待作者审阅。只做本地点的环境与分层，保留已有角色、剧情、交互与存档。
-交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 restaurant/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
-本图核对　counter/story_views.gd、counter/story_props.gd、restaurant/mainline.gd
+交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 assets/story/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
+本图核对　assets/maps/story/story_views.gd、assets/maps/story/story_props.gd、restaurant/mainline.gd
 
 ━━━━━━━━  可单独复制的空景提示词  ━━━━━━━━
 
@@ -244,8 +244,8 @@ agent（依次操作）移交旧答复  →  填两个空格
 
 【工程核对】
 周二沿用作者首夜稿，周三起以 R186 游戏改编为制作依据。通读稿补景和具体摆位均待作者审阅。只做本地点的环境与分层，保留已有角色、剧情、交互与存档。
-交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 restaurant/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
-本图核对　counter/story_views.gd、counter/chapter_cast.gd、restaurant/cast_directions.json、docs/chapter-cast/page-agent-2.png
+交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 assets/story/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
+本图核对　assets/maps/story/story_views.gd、counter/chapter_cast.gd、assets/story/cast_directions.json、docs/chapter-cast/page-agent-2.png
 
 ━━━━━━━━  可单独复制的空景提示词  ━━━━━━━━
 
@@ -296,8 +296,8 @@ agent（依次操作）移交旧答复  →  填两个空格
 
 【工程核对】
 周二沿用作者首夜稿，周三起以 R186 游戏改编为制作依据。通读稿补景和具体摆位均待作者审阅。只做本地点的环境与分层，保留已有角色、剧情、交互与存档。
-交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 restaurant/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
-本图核对　counter/story_views.gd、counter/story_props.gd、docs/screenshots/mainline-east.png
+交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 assets/story/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
+本图核对　assets/maps/story/story_views.gd、assets/maps/story/story_props.gd、docs/screenshots/mainline-east.png
 
 ━━━━━━━━  可单独复制的空景提示词  ━━━━━━━━
 
@@ -348,8 +348,8 @@ agent（依次操作）移交旧答复  →  填两个空格
 
 【工程核对】
 周二沿用作者首夜稿，周三起以 R186 游戏改编为制作依据。通读稿补景和具体摆位均待作者审阅。只做本地点的环境与分层，保留已有角色、剧情、交互与存档。
-交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 restaurant/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
-本图核对　counter/story_views.gd、counter/story_props.gd、restaurant/mainline.gd
+交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 assets/story/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
+本图核对　assets/maps/story/story_views.gd、assets/maps/story/story_props.gd、restaurant/mainline.gd
 
 ━━━━━━━━  可单独复制的空景提示词  ━━━━━━━━
 
@@ -373,7 +373,7 @@ agent（依次操作）移交旧答复  →  填两个空格
 
 【已有内容与补画范围】
 周二沿用作者原稿。周三起使用游戏改编稿。吧台、人物与物件有现成机位，窗桌与水槽是补充角度。第 02、18 份也有使用食堂底图的分场。
-另含首夜 restaurant/tuesday.json 和周三约见。
+另含首夜 assets/story/tuesday.json 和周三约见。
 主分场　第1章 noodles / wrist / reader / giveback  第2章 boxes / eleven / leaflet / partner / oldbill  第3章 curtain / tell / confide / quiet / father / lend / uniform / football / ribs / projector / together  第4章 dumpling / wait / name / distant / ten / child / father_msg / invite / safe  第5章 qiu / handoff / relay / leave_msg / tickets / safe_msg / no_wash / wash / water / plate / price / noodle / number / limit / return_plate / sunday / hour / refuse / sit / meal / clock / thursday / after_a / after_b / tang / talk / shoe / payment / sell / stop / close
 相关分场　outside / delivery / mei / page / call / own / terms / last / kitchen / rent / sublet / first / fish
 
@@ -410,8 +410,8 @@ ribs（按人装盒）高个徒弟 · 脆骨  /  魏师傅 · 浇汁  /  老搭�
 
 【工程核对】
 周二沿用作者首夜稿，周三起以 R186 游戏改编为制作依据。通读稿补景和具体摆位均待作者审阅。只做本地点的环境与分层，保留已有角色、剧情、交互与存档。
-交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 restaurant/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
-本图核对　counter/interior.gd、counter/countertop.gd、counter/chapter_cast.gd、restaurant/cast_directions.json、restaurant/tuesday.json、docs/chapter-cast/story.png、counter/appointment.gd
+交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 assets/story/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
+本图核对　assets/maps/diner/interior.gd、assets/maps/diner/countertop.gd、counter/chapter_cast.gd、assets/story/cast_directions.json、assets/story/tuesday.json、docs/chapter-cast/story.png、counter/appointment.gd
 
 ━━━━━━━━  可单独复制的空景提示词  ━━━━━━━━
 
@@ -471,8 +471,8 @@ hole（依次操作）读退件  →  对齐签字栏
 
 【工程核对】
 周二沿用作者首夜稿，周三起以 R186 游戏改编为制作依据。通读稿补景和具体摆位均待作者审阅。只做本地点的环境与分层，保留已有角色、剧情、交互与存档。
-交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 restaurant/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
-本图核对　home/interior.gd、home/apartment.gd、home/device.gd、counter/mainline.gd、docs/luwen/scenes/acting-home.png
+交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 assets/story/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
+本图核对　assets/maps/home/interior.gd、home/apartment.gd、home/device.gd、counter/mainline.gd、docs/luwen/scenes/acting-home.png
 
 ━━━━━━━━  可单独复制的空景提示词  ━━━━━━━━
 
@@ -511,7 +511,7 @@ hole（依次操作）读退件  →  对齐签字栏
 3. 食堂入口轮廓固定，见林澄与进店营业只换提示。采集后的架子有空盘和凝水空格。进出地下市场各花十分钟，散步本身不快进时钟。
 
 【画幅和画风】
-按现有 1152×648 正交俯视画面核对坐标，顶部 64 和底部 64 像素留给界面。保持原碰撞、落脚点、交互距离、遮挡顺序和出入口方向。优先画可以原位叠回底图的局部，不要把整张街区缩成横版舞台。 街区原地面层由 counter/street_art.gd 在 384×216 上画，counter/street.tscn 放大三倍。上文坐标均为成图坐标。
+按现有 1152×648 正交俯视画面核对坐标，顶部 64 和底部 64 像素留给界面。保持原碰撞、落脚点、交互距离、遮挡顺序和出入口方向。优先画可以原位叠回底图的局部，不要把整张街区缩成横版舞台。 街区原地面层由 assets/maps/district/street_art.gd 在 384×216 上画，counter/street.tscn 放大三倍。上文坐标均为成图坐标。
 《吧台故事》原创生活题材像素场景。高架货运、旧器具与个人终端在同一座城里用了许多年。先画人能怎样生活，再给技术留个具体用途。青灰和暗梅色压远处，暖琥珀光照手边，粗细清楚的像素簇，少量亮色认路。人物与动作留给现有角色层。不要把对白、地名、编号、广告正文、游戏界面、箭头或水印画死。避免满街霓虹、廉价故障特效、透明全息地图和与场景无关的机器。
 
 【分层交付】
@@ -525,8 +525,8 @@ hole（依次操作）读退件  →  对齐签字栏
 
 【工程核对】
 周二沿用作者首夜稿，周三起以 R186 游戏改编为制作依据。通读稿补景和具体摆位均待作者审阅。只做本地点的环境与分层，保留已有角色、剧情、交互与存档。
-交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 restaurant/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
-本图核对　restaurant/world.json、counter/block.gd、counter/street.gd、counter/street_art.gd、counter/sites.gd、daytime.gd、daytime.tscn、restaurant/walk_grid.gd、docs/street-people/street-idle.png、counter/street.tscn
+交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 assets/story/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
+本图核对　assets/maps/world.json、counter/block.gd、counter/street.gd、assets/maps/district/street_art.gd、assets/maps/district/sites.gd、restaurant/shifts/daytime.gd、restaurant/shifts/daytime.tscn、restaurant/walk_grid.gd、docs/street-people/street-idle.png、counter/street.tscn
 如本机有 docs/Street-Review.md，同时核对其中的界面与点击范围。
 
 ━━━━━━━━  可单独复制的空景提示词  ━━━━━━━━
@@ -583,8 +583,8 @@ hole（依次操作）读退件  →  对齐签字栏
 
 【工程核对】
 周二沿用作者首夜稿，周三起以 R186 游戏改编为制作依据。通读稿补景和具体摆位均待作者审阅。只做本地点的环境与分层，保留已有角色、剧情、交互与存档。
-交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 restaurant/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
-本图核对　restaurant/world.json、restaurant/market.tscn、restaurant/market.gd、daytime.gd、docs/street-people/market-greet.png
+交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 assets/story/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
+本图核对　assets/maps/world.json、restaurant/market.tscn、restaurant/market.gd、restaurant/shifts/daytime.gd、docs/street-people/market-greet.png
 如本机有 docs/Street-Review.md，同时核对其中的界面与点击范围。
 
 ━━━━━━━━  可单独复制的空景提示词  ━━━━━━━━
@@ -638,8 +638,8 @@ heads（依次操作）数靠门那排  →  数隔板后那排
 
 【工程核对】
 周二沿用作者首夜稿，周三起以 R186 游戏改编为制作依据。通读稿补景和具体摆位均待作者审阅。只做本地点的环境与分层，保留已有角色、剧情、交互与存档。
-交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 restaurant/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
-本图核对　counter/story_views.gd、counter/story_props.gd、docs/screenshots/mainline-east.png
+交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 assets/story/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
+本图核对　assets/maps/story/story_views.gd、assets/maps/story/story_props.gd、docs/screenshots/mainline-east.png
 
 ━━━━━━━━  可单独复制的空景提示词  ━━━━━━━━
 
@@ -689,8 +689,8 @@ heads（依次操作）数靠门那排  →  数隔板后那排
 
 【工程核对】
 周二沿用作者首夜稿，周三起以 R186 游戏改编为制作依据。通读稿补景和具体摆位均待作者审阅。只做本地点的环境与分层，保留已有角色、剧情、交互与存档。
-交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 restaurant/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
-本图核对　counter/story_views.gd、restaurant/mainline.gd
+交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 assets/story/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
+本图核对　assets/maps/story/story_views.gd、restaurant/mainline.gd
 
 ━━━━━━━━  可单独复制的空景提示词  ━━━━━━━━
 
@@ -740,8 +740,8 @@ heads（依次操作）数靠门那排  →  数隔板后那排
 
 【工程核对】
 周二沿用作者首夜稿，周三起以 R186 游戏改编为制作依据。通读稿补景和具体摆位均待作者审阅。只做本地点的环境与分层，保留已有角色、剧情、交互与存档。
-交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 restaurant/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
-本图核对　counter/story_views.gd、counter/story_props.gd、restaurant/mainline.gd
+交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 assets/story/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
+本图核对　assets/maps/story/story_views.gd、assets/maps/story/story_props.gd、restaurant/mainline.gd
 
 ━━━━━━━━  可单独复制的空景提示词  ━━━━━━━━
 
@@ -791,8 +791,8 @@ heads（依次操作）数靠门那排  →  数隔板后那排
 
 【工程核对】
 周二沿用作者首夜稿，周三起以 R186 游戏改编为制作依据。通读稿补景和具体摆位均待作者审阅。只做本地点的环境与分层，保留已有角色、剧情、交互与存档。
-交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 restaurant/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
-本图核对　counter/story_views.gd、restaurant/mainline.json
+交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 assets/story/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
+本图核对　assets/maps/story/story_views.gd、assets/story/mainline.json
 
 ━━━━━━━━  可单独复制的空景提示词  ━━━━━━━━
 
@@ -839,8 +839,8 @@ heads（依次操作）数靠门那排  →  数隔板后那排
 
 【工程核对】
 周二沿用作者首夜稿，周三起以 R186 游戏改编为制作依据。通读稿补景和具体摆位均待作者审阅。只做本地点的环境与分层，保留已有角色、剧情、交互与存档。
-交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 restaurant/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
-本图核对　counter/story_views.gd、counter/story_props.gd、restaurant/mainline.json
+交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 assets/story/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
+本图核对　assets/maps/story/story_views.gd、assets/maps/story/story_props.gd、assets/story/mainline.json
 
 ━━━━━━━━  可单独复制的空景提示词  ━━━━━━━━
 
@@ -892,8 +892,8 @@ heads（依次操作）数靠门那排  →  数隔板后那排
 
 【工程核对】
 周二沿用作者首夜稿，周三起以 R186 游戏改编为制作依据。通读稿补景和具体摆位均待作者审阅。只做本地点的环境与分层，保留已有角色、剧情、交互与存档。
-交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 restaurant/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
-本图核对　counter/story_views.gd、counter/story_props.gd、restaurant/mainline.json
+交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 assets/story/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
+本图核对　assets/maps/story/story_views.gd、assets/maps/story/story_props.gd、assets/story/mainline.json
 
 ━━━━━━━━  可单独复制的空景提示词  ━━━━━━━━
 
@@ -942,8 +942,8 @@ heads（依次操作）数靠门那排  →  数隔板后那排
 
 【工程核对】
 周二沿用作者首夜稿，周三起以 R186 游戏改编为制作依据。通读稿补景和具体摆位均待作者审阅。只做本地点的环境与分层，保留已有角色、剧情、交互与存档。
-交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 restaurant/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
-本图核对　counter/story_views.gd、counter/story_props.gd、restaurant/mainline.json
+交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 assets/story/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
+本图核对　assets/maps/story/story_views.gd、assets/maps/story/story_props.gd、assets/story/mainline.json
 
 ━━━━━━━━  可单独复制的空景提示词  ━━━━━━━━
 
@@ -990,8 +990,8 @@ heads（依次操作）数靠门那排  →  数隔板后那排
 
 【工程核对】
 周二沿用作者首夜稿，周三起以 R186 游戏改编为制作依据。通读稿补景和具体摆位均待作者审阅。只做本地点的环境与分层，保留已有角色、剧情、交互与存档。
-交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 restaurant/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
-本图核对　counter/interior.gd、counter/story_props.gd、restaurant/mainline.gd
+交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 assets/story/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
+本图核对　assets/maps/diner/interior.gd、assets/maps/story/story_props.gd、restaurant/mainline.gd
 
 ━━━━━━━━  可单独复制的空景提示词  ━━━━━━━━
 
@@ -1040,8 +1040,8 @@ heads（依次操作）数靠门那排  →  数隔板后那排
 
 【工程核对】
 周二沿用作者首夜稿，周三起以 R186 游戏改编为制作依据。通读稿补景和具体摆位均待作者审阅。只做本地点的环境与分层，保留已有角色、剧情、交互与存档。
-交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 restaurant/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
-本图核对　counter/interior.gd、counter/story_props.gd、restaurant/mainline.gd
+交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 assets/story/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
+本图核对　assets/maps/diner/interior.gd、assets/maps/story/story_props.gd、restaurant/mainline.gd
 
 ━━━━━━━━  可单独复制的空景提示词  ━━━━━━━━
 
@@ -1090,8 +1090,8 @@ heads（依次操作）数靠门那排  →  数隔板后那排
 
 【工程核对】
 周二沿用作者首夜稿，周三起以 R186 游戏改编为制作依据。通读稿补景和具体摆位均待作者审阅。只做本地点的环境与分层，保留已有角色、剧情、交互与存档。
-交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 restaurant/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
-本图核对　counter/story_views.gd、counter/story_props.gd、restaurant/mainline.gd、docs/screenshots/mainline-roof.png
+交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 assets/story/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
+本图核对　assets/maps/story/story_views.gd、assets/maps/story/story_props.gd、restaurant/mainline.gd、docs/screenshots/mainline-roof.png
 
 ━━━━━━━━  可单独复制的空景提示词  ━━━━━━━━
 

@@ -9,7 +9,7 @@
 | 项目 | 记录 |
 |---|---|
 | 身份和出场 | 稳定 ID `tao`，首夜键 `mint`。周二第一位客人，38 进店，358 离开。当晚可在私人终端查看联系人和他的发言。日常营业会换客，不能把首席固定成陶叔 |
-| 版本与依据 | 2026-12-20，V1，基线 `418357d`。本次文字角色卡、[人物资料](../CHARACTERS.md)、[首夜中英文及分支](../../restaurant/tuesday.json)。没有另附陶叔立绘，沿用陆闻、林澄和江岚在店里的像素密度 |
+| 版本与依据 | 2026-12-20，V1，基线 `418357d`。本次文字角色卡、[人物资料](../CHARACTERS.md)、[首夜中英文及分支](../../assets/story/tuesday.json)。没有另附陶叔立绘，沿用陆闻、林澄和江岚在店里的像素密度 |
 | 作者指定 | 约 53 岁，下层城区男性拾荒者和废旧设备回收者。宽脸、短发花白、笑纹、胡茬。中等偏壮，肩厚，略发福。穿补过的回收膜雨披，有橙色反光条、旧工装、厚靴、工具袋。旧机械左手的关节缠有胶带，耳后有二手接收器。健谈、乐观，和街坊相熟。无武器、战斗装甲和夸张破损 |
 | 本版选择 | 蓝绿色雨膜压在赭色工装上，湿亮的橙色横条沿两肩断开，腰边露出两只旧皮袋。接收器放在左耳后。拆解箱加小滚轮、拉杆和侧袋，用回收标签标明用途。保留原台词、分支、上菜、收款、入座和离场时序 |
 | 取舍 | 只画真实出现的餐馆横向全身和终端裁切。原稿 51 句老板指门后，52 句陶叔拖箱，95 句坐着从侧袋取盒，355 句重新背箱。本版在门边卸下，拖至凳旁，箱子一直在伸手可及的位置。门后不再另画一个箱子。没有新增街区、赴约或住所出场 |
@@ -35,16 +35,16 @@
 
 ## 源稿与接入
 
-[可编辑 Aseprite](../../tools/aseprite/tao/side.aseprite) · [原始帧表](../../tools/aseprite/tao/side.json) · [透明图集](../../assets/characters/tao/side.png) · [独立餐盒](../../assets/characters/tao/parcel.png) · [运行时映射](../../restaurant/tao.json) · [配置](../../tools/aseprite/tao/config.json) · [绘制](../../tools/aseprite/tao/side.lua) · [面部](../../tools/aseprite/tao/face.lua) · [色板](../../tools/aseprite/tao/palette.lua) · [表演](../../tools/aseprite/tao/acting.lua) · [时长](../../tools/aseprite/tao/acting.json)
+[可编辑 Aseprite](../../assets/aseprite/tao/side.aseprite) · [原始帧表](../../assets/aseprite/tao/side.json) · [透明图集](../../assets/characters/tao/side.png) · [独立餐盒](../../assets/characters/tao/parcel.png) · [运行时映射](../../assets/characters/tao/atlas.json) · [配置](../../assets/aseprite/tao/config.json) · [绘制](../../assets/aseprite/tao/side.lua) · [面部](../../assets/aseprite/tao/face.lua) · [色板](../../assets/aseprite/tao/palette.lua) · [表演](../../assets/aseprite/tao/acting.lua) · [时长](../../assets/aseprite/tao/acting.json)
 
 源稿 22 层，1,148 帧，172 个标签。每格 96×88，行优先，32 列 36 行，透明图集 3072×3168，最后空 4 格。站立首帧从 y=5 至 83，高 79 像素，头高约 22 像素。身形比其他食客更敦实。头发、胡茬、表情、接收器与灯、雨披、反光条、补丁、前后臂、掌、金属、胶带、双腿、箱子和餐具分层。最近邻采样，无损导入。
 
 | 入口 | 基准、事件和遮挡 |
 |---|---|
 | [人物节点](../../counter/person.gd)与[陶叔动画](../../counter/tao.gd) | `profile.id` 匹配才换图。Stage 参考倍率 3，Diners 位于台前。格内原点 (48,4)，脚底 (48,83)，椅面 (48,55)。由门口 (28,86) 走到 (56,88)，两格落差随路程分配。餐位 (250,88)，地面、椅面、脚踏分别为 y=167、139、158 |
-| [首夜事件](../../counter/saeki.gd)与[道具](../../counter/props.gd) | [共用播放器](../../restaurant/pixel_track.gd)以移动距离推进步态。拖箱握点相对原点 (-21,45～47)，餐具触点约 (-21,20)，碗从 (-27,14) 抬起。第 7～18 帧由人物持盒，之后读 `slide`，停在 (150,104)。台上和手上共用第 18 帧裁出的 15×9 图像 |
-| [私人终端](../../home/device.gd) | [联系人目录](../../restaurant/saeki.json)的角色与发言人相符时使用无箱站姿。52×52 窗口，最近邻放大 2 倍，中心向左移 3 像素保留接收器 |
-| [表情词表](../../restaurant/expressions.json)与[解析](../../restaurant/expressions.gd) | 依据稳定身份、说听关系和可用标签选择动作。未填、填错或不适用时回到当前姿势的普通动作。已有字幕直接加可选字段即可。移动、坐下及剧情手势优先 |
+| [首夜事件](../../counter/saeki.gd)与[道具](../../assets/maps/diner/props.gd) | [共用播放器](../../restaurant/pixel_track.gd)以移动距离推进步态。拖箱握点相对原点 (-21,45～47)，餐具触点约 (-21,20)，碗从 (-27,14) 抬起。第 7～18 帧由人物持盒，之后读 `slide`，停在 (150,104)。台上和手上共用第 18 帧裁出的 15×9 图像 |
+| [私人终端](../../home/device.gd) | [联系人目录](../../assets/story/saeki.json)的角色与发言人相符时使用无箱站姿。52×52 窗口，最近邻放大 2 倍，中心向左移 3 像素保留接收器 |
+| [表情词表](../../assets/characters/expressions.json)与[解析](../../restaurant/expressions.gd) | 依据稳定身份、说听关系和可用标签选择动作。未填、填错或不适用时回到当前姿势的普通动作。已有字幕直接加可选字段即可。移动、坐下及剧情手势优先 |
 
 ## 动作与实机验收
 
@@ -67,7 +67,7 @@
 | 与林澄交谈 | 350～354，先听提醒，再嘴硬，最后应承 | `stand_wrist_left`、`stand_deny_left`、`stand_accept_left` 各 6 | 每句单次，站立不移位 | [我没扛](../tao/scenes/deny.gif) |
 | 背箱告别 | 355 重新背箱，356、357 道别和点头 | `hoist_left` 16、`carry_left` 3、`bye_left` 4、`pack_bye_now_left` 6 | 背箱的普通待机和发言供无标注时使用，随后向左走 | [背箱](../tao/scenes/hoist.gif) · [续玩](../tao/scenes/continue-355.png) · [告别](../tao/scenes/farewell.png) |
 | 离开 | 358 `exit mint` | `leave_left` 16 | 走到原出口 x=18，人物与工具箱一起移除 | [实录](../tao/scenes/leave.gif) · [离场后](../tao/scenes/exit.png) |
-| 终端与设计稿 | 联系人和三条陶叔发言，另保留反向空手站姿作设计对照 | `idle_left` 3、`idle_right` 3 | 终端使用左向，关页后移除。右向未安排独立出场 | [终端](../tao/scenes/tao-device.png) · [源稿](../../tools/aseprite/tao/side.aseprite) |
+| 终端与设计稿 | 联系人和三条陶叔发言，另保留反向空手站姿作设计对照 | `idle_left` 3、`idle_right` 3 | 终端使用左向，关页后移除。右向未安排独立出场 | [终端](../tao/scenes/tao-device.png) · [源稿](../../assets/aseprite/tao/side.aseprite) |
 | 说话和无声反应 | 18 种说话、18 种无声反应。门口、坐姿、站立、背箱各一套 | `door_…_right`、`…_left`、`stand_…_left`、`pack_…_left` 共 144 段，每段 6 帧 | 倾听与打量循环，其他单次。下一句重新判断 | [试演](expressions.html#tao) · [表演表](expressions.md#陶叔的四种姿势) |
 
 表中举例的 6 帧表情已包含在 144 段内。加上其余 28 个动作共 172 段。首夜实机跨分支使用 32 种表情，57 处表情和 18 处动作标记。备用表演和无标注时的普通发言由测试和试演页复核，不代表每种搭配都有专属台词。
@@ -77,7 +77,7 @@
 在工程根目录执行第一条命令即可按现有分层源稿重导，第二条更新试演索引。使用 `-RebuildSource` 前先保存手修副本，该选项会覆盖分层源稿。
 
 ```powershell
-.\tools\aseprite\export.ps1 -Character tao
+.\assets\aseprite\export.ps1 -Character tao
 python tools\check_expressions.py --refresh
 ```
 

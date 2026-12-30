@@ -13,6 +13,6 @@
 
 ## 分层和复测
 
-[环境](../../counter/verification.gd)与[九张图层](layers/)共用 384 × 216 原点。依次叠 Waiting、Frame、Counter、Page、Partition、Table。台面可选 Photo，或 Shift 和 Returned。Page 是用于验证遮挡的空白纸。另有[不放物件的空景](00-bare.png)。
+[环境](../../assets/maps/story/verification.gd)与[九张图层](layers/)共用 384 × 216 原点。依次叠 Waiting、Frame、Counter、Page、Partition、Table。台面可选 Photo，或 Shift 和 Returned。Page 是用于验证遮挡的空白纸。另有[不放物件的空景](00-bare.png)。
 
 [试排场景](../../tests/verification.gd)借用 after_c 第四句及实际界面，临时把地点栏改作车行等候处。按[隔离方法](../TESTING.md)固定 30 帧，图形模式附加 `-- --capture=<空目录>`。专项 23 项通过，另核对隔板逐像素覆盖。货栈、角色、主线 101 场与连续性 795 句及变体通过。是否补演和具体摆位待作者审阅。

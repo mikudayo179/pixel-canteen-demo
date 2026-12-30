@@ -17,7 +17,7 @@ BASICS = {"idle": "站立", "walk_right": "走入", "sit": "落座", "wait": "�
 
 
 def read(name):
-    return json.loads((ROOT / "restaurant" / (name + ".json")).read_text(encoding="utf-8-sig"))
+    return json.loads((ROOT / "assets" / "characters" / name).read_text(encoding="utf-8-sig"))
 
 
 STORY = {"minato": "佐伯湊", "mei": "梅姐", "qiu": "邱文海", "ahe": "阿禾",
@@ -42,12 +42,12 @@ LEDGER = {"reader_clerk": "蓝衣验件员", "bookkeeper": "旧经手人", "clai
 
 
 def build(story=False, trio=False, night=False, supper=False, ledger=False, window=False):
-    book = read("expressions")
+    book = read("expressions.json")
     data = {}
     names = WINDOW if window else LEDGER if ledger else SUPPER if supper else NIGHT if night else TRIO if trio else STORY if story else NAMES
     story = story or trio or night or supper or ledger or window
     for actor, title in names.items():
-        atlas = read(actor)["side"]
+        atlas = read(f"{actor}/atlas.json")["side"]
         clips = []
         basics = BASICS.copy()
         if actor in WINDOW or actor in ("m08", "frozen_vendor", "guarantee_chief", "reader_clerk", "claimant", "courier"):

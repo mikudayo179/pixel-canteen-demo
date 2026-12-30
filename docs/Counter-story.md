@@ -24,9 +24,9 @@
 | `counter/street.tscn`、`street.gd`、`street_art.gd` | 继承白天场景，沿用 Player、寻路、市场、体力、库存和菜单。独立开启内存试玩，南门淡出，切换后沿用 GameState 的库存、菜单和现金。 |
 | `counter/room.tscn`、`room.gd` | 左侧入口，中间三把固定座椅，工作人员在吧台后，右侧三个厨具。控制入座、点击、走位、旁听和收店。 |
 | `counter/person.tscn`、`person.gd` | 五个独立实例。按人物分别处理走动、坐姿、手势、视线、用餐和转身。 |
-| `counter/pixels.gd`、`interior.gd`、`countertop.gd` | 用 Godot 绘制临时像素场景。384 × 216 的场景放大三倍，文字使用独立 UI 层。杯子、雨、炉火、蒸汽和食物可随事件或厨具状态变化。 |
+| `assets/maps/pixels.gd`、`interior.gd`、`countertop.gd` | 用 Godot 绘制临时像素场景。384 × 216 的场景放大三倍，文字使用独立 UI 层。杯子、雨、炉火、蒸汽和食物可随事件或厨具状态变化。 |
 | `counter/hud.gd`、`captions.gd` | 选择人物才显示人物操作，订单和背包按需展开。复用原对白逐字显示、音色和按钮，放到底部。 |
-| `restaurant/counter.json`、`restaurant/english.json` | 前者存角色外观、点餐偏好和中英临时对白，后者存界面翻译。对白行依次为说话者、中文、英文、可选动作。修改对白不必改场景代码。 |
+| `assets/story/counter.json`、`assets/story/english.json` | 前者存角色外观、点餐偏好和中英临时对白，后者存界面翻译。对白行依次为说话者、中文、英文、可选动作。修改对白不必改场景代码。 |
 | `counter/service.gd` | 对三份需求做库存预留，用原 GuestOrder 匹配、评分和计算餐费，复用原烹饪场景、菜谱面板、食材消耗和记账。 |
 | `tests/counter_story.tscn`、`counter_story.gd` | 使用隔离存档，向游戏视口发送点击，检查场景、对话、出餐和存档。 |
 

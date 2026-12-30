@@ -4,11 +4,11 @@ const Person = preload("res://counter/person.gd")
 const ActorScene = preload("res://counter/person.tscn")
 const Service = preload("res://counter/service.gd")
 const StationScene = preload("res://restaurant/kitchen/cooking_station.tscn")
-const Bar = preload("res://counter/countertop.gd")
+const Bar = preload("res://assets/maps/diner/countertop.gd")
 const Dialogue = preload("res://counter/captions.gd")
 const Hud = preload("res://counter/hud.gd")
 const Picker = preload("res://restaurant/kitchen/recipe_panel.gd")
-const Pantry = preload("res://day_prep_panel.gd")
+const Pantry = preload("res://restaurant/shared/day_prep_panel.gd")
 const Pause = preload("res://restaurant/kitchen/night_pause.gd")
 
 @onready var bar: Bar = $Stage/Counter
@@ -101,7 +101,7 @@ func _draw_hands() -> void:
 	cast.cook.visual.draw_hands(bar,cast.cook.position)
 
 func _profiles() -> Dictionary:
-	return JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/counter.json"))
+	return JSON.parse_string(FileAccess.get_file_as_string("res://assets/story/counter.json"))
 
 func _add_person(key: String, at: Vector2, guest := false) -> void:
 	var person := ActorScene.instantiate() as Person

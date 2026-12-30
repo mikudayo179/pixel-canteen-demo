@@ -1,7 +1,7 @@
 extends Node2D
 
 # A one-lane scale and occlusion study. No street exit, save or story input.
-const Roof = preload("res://counter/roof.gd")
+const Roof = preload("res://assets/maps/story/roof.gd")
 const Person = preload("res://counter/person.tscn")
 const Flow = preload("res://restaurant/mainline.gd")
 const LEFT := 25

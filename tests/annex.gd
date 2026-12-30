@@ -27,9 +27,9 @@ func _run() -> void:
 		port.transparent_bg = true
 		port.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 		add_child(port)
-		var base := preload("res://counter/interior.gd").new()
-		var surface := preload("res://counter/countertop.gd").new()
-		var art := preload("res://counter/annex.gd").new()
+		var base := preload("res://assets/maps/diner/interior.gd").new()
+		var surface := preload("res://assets/maps/diner/countertop.gd").new()
+		var art := preload("res://assets/maps/story/annex.gd").new()
 		port.add_child(base)
 		port.add_child(surface)
 		port.add_child(art)

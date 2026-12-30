@@ -1,7 +1,7 @@
 extends RefCounted
 
 # An exported clip is a list of atlas cells. Time drives gestures, distance drives steps.
-static var atlas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/luwen.json"))
+static var atlas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/characters/luwen/atlas.json"))
 var view: Dictionary
 # Optional compact artwork keeps the base clip, timing and frame cursor.
 var frame_offsets := {}

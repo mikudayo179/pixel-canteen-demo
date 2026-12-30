@@ -17,13 +17,13 @@
 | ![街上看碗](front.png) | ![横移看里桌](diagonal.png) | ![坐下等车](seat.png) |
 | 窗格之间能看清浅色碗沿和葱。抬起[案板](board.png)后，碗旁的小物被挡住。 | 近处碗沿挪到窗框边，里桌移出门柱的遮挡，椅背露在右窗。 | 视线越过低矮的伞桶，正对换乘口。再[往里挪一把椅子](inward.png)，木架遮住了等车的位置。 |
 
-机位、干台深度、回水痕迹、交接台和遮挡是本轮环境试排，待作者审阅。首夜沿用周二原稿，周三以后按 [R186 分场](../../restaurant/mainline.json)演出。没有改动对白、选择、存档、人物素材、行走区域或闸机通行条件。门口的铜网只露在门框接缝上。
+机位、干台深度、回水痕迹、交接台和遮挡是本轮环境试排，待作者审阅。首夜沿用周二原稿，周三以后按 [R186 分场](../../assets/story/mainline.json)演出。没有改动对白、选择、存档、人物素材、行走区域或闸机通行条件。门口的铜网只露在门框接缝上。
 
 ### 复用与补画
 
 - **旧门面**　序章与接钥匙仍用 [storefront.gd](../../restaurant/storefront.gd) 的 [288 × 162 构图](old-shop.png)，以四倍显示。复用屋檐、碗灯、双窗、台阶和原有按钮。新增雨幕淡蓝投光、铜缝、机械铃与拉手。陆闻沿用原人物层的 (405,368) 锚点。文字板与 17:30 标记仍由界面绘制。
-- **首夜和会面**　复用 [食堂内景](../../counter/interior.gd)、[台面与天气](../../counter/countertop.gd) 及 [会面场景](../../counter/appointment.gd)。19:40 雨夜窗外滚过冷光，周三会面保留干燥状态。广告没有固定文字。
-- **主线横景**　[机位调度](../../counter/entrance.gd)、[室内与门面](../../counter/entrance_room.gd)、[门窗和遮挡](../../counter/entrance_joinery.gd)、[高架和车光](../../counter/entrance_street.gd) 为新画。沿用三倍舞台、原对白框、人物演出、查物按钮和[现有道具层](../../counter/story_props.gd)。所有新景按 384 × 216 构图，动作留在 y21–134。侧门读头在 (175,110)，店内在 (245,111)，均避开右侧操作区。
+- **首夜和会面**　复用 [食堂内景](../../assets/maps/diner/interior.gd)、[台面与天气](../../assets/maps/diner/countertop.gd) 及 [会面场景](../../counter/appointment.gd)。19:40 雨夜窗外滚过冷光，周三会面保留干燥状态。广告没有固定文字。
+- **主线横景**　[机位调度](../../assets/maps/diner/entrance.gd)、[室内与门面](../../assets/maps/diner/entrance_room.gd)、[门窗和遮挡](../../assets/maps/diner/entrance_joinery.gd)、[高架和车光](../../assets/maps/diner/entrance_street.gd) 为新画。沿用三倍舞台、原对白框、人物演出、查物按钮和[现有道具层](../../assets/maps/story/story_props.gd)。所有新景按 384 × 216 构图，动作留在 y21–134。侧门读头在 (175,110)，店内在 (245,111)，均避开右侧操作区。
 - **交付**　本机 `build/R186-Entrance/index.html` 可切换三机位、分支截图、原尺寸和拆层。审图开关不改变游戏状态。`Entrance-Layers.zip` 包括同原点 PNG、三机位合成图与旧门面。实际运行由 Godot 绘制，不依赖交付目录。
 
 ### 分场核对

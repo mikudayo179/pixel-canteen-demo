@@ -1,6 +1,6 @@
 extends "res://tests/street_people.gd"
 
-const MarketArt = preload("res://restaurant/market_layer.gd")
+const MarketArt = preload("res://assets/maps/district/market_layer.gd")
 const ENTRY := Vector2(576,326)
 const STREET := Vector2(576,274)
 

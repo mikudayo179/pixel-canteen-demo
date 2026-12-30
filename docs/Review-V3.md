@@ -16,12 +16,12 @@
 
 | 位置 | 变化 |
 | --- | --- |
-| `day_prep_panel.gd`、`restaurant/catalog.json` | 背包按五列显示，当前 9 种食材、6 个空格。数量取自 GameState，断货图标变暗。鼠标悬停、焦点或点击显示属性、来源和参考价。 |
-| `restaurant/guests/ticket_board.gd`、`dining_guest.gd`、`nighttime.gd` | 卡片只显示等接单和已接单的客人。点名订单先匹配，再匹配口味单。每份餐在同次刷新中只标给一张卡，按托盘、待取、制作中的顺序匹配。实际交付仍按玩家所选餐品校验。 |
-| `player.gd`、`restaurant/walk_grid.gd`、`project.godot` | 8 像素网格 A*，按玩家半宽扩张静态矩形碰撞，平滑直线路段。新目标和方向键会取消旧路线。到达后再核实对象、状态和距离。当前地图使用固定矩形，未处理移动障碍或旋转墙体。 |
-| `daytime.gd`、`restaurant/market.tscn`、`restaurant/market.gd`、`restaurant/scenery.gd` | 北侧进入独立市场房间，切换碰撞层并保留当天采集点和体力。菜园、菌木、鱼塘、鸡舍、牧场货箱分别供货。大米、豆腐和调味料常规来源为市场。每日店存按配置补充，售罄不扣钱。 |
+| `restaurant/shared/day_prep_panel.gd`、`assets/data/catalog.json` | 背包按五列显示，当前 9 种食材、6 个空格。数量取自 GameState，断货图标变暗。鼠标悬停、焦点或点击显示属性、来源和参考价。 |
+| `restaurant/guests/ticket_board.gd`、`dining_guest.gd`、`restaurant/shifts/nighttime.gd` | 卡片只显示等接单和已接单的客人。点名订单先匹配，再匹配口味单。每份餐在同次刷新中只标给一张卡，按托盘、待取、制作中的顺序匹配。实际交付仍按玩家所选餐品校验。 |
+| `restaurant/shared/player.gd`、`restaurant/walk_grid.gd`、`project.godot` | 8 像素网格 A*，按玩家半宽扩张静态矩形碰撞，平滑直线路段。新目标和方向键会取消旧路线。到达后再核实对象、状态和距离。当前地图使用固定矩形，未处理移动障碍或旋转墙体。 |
+| `restaurant/shifts/daytime.gd`、`restaurant/market.tscn`、`restaurant/market.gd`、`assets/maps/district/scenery.gd` | 北侧进入独立市场房间，切换碰撞层并保留当天采集点和体力。菜园、菌木、鱼塘、鸡舍、牧场货箱分别供货。大米、豆腐和调味料常规来源为市场。每日店存按配置补充，售罄不扣钱。 |
 | `game_state.gd`、`restaurant/checkpoint.gd`、`restaurant/guests/guest_manager.gd`、`profiles.json` | 沿用满意度和关系记录。特殊顾客满足需求并得到 4 或 5 分时分别增加 1 或 2 点，命中喜爱标签再加 1。品质、等待和错菜影响评分。达到 2 点后按类型安排一次次日食材回礼。物品与领取标志一起写入晨间存档，旧存档缺少回礼字段时按空队列处理。 |
-| `restaurant/soundscape.gd`、`audio_controls.gd`、`dialogue_box.gd` | 两段程序合成的临时旋律以 0.85 秒过渡。9 种短提示和对话音分别播放。对白逐行支持 `pitch`、`tone` 和 `interval`。暂停菜单中的音乐、音效音量跨场景保持，退出程序后还原默认值。 |
+| `restaurant/soundscape.gd`、`audio_controls.gd`、`restaurant/shared/dialogue_box.gd` | 两段程序合成的临时旋律以 0.85 秒过渡。9 种短提示和对话音分别播放。对白逐行支持 `pitch`、`tone` 和 `interval`。暂停菜单中的音乐、音效音量跨场景保持，退出程序后还原默认值。 |
 
 ## 实测
 

@@ -6,7 +6,7 @@
 
 **接手新角色时，先确认这个人站在吧台后还看得见什么。** 用一句话写出远看能认出的身份，以及走近才会注意到的一处生活痕迹。先看原尺寸，再用放大图核对细节。
 
-[人物与剧情依据](../CHARACTERS.md) · [画前清单](preflight.md) · [复制角色卡](card-template.md) · [错误案例与前后对比](cases.md) · [源稿与导出](../../tools/aseprite/README.md) · [实机验收](../TESTING.md)
+[人物与剧情依据](../CHARACTERS.md) · [画前清单](preflight.md) · [复制角色卡](card-template.md) · [错误案例与前后对比](cases.md) · [源稿与导出](../../assets/aseprite/README.md) · [实机验收](../TESTING.md)
 
 ## 当前采用的参考
 
@@ -16,7 +16,7 @@
 
 **验件、收条与价目表 · 2026-12-27**　[五人对照](../ledger-cast/lineup.png) · [逐帧试演](../ledger-cast/preview.html) · [源稿与实机验收](ledger-cast.md)。跨联系人消息按发言人取头像，见[案例 28](cases.md)。
 
-**从六个角到末班车 · 2026-12-26**　[五人对照](../supper-cast/lineup.png) · [逐帧试演](../supper-cast/preview.html) · [分层稿与实机验收](supper-cast.md)。桌沿和椅背遮挡见[案例 27](cases.md)。配置与站坐表情可用[短表](../../tools/aseprite/README.md#主线角色短表)复用。
+**从六个角到末班车 · 2026-12-26**　[五人对照](../supper-cast/lineup.png) · [逐帧试演](../supper-cast/preview.html) · [分层稿与实机验收](supper-cast.md)。桌沿和椅背遮挡见[案例 27](cases.md)。配置与站坐表情可用[短表](../../assets/aseprite/README.md#主线角色短表)复用。
 
 **夜班球迷和魏师傅的老搭档 · 2026-12-26**　[五人全身对照](../night-cast/lineup.png) · [动作与表情](../night-cast/preview.html) · [实机分支、源稿与验收](night-cast.md)。两人先后夹邻碗，按场次认手和筷尖。多人分镜、查物反应、坐稳再动和递勺交接见[案例 25](cases.md)。[剩余角色清单](roster.md)按镜头需求排列。
 
@@ -94,13 +94,13 @@
 
 **剧本还在写时**，照常写对白和旁白。想指定表情时，可在[五人表情试演页](expressions.html)里比较同一句话的不同演法。按[接入说明](expressions.md)把可选提示放在对应事件上。后续角色可以共用提示方式。先画常用说话与听者反应，适当留出人物性格能支撑的其他表演。检查实际站位、原尺寸的眼神与慢读停留帧。
 
-[赴约](../../counter/appointment.gd)从任务的 `contact` 补入身份，[终端头像](../../home/device.gd)从[联系人目录](../../restaurant/saeki.json)核对记录的发言人。为客人接入后，至少让同一席位在不同营业日换一次人，检查是否串脸。
+[赴约](../../counter/appointment.gd)从任务的 `contact` 补入身份，[终端头像](../../home/device.gd)从[联系人目录](../../assets/story/saeki.json)核对记录的发言人。为客人接入后，至少让同一席位在不同营业日换一次人，检查是否串脸。
 
 ## 从角色卡到游戏
 
 1. **收集依据。** 读取本次用户指令、最新确认图、人物资料和已有档案。参考图缺失时写明实际依据。新增的人物设定标为候选。复制[角色卡](card-template.md)，记录这次只做哪些内容。
 2. **先试站姿。** 只做设计时，先交一张完整全身图。获授权制作动作时，先把每个实际视角的站姿放回原场景，核对比例、鞋底、遮挡和缩放，再继续画动作。街区可走人物重点看四向和背面，固定人物看真实外露范围，吧台看肩、手和台面，住所看全身。
-3. **画动作。** 列出真实的触发、完成、中断和恢复条件。先画接触、承重、经过与蹬离，再补中间帧。步幅和摆臂随身材、性格、负重调整。复查[旧版问题](cases.md)和[步态校验](../../tools/aseprite/README.md#行走动作的制作与检查)。
+3. **画动作。** 列出真实的触发、完成、中断和恢复条件。先画接触、承重、经过与蹬离，再补中间帧。步幅和摆臂随身材、性格、负重调整。复查[旧版问题](cases.md)和[步态校验](../../assets/aseprite/README.md#行走动作的制作与检查)。
 4. **接入与验证。** 动画读取已有事件。保留到达、入座、交易和存档时序。用[隔离流程](../TESTING.md)复制含新增文件的工作树，重新导入并查看日志、实机截图与连续画面。
 5. **留下交接记录。** 将角色卡放进本目录并把链接加入上表。记录作者原意、变更原因、当前参考版本、尚未确认的内容和实机证据。可复用的问题写入[案例库](cases.md)。交付后核对提交范围与远端目标，保留上版以便比较。
 
@@ -112,7 +112,7 @@
 
 ### 新顾客先看林澄的三处修改
 
-1. **走到凳前再坐下。** 看[同速对照](../lin/scenes/seat-review.gif)。从场景最后一步开始画，先让支撑脚站稳，扶凳、屈膝、落髋，再先后收脚。起身单独安排。换体型、座高或来向时重测接触点。动作数据和检查方法见[落座工具](../../tools/aseprite/README.md#落座与起身复用)。
+1. **走到凳前再坐下。** 看[同速对照](../lin/scenes/seat-review.gif)。从场景最后一步开始画，先让支撑脚站稳，扶凳、屈膝、落髋，再先后收脚。起身单独安排。换体型、座高或来向时重测接触点。动作数据和检查方法见[落座工具](../../assets/aseprite/README.md#落座与起身复用)。
 2. **按人物和对象画反应。** 挑几句语气有区别的原文，记下眼神先落在哪里、手上动作、情绪出现的瞬间和停留表情。并排看[林澄的六句对白](../lin/scenes/expressions.png)，再关掉文字检查原尺寸。不同人物要有各自的重心和停顿习惯。
 3. **道具跟剧情走。** 写明拿到、安放、回收、离场和续玩状态。去掉道具后再检查剪影。林澄只在[门边收箱](../lin/scenes/enter.gif)和[离场取箱](../lin/scenes/exit.gif)时接触冷运箱。细节见[案例 07～09](cases.md)。
 
@@ -120,17 +120,17 @@
 
 | 用途 | 当前入口 | 复用边界 |
 |---|---|---|
-| Aseprite 分层、画布和标签 | [生成脚本](../../tools/aseprite/generate.lua) · [陆闻配置](../../tools/aseprite/luwen/config.json) · [色板](../../tools/aseprite/luwen/palette.lua) | 新人物单独建目录。按人重画造型和动作，保留手修源稿 |
-| 图集、帧表、动作映射和预览 | [导出脚本](../../tools/aseprite/export.ps1) · [逐帧校验](../../tools/aseprite/verify.lua) · [步态校验](../../tools/aseprite/check_walk.lua) | 普通重导读取已保存的源稿。`-RebuildSource` 会重写同名源稿 |
-| 吧凳过渡 | [落座与起身关键帧](../../tools/aseprite/stool.lua) · [双脚与接帧检查](../../tools/aseprite/check_stool.lua) | 先看脚踏是否存在。按姿势调整人物的衣摆、手部、鞋型和节奏 |
-| 对白表情 | [写稿与试演](expressions.md) · [角色词表](../../restaurant/expressions.json) · [标记检查](../../tools/check_expressions.py) | 首夜支持陆闻的站姿、林澄的坐姿、江岚的三种姿势、陶叔的四种姿势和佐伯的站坐两姿。按稳定身份、发言状态和可用动画选择表情。对照[案例 10](cases.md) |
+| Aseprite 分层、画布和标签 | [生成脚本](../../assets/aseprite/generate.lua) · [陆闻配置](../../assets/aseprite/luwen/config.json) · [色板](../../assets/aseprite/luwen/palette.lua) | 新人物单独建目录。按人重画造型和动作，保留手修源稿 |
+| 图集、帧表、动作映射和预览 | [导出脚本](../../assets/aseprite/export.ps1) · [逐帧校验](../../assets/aseprite/verify.lua) · [步态校验](../../assets/aseprite/check_walk.lua) | 普通重导读取已保存的源稿。`-RebuildSource` 会重写同名源稿 |
+| 吧凳过渡 | [落座与起身关键帧](../../assets/aseprite/stool.lua) · [双脚与接帧检查](../../assets/aseprite/check_stool.lua) | 先看脚踏是否存在。按姿势调整人物的衣摆、手部、鞋型和节奏 |
+| 对白表情 | [写稿与试演](expressions.md) · [角色词表](../../assets/characters/expressions.json) · [标记检查](../../tools/check_expressions.py) | 首夜支持陆闻的站姿、林澄的坐姿、江岚的三种姿势、陶叔的四种姿势和佐伯的站坐两姿。按稳定身份、发言状态和可用动画选择表情。对照[案例 10](cases.md) |
 | Godot 动作播放 | [帧序列](../../restaurant/pixel_track.gd) · [陆闻](../../counter/luwen.gd) · [林澄](../../counter/lin.gd) · [江岚](../../counter/jiang.gd) · [陶叔](../../counter/tao.gd) · [佐伯](../../counter/shuichi.gd) · [角色选择](../../counter/person.gd) | 帧序列默认读陆闻配置。其他角色将自己的映射作为第二个参数传入，再接入贴图和真实事件。单独执行导出不会改变场景 |
 | 验收 | [角色专项](../../tests/luwen.gd) · [江岚专项](../../tests/jiang.gd) · [陶叔专项](../../tests/tao.gd) · [佐伯专项](../../tests/shuichi.gd) · [首夜路线](../../tests/saeki.gd) · [实机证据](../luwen/scenes) | 陆闻专项可作参考。新角色要验证自己的动作、身份切换和遮挡 |
 
 从工程根目录重导陆闻现有源稿的命令如下。
 
 ```powershell
-.\tools\aseprite\export.ps1 -Character luwen
+.\assets\aseprite\export.ps1 -Character luwen
 ```
 
 ### 换对话后继续

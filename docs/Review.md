@@ -18,12 +18,12 @@
 
 ## 从哪里读代码
 
-1. **日夜与存档**。从 `main_menu.gd` 进入 `daytime.gd`。入口要求菜单有至少一道能做的菜。白天没有倒计时，体力每日重置为 8。夜间 `nighttime.gd` 的 OPEN 运行 220 秒，DRAINING 最多再等 42 秒，FINISHED 允许进入结算。没有可接订单且最后一位客人离店后，下一次到店检查可提前结束。当晚余菜不跨天。`day_summary.gd::_advance` 进入次日或回标题时才推进并保存。直接关掉结算窗口会回到旧的早晨检查点。
+1. **日夜与存档**。从 `main_menu.gd` 进入 `restaurant/shifts/daytime.gd`。入口要求菜单有至少一道能做的菜。白天没有倒计时，体力每日重置为 8。夜间 `restaurant/shifts/nighttime.gd` 的 OPEN 运行 220 秒，DRAINING 最多再等 42 秒，FINISHED 允许进入结算。没有可接订单且最后一位客人离店后，下一次到店检查可提前结束。当晚余菜不跨天。`restaurant/shifts/day_summary.gd::_advance` 进入次日或回标题时才推进并保存。直接关掉结算窗口会回到旧的早晨检查点。
 2. **顾客状态**。`restaurant/guests/guest_manager.gd::_try_spawn_guest` 先占座再进门。`_update_guest` 依次处理 ARRIVING、WAITING、ORDERED、REACTING、LEAVING。入座开始计耐心，接单不重置。上菜、超时和打烊各有出口，订单自身的 complete 和 fail 只允许从 open 结算一次。离店完成释放座位。路径采用固定拐点。
 3. **匹配与评分**。`guest_order.gd::matches` 对指定菜查 ID，对口味单查当晚菜单与成品标签。喜欢和不喜欢是软偏好。符合要求后，`satisfaction` 根据偏好、品质、剩余耐心、送错次数给 1 到 5 级。每级按 20 分记入已上菜平均值。超时单独算失败。餐费和小费总额受订单预算限制。特殊顾客的目标预算不足时，系统可放宽到参考菜价格。每三位尝试匹配一位口味客，没有合适菜单则回退到指定菜。
 4. **配料**。`restaurant/catalog.gd::cost` 合并同类数量，`meal` 合成标签，荤食覆盖素食、辛辣覆盖清淡。`quality_for` 以 60 起算，普通加料加 5，招牌组合加 20。命中时机后普通菜再加 25，招牌再加 15。菜价保持原价。市价按所有原料的商店单价计算，供备货决策参考。账本仅在购买时扣现金，净收益等于餐费加小费减采购额。开局赠品与采集使首日现金收益明显高于扣除全部原料市价后的差额。
-5. **并行制作与余量**。`nighttime.gd::start_cooking` 先校验，再整笔扣料。每个 `cooking_station.gd` 自己持有 job 和 ready_meal。计时到 42% 至 80% 之间可按一次空格。出锅后必须取走才释放厨具。查看配料时整个场景树暂停，面板与 Esc 处理继续工作。`_kitchen_stock` 报告托盘、待取和制作中的菜。`guest_manager.gd::_availability` 先给指定菜再给口味单分配这些菜，余下的需求在库存副本里扣除。预留只用于接新单，玩家仍可把已预留原料用作其他菜的加料。用尽后可能要放弃某桌。这是简化模型，没有做全局最优分配。
-6. **扩展**。食谱与配料在 `restaurant/catalog.json`，口味客在 `restaurant/guests/profiles.json`。可给口味客添加 dialogue_lines 数组，每条含 speaker 与 text，另可提供 story_event_id。上菜后 `_try_guest_dialogue` 暂停营业并显示内容，读完记录事件。当前没有写入任何剧情。中英文通过 `restaurant/english.json` 和 Godot Translation 处理，比较标签始终用原始数据。
+5. **并行制作与余量**。`restaurant/shifts/nighttime.gd::start_cooking` 先校验，再整笔扣料。每个 `cooking_station.gd` 自己持有 job 和 ready_meal。计时到 42% 至 80% 之间可按一次空格。出锅后必须取走才释放厨具。查看配料时整个场景树暂停，面板与 Esc 处理继续工作。`_kitchen_stock` 报告托盘、待取和制作中的菜。`guest_manager.gd::_availability` 先给指定菜再给口味单分配这些菜，余下的需求在库存副本里扣除。预留只用于接新单，玩家仍可把已预留原料用作其他菜的加料。用尽后可能要放弃某桌。这是简化模型，没有做全局最优分配。
+6. **扩展**。食谱与配料在 `assets/data/catalog.json`，口味客在 `assets/data/profiles.json`。可给口味客添加 dialogue_lines 数组，每条含 speaker 与 text，另可提供 story_event_id。上菜后 `_try_guest_dialogue` 暂停营业并显示内容，读完记录事件。当前没有写入任何剧情。中英文通过 `assets/story/english.json` 和 Godot Translation 处理，比较标签始终用原始数据。
 
 ## 测试记录
 

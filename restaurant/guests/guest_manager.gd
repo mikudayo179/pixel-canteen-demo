@@ -8,7 +8,7 @@ const SEAT_POSITIONS: Array[Vector2] = [
 ]
 const DOOR_POSITION := Vector2(850, 548)
 const GUEST_COLORS: Array[Color] = [Color("#658d8b"), Color("#9b718a"), Color("#737fab")]
-const PROFILE_DATA_PATH := "res://restaurant/guests/profiles.json"
+const PROFILE_DATA_PATH := "res://assets/data/profiles.json"
 const RATING_WORDS: Array[String] = ["很失望", "不太满意", "还可以", "满意", "非常满意"]
 
 signal changed

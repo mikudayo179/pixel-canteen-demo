@@ -16,7 +16,7 @@ const SHEETS := {
 	"mei":preload("res://assets/characters/mei/past.png"),
 	"saeki":preload("res://assets/characters/shuichi/past.png"),
 }
-static var first: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/flashbacks.json"))
+static var first: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/characters/flashbacks.json"))
 
 static func dress(page: String, id: String, track, regular: Texture2D) -> Texture2D:
 	if page in PAGES.get(id,[]):

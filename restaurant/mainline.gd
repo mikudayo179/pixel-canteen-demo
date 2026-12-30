@@ -2,7 +2,7 @@ extends RefCounted
 
 # Each scene has a stable key. Only the cursor, decisions and inspected objects
 # belong in the player's chapter. Neither translated text nor the book is saved.
-const PATH := "res://restaurant/mainline.json"
+const PATH := "res://assets/story/mainline.json"
 const SCENE := "res://counter/mainline.tscn"
 const START := "noodles"
 const FORK := "sunday"

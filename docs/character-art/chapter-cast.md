@@ -12,10 +12,10 @@
 
 | 身份与可编辑源稿 | 外形与识别点 | 帧数 / 动作段 | 原速预览 |
 |---|---|---:|---|
-| [韩启明 · han](../../tools/aseprite/han/side.aseprite) | 侧分梳发、细框眼镜、浅色衬衫、蓝灰马甲和卷袖 | 174 / 21 | [工位滑椅与递橘子](../chapter-cast/office.gif) · [推屏](../chapter-cast/push.gif) |
-| [魏师傅 · wei](../../tools/aseprite/wei/side.aseprite) | 瘦削、发间夹笔、旧橙色工装。右手的新弧面盖板下露出两根旧手指，腕沿有黄封条 | 184 / 20 | [看封条](../chapter-cast/seal.gif) · [比二](../wei/side-two_right.gif) · [按菜单](../wei/side-press_right.gif) |
-| [高个徒弟 · apprentice_tall](../../tools/aseprite/apprentice_tall/side.aseprite) | 长脸、短铜发、额前护目镜、绿色夹克、橙色背带和腕屏 | 167 / 19 | [举菜单](../apprentice_tall/side-menu_right.gif) · [提第三份饭](../apprentice_tall/side-box_right.gif) |
-| [小个徒弟 · apprentice_short](../../tools/aseprite/apprentice_short/side.aseprite) | 圆脸和雀斑、深色短卷发、红兜帽、蓝工装，身形更结实 | 169 / 19 | [咬鱼尾](../apprentice_short/side-fish_right.gif) · [共看腕屏](../chapter-cast/screen.gif) |
+| [韩启明 · han](../../assets/aseprite/han/side.aseprite) | 侧分梳发、细框眼镜、浅色衬衫、蓝灰马甲和卷袖 | 174 / 21 | [工位滑椅与递橘子](../chapter-cast/office.gif) · [推屏](../chapter-cast/push.gif) |
+| [魏师傅 · wei](../../assets/aseprite/wei/side.aseprite) | 瘦削、发间夹笔、旧橙色工装。右手的新弧面盖板下露出两根旧手指，腕沿有黄封条 | 184 / 20 | [看封条](../chapter-cast/seal.gif) · [比二](../wei/side-two_right.gif) · [按菜单](../wei/side-press_right.gif) |
+| [高个徒弟 · apprentice_tall](../../assets/aseprite/apprentice_tall/side.aseprite) | 长脸、短铜发、额前护目镜、绿色夹克、橙色背带和腕屏 | 167 / 19 | [举菜单](../apprentice_tall/side-menu_right.gif) · [提第三份饭](../apprentice_tall/side-box_right.gif) |
+| [小个徒弟 · apprentice_short](../../assets/aseprite/apprentice_short/side.aseprite) | 圆脸和雀斑、深色短卷发、红兜帽、蓝工装，身形更结实 | 169 / 19 | [咬鱼尾](../apprentice_short/side-fish_right.gif) · [共看腕屏](../chapter-cast/screen.gif) |
 
 ## 实机画面
 
@@ -47,9 +47,9 @@
 | 高个徒弟 | 解释、催促 | 躲闪、不安 | 挡脸、提饭、看腕屏 |
 | 小个徒弟 | 顶嘴、乐了 | 纳闷、赌气 | 咬鱼尾、凑近、摸封条 |
 
-动作由 [expressions.json](../../restaurant/expressions.json) 按稳定身份和说听关系查找。新手势的站姿、坐姿、低椅支点随图集导出。走路、递餐、用餐、评价和离店优先。手势结束收回临时物件。无标签的对白可继续使用默认动作。
+动作由 [expressions.json](../../assets/characters/expressions.json) 按稳定身份和说听关系查找。新手势的站姿、坐姿、低椅支点随图集导出。走路、递餐、用餐、评价和离店优先。手势结束收回临时物件。无标签的对白可继续使用默认动作。
 
-[出场表](../../restaurant/cast_directions.json)按场景键保存演出指示。每个位置对齐原始剧本的一条记录，含有条件限制的台词也占一个位置。无出场用 `null`，旁白及其他角色的声音用空的 `voice`。可在对应场景用同结构的 `cast_directions` 数组覆盖。下面一条让师徒三人入镜，魏师傅亮封条，小个徒弟伸手，高个徒弟无声地听。
+[出场表](../../assets/story/cast_directions.json)按场景键保存演出指示。每个位置对齐原始剧本的一条记录，含有条件限制的台词也占一个位置。无出场用 `null`，旁白及其他角色的声音用空的 `voice`。可在对应场景用同结构的 `cast_directions` 数组覆盖。下面一条让师徒三人入镜，魏师傅亮封条，小个徒弟伸手，高个徒弟无声地听。
 
 ```json
 {
@@ -67,7 +67,7 @@
 从项目根目录运行。普通导出保留手修的分层稿。新建离线单文件时，给 `--standalone` 指定一个尚未使用的文件名。
 
 ```powershell
-.\tools\aseprite\export-chapter-cast.ps1
+.\assets\aseprite\export-chapter-cast.ps1
 python tools/preview_chapter_cast.py --refresh
 python tools/preview_chapter_cast.py --standalone .\ChapterCast-preview.html
 python tools/check_expressions.py
@@ -90,4 +90,4 @@ python tools/check_expressions.py
 | 保留行为 | 五客回归中英文各 463 项。营业三轮 142 项，柜台 62 项，街区 25 项。首夜 A/B/C 分别 167、165、166 项，另测五种章节路线。原表情检查通过 233 处 |
 | 离线动作页 | 4 人共 74 段，Chrome 实测切换、半速和末帧。其余 5 段进食依赖场景中的餐具，见实机截图。外形、表演观感以及剧本最终取舍待作者确认 |
 
-[复用教训与联动检查](cases.md) · [脚本说明](../../tools/aseprite/README.md)
+[复用教训与联动检查](cases.md) · [脚本说明](../../assets/aseprite/README.md)

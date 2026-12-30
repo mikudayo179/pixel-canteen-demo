@@ -1,4 +1,4 @@
-extends "res://counter/pixels.gd"
+extends "res://assets/maps/pixels.gd"
 
 signal seated
 signal reached
@@ -142,7 +142,7 @@ func _process(delta: float) -> void:
 	if at_counter:
 		var x := position.x + (diner_art._draw_x if diner_art else 0.0)
 		var outgoing := destination<_seat_end
-		aisle_depth = preload("res://counter/countertop.gd").aisle_depth(x,_seat_end,outgoing) if pose==Pose.WALK else 0
+		aisle_depth = preload("res://assets/maps/diner/countertop.gd").aisle_depth(x,_seat_end,outgoing) if pose==Pose.WALK else 0
 		z_index = aisle_depth
 	queue_redraw()
 

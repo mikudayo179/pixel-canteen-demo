@@ -3,7 +3,7 @@ extends RefCounted
 # Only the little ledger lives in run. Rebuild what Lu can know from this
 # bookmark each time, including a pre-notebook save. Never consult a preview.
 const Story = preload("res://restaurant/mainline.gd")
-const FILE := "res://restaurant/evenings.json"
+const FILE := "res://assets/story/evenings.json"
 var book: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FILE))
 var state: Dictionary
 var facts := {}

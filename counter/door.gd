@@ -9,7 +9,7 @@ func _ready() -> void:
 	modulate.a = 0.0
 	create_tween().tween_property(self,"modulate:a",1.0,0.48)
 	var actor := preload("res://counter/person.tscn").instantiate()
-	var profiles: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/counter.json"))
+	var profiles: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/story/counter.json"))
 	actor.setup("cook",profiles.cast.cook,Vector2(405,368))
 	actor.standing = true
 	actor.look = 1

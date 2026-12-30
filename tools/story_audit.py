@@ -10,7 +10,7 @@ DOCS = ROOT / "docs/immersion"
 
 
 def read(name):
-    return json.loads((ROOT / "restaurant" / (name + ".json")).read_text(encoding="utf-8"))
+    return json.loads((ROOT / "assets" / "story" / (name + ".json")).read_text(encoding="utf-8"))
 
 
 def visible(row, choices):

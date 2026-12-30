@@ -1,10 +1,10 @@
 extends Node
 
-const Day = preload("res://daytime.gd")
-const Night = preload("res://nighttime.gd")
+const Day = preload("res://restaurant/shifts/daytime.gd")
+const Night = preload("res://restaurant/shifts/nighttime.gd")
 const Guest = preload("res://restaurant/guests/dining_guest.gd")
 const Menu = preload("res://main_menu.gd")
-const Summary = preload("res://day_summary.gd")
+const Summary = preload("res://restaurant/shifts/day_summary.gd")
 const GuestOrder = preload("res://restaurant/guests/guest_order.gd")
 
 var _capture_dir: String = ""
@@ -87,7 +87,7 @@ func _legacy_start() -> void:
 	GameState.start_new_game()
 	GameState.saving_enabled = true
 	GameState.save_checkpoint("daytime")
-	get_tree().change_scene_to_file("res://daytime.tscn")
+	get_tree().change_scene_to_file("res://restaurant/shifts/daytime.tscn")
 
 func _play_day(number: int) -> bool:
 	var day := get_tree().current_scene as Day
@@ -495,7 +495,7 @@ func _sold_out_case() -> bool:
 	GameState.saving_enabled = false
 	GameState.inventory.clear()
 	GameState.active_menu.assign(["egg_rice"])
-	get_tree().change_scene_to_file("res://nighttime.tscn")
+	get_tree().change_scene_to_file("res://restaurant/shifts/nighttime.tscn")
 	await get_tree().scene_changed
 	var night := get_tree().current_scene as Night
 	night.held_meals.append(GameState.catalog.meal("egg_rice", "chili", 80))

@@ -6,7 +6,8 @@ from pathlib import Path
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-GAME = ROOT / "restaurant"
+STORY = ROOT / "assets" / "story"
+ACTORS = ROOT / "assets" / "characters"
 ART = ROOT / "docs" / "character-art"
 DATA = ART / "expressions-data.js"
 
@@ -16,8 +17,8 @@ def read(path):
 
 
 def check(story):
-    book = read(GAME / "expressions.json")
-    cast = read(GAME / "saeki.json")["directory"]
+    book = read(ACTORS / "expressions.json")
+    cast = read(STORY / "saeki.json")["directory"]
     # The player is never listed as a contact in their own terminal.
     cast["player"] = {"role": "cook"}
     count = 0
@@ -50,9 +51,9 @@ def check(story):
 def preview_view(book, who, outfit):
     """Only published animation data goes into the preview, never draft text."""
     resource = {"player": "luwen", "saeki": "shuichi"}.get(who, who)
-    src = ROOT / "tools" / "aseprite" / resource
+    src = ROOT / "assets" / "aseprite" / resource
     cfg = read(src / "config.json")[outfit]
-    atlas = read(GAME / f"{resource}.json")[outfit]
+    atlas = read(ACTORS / resource / "atlas.json")[outfit]
     acting = {x["name"]: x for x in read(src / cfg["acting"])} if "acting" in cfg else {}
     if "acting" in cfg and set(acting) != {v for group in book[who].values() for v in group.values()}:
         raise ValueError(f"{who}/{outfit}  请同步表情词表和动作列表。")
@@ -132,7 +133,7 @@ def standalone(target, data):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--story", type=Path, default=GAME / "tuesday.json")
+    parser.add_argument("--story", type=Path, default=STORY / "tuesday.json")
     parser.add_argument("--refresh", action="store_true", help="Refresh the preview index after an art or label change")
     parser.add_argument("--standalone", type=Path, help="Write a new, self-contained offline HTML file")
     args = parser.parse_args()

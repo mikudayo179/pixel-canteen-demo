@@ -10,7 +10,7 @@ BRIEFS = ROOT / "docs" / "map-briefs" / "逐图语料"
 
 
 def data(name):
-    return json.loads((ROOT / "restaurant" / (name + ".json")).read_text("utf-8-sig"))
+    return json.loads((ROOT / "assets" / "story" / (name + ".json")).read_text("utf-8-sig"))
 
 
 def summarize(key, page, chapter, story, lines):

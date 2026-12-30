@@ -1,7 +1,7 @@
 extends "res://tests/counter_story.gd"
 
 const Main = preload("res://counter/mainline.tscn")
-const NightRoom = preload("res://home/story_room.gd")
+const NightRoom = preload("res://assets/maps/home/story_room.gd")
 const Apartment = preload("res://home/apartment.tscn")
 var stage
 var scene: NightRoom

@@ -16,7 +16,7 @@
 
 | 项目 | 记录 |
 |---|---|
-| 依据 | 2026-12-21，V1，从 `81b667a` 开始。采用本次文字角色卡、[首夜人物](../CHARACTERS.md)和[现有剧本](../../restaurant/tuesday.json)。未另附佐伯立绘。像素密度对照店里已有的陆闻、林澄、江岚和陶叔 |
+| 依据 | 2026-12-21，V1，从 `81b667a` 开始。采用本次文字角色卡、[首夜人物](../CHARACTERS.md)和[现有剧本](../../assets/story/tuesday.json)。未另附佐伯立绘。像素密度对照店里已有的陆闻、林澄、江岚和陶叔 |
 | 作者指定 | 约 68 岁的日本男性，在下层城区经营这间小餐馆多年。瘦，肩稍垂，脊背微弯。银灰短发往后梳，额头和眼角有细纹。沉稳、克制，有一点距离感。避免大笑、刻意悲伤、武士造型、和服、高帽和高级餐厅制服 |
 | 本版选择 | 直襟靛蓝工作外套，露出一条米白衬衫前襟。浅灰腰围裙和袖口只在边缘磨浅几格。宽裤、低口旧工作鞋。白布平时叠在腰边，取出后留在手里或账本前。下巴指门时只抬一点，闭口后眼睛仍能看清 |
 | 实际身份 | [主线](../../counter/house.gd)的 `profile.id` 为 `saeki`，演员键 `owner`。沿用原文中的“老板”称呼。临时交接、首夜、日常营业、回看及[终端](../../home/device.gd)使用同一形象。老原型 `npc_owner` 仍用原绘制 |
@@ -50,7 +50,7 @@
 
 18 种发言和 18 种无声反应各有站坐两姿、左右两向。画眉眼时用眼神落点、眉尾和嘴角区分“纠正”“回绝”“宽慰”。推水、叠布、擦椅时先完成手上的事。抬眼和停手用人物本身的反应表达，省去这两处独立的感叹号，仍保留对话标记和选中提示。
 
-[周二](../../restaurant/tuesday.json)共 353 条事件，本次只给其中 65 条加了佐伯的演出字段。48 处表情和 29 处手势有 12 处重叠，用 `door` 或 `bar` 指定视线。正文、中英译文、顺序、条件和交易保持不变。后续写作按 `saeki` 选表情，姿势和方向由现场决定。
+[周二](../../assets/story/tuesday.json)共 353 条事件，本次只给其中 65 条加了佐伯的演出字段。48 处表情和 29 处手势有 12 处重叠，用 `door` 或 `bar` 指定视线。正文、中英译文、顺序、条件和交易保持不变。后续写作按 `saeki` 选表情，姿势和方向由现场决定。
 
 ## 像素、支点与遮挡
 
@@ -62,20 +62,20 @@
 
 ## 源稿与重导
 
-`saeki` 是剧情 ID。[同名文件](../../restaurant/saeki.json)存放故事和联系人，故美术使用 `shuichi`。在主工程根目录运行下列命令，保留 Aseprite 手修。修改图集后第二条命令同步试演页。`-RebuildSource` 会用 Lua 覆盖同名源稿，仅在备份并确认要重建时使用。
+`saeki` 是剧情 ID。[同名文件](../../assets/story/saeki.json)存放故事和联系人，故美术使用 `shuichi`。在主工程根目录运行下列命令，保留 Aseprite 手修。修改图集后第二条命令同步试演页。`-RebuildSource` 会用 Lua 覆盖同名源稿，仅在备份并确认要重建时使用。
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\aseprite\export.ps1 -Character shuichi
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\assets\aseprite\export.ps1 -Character shuichi
 python tools/check_expressions.py --refresh
 ```
 
 | 用途 | 文件 |
 |---|---|
-| Aseprite 编辑与数据 | [18 层源稿](../../tools/aseprite/shuichi/side.aseprite) · [帧表](../../tools/aseprite/shuichi/side.json) · [人物配置](../../tools/aseprite/shuichi/config.json) · [色板](../../tools/aseprite/shuichi/palette.lua) |
-| 重建与复查 | [身体和动作](../../tools/aseprite/shuichi/side.lua) · [五官](../../tools/aseprite/shuichi/face.lua) · [六帧表演](../../tools/aseprite/shuichi/acting.lua) · [时长](../../tools/aseprite/shuichi/acting.json) · [导出与预览](../../tools/aseprite/README.md#佐伯的低凳和台面道具) |
-| 运行时 | [整图](../../assets/characters/shuichi/side.png) · [柜台后](../../assets/characters/shuichi/side-back.png) · [柜台前](../../assets/characters/shuichi/side-front.png) · [账本](../../assets/characters/shuichi/ledger.png) · [抹布](../../assets/characters/shuichi/cloth.png) · [动作映射](../../restaurant/shuichi.json) |
-| 场景 | [角色选择](../../counter/person.gd) · [姿态与物件恢复](../../counter/shuichi.gd) · [首夜动作](../../counter/saeki.gd) · [桌面](../../counter/props.gd) · [营业恢复](../../counter/house.gd) · [联系人头像](../../home/device.gd) |
-| 写稿和验收 | [词表](../../restaurant/expressions.json) · [检查脚本](../../tools/check_expressions.py) · [试演](expressions.html#saeki) · [首夜路线](../../tests/saeki.gd) · [佐伯专项](../../tests/shuichi.gd) |
+| Aseprite 编辑与数据 | [18 层源稿](../../assets/aseprite/shuichi/side.aseprite) · [帧表](../../assets/aseprite/shuichi/side.json) · [人物配置](../../assets/aseprite/shuichi/config.json) · [色板](../../assets/aseprite/shuichi/palette.lua) |
+| 重建与复查 | [身体和动作](../../assets/aseprite/shuichi/side.lua) · [五官](../../assets/aseprite/shuichi/face.lua) · [六帧表演](../../assets/aseprite/shuichi/acting.lua) · [时长](../../assets/aseprite/shuichi/acting.json) · [导出与预览](../../assets/aseprite/README.md#佐伯的低凳和台面道具) |
+| 运行时 | [整图](../../assets/characters/shuichi/side.png) · [柜台后](../../assets/characters/shuichi/side-back.png) · [柜台前](../../assets/characters/shuichi/side-front.png) · [账本](../../assets/characters/shuichi/ledger.png) · [抹布](../../assets/characters/shuichi/cloth.png) · [动作映射](../../assets/characters/shuichi/atlas.json) |
+| 场景 | [角色选择](../../counter/person.gd) · [姿态与物件恢复](../../counter/shuichi.gd) · [首夜动作](../../counter/saeki.gd) · [桌面](../../assets/maps/diner/props.gd) · [营业恢复](../../counter/house.gd) · [联系人头像](../../home/device.gd) |
+| 写稿和验收 | [词表](../../assets/characters/expressions.json) · [检查脚本](../../tools/check_expressions.py) · [试演](expressions.html#saeki) · [首夜路线](../../tests/saeki.gd) · [佐伯专项](../../tests/shuichi.gd) |
 
 ## 复现与验收
 

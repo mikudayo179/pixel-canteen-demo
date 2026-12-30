@@ -58,7 +58,7 @@
 ## 制作前核对
 
 - 语料根据 `af09b95` 的 R186 整理，实装之后的差异以 [主线与地图核查](../Mainline-Maps.md)、[屋顶](../roof/README.md)、[食堂门外](../entrance/README.md) 为准。截图用于对照原始构图。
-- 当前画面和分支以 `docs/Mainline-Maps.md`、`docs/STORY.md`、`restaurant/mainline.json`、`counter/mainline.gd` 与各图指定文件为准。白天地标另查 `restaurant/world.json`、`counter/block.gd` 和 `restaurant/market.tscn`。
+- 当前画面和分支以 `docs/Mainline-Maps.md`、`docs/STORY.md`、`assets/story/mainline.json`、`counter/mainline.gd` 与各图指定文件为准。白天地标另查 `assets/maps/world.json`、`counter/block.gd` 和 `restaurant/market.tscn`。
 - 周二保留作者原稿。其后是已接入的 R186 改编稿。长稿细节参照本机剧情工作区的 `story_lab/09-playread/STORY.md`、`KNOWLEDGE.md`。新增构图、刻痕、道具外观和状态拆法是制作建议，未新增作者裁定。
 - 图与图共用的细节先在一起核对。02 门边视线与 07 室内，05 黄棚与 11 车尾，06 软垫与 12 栏杆，13 通勤图与 14 干船坞，01 双格与 20 饭盒，07 共墙与 18 厨房。
 

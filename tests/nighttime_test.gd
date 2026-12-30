@@ -15,7 +15,7 @@ func _ready() -> void:
 
 func _start_test() -> void:
 	# 使用独立测试数据，避免覆盖玩家从主菜单开始的正式存档。
-	var night_scene := load("res://nighttime.tscn") as PackedScene
+	var night_scene := load("res://restaurant/shifts/nighttime.tscn") as PackedScene
 	if night_scene == null:
 		push_error("无法加载夜间测试场景。")
 		return

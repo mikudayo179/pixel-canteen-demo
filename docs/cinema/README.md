@@ -4,7 +4,7 @@
 
 [首轮衔接复测](../map-review/index.html#10)　有约才预告售票窗。进场题为「下午场」，按已有机位标出窗口、滑道、影厅和过道。出厅再接平桥。
 
-《吧台故事》· R186 · [地图总表](../Mainline-Maps.md) · [分场](../../restaurant/mainline.json) · [制作语料](../map-briefs/逐图语料/06_影院窗口、旧滑道与影厅.txt)
+《吧台故事》· R186 · [地图总表](../Mainline-Maps.md) · [分场](../../assets/story/mainline.json) · [制作语料](../map-briefs/逐图语料/06_影院窗口、旧滑道与影厅.txt)
 
 | [无字构图 · 从窗口看出口垫](01-composition.png) | [实机叠图 · 修一看见许平](02-overlay.png) |
 |---|---|
@@ -29,8 +29,8 @@
 
 ## 复用和新绘
 
-- [角色演出表](../../restaurant/story_directions.json)通过 `camera` 接入[影院](../../counter/cinema.gd)，沿用原有分支、对白、输入和存档。复用成年许平与修一的角色层、步态、站姿和坐姿。许平托头取已有空手伸出帧，修一取坐姿闭眼帧。倒影跟随许平当前帧，裁在玻璃内。没有新画人物动作。
-- [环境](../../counter/cinema_room.gd)新绘门厅、售票窗、玻璃、翻牌、宽梯、滑道、验次灯、出口垫、座椅、散场灯和衔接用栏杆。[道具与前景](../../counter/cinema_props.gd)新绘票夹、两张纸票、掌心次数、可揭贴字与前排椅背。旧通用票道具在这两场隐藏。
+- [角色演出表](../../assets/story/story_directions.json)通过 `camera` 接入[影院](../../assets/maps/story/cinema.gd)，沿用原有分支、对白、输入和存档。复用成年许平与修一的角色层、步态、站姿和坐姿。许平托头取已有空手伸出帧，修一取坐姿闭眼帧。倒影跟随许平当前帧，裁在玻璃内。没有新画人物动作。
+- [环境](../../assets/maps/story/cinema_room.gd)新绘门厅、售票窗、玻璃、翻牌、宽梯、滑道、验次灯、出口垫、座椅、散场灯和衔接用栏杆。[道具与前景](../../assets/maps/story/cinema_props.gd)新绘票夹、两张纸票、掌心次数、可揭贴字与前排椅背。旧通用票道具在这两场隐藏。
 - 在主工程打开 `build/R186-Cinema/index.html`，可看一倍和三倍图。41 张分层 PNG 共用 384 × 216 原点，人物与动态倒影见 1152 × 648 实机图。完整包为 `Cinema-Review.zip`，单独图层为 `Cinema-Layers.zip`。
 
 ## 技术核对与待审

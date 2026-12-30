@@ -21,7 +21,7 @@ func _run() -> void:
 	var view = stage.get_node("Stage/View")
 	view.show_view("flat") # Preview over the original window, before the consultation cut.
 	var cast = stage.get_node("Stage/StoryCast")
-	var dock := preload("res://counter/drydock.gd").new()
+	var dock := preload("res://assets/maps/story/drydock.gd").new()
 	view.add_child(dock)
 	if not _check(cast.actors.keys()==["minato"] and view.flat.visible,"reuse the viewing scene in preview only"):return
 	if not _capture_dir.is_empty():
@@ -30,7 +30,7 @@ func _run() -> void:
 		port.transparent_bg = true
 		port.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 		add_child(port)
-		var art := preload("res://counter/drydock.gd").new()
+		var art := preload("res://assets/maps/story/drydock.gd").new()
 		port.add_child(art)
 		await _pixel("01-empty")
 		await _capture("02-overlay")

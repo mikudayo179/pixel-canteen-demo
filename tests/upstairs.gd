@@ -1,9 +1,9 @@
 extends "res://tests/counter_story.gd"
 
-const WindowArt = preload("res://counter/upstairs.gd")
+const WindowArt = preload("res://assets/maps/story/upstairs.gd")
 var stage
 
-class Layer extends "res://counter/upstairs.gd":
+class Layer extends "res://assets/maps/story/upstairs.gd":
 	var part := ""
 	func _draw() -> void:
 		match part:

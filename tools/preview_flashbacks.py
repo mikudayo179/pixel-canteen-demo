@@ -16,10 +16,10 @@ def main():
     args = parser.parse_args()
     if args.record:
         record(args.record, OUT)
-    offsets = json.loads((ROOT / "restaurant/flashbacks.json").read_text("utf-8"))
+    offsets = json.loads((ROOT / "assets/characters/flashbacks.json").read_text("utf-8"))
     actors = {}
     for key, name in NAMES.items():
-        sheet = json.loads((ROOT / f"restaurant/{key}.json").read_text("utf-8"))["side"]
+        sheet = json.loads((ROOT / f"assets/characters/{key}/atlas.json").read_text("utf-8"))["side"]
         tags = {}
         for tag, first in sorted(offsets[key].items(), key=lambda p: p[1]):
             clip = sheet["clips"][tag]

@@ -7,7 +7,7 @@ const SHEET = preload("res://assets/characters/jiang/side.png")
 const ID := "jiang"
 const GESTURES := ["drain","signal","ceiling","stow","readout","numbers","poke","bite",
 	"eat","sip","pay","pocket","putaway","fetch","smooth"]
-static var atlas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/jiang.json"))
+static var atlas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/characters/jiang/atlas.json"))
 var track := Track.new("side",atlas)
 var _offset := -Vector2(track.view.origin[0],track.view.origin[1])
 var _portrait := false

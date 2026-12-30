@@ -4,7 +4,7 @@
 
 ## 任务一　一道辣味蛋炒饭怎样才值得多放辣椒
 
-**现在的实现**　打开 `restaurant/catalog.json` 搜索 egg_rice，再看 `restaurant/catalog.gd` 的 cost、meal 和 quality_for，最后看 `restaurant/guests/guest_order.gd` 的 matches、satisfaction、tip_for。普通单按菜名验收，口味单看标签。辣椒改变标签，作为蛋炒饭的招牌搭配还会增加品质。首次客人喜欢辣味时，一份辣椒可能同时吃到两个奖励。
+**现在的实现**　打开 `assets/data/catalog.json` 搜索 egg_rice，再看 `restaurant/catalog.gd` 的 cost、meal 和 quality_for，最后看 `restaurant/guests/guest_order.gd` 的 matches、satisfaction、tip_for。普通单按菜名验收，口味单看标签。辣椒改变标签，作为蛋炒饭的招牌搭配还会增加品质。首次客人喜欢辣味时，一份辣椒可能同时吃到两个奖励。
 
 **先做一次对照**　在 Godot 打开 `tests/nighttime_test.tscn`，选根节点，取消 Start With Meals，按 F6。接第一桌，做一份不加料、不按空格的蛋炒饭，取餐并送上。再按 F6 重来，仅改变加辣椒这一项。两次都尽量趁耐心条过半时送达。把价格、配料市价、星级和小费记下来。测试场景不写正式存档。
 

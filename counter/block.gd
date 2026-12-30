@@ -221,7 +221,7 @@ func _answer(id: String) -> void:
 	if id=="evening":
 		player.controls_enabled = true
 		story.run.skipped_meeting = true
-		_change_scene("res://nighttime.tscn")
+		_change_scene("res://restaurant/shifts/nighttime.tscn")
 		return
 	if id=="wait_for_lin":
 		_meet_lin()
@@ -266,7 +266,7 @@ func _enter_canteen() -> void:
 		if choice.visible:choice.position.y = -238
 		return
 	GameState.chime("open")
-	_change_scene("res://nighttime.tscn")
+	_change_scene("res://restaurant/shifts/nighttime.tscn")
 
 func _meet_lin() -> void:
 	if _transitioning or not story.visit_pending():

@@ -1,7 +1,7 @@
 extends "res://tests/counter_story.gd"
 
 const Stage = preload("res://counter/mainline.tscn")
-const Dining = preload("res://counter/dining.gd")
+const Dining = preload("res://assets/maps/diner/dining.gd")
 var stage
 var room_view: Dining
 var cast
@@ -9,7 +9,7 @@ var crew
 var prop
 
 # Export the actual bar components without changing the operating room.
-class BarLayer extends "res://counter/interior.gd":
+class BarLayer extends "res://assets/maps/diner/interior.gd":
 	var part := ""
 	func _city() -> void:
 		if part=="Door":super._city()
@@ -23,7 +23,7 @@ class BarLayer extends "res://counter/interior.gd":
 				for x in [103,165,225,277]:_lamp(x,43 if x in [165,225] else 51)
 			_:super._draw()
 
-class TableLayer extends "res://counter/night_table.gd":
+class TableLayer extends "res://assets/maps/diner/night_table.gd":
 	var projector := false
 	func _draw() -> void:
 		if projector:
@@ -111,7 +111,7 @@ func _plates() -> void:
 	for key in ["Bar","Door","Lights"]:
 		back.part = key
 		await _save_layer(port,back,key)
-	var top := preload("res://counter/countertop.gd").new()
+	var top := preload("res://assets/maps/diner/countertop.gd").new()
 	port.add_child(top)
 	await _save_layer(port,top,"Counter")
 	var table := TableLayer.new()

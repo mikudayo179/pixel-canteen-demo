@@ -6,7 +6,7 @@
 
 ## 1　玩家实际能走到哪里
 
-实线表示进出场景或正常经营动作。虚线仅是就地交互。标题、序章与夜间收店为脚本入口或出口。街区和市场是 [world.json](../restaurant/world.json) 中的两张自由移动地图，住所用独立室内控制，食堂用吧台经营。
+实线表示进出场景或正常经营动作。虚线仅是就地交互。标题、序章与夜间收店为脚本入口或出口。街区和市场是 [world.json](../assets/maps/world.json) 中的两张自由移动地图，住所用独立室内控制，食堂用吧台经营。
 
 ```mermaid
 flowchart TD
@@ -176,4 +176,4 @@ flowchart TD
 
 - 影院赴约只看 movie，陆闻留店。平桥之后按相同经营标记分路。收店续读从停点出发，扩店未约电影或暂歇重谈后可略过周四段，直接读取相同经营结果。试演与主动阅读仍按普通分场顺序。
 - C 的第六天在货栈翻收条，第七天本人核验由该处回述，后来才见两份不同结果。B 只有说出实情才出现老唐。D 的 23:58 是远端开格，午夜与一刻为催号，半点才到相片。三处暂歇都能回周日，不亮通关标记。
-- [分支实现](../restaurant/mainline.gd) · [夜间续接](../restaurant/chapter.gd) · [真实交餐](../counter/daily.gd) · [镜头与提示](../counter/mainline.gd) · [经营日期](../game_state.gd) · [地点和委托](../restaurant/world.json)
+- [分支实现](../restaurant/mainline.gd) · [夜间续接](../restaurant/chapter.gd) · [真实交餐](../counter/daily.gd) · [镜头与提示](../counter/mainline.gd) · [经营日期](../game_state.gd) · [地点和委托](../assets/maps/world.json)

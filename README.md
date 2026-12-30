@@ -2,15 +2,19 @@
 
 **V3.2.1 开发试玩版 · 2026.12.30**
 
+[下载 Windows x64 试玩包](https://github.com/mikudayo179/pixel-canteen-demo/releases/download/v3.2.1-playtest.20261230/TheDinerBetweenFloors-V3.2.1-Windows-x64.zip) · [版本说明与校验值](https://github.com/mikudayo179/pixel-canteen-demo/releases/tag/v3.2.1-playtest.20261230) · [美术、音乐与剧本](assets/) · [开发文档](docs/)
+
 《层间食堂》是一款用 Godot 4.8 制作的像素叙事经营游戏。你扮演陆闻，白天在街区采购、备菜，晚上在吧台接单、掌火、给客人上菜。收店后，在住所的电脑上查看账本、委托和记录。有些客人下次回来时，会提起你上一次替他们做的事。
 
 ![营业中的食堂与吧台食客](docs/screenshots/mainline-dining.png)
 
 ## 开始游戏
 
-1. 用 **Godot 4.8** 导入仓库根目录的 `project.godot`，按 **F5** 启动。
-2. 从主菜单选择「开始游戏」。接过钥匙、检查食堂，做出陶叔要的第一碗少盐汤面。次日可先赴约，也可先备货开店。
-3. 如已有 Windows x64 试玩包，解压整个目录后运行 `TheDinerBetweenFloors.exe`。将 EXE 和 PCK 留在同一目录。自行导出见[构建与归档说明](docs/Build.md)。
+**Windows 试玩**　完整解压 ZIP，保留同一目录中的 EXE 和 PCK，双击 `TheDinerBetweenFloors.exe`。
+
+**从源码运行**　用 Godot 4.8 导入根目录的 [project.godot](project.godot)，等待资源导入完成后按 F5。自行导出见[构建与归档说明](docs/Build.md)。
+
+从主菜单选择「开始游戏」。接过钥匙、检查食堂，做出陶叔要的第一碗少盐汤面。次日可先赴约，也可先备货开店。
 
 可从主菜单切换中英文界面。主线文本以中文为主。「主线试演」从周三进入，不写入正式存档。Windows 试玩预设使用 `Bar Story Playtest`，编辑器使用 `食堂经营 Demo`。在同一目录有进度时，可选「继续游戏」。确认开新档会覆盖该目录的当前进度。
 
@@ -32,6 +36,16 @@
 
 本次 Windows 构建以 `1704120` 为源码基准。Godot 4.8 下 49 组回归通过，其中一条新档路线在图形窗口中按正常时钟完成主线，并在第 23 天继续营业。四个尾声均已验证。剧情、操作手感和混音待作者试玩确认。详见[本版开发记录](docs/Main-20261230.md)和[隔离测试规范](docs/TESTING.md)。
 
+## 仓库导航
+
+| 目录 | 内容 |
+| --- | --- |
+| [assets](assets/) | [地图](assets/maps/) · [角色图集](assets/characters/) · [分层源稿](assets/aseprite/) · [音乐](assets/music/) · [剧本](assets/story/) · [字体](assets/fonts/) |
+| [counter](counter/) · [home](home/) | 街区与吧台场景、主线演出、住所与电脑 |
+| [restaurant](restaurant/) | 经营、剧情状态、厨房、顾客及共用场景 |
+| [tests](tests/) · [tools](tools/) | Godot 回归场景、剧本检查与打包工具 |
+| [docs](docs/) · [legacy](legacy/) | 开发文档、历史资料与早期练习场景 |
+
 ## 项目资料
 
 - [游戏设计](docs/GAME_DESIGN.md) · [剧情与原型区分](docs/STORY.md) · [主线与地图](docs/Mainline-Maps.md) · [人物](docs/CHARACTERS.md)
@@ -43,5 +57,7 @@
 作者提供首夜原始剧本，确定人物、场景与玩法方向。OpenAI Codex 协助实现、测试与整理文档。音乐由乌鸦Producer 提供。界面使用 Noto Sans SC 字体子集。[音乐说明](docs/Music.md) · [音乐鸣谢](鸣谢.txt) · [字体授权](assets/fonts/NotoSansSC-OFL.txt) · [Godot 授权](https://godotengine.org/license/)
 
 ## English
+
+[Windows x64 playtest](https://github.com/mikudayo179/pixel-canteen-demo/releases/tag/v3.2.1-playtest.20261230) · [Game assets](assets/)
 
 The Diner Between Floors is a narrative cooking and restaurant management game. Shop and plan the menu by day, then take orders, cook and serve at the counter. Customers remember what you actually served. Import `project.godot` in Godot 4.8 and press **F5**. Use the title screen to switch the interface to English.

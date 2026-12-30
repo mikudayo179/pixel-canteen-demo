@@ -22,7 +22,7 @@
 
 ## 眼神与对白表演
 
-[打开表情试演](character-art/expressions.html) · [36 种表情与用法](character-art/expressions.md) · [独立表情层源稿](../tools/aseprite/luwen/side.aseprite)
+[打开表情试演](character-art/expressions.html) · [36 种表情与用法](character-art/expressions.md) · [独立表情层源稿](../assets/aseprite/luwen/side.aseprite)
 
 ![同一姿势上排为表情初稿，下排为眼神修订](luwen/scenes/eyes.png)
 
@@ -42,7 +42,7 @@
 
 ### 动作标签与首夜触发点
 
-两套衣服均有以下表演。标签末尾加 `_left` 或 `_right`，数字为每个方向的帧数。“首夜”列按[当前事件](../restaurant/tuesday.json)的 `n` 列出位置，部分只在特定选项触发。实际按表情字段选动作。没有分配给台词的动作可在[试演页](character-art/expressions.html)查看。游戏测试逐一播放了所有组合。
+两套衣服均有以下表演。标签末尾加 `_left` 或 `_right`，数字为每个方向的帧数。“首夜”列按[当前事件](../assets/story/tuesday.json)的 `n` 列出位置，部分只在特定选项触发。实际按表情字段选动作。没有分配给台词的动作可在[试演页](character-art/expressions.html)查看。游戏测试逐一播放了所有组合。
 
 | 本人说话 · 标签与帧数 | 首夜 | 无声反应 · 标签与帧数 | 首夜 |
 |---|---|---|---|
@@ -73,7 +73,7 @@
 | 第一眼 | 设定约 30 岁，偏瘦，黑色短碎发，眼神略倦，肩膀放松。先看出他刚接手餐馆 |
 | 近看 | 保留自然耳廓。候选稿将细接缝、两枚触点、颈侧嵌入接口和黑屏腕机放在人物自身左侧。用来提示过往经历，具体履历待作者核定 |
 | 缩小取舍 | 保留黑发、蓝肩和棕围裙。背面画系带，可见侧留一点青色。避开旧头带、耳机、发光袖标与整条机械臂 |
-| 取色示例 | [本角色色板](../tools/aseprite/luwen/palette.lua)中的轮廓 `#141421`、衬衫 `#243D5C`、围裙 `#764133`、便装 `#689291` 和接口 `#62DED6`。其他人物另定配色 |
+| 取色示例 | [本角色色板](../assets/aseprite/luwen/palette.lua)中的轮廓 `#141421`、衬衫 `#243D5C`、围裙 `#764133`、便装 `#689291` 和接口 `#62DED6`。其他人物另定配色 |
 
 | 版本 | 反馈与决定 | 可核对的结果 |
 |---|---|---|
@@ -97,15 +97,15 @@
 |---|---|---|
 | ![向左走](luwen/side-walk_left.gif) | ![向右走](luwen/home-walk_right.gif) | ![托盘保持水平](luwen/side-carry_walk_left.gif) |
 
-- 横向每个方向从 6 帧改为 16 帧，左右脚相隔 8 帧。脚跟先落，重心移过支撑脚后脚尖离地。肩膀随步伐轻转，远臂置于身体后方，手腕摆幅收小。工作装、居家服与持盘动作共用[步法](../tools/aseprite/luwen/gait.lua)。另有[工作装右行](luwen/side-walk_right.gif)和[便装左行](luwen/home-walk_left.gif)。
+- 横向每个方向从 6 帧改为 16 帧，左右脚相隔 8 帧。脚跟先落，重心移过支撑脚后脚尖离地。肩膀随步伐轻转，远臂置于身体后方，手腕摆幅收小。工作装、居家服与持盘动作共用[步法](../assets/aseprite/luwen/gait.lua)。另有[工作装右行](luwen/side-walk_right.gif)和[便装左行](luwen/home-walk_left.gif)。
 - 角色移动 64 个场景像素走完一周期，每移动 4 像素换一帧。游戏按真实位移播放，在每秒 113 像素时约 0.57 秒一个周期。源稿和原地 GIF 每帧 40 毫秒，便于看清姿势。街区四向小人仍用每方向 4 帧，按场景速度 200 和周期距离 80 播放，头发与脸同起同落。
-- 步态修订时把旧提交 `72667bb` 的源稿交给新检查，复现了近侧手腕突跳、持盘头部跳动和街区五官错位。10 个行走片段通过校验。当时其余 71 帧的像素和时长与初版逐帧一致。本轮另改了横向眉眼与待机时长。详见[后续角色检查方法](../tools/aseprite/README.md#行走动作的制作与检查)。
+- 步态修订时把旧提交 `72667bb` 的源稿交给新检查，复现了近侧手腕突跳、持盘头部跳动和街区五官错位。10 个行走片段通过校验。当时其余 71 帧的像素和时长与初版逐帧一致。本轮另改了横向眉眼与待机时长。详见[后续角色检查方法](../assets/aseprite/README.md#行走动作的制作与检查)。
 
 ## 现有出场与遮挡
 
 | 实例与身份 | 绘制与原点 | 动作来源与退出 |
 |---|---|---|
-| `counter/block → street → daytime` 及旧 `nighttime` 的 Player | `player.tscn` 的 Sprite2D，16×20 居中，2 倍，脚底在中心下 18 像素，提示在上层 | 键盘与寻路共用实际位移。到达、禁用、阻挡时停步 |
+| `counter/block → street → daytime` 及旧 `nighttime` 的 Player | `restaurant/shared/player.tscn` 的 Sprite2D，16×20 居中，2 倍，脚底在中心下 18 像素，提示在上层 | 键盘与寻路共用实际位移。到达、禁用、阻挡时停步 |
 | `room → chapter_room → house → saeki / daily`，Staff 中的 cook，档案 player | `person.gd` 节点 (217,56) 起，Stage 3 倍。头顶附近为原点，鞋底 y=79，台面局部 y=53。身体在 Counter 后，前手与托盘在台面上、Diners 后 | 对话随字幕，移动沿用 move_to 与 reached。经营动作读取成功事件和托盘。首夜读取舞台提示与实际位置 |
 | `appointment` 的 Cook，`door` 的 cook | 赴约 3 倍，仍在台后。门外 (405,368)，2.7 倍全身 | 迎接走到 200 后转听回忆。门外看右侧 |
 | `home → apartment` 的 Cook | Room 3 倍，头顶 y=90，落脚 y=169 | A/D 或目标移动，抵达后随照片、收音机和电脑面板进入与退出交互 |
@@ -114,15 +114,15 @@
 
 ## 源稿与导出
 
-三个视角共 **1,281 帧、185 个标签**。每个源稿都保留图层、帧标签与毫秒时长。横向的工作装与居家服共用[逐帧表演](../tools/aseprite/luwen/acting.lua)和[时长与代表帧](../tools/aseprite/luwen/acting.json)，各有独立的 `Expression` 层。左右方向分别绘制头发与义体细节。坐姿和进食继续由顾客负责。
+三个视角共 **1,281 帧、185 个标签**。每个源稿都保留图层、帧标签与毫秒时长。横向的工作装与居家服共用[逐帧表演](../assets/aseprite/luwen/acting.lua)和[时长与代表帧](../assets/aseprite/luwen/acting.json)，各有独立的 `Expression` 层。左右方向分别绘制头发与义体细节。坐姿和进食继续由顾客负责。
 
 | 可编辑源稿 | 格子与原点 | 图集与帧表 | 预览 |
 |---|---|---|---|
-| [street](../tools/aseprite/luwen/street.aseprite) · 7 层 20 帧 8 标签 | 16×20，(8,10)，脚底 (8,18) | [64×100](../assets/characters/luwen/street.png) 四列下、上、左、右，首行待机、下四行行走。[JSON](../tools/aseprite/luwen/street.json) | [原尺寸](luwen/street-1.png) · [4 倍](luwen/street-4.png) · [右行](luwen/street-walk_right.gif) |
-| [side](../tools/aseprite/luwen/side.aseprite) · 14 层 660 帧 94 标签 | 64×88，(32,4)，脚底 (32,83) | [1024×3696](../assets/characters/luwen/side.png) 每行 16 格，末尾 12 个透明格不索引。[背层](../assets/characters/luwen/side-back.png) · [前层](../assets/characters/luwen/side-front.png) · [JSON](../tools/aseprite/luwen/side.json) | [原尺寸](luwen/side-1.png) · [4 倍](luwen/side-4.png) · [行走](luwen/side-walk_left.gif) |
-| [home](../tools/aseprite/luwen/home.aseprite) · 11 层 601 帧 83 标签 | 64×88，(32,4)，脚底 (32,83) | [1024×3344](../assets/characters/luwen/home.png) 每行 16 格，末尾 7 个透明格不索引。[JSON](../tools/aseprite/luwen/home.json) | [原尺寸](luwen/home-1.png) · [4 倍](luwen/home-4.png) · [行走](luwen/home-walk_right.gif) |
+| [street](../assets/aseprite/luwen/street.aseprite) · 7 层 20 帧 8 标签 | 16×20，(8,10)，脚底 (8,18) | [64×100](../assets/characters/luwen/street.png) 四列下、上、左、右，首行待机、下四行行走。[JSON](../assets/aseprite/luwen/street.json) | [原尺寸](luwen/street-1.png) · [4 倍](luwen/street-4.png) · [右行](luwen/street-walk_right.gif) |
+| [side](../assets/aseprite/luwen/side.aseprite) · 14 层 660 帧 94 标签 | 64×88，(32,4)，脚底 (32,83) | [1024×3696](../assets/characters/luwen/side.png) 每行 16 格，末尾 12 个透明格不索引。[背层](../assets/characters/luwen/side-back.png) · [前层](../assets/characters/luwen/side-front.png) · [JSON](../assets/aseprite/luwen/side.json) | [原尺寸](luwen/side-1.png) · [4 倍](luwen/side-4.png) · [行走](luwen/side-walk_left.gif) |
+| [home](../assets/aseprite/luwen/home.aseprite) · 11 层 601 帧 83 标签 | 64×88，(32,4)，脚底 (32,83) | [1024×3344](../assets/characters/luwen/home.png) 每行 16 格，末尾 7 个透明格不索引。[JSON](../assets/aseprite/luwen/home.json) | [原尺寸](luwen/home-1.png) · [4 倍](luwen/home-4.png) · [行走](luwen/home-walk_right.gif) |
 
-横向站姿高约 80 像素、头高 19 像素，约 4.21 头身。采用 64 像素格宽给递盘和键盘伸手留边。切葱接触点在舞台 (204,107)，敲台在 (218,109)。持盘相对原点为 (±14,34)，递盘前三帧依次为 (−14,34)、(−18,30)、(−22,33)，第四帧松手。面向与步幅均在[运行时映射](../restaurant/luwen.json)中。手臂和托盘在需要时分层，菜品、对话气泡、高亮和蒸汽仍由场景绘制。
+横向站姿高约 80 像素、头高 19 像素，约 4.21 头身。采用 64 像素格宽给递盘和键盘伸手留边。切葱接触点在舞台 (204,107)，敲台在 (218,109)。持盘相对原点为 (±14,34)，递盘前三帧依次为 (−14,34)、(−18,30)、(−22,33)，第四帧松手。面向与步幅均在[运行时映射](../assets/characters/luwen/atlas.json)中。手臂和托盘在需要时分层，菜品、对话气泡、高亮和蒸汽仍由场景绘制。
 
 ## 已接入动作及实机证据
 
@@ -145,14 +145,14 @@
 
 ## 复现与验收
 
-在项目根目录运行以下命令即可从已保存的源稿重导。绘制代码重建会覆盖同名源稿，操作前请阅读[工具说明](../tools/aseprite/README.md)。
+在项目根目录运行以下命令即可从已保存的源稿重导。绘制代码重建会覆盖同名源稿，操作前请阅读[工具说明](../assets/aseprite/README.md)。
 
 ```powershell
-.\tools\aseprite\export.ps1 -Character luwen
+.\assets\aseprite\export.ps1 -Character luwen
 python tools/check_expressions.py
 ```
 
-- [导出脚本](../tools/aseprite/export.ps1) 调用 Aseprite 1.3.18.7 官方 CLI 和 Lua。独立重新打开三份源稿，核对图集、前后层合成、透明边缘、空帧、同标签重复帧、方向、时长、锚点和落脚线。普通重导后对照陆闻 38 份、林澄 16 份源稿、配置、帧数据、图集和预览，文件一致。旧表情初稿在待机第一帧触发了新加的眼睛可见性检查。
+- [导出脚本](../assets/aseprite/export.ps1) 调用 Aseprite 1.3.18.7 官方 CLI 和 Lua。独立重新打开三份源稿，核对图集、前后层合成、透明边缘、空帧、同标签重复帧、方向、时长、锚点和落脚线。普通重导后对照陆闻 38 份、林澄 16 份源稿、配置、帧数据、图集和预览，文件一致。旧表情初稿在待机第一帧触发了新加的眼睛可见性检查。
 - 与 `3bd1276` 的 183 帧按标签、帧位和前后层对照。街区画面与时长一致。横向变化局限于头部区域，除待机外原动作时长一致。另比对本轮眼神修订前后的全部 1,281 帧。两次对照中的像素变化都位于格内 x=22～42、y=10～21，按零起算。
 - Godot 4.8 在隔离工程和独立用户目录中重新导入。按 [TESTING](TESTING.md) 运行图形版表情 A 线、陆闻和林澄专项，抽查 [1152×648 实录](luwen/scenes)。另测英文 B、中文 C。模拟输入覆盖取餐、错误与正确交付、持盘存读、暂停恢复和重复下达移动。
 - 试演页工程版与离线单文件版在 Chrome 中运行。检查 144 组陆闻表演和 10 种林澄表演、两种放大比例、暂停和逐帧、保留草稿、复制与粘贴，另查宽度 320～1440 的六档布局。
@@ -183,6 +183,6 @@ New-Item -ItemType Directory -Path "$qa\shots-luwen" -Force | Out-Null
 
 ## 接入文件
 
-- 街区使用 [player.tscn](../player.tscn)、[player.gd](../player.gd)。通用帧序列和时间计算在 [restaurant/pixel_track.gd](../restaurant/pixel_track.gd)。
-- 横向角色在 [person.gd](../counter/person.gd) 选择身份，[luwen.gd](../counter/luwen.gd) 处理动作，[room.gd](../counter/room.gd) 对接经营和绘制层。[saeki.gd](../counter/saeki.gd)、[props.gd](../counter/props.gd)、[appointment.gd](../counter/appointment.gd) 传递剧情状态并移除重复刀具和手指。
+- 街区使用 [restaurant/shared/player.tscn](../restaurant/shared/player.tscn)、[restaurant/shared/player.gd](../restaurant/shared/player.gd)。通用帧序列和时间计算在 [restaurant/pixel_track.gd](../restaurant/pixel_track.gd)。
+- 横向角色在 [person.gd](../counter/person.gd) 选择身份，[luwen.gd](../counter/luwen.gd) 处理动作，[room.gd](../counter/room.gd) 对接经营和绘制层。[saeki.gd](../counter/saeki.gd)、[props.gd](../assets/maps/diner/props.gd)、[appointment.gd](../counter/appointment.gd) 传递剧情状态并移除重复刀具和手指。
 - 住所使用 [home.gd](../home/home.gd)、[apartment.gd](../home/apartment.gd) 和 [device.gd](../home/device.gd)。[luwen.tscn](../tests/luwen.tscn) 与 [saeki.gd 测试](../tests/saeki.gd) 覆盖经营、住宅与首夜动作。

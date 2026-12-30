@@ -10,7 +10,7 @@
 
 | 依据 | 用法 |
 |---|---|
-| [首夜人物](../CHARACTERS.md)、[日常轮换](../../restaurant/saeki.json)、[白天身份](../../restaurant/world.json)、[实装资源](../../assets/characters)与[可编辑源稿](../../tools/aseprite) | 按实际身份和调用位置核对。陆闻、修一的资源名是 `luwen`、`shuichi`。首夜席位会轮换，不能按座位数人 |
+| [首夜人物](../CHARACTERS.md)、[日常轮换](../../assets/story/saeki.json)、[白天身份](../../assets/maps/world.json)、[实装资源](../../assets/characters)与[可编辑源稿](../../assets/aseprite) | 按实际身份和调用位置核对。陆闻、修一的资源名是 `luwen`、`shuichi`。首夜席位会轮换，不能按座位数人 |
 | 作者本机《00_吧台故事_历史剧情完整交接档案.md》§04–08，尤其 §08.1 的 N01–N08 | 八个常客方向已确认。另有陆闻、修一、湊、阿禾。旧表中的工作名、年龄、候选经历不自动成为定稿 |
 | 剧情工作区 `story_lab/09-playread/`，2026-12-24 的 R186 | 复核 `CANON.md`、`STATE.md`、`STORY.md`、`MAINLINE.md` 与 `TRACKER.md`，未改的分支对照 `08-world` 的 R180。下文章名和行号指 R186 的 STORY.md。新增场次、演法和分支仍待作者审阅。正文和私人草稿保留在原工作区 |
 
@@ -28,7 +28,7 @@
 
 ## 夜班球迷和老搭档已接入
 
-[五份源稿与验收](night-cast.md) · [动作页](../night-cast/preview.html) · [演出表](../../restaurant/story_directions.json)
+[五份源稿与验收](night-cast.md) · [动作页](../night-cast/preview.html) · [演出表](../../assets/story/story_directions.json)
 
 | 人物 | 身份与出场 | 使用边界 |
 |---|---|---|
@@ -45,7 +45,7 @@
 | 纪原 · N07 | 想做音乐的年轻维修工。R186 未找到按名出场 | `jiyuan`。招呼、扶耳机、查接头、敲拍子，可入座用餐。独立于魏师傅及其徒弟 |
 | M-08 · N08 | 退役商业服务机器人。R186 未找到按名出场 | `m08`。双足、屏显、夹爪，可进门、落座、理票根、望门口。只走访客表演，不进订单队列 |
 
-常客 N01–N08 均已有美术，另外五位为江岚 N01、陶叔 N02、韩启明 N03、林澄 N04、邱文海 N06。主角陆闻与前任老板佐伯修一也已接入。现版[五位日常食客](diners.md)为绿夹克、红围巾、灰衬衫、蓝外套、棕帽子。街区有摊主与街坊。旧原型 [chapter.json](../../restaurant/chapter.json) 中的医生、旧同事等继续服务历史存档，不能直接给他们绑定新主线身份。
+常客 N01–N08 均已有美术，另外五位为江岚 N01、陶叔 N02、韩启明 N03、林澄 N04、邱文海 N06。主角陆闻与前任老板佐伯修一也已接入。现版[五位日常食客](diners.md)为绿夹克、红围巾、灰衬衫、蓝外套、棕帽子。街区有摊主与街坊。旧原型 [chapter.json](../../assets/story/chapter.json) 中的医生、旧同事等继续服务历史存档，不能直接给他们绑定新主线身份。
 
 ## 从六个角到末班车已接入
 
@@ -85,7 +85,7 @@
 
 ## 待分镜确认的短场人物
 
-以[实装主线](../../restaurant/mainline.json)与[实际机位](../Mainline-Maps.md)核对。暂时没有本人出镜时保留文字，远景可用深色剪影。
+以[实装主线](../../assets/story/mainline.json)与[实际机位](../Mainline-Maps.md)核对。暂时没有本人出镜时保留文字，远景可用深色剪影。
 
 - `cargo / short / ask / refund / lost` 领工的跨多页。先确定屋顶要不要露脸，照片里的摆桌、塞招工单可用局部。仅 `blanket` 来电的人、`report` 四一四号、`cart` 那头的人等通话镜头无需先做全身。核身份时区分公司录音、联络窗、来信、草稿与到店人物。
 

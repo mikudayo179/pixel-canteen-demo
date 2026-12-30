@@ -1,6 +1,6 @@
 # 从周三开始的主线与地图核查
 
-2026-12-27 · [地图总表](Story-Map-Audit.md) · [六处人物落脚与遮挡复查](map-review/clearance/README.md) · [逐场人物与进出](immersion/map-scenes.md) · [实机对照](map-review/index.html) · R186 中文游戏改编稿 · [剧情来源和存档](STORY.md) · [分场数据](../restaurant/mainline.json)
+2026-12-27 · [地图总表](Story-Map-Audit.md) · [六处人物落脚与遮挡复查](map-review/clearance/README.md) · [逐场人物与进出](immersion/map-scenes.md) · [实机对照](map-review/index.html) · R186 中文游戏改编稿 · [剧情来源和存档](STORY.md) · [分场数据](../assets/story/mainline.json)
 
 **现在能读完五章、抵达四种尾声。通关需要新增的可行走地图为 0 张。** [屋顶装卸台](roof/README.md)已接入八个固定横景分场，另有独立试走场景。[佐伯食堂门外与侧门雨棚](entrance/README.md)有正门、侧门干台和末晚反打三个机位。[旧港货栈](depot/README.md)在代理线切换工作区和核账桌，收条跟着原有翻页翻面。
 
@@ -22,7 +22,7 @@
 
 ## 哪些地方要做地图
 
-核对了 [世界地图表](../restaurant/world.json)、[街区出口](../counter/block.gd)、[会面场景](../counter/appointment.tscn)、[住所](../home/apartment.tscn)和[主线场景](../counter/mainline.tscn)。当前可以在街区与地下市场之间走动。食堂、住所都有自己的横向场景。主线另有[固定视角](../counter/story_views.gd)和[可查物件](../counter/story_props.gd)，没有把回忆地点加进街区出口。
+核对了 [世界地图表](../assets/maps/world.json)、[街区出口](../counter/block.gd)、[会面场景](../counter/appointment.tscn)、[住所](../home/apartment.tscn)和[主线场景](../counter/mainline.tscn)。当前可以在街区与地下市场之间走动。食堂、住所都有自己的横向场景。主线另有[固定视角](../assets/maps/story/story_views.gd)和[可查物件](../assets/maps/story/story_props.gd)，没有把回忆地点加进街区出口。
 
 | 地点 | 玩家在这里做什么 | 现有表现与建议 |
 |---|---|---|

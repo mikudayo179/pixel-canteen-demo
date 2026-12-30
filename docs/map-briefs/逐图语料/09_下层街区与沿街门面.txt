@@ -26,7 +26,7 @@
 3. 食堂入口轮廓固定，见林澄与进店营业只换提示。采集后的架子有空盘和凝水空格。进出地下市场各花十分钟，散步本身不快进时钟。
 
 【画幅和画风】
-按现有 1152×648 正交俯视画面核对坐标，顶部 64 和底部 64 像素留给界面。保持原碰撞、落脚点、交互距离、遮挡顺序和出入口方向。优先画可以原位叠回底图的局部，不要把整张街区缩成横版舞台。 街区原地面层由 counter/street_art.gd 在 384×216 上画，counter/street.tscn 放大三倍。上文坐标均为成图坐标。
+按现有 1152×648 正交俯视画面核对坐标，顶部 64 和底部 64 像素留给界面。保持原碰撞、落脚点、交互距离、遮挡顺序和出入口方向。优先画可以原位叠回底图的局部，不要把整张街区缩成横版舞台。 街区原地面层由 assets/maps/district/street_art.gd 在 384×216 上画，counter/street.tscn 放大三倍。上文坐标均为成图坐标。
 《吧台故事》原创生活题材像素场景。高架货运、旧器具与个人终端在同一座城里用了许多年。先画人能怎样生活，再给技术留个具体用途。青灰和暗梅色压远处，暖琥珀光照手边，粗细清楚的像素簇，少量亮色认路。人物与动作留给现有角色层。不要把对白、地名、编号、广告正文、游戏界面、箭头或水印画死。避免满街霓虹、廉价故障特效、透明全息地图和与场景无关的机器。
 
 【分层交付】
@@ -40,8 +40,8 @@
 
 【工程核对】
 周二沿用作者首夜稿，周三起以 R186 游戏改编为制作依据。通读稿补景和具体摆位均待作者审阅。只做本地点的环境与分层，保留已有角色、剧情、交互与存档。
-交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 restaurant/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
-本图核对　restaurant/world.json、counter/block.gd、counter/street.gd、counter/street_art.gd、counter/sites.gd、daytime.gd、daytime.tscn、restaurant/walk_grid.gd、docs/street-people/street-idle.png、counter/street.tscn
+交给地图工作区时，先运行 git worktree list 和 git status --short --branch。以主工程的 main 为准，先读 AGENTS.md、docs/Mainline-Maps.md、docs/STORY.md。若手头工作树较旧，先核对主工程，不覆盖其他工作区。按 assets/story/mainline.json 及 restaurant/mainline.gd、counter/mainline.gd 查实际分支和镜头。
+本图核对　assets/maps/world.json、counter/block.gd、counter/street.gd、assets/maps/district/street_art.gd、assets/maps/district/sites.gd、restaurant/shifts/daytime.gd、restaurant/shifts/daytime.tscn、restaurant/walk_grid.gd、docs/street-people/street-idle.png、counter/street.tscn
 如本机有 docs/Street-Review.md，同时核对其中的界面与点击范围。
 
 ━━━━━━━━  可单独复制的空景提示词  ━━━━━━━━

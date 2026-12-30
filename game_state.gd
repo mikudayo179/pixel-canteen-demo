@@ -13,7 +13,7 @@ const PHASES := {"daytime":"DAY", "night":"NIGHT", "home":"HOME"}
 const REQUEST_STATES := ["unaccepted","accepted","in_progress","completed","refused"]
 const DAILY := ["daily_income","daily_tips","daily_cost","daily_arrivals","daily_failed_orders",
 	"daily_satisfaction_total","completed_order_count","total_order_count"]
-var world: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/world.json"))
+var world: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/maps/world.json"))
 var phase: String:
 	get: return PHASES.get(stage, "")
 var current_scene: String:
@@ -160,7 +160,7 @@ func set_language(code: String) -> void:
 	get_window().title = "层间食堂 · " + title if code == "zh" else title
 
 func _load_english() -> void:
-	var map: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/english.json"))
+	var map: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/story/english.json"))
 	var translation := Translation.new()
 	translation.locale = "en"
 	for key: String in map:

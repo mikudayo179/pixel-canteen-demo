@@ -5,7 +5,7 @@ const TIMES := [0.8,7.0,15.0]
 var _auto_save := 0.0
 const Mainline = preload("res://restaurant/mainline.gd")
 var evening: Mainline
-const Boxes = preload("res://counter/story_props.gd")
+const Boxes = preload("res://assets/maps/story/story_props.gd")
 var boxes: Boxes
 var feature := ""
 var featured_seat := ""

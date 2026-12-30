@@ -39,7 +39,7 @@
 
 ## 复用、补画与验收
 
-复用[室内](../../counter/interior.gd)、[台面](../../counter/countertop.gd)、[夜班餐桌](../../counter/night_table.gd)、角色和原有选择。补画[窗墙、桌椅、水槽与卷门](../../counter/dining_room.gd)和[分层物件](../../counter/dining_items.gd)。[机位调度](../../counter/dining.gd)按当前分场、演出提示和已有查物记录还原，不新增存档字段或操作。
+复用[室内](../../assets/maps/diner/interior.gd)、[台面](../../assets/maps/diner/countertop.gd)、[夜班餐桌](../../assets/maps/diner/night_table.gd)、角色和原有选择。补画[窗墙、桌椅、水槽与卷门](../../assets/maps/diner/dining_room.gd)和[分层物件](../../assets/maps/diner/dining_items.gd)。[机位调度](../../assets/maps/diner/dining.gd)按当前分场、演出提示和已有查物记录还原，不新增存档字段或操作。
 
 本机打开 `build/R186-Dining/index.html` 可切换 36 张空景与实机图、门面和滑椅的 5 张对照、23 张独立图层及一倍尺寸。`Dining-Review.zip` 离线解压后打开同名页面，`Dining-Layers.zip` 只含透明图层。复核图层的摆位由预览页控制，游戏直接用 Godot 绘制。
 

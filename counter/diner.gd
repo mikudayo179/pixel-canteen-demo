@@ -74,7 +74,7 @@ func _init(id: String, context := "side") -> void:
 	_identity = id
 	_context = context
 	if not _atlases.has(id):
-		_atlases[id] = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/%s.json" % id))
+		_atlases[id] = JSON.parse_string(FileAccess.get_file_as_string("res://assets/characters/%s/atlas.json" % id))
 	_sheet = SHEETS[id]
 	track = Track.new("side",_atlases[id])
 	_offset = -Vector2(track.view.origin[0],track.view.origin[1])
@@ -346,7 +346,7 @@ func _cases(actor: Node2D, center: Vector2) -> void:
 				actor.draw_rect(Rect2(grip+Vector2(edge,1),Vector2(1,4)),Color("769895"))
 	# Reuse the two packed tins from the runner's carry cel.
 	if not _atlases.has("meal_runner"):
-		_atlases.meal_runner = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/meal_runner.json"))
+		_atlases.meal_runner = JSON.parse_string(FileAccess.get_file_as_string("res://assets/characters/meal_runner/atlas.json"))
 	var view: Dictionary = _atlases.meal_runner.side
 	var cell := int(view.clips[view.events.loadwait].cells[0])
 	var src := Vector2(cell%int(view.columns),floori(float(cell)/view.columns))*Vector2(view.cell[0],view.cell[1])

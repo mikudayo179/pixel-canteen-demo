@@ -1,14 +1,14 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://counter/room.gd" id="room"]
-[ext_resource type="Script" path="res://counter/interior.gd" id="back"]
-[ext_resource type="Script" path="res://counter/countertop.gd" id="bar"]
+[ext_resource type="Script" path="res://assets/maps/diner/interior.gd" id="back"]
+[ext_resource type="Script" path="res://assets/maps/diner/countertop.gd" id="bar"]
 [ext_resource type="Script" path="res://counter/hud.gd" id="hud"]
-[ext_resource type="PackedScene" path="res://dialogue_box.tscn" id="dialogue"]
+[ext_resource type="PackedScene" path="res://restaurant/shared/dialogue_box.tscn" id="dialogue"]
 [ext_resource type="Script" path="res://counter/captions.gd" id="captions"]
 [ext_resource type="PackedScene" path="res://restaurant/kitchen/recipe_panel.tscn" id="recipes"]
 [ext_resource type="PackedScene" path="res://restaurant/kitchen/night_pause.tscn" id="pause"]
-[ext_resource type="Script" path="res://day_prep_panel.gd" id="bag"]
+[ext_resource type="Script" path="res://restaurant/shared/day_prep_panel.gd" id="bag"]
 
 [node name="CounterRoom" type="Node2D"]
 script = ExtResource("room")

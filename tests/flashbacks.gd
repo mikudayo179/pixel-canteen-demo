@@ -58,7 +58,7 @@ func _run() -> void:
 func _sheets() -> bool:
 	for id in Past.SHEETS:
 		var key: String = "shuichi" if id=="saeki" else id
-		var atlas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/%s.json"%key))
+		var atlas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/characters/%s/atlas.json"%key))
 		var track := Track.new("side",atlas)
 		var sheet: Image = Past.dress(Past.PAGES[id][0],id,track,null).get_image()
 		var count := 0

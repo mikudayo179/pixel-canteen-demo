@@ -30,7 +30,7 @@ func _ready() -> void:
 		return
 	GameState.sound.change_theme("night")
 	GameState.sound.set_weather("clear")
-	var cast: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/counter.json")).cast
+	var cast: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/story/counter.json")).cast
 	cast.violet.id = story.tuesday.quest.contact
 	cook.setup("cook",cast.cook,Vector2(217,56))
 	cook.visual.dialogue = captions

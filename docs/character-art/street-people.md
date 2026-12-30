@@ -8,12 +8,12 @@
 
 | 角色 | 本轮采用的候选外形 | 源稿与单独预览 |
 |---|---|---|
-| 地下市场摊主 · `seller` | 宽肩、鬓角花白、浅色头带扎在一侧。酒红袖口卷起，青绿围裙。左手招呼，双手将扎好的纸包推到台沿 | [可编辑源稿](../../tools/aseprite/seller/street.aseprite) · [图集](../../assets/characters/seller/street.png) · [待机](../seller/street-idle_down.gif) · [招呼](../seller/street-greet_down.gif) · [递货](../seller/street-pack_down.gif) |
-| 街坊 · `neighbor` | 沿用青帽与橘红外套，增加帽上的小铜扣、浅围巾和斜挎袋。右手招呼，接米时两手收拢、点头 | [可编辑源稿](../../tools/aseprite/neighbor/street.aseprite) · [图集](../../assets/characters/neighbor/street.png) · [待机](../neighbor/street-idle_down.gif) · [招手](../neighbor/street-wave_down.gif) · [交谈](../neighbor/street-talk_down.gif) · [接米](../neighbor/street-receive_down.gif) |
+| 地下市场摊主 · `seller` | 宽肩、鬓角花白、浅色头带扎在一侧。酒红袖口卷起，青绿围裙。左手招呼，双手将扎好的纸包推到台沿 | [可编辑源稿](../../assets/aseprite/seller/street.aseprite) · [图集](../../assets/characters/seller/street.png) · [待机](../seller/street-idle_down.gif) · [招呼](../seller/street-greet_down.gif) · [递货](../seller/street-pack_down.gif) |
+| 街坊 · `neighbor` | 沿用青帽与橘红外套，增加帽上的小铜扣、浅围巾和斜挎袋。右手招呼，接米时两手收拢、点头 | [可编辑源稿](../../assets/aseprite/neighbor/street.aseprite) · [图集](../../assets/characters/neighbor/street.png) · [待机](../neighbor/street-idle_down.gif) · [招手](../neighbor/street-wave_down.gif) · [交谈](../neighbor/street-talk_down.gif) · [接米](../neighbor/street-receive_down.gif) |
 
 ## 动作接入
 
-作者建议轻量俯视。对照[陆闻俯视](../luwen/street-4.png)、[街区](../../counter/street.gd)、[摊位](../../restaurant/market.tscn)及[世界配置](../../restaurant/world.json)，两人都在固定位置。街坊画全身，摊主画到台沿。单向 20×20 透明格、2 倍显示，比陆闻的 16×20 多出的横向空间用于手势。未新增姓名、背景、剧情、侧视、行走或食客动作。外形细节待作者体验。
+作者建议轻量俯视。对照[陆闻俯视](../luwen/street-4.png)、[街区](../../counter/street.gd)、[摊位](../../restaurant/market.tscn)及[世界配置](../../assets/maps/world.json)，两人都在固定位置。街坊画全身，摊主画到台沿。单向 20×20 透明格、2 倍显示，比陆闻的 16×20 多出的横向空间用于手势。未新增姓名、背景、剧情、侧视、行走或食客动作。外形细节待作者体验。
 
 - **摊主**共 17 帧，待机 4、点头抬手 7、递货 6。保留原 `Market/Seller` 碰撞。进场转暗时先站稳，亮起后再举手。购买成功发出 `purchased`，同次购物多件合成一次递货，切背包后也等最后一个面板关闭。只浏览不出包，离场清除未播动作。
 - **街坊**共 20 帧，待机 4、招手 6、说话 4、接米 6。委托未接时靠近才招呼，走远后才允许再次招呼。交谈不打断举到一半的手。接米仅由 `GameState.respond` 成功后的完成分支触发。原有叹号、任务条件、扣米、奖励和保存时机保留。
@@ -30,11 +30,11 @@
 
 ## 复用
 
-在项目根目录用 PowerShell 运行，普通重导保留源稿手修。需要从 Lua 重建时先备份源稿，再使用 [工具说明](../../tools/aseprite/README.md)里的 `-RebuildSource`。
+在项目根目录用 PowerShell 运行，普通重导保留源稿手修。需要从 Lua 重建时先备份源稿，再使用 [工具说明](../../assets/aseprite/README.md)里的 `-RebuildSource`。
 
 ```powershell
 foreach ($id in 'seller','neighbor') {
-    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\aseprite\export.ps1 -Character $id
+    powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\assets\aseprite\export.ps1 -Character $id
     if ($LASTEXITCODE) { throw "Export failed for $id" }
 }
 ```
@@ -46,7 +46,7 @@ $take = Join-Path $qa ('people-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $take | Out-Null
 & $g --path "$qa\project" --resolution 1152x648 --audio-driver Dummy --disable-vsync --fixed-fps 30 --quit-after 30000 res://tests/street_people.tscn -- "--capture=$take" "--steps=$take\frames" 2>&1 | Tee-Object "$take\street.log"
 if ($LASTEXITCODE -or !(Select-String -LiteralPath "$take\street.log" -SimpleMatch -Pattern 'STREET_PEOPLE_PASS')) { throw 'Street test failed' }
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\aseprite\street\preview.ps1 -Frames "$take\frames"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\assets\aseprite\street\preview.ps1 -Frames "$take\frames"
 ```
 
 图形测试的截图和帧序列保存在本次采集目录。合成脚本更新本页 GIF。更新整屏证据时先复核采集目录下的 PNG。

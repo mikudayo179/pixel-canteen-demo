@@ -4,7 +4,7 @@
 
 [无字构图](01-composition.png) · [实机查物叠图](02-overlay.png) · [原住所日景](18-day.png) · [独立图层](layers/)
 
-复用 [原房间](../../home/interior.gd) 的床、照片、窗、书架和桌面。主线在 [原 Home 节点](../../counter/mainline.tscn) 上挂 [场次切换](../../home/story_room.gd) 与 [绘制层](../../home/story_layer.gd)。家用终端保留原占位，另画暗夜机壳、键盘托板和手边小灯。房间里的旧照没有增加人物。周二原稿、主线文本、档案访问、存档与街区入口均沿用原逻辑。
+复用 [原房间](../../assets/maps/home/interior.gd) 的床、照片、窗、书架和桌面。主线在 [原 Home 节点](../../counter/mainline.tscn) 上挂 [场次切换](../../assets/maps/home/story_room.gd) 与 [绘制层](../../assets/maps/home/story_layer.gd)。家用终端保留原占位，另画暗夜机壳、键盘托板和手边小灯。房间里的旧照没有增加人物。周二原稿、主线文本、档案访问、存档与街区入口均沿用原逻辑。
 
 ## 逐句复核
 

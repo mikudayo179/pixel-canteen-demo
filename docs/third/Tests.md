@@ -54,8 +54,8 @@
 
 |改动|位置|
 |---|---|
-|序章、首夜、五章、兼容分歧、英文对应、行首演出|restaurant/saeki.json、supper.json、mainline.json、mainline.gd、english.json、story_directions.json|
-|24 集与 18 份人物资料、解锁、旧档恢复|restaurant/evenings.json、notebook.gd、chapter.gd|
+|序章、首夜、五章、兼容分歧、英文对应、行首演出|assets/story/saeki.json、supper.json、mainline.json、mainline.gd、english.json、story_directions.json|
+|24 集与 18 份人物资料、解锁、旧档恢复|assets/story/evenings.json、notebook.gd、chapter.gd|
 |主动回访、归家提示与终端|counter/daily.gd、home/apartment.gd、home/device.gd|
 |存档与新界面专项、跨日回归|tests/terminal、tests/evenings、tests/immersion.gd、tests/saeki.gd、tests/service_story.gd|
 |接续信息|docs/immersion/START.md、night.md、player-scenes.md、docs/STORY.md、docs/GAME_DESIGN.md、docs/UI-GUIDELINES.md、docs/TESTING.md、docs/TODO.md|

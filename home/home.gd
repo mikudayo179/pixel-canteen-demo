@@ -22,7 +22,7 @@ var leaving := false
 
 func _ready() -> void:
 	GameState.sound.change_theme("")
-	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/counter.json"))
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/story/counter.json"))
 	cook.standing = true
 	cook.setup("cook",data.cast.cook,Vector2(GameState.home_x,90),false,"home")
 	cook.reached.connect(_arrive)

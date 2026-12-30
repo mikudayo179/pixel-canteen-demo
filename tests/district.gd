@@ -1,7 +1,7 @@
 extends "res://tests/street_people.gd"
 
 const District = preload("res://counter/block.gd")
-const Art = preload("res://counter/district_art.gd")
+const Art = preload("res://assets/maps/district/district_art.gd")
 const NORTH := Rect2(505,108,142,123)
 const SOUTH := Rect2(504,504,144,62)
 const SPAWN := Vector2(576,274)
@@ -72,7 +72,7 @@ func _layers() -> bool:
 	vp.transparent_bg = true
 	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	add_child(vp)
-	var parts := {"Paving":preload("res://counter/sites.gd").new()}
+	var parts := {"Paving":preload("res://assets/maps/district/sites.gd").new()}
 	for id in ["Shadows","Home","Transit","Stairs","Repair","Clinic","Diner"]:
 		parts[id] = Art.new(id)
 	for spot in day.collection_spots.get_children():

@@ -1,4 +1,4 @@
-extends "res://daytime.gd"
+extends "res://restaurant/shifts/daytime.gd"
 
 const NEIGHBOR_POSITION := Vector2(403,327)
 const ERRAND := "rice_run"
@@ -209,7 +209,7 @@ func _change_scene(path: String) -> void:
 	if not _save():
 		prep_panel.show_notice(status_label.text)
 		return
-	if path != "res://nighttime.tscn":
+	if path != "res://restaurant/shifts/nighttime.tscn":
 		GameState.save_options()
 		super(path)
 		return

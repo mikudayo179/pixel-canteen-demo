@@ -8,22 +8,22 @@
 
 **06 影院 · 待作者试玩**　按复用优先、少加动作的反馈，成年许平沿用现有走路和坐姿伸手。售票窗的[折返倒影](../cinema/04-return.png)跟随本人帧。影厅取 `pass` 的空手帧，避开扶手，检查[等翻页时手和下巴的接触](../cinema/09-hold.png)。上楼和滑下由环境交代，未加专用动作。
 
-2026-12-26 · [人物索引](README.md) · [动作与表情试演](../story-cast/preview.html) · [主线出场表](../../restaurant/story_directions.json) · [剩余人物](roster.md)
+2026-12-26 · [人物索引](README.md) · [动作与表情试演](../story-cast/preview.html) · [主线出场表](../../assets/story/story_directions.json) · [剩余人物](roster.md)
 
 ![六套形象。第一排为站姿，第二排为动作，第三排检查灰阶辨识度](../story-cast/lineup.png)
 
 ## 人物与源稿
 
-按作者选定的五个制作对象归档。湊有两个年龄版本，童年陆闻沿用主角身份。阿禾只在童年出场。服饰、配色、眉眼和动作节奏是本轮设计，待作者审阅。以[工程中的五章剧本](../../restaurant/mainline.json)为出场依据，剧情工作稿用于核对身份、动作和时间。
+按作者选定的五个制作对象归档。湊有两个年龄版本，童年陆闻沿用主角身份。阿禾只在童年出场。服饰、配色、眉眼和动作节奏是本轮设计，待作者审阅。以[工程中的五章剧本](../../assets/story/mainline.json)为出场依据，剧情工作稿用于核对身份、动作和时间。
 
 | 图序及分层稿 | 帧 / 片段 | 远看和近看的识别点 | 动作实录 |
 |---|---:|---|---|
-| 01 [成年佐伯湊](../../tools/aseprite/minato/side.aseprite) | 316 / 41 | 青绿短工装、窄下颌、分叉额发。眉心内侧一道竖纹，搬货时才见两条宽肩带 | [卸肩带](../story-cast/strap.gif) · [搭回后说话](../story-cast/name-3.png) · [背带离店](../story-cast/away.gif) · [埋头笑](../story-cast/laugh.gif) · [洗盘](../story-cast/dish.gif) |
-| 02 [梅姐](../../tools/aseprite/mei/side.aseprite) | 263 / 36 | 藕红工作背心、浅色领口、护袖。鬓边已有灰发，发髻散出几缕，旧靴上有水痕 | [折凳上圈月份](../story-cast/note.gif) · [通话时看韩启明](../story-cast/call-1.png) · [货栈核账](../story-cast/depot-2.png) |
-| 03 [邱文海](../../tools/aseprite/qiu/side.aseprite) | 230 / 29 | 棕褐宽外套、浅领衬衣、方下巴和灰鬓。会把歪掉的饭盒摆正，谈钱时手还在拨瓜子 | [摆正饭盒](../story-cast/boxes.gif) · [分瓜子](../story-cast/seeds.gif) · [靠窗小桌](../story-cast/sunday-1.png) |
-| 04 [阿禾](../../tools/aseprite/ahe/side.aseprite) | 109 / 16 | 蓬松卷发、蓝绿发夹、黄橙色短衫。喊话时先抬下巴，听到异响会停住 | [举喇叭](../story-cast/horn.gif) · [抢芋头](../story-cast/taro.gif) |
-| 05 [小湊](../../tools/aseprite/minato_child/side.aseprite) | 74 / 11 | 保留分叉额发和青绿色。短帽衫有橙色扣袢，脸颊比成年时圆 | [举手示意](../story-cast/heads-5.png) · [勾小指](../story-cast/first-0.png) |
-| 06 [童年陆闻](../../tools/aseprite/luwen_child/side.aseprite) | 82 / 12 | 保留前额碎发和居家服的绿灰色，肩部、袖口用深蓝。短腿按落脚距离驱动 | [两步招手](../story-cast/wave.gif) · [同桌](../story-cast/first-5.png) |
+| 01 [成年佐伯湊](../../assets/aseprite/minato/side.aseprite) | 316 / 41 | 青绿短工装、窄下颌、分叉额发。眉心内侧一道竖纹，搬货时才见两条宽肩带 | [卸肩带](../story-cast/strap.gif) · [搭回后说话](../story-cast/name-3.png) · [背带离店](../story-cast/away.gif) · [埋头笑](../story-cast/laugh.gif) · [洗盘](../story-cast/dish.gif) |
+| 02 [梅姐](../../assets/aseprite/mei/side.aseprite) | 263 / 36 | 藕红工作背心、浅色领口、护袖。鬓边已有灰发，发髻散出几缕，旧靴上有水痕 | [折凳上圈月份](../story-cast/note.gif) · [通话时看韩启明](../story-cast/call-1.png) · [货栈核账](../story-cast/depot-2.png) |
+| 03 [邱文海](../../assets/aseprite/qiu/side.aseprite) | 230 / 29 | 棕褐宽外套、浅领衬衣、方下巴和灰鬓。会把歪掉的饭盒摆正，谈钱时手还在拨瓜子 | [摆正饭盒](../story-cast/boxes.gif) · [分瓜子](../story-cast/seeds.gif) · [靠窗小桌](../story-cast/sunday-1.png) |
+| 04 [阿禾](../../assets/aseprite/ahe/side.aseprite) | 109 / 16 | 蓬松卷发、蓝绿发夹、黄橙色短衫。喊话时先抬下巴，听到异响会停住 | [举喇叭](../story-cast/horn.gif) · [抢芋头](../story-cast/taro.gif) |
+| 05 [小湊](../../assets/aseprite/minato_child/side.aseprite) | 74 / 11 | 保留分叉额发和青绿色。短帽衫有橙色扣袢，脸颊比成年时圆 | [举手示意](../story-cast/heads-5.png) · [勾小指](../story-cast/first-0.png) |
+| 06 [童年陆闻](../../assets/aseprite/luwen_child/side.aseprite) | 82 / 12 | 保留前额碎发和居家服的绿灰色，肩部、袖口用深蓝。短腿按落脚距离驱动 | [两步招手](../story-cast/wave.gif) · [同桌](../story-cast/first-5.png) |
 
 ## 出场和演法
 
@@ -35,13 +35,13 @@
 
 ## 剧本修改时复用
 
-在[试演页](../story-cast/preview.html)先选人，再选本人说话、无声反应或手势。卡片下方可切换同一表情的可用姿势。复制右侧字段到[出场表](../../restaurant/story_directions.json)对应的一行。高凳、站立、折凳以及肩带状态可共享同一个中文标签。下例是梅姐在折凳上发问。
+在[试演页](../story-cast/preview.html)先选人，再选本人说话、无声反应或手势。卡片下方可切换同一表情的可用姿势。复制右侧字段到[出场表](../../assets/story/story_directions.json)对应的一行。高凳、站立、折凳以及肩带状态可共享同一个中文标签。下例是梅姐在折凳上发问。
 
 ```json
 {"stage":"fold","speaker":"梅姐","voice":"mei","expressions":{"mei":"追问"}}
 ```
 
-`layouts` 指定角色、坐标、姿势和朝向。`speaker` 逐字对应剧本显示名，`voice` 指定画面中说话者的稳定身份。表情按[词表](../../restaurant/expressions.json)区分说者和听者。手势用 `gestures`，姿势不匹配会退回当前姿势的表情或待机。找不到对应人时，空行用 `null`。
+`layouts` 指定角色、坐标、姿势和朝向。`speaker` 逐字对应剧本显示名，`voice` 指定画面中说话者的稳定身份。表情按[词表](../../assets/characters/expressions.json)区分说者和听者。手势用 `gestures`，姿势不匹配会退回当前姿势的表情或待机。找不到对应人时，空行用 `null`。
 
 `pages` 按过滤前的剧本行顺序排列，分支条件填入 `gate`，不要带开头的问号。部分旁白用 `cue` 核对开头几个字。单场内也可以用 `story_directions` 覆盖整页。条数、条件、说话人或旁白开头不匹配时，[舞台控制](../../counter/story_cast.gd)会收起这批人物，避免把动作排到下一句。增删台词后要同步出场表。同一人连续两句互换时仍需人工核对语义。看物件详情时不重复抬手。
 
@@ -62,7 +62,7 @@
 在项目根目录从已有源稿重导。第一条会更新动作页的数据。最后一条另存为包含图集和实机片段的独立 HTML，目标文件名需未使用。手修之后保留现有源稿，只有明确重建时才使用 `-RebuildSource`。
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/aseprite/export-story-cast.ps1
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File assets/aseprite/export-story-cast.ps1
 python tools/preview_chapter_cast.py --story
 python tools/preview_chapter_cast.py --story --standalone .\StoryCast-preview.html
 ```

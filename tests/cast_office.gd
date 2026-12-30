@@ -1,4 +1,4 @@
-extends "res://counter/pixels.gd"
+extends "res://assets/maps/pixels.gd"
 
 # Small rehearsal set. The chair travels with the employee, the desk stays put.
 var chair_x := 129

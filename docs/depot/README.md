@@ -2,7 +2,7 @@
 
 [首轮衔接复测](../map-review/index.html#13)　after_c 上方第六天对应到栈、翻面和背签。pages 显示第七天，results 标后来，回退跟着账页复原。
 
-《吧台故事》· R186 · [地图总表](../Mainline-Maps.md) · [分场原文](../../restaurant/mainline.json) · [本图语料](../map-briefs/逐图语料/03_旧港货栈与核账桌.txt)
+《吧台故事》· R186 · [地图总表](../Mainline-Maps.md) · [分场原文](../../assets/story/mainline.json) · [本图语料](../map-briefs/逐图语料/03_旧港货栈与核账桌.txt)
 
 | [无人无字构图](01-composition.png) | [周三晚八点 · 实机界面](02-overlay.png) |
 |---|---|
@@ -28,8 +28,8 @@
 
 ## 复用与分层
 
-- 沿用[主线流程](../../restaurant/mainline.gd)、[现有舞台、陆闻站姿与说话](../../counter/mainline.gd)、[像素工具](../../counter/pixels.gd)。没有新增人物动作。梅姐、原经手人、另一位申请人和老唐没有借用其他人物形象。
-- 新画[工作区与桌面](../../counter/depot_room.gd)和[纸面、饭盒与回函](../../counter/depot_paper.gd)，由[机位调度](../../counter/depot.gd)读取当前分场和已过滤的进度。前进翻面用时约 0.82 秒，回退、跳过和恢复直接落到目标状态。原剧情、选项与存档结构不变。
+- 沿用[主线流程](../../restaurant/mainline.gd)、[现有舞台、陆闻站姿与说话](../../counter/mainline.gd)、[像素工具](../../assets/maps/pixels.gd)。没有新增人物动作。梅姐、原经手人、另一位申请人和老唐没有借用其他人物形象。
+- 新画[工作区与桌面](../../assets/maps/story/depot_room.gd)和[纸面、饭盒与回函](../../assets/maps/story/depot_paper.gd)，由[机位调度](../../assets/maps/story/depot.gd)读取当前分场和已过滤的进度。前进翻面用时约 0.82 秒，回退、跳过和恢复直接落到目标状态。原剧情、选项与存档结构不变。
 - 本地打开 `build/R186-Depot/index.html` 可看原寸、灰度、逐帧和拆层。`Depot-Layers.zip` 含 28 张同原点透明或底图 PNG，`Depot-Review.zip` 解压后打开首页。游戏不依赖这些文件。
 
 | 组合 | 从后到前 |

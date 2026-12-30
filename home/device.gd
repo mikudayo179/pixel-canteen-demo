@@ -32,7 +32,7 @@ var tab_names := {"new":"待查阅","inbox":"闲聊","profile":"人物档案","q
 func build() -> Panel:
 	size = Vector2(1152,648)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	profiles = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/counter.json")).cast
+	profiles = JSON.parse_string(FileAccess.get_file_as_string("res://assets/story/counter.json")).cast
 	shade = ColorRect.new()
 	shade.color = Color("040b17b9")
 	shade.size = size

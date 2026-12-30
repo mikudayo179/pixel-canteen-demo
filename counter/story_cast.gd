@@ -1,16 +1,16 @@
-extends "res://counter/pixels.gd"
+extends "res://assets/maps/pixels.gd"
 
 # A layout contains [x, y, optional body, optional facing]. A missing row
 # clears this cast only. Remote portraits and map actors keep their own stage.
 const Past = preload("res://counter/flashbacks.gd")
 const Actor = preload("res://counter/story_actor.gd")
 const Person = preload("res://counter/person.tscn")
-const DIRECTIONS := "res://restaurant/story_directions.json"
+const DIRECTIONS := "res://assets/story/story_directions.json"
 static var book: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(DIRECTIONS))
 var actors := {}
 var _layout := ""
-var _night := preload("res://counter/night_table.gd").new()
-var _supper := preload("res://counter/supper_props.gd").new()
+var _night := preload("res://assets/maps/diner/night_table.gd").new()
+var _supper := preload("res://assets/maps/diner/supper_props.gd").new()
 
 func _ready() -> void:
 	add_child(_night)

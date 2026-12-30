@@ -8,7 +8,7 @@ var origin: Vector2
 
 func _init(id: String, texture: Texture2D) -> void:
 	sheet = texture
-	var atlas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/%s.json" % id))
+	var atlas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/characters/%s/atlas.json" % id))
 	track = Track.new("street",atlas)
 	origin = Vector2(track.view.origin[0],track.view.origin[1])
 	play("idle")

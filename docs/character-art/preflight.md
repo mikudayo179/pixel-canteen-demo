@@ -1,6 +1,6 @@
 # 画下一位人物前
 
-[制作档案](README.md) · [错误案例与对照图](cases.md) · [手修和重导](../../tools/aseprite/README.md) · [隔离实测](../TESTING.md)
+[制作档案](README.md) · [错误案例与对照图](cases.md) · [手修和重导](../../assets/aseprite/README.md) · [隔离实测](../TESTING.md)
 
 | 时点 | 先核对什么 | 怎么发现退步 |
 |---|---|---|

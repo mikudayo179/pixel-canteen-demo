@@ -1,4 +1,4 @@
-extends "res://counter/entrance_street.gd"
+extends "res://assets/maps/diner/entrance_street.gd"
 
 # Wider reverse for the art sheet only. The live camera stays at the counter.
 func _draw() -> void:

@@ -20,10 +20,10 @@
 | 范围 | 实际变更 |
 | --- | --- |
 | 入口和进度 | `main_menu.gd`、`game_state.gd`、`restaurant/checkpoint.gd` 接入章节和第 3 版存档。继承旧场景，沿用 GameState 单例。 |
-| 新增章节数据 | `restaurant/chapter.json` 放置开局库存、现金、角色 ID、双语对白、同桌条件和报酬。`restaurant/chapter.gd` 管理状态、独立物品、信任和已读标记。 |
+| 新增章节数据 | `assets/story/chapter.json` 放置开局库存、现金、角色 ID、双语对白、同桌条件和报酬。`restaurant/chapter.gd` 管理状态、独立物品、信任和已读标记。 |
 | 店门与餐馆 | 新增 `counter/door`、`counter/chapter_room` 场景及脚本。修改 `restaurant/storefront.gd`、`counter/` 下的 room、service、person、countertop、choice、hud 和 `restaurant/kitchen/recipe_panel.gd`。复用票据、库存、原有三厨具、加料、品质和收款逻辑。 |
-| 城市与住所 | 新增 `counter/block`、`home/apartment` 场景及脚本和 `counter/sites.gd`。调整 `counter/street.gd`、`home/interior.gd`。复用玩家、网格寻路、市场、采集、街坊与床。 |
-| 文案、音频与测试 | `restaurant/english.json`、`restaurant/soundscape.gd` 新增英文界面和合成电台曲。新增 `tests/chapter.tscn`、`tests/chapter.gd`。旧 `tests/counter_story.gd` 改为直接进入旧模式，新测试实际点击主菜单。 |
+| 城市与住所 | 新增 `counter/block`、`home/apartment` 场景及脚本和 `assets/maps/district/sites.gd`。调整 `counter/street.gd`、`assets/maps/home/interior.gd`。复用玩家、网格寻路、市场、采集、街坊与床。 |
+| 文案、音频与测试 | `assets/story/english.json`、`restaurant/soundscape.gd` 新增英文界面和合成电台曲。新增 `tests/chapter.tscn`、`tests/chapter.gd`。旧 `tests/counter_story.gd` 改为直接进入旧模式，新测试实际点击主菜单。 |
 
 ## 完成范围
 

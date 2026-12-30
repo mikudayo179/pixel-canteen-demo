@@ -26,7 +26,7 @@ func _run() -> void:
 		port.transparent_bg = true
 		port.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 		add_child(port)
-		var art := preload("res://counter/flat.gd").new()
+		var art := preload("res://assets/maps/story/flat.gd").new()
 		port.add_child(art)
 		art.set_process(false)
 		art.get_node("Ferry").hide()

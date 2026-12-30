@@ -20,7 +20,7 @@ func _run() -> void:
 	_open("after_c",3,{"agent":true,"promised":true})
 	var view = stage.get_node("Stage/View")
 	var cast = stage.get_node("Stage/StoryCast")
-	var dock := preload("res://counter/verification.gd").new()
+	var dock := preload("res://assets/maps/story/verification.gd").new()
 	view.add_child(dock)
 	if not _capture_dir.is_empty():
 		port = SubViewport.new()
@@ -28,7 +28,7 @@ func _run() -> void:
 		port.transparent_bg = true
 		port.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 		add_child(port)
-		var art := preload("res://counter/verification.gd").new()
+		var art := preload("res://assets/maps/story/verification.gd").new()
 		port.add_child(art)
 		await _pixel("01-empty")
 		art.get_node("Photo").hide()
@@ -43,7 +43,7 @@ func _run() -> void:
 	guest.reparent(dock,false)
 	guest.position = Vector2(148,45)
 	# Reuse the same blank back over the print between the two hands.
-	var back := preload("res://counter/pixels.gd").new()
+	var back := preload("res://assets/maps/pixels.gd").new()
 	guest.add_child(back)
 	back.draw.connect(func():
 		back.box(0,29,8,7,"f9dcac")

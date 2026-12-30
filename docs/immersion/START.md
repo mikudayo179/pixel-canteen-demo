@@ -2,7 +2,7 @@
 
 只读本页，再按任务搜一个场名或事件键。新裁定优先，改完同步本页中变化的句子。验证记录留在报告里。
 
-第三轮接续见[可玩稿与实机图](../third/index.html)和[逐集条件](../third/Stories.md)。新增日常待作者审阅。五章入口和四结局不变。终端按本档真实经历开放本机小剧场，不产生联络权限。内容改 restaurant/evenings.json，条件、版本和续读看 restaurant/notebook.gd，住所提示看 home/apartment.gd，目录看 home/device.gd，手空时主动回访看 counter/daily.gd。改了重跑 tests/terminal、evenings 和原分支回归。不要用天数、座位、旧信箱已读或试演替代事件。改主线行首同时核 restaurant/story_directions.json。
+第三轮接续见[可玩稿与实机图](../third/index.html)和[逐集条件](../third/Stories.md)。新增日常待作者审阅。五章入口和四结局不变。终端按本档真实经历开放本机小剧场，不产生联络权限。内容改 assets/story/evenings.json，条件、版本和续读看 restaurant/notebook.gd，住所提示看 home/apartment.gd，目录看 home/device.gd，手空时主动回访看 counter/daily.gd。改了重跑 tests/terminal、evenings 和原分支回归。不要用天数、座位、旧信箱已读或试演替代事件。改主线行首同时核 assets/story/story_directions.json。
 
 主工程运行 `python tools/map_context.py noodles --lines` 可只看一场对白与演出，把 noodles 换成分场键。用 `Select-String -Path docs/immersion/flow.md -Pattern "\bnoodles\b"` 查对应的入口和去向。
 
@@ -30,7 +30,7 @@
 - 五章现行顺序以 flow.md 为准。窗外看座 → 借桌 → 排骨与看球 → 旧信。只有获准才传话，拒绝私聊也能继续。改旧游标先看 restaurant/mainline.gd 的 service_version 和 tests/story_resume。旧拍点不直接套新选择。
 
 - 作者最新要求是简化操作，优先保留自然的对白和过渡。不要靠「等到某人」「继续接下一位」来推进。上一版删减幅度仍待作者试玩，补删前先核上下句、在场者和道具。
-- 周二见 restaurant/saeki.json 序章、counter/saeki.gd 接店、restaurant/supper.json 同一晚连续营业。陶叔 → 绿夹克 → 江岚 → 红围巾 → 林澄。普通单一键开火，做好点上菜。不加人物介绍。修一叫出陶叔前只显示背箱子的客人。次日拌面、周四陶叔和林澄可选闲聊、周五旧账看 counter/daily.gd。用身份记账，座位可复用。
+- 周二见 assets/story/saeki.json 序章、counter/saeki.gd 接店、assets/story/supper.json 同一晚连续营业。陶叔 → 绿夹克 → 江岚 → 红围巾 → 林澄。普通单一键开火，做好点上菜。不加人物介绍。修一叫出陶叔前只显示背箱子的客人。次日拌面、周四陶叔和林澄可选闲聊、周五旧账看 counter/daily.gd。用身份记账，座位可复用。
 - 读档用 chapter.night_rows。paced、continuous、service_first 齐全用本版。缺最后一个用 supper_v2.json。只有 paced 用 supper_v1.json，无 paced 用 tuesday.json。旧表行序冻结。
-- 周三赴约或先开店见 counter/block.gd。restaurant/chapter.gd 的 next_service_story 取进度副本，counter/daily.gd 收店时接回主线，counter/mainline.gd 负责读档与关灯。街区 J 可提前读。restaurant/mainline.json 的 break_after 是共用停点，night_pause 只在收店生效。故事日期与营业时钟分开。改完跑 tests/immersion.tscn 的 --route=B，另跑 --route=C --trade 复测赴约。
-- [首夜和跨日](night.md) · [按场查前置](flow.md) · [运行与回归](README.md#复测) · [五章十二轮](review-12.md) · [首夜取舍](supper-review.md) · [本版试读](service-read.md)。改旁白时同步核对 restaurant/story_directions.json 的 cue、说话人与条件。改分场后运行 `python tools/story_audit.py --write`。新档测 immersion，旧档测 saeki。作者原话仅有争议时查本机 `D:\Orca\食堂经营-demo\剧情创作\story_lab` 下的 `02-handover/CANON.md`、`09-playread/KNOWLEDGE.md`。
+- 周三赴约或先开店见 counter/block.gd。restaurant/chapter.gd 的 next_service_story 取进度副本，counter/daily.gd 收店时接回主线，counter/mainline.gd 负责读档与关灯。街区 J 可提前读。assets/story/mainline.json 的 break_after 是共用停点，night_pause 只在收店生效。故事日期与营业时钟分开。改完跑 tests/immersion.tscn 的 --route=B，另跑 --route=C --trade 复测赴约。
+- [首夜和跨日](night.md) · [按场查前置](flow.md) · [运行与回归](README.md#复测) · [五章十二轮](review-12.md) · [首夜取舍](supper-review.md) · [本版试读](service-read.md)。改旁白时同步核对 assets/story/story_directions.json 的 cue、说话人与条件。改分场后运行 `python tools/story_audit.py --write`。新档测 immersion，旧档测 saeki。作者原话仅有争议时查本机 `D:\Orca\食堂经营-demo\剧情创作\story_lab` 下的 `02-handover/CANON.md`、`09-playread/KNOWLEDGE.md`。

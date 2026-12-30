@@ -13,7 +13,7 @@ const CLOTH = preload("res://assets/characters/shuichi/cloth.png")
 const SPLIT := ["page_right","close_right","pail_left","open_right","still_right","place_right",
 	"bring_right","wipe_right","return_left","tuck_right","dishes_right","serve_right"]
 const TASKS := ["settle","page","chin","glance","rise","pail","open","still","place","wipe","tuck","dishes","close"]
-static var atlas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://restaurant/shuichi.json"))
+static var atlas: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/characters/shuichi/atlas.json"))
 var track := Track.new("side",atlas)
 var _offset := -Vector2(track.view.origin[0],track.view.origin[1])
 var _portrait := false

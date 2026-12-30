@@ -22,7 +22,7 @@
 
 1. 先读[角色制作速查](docs/character-art/start.md)，运行 `python tools/character_brief.py 角色名`。按需加 `--scene 场次 --lines` 或 `--labels`。仅查命中的角色卡、档案与案例，不必通读旧会话。作者最新反馈优先，区分已确认内容、候选设计和临时剧情。
 2. 先看[陆闻工作装](docs/luwen/side-4.png)、[居家服](docs/luwen/home-4.png)和[原速实录](docs/luwen/scenes/home-walk.gif)，用 `python tools/character_brief.py --case 7 16` 等按编号看[相关案例](docs/character-art/cases.md)。沿用像素密度和检查方法，为新人物另定轮廓、衣着、左右特征与步态。
-3. 主线侧视可以用[短表](tools/aseprite/README.md#主线角色短表)复用配置和 `tests/actor_checks.gd` 复用验收。普通重导保留手修，`-RebuildSource` 会覆盖同名源稿。先查场景中的实际身份、动作触发与退出，再接入显示。保留原剧情、交易、碰撞和存档行为。
+3. 主线侧视可以用[短表](assets/aseprite/README.md#主线角色短表)复用配置和 `tests/actor_checks.gd` 复用验收。普通重导保留手修，`-RebuildSource` 会覆盖同名源稿。先查场景中的实际身份、动作触发与退出，再接入显示。保留原剧情、交易、碰撞和存档行为。
 4. 按[测试方法](docs/TESTING.md)使用隔离工程与独立用户目录。检查日志和实机画面。行走要看原速起步、左右往返、停步与逐帧接触，技术结果和作者评价分开记录。
 5. 交付时更新对应角色档案，写明本轮反馈、保留项、替换原因、证据和待确认项。可复用的教训补入案例库。按本次授权归档与推送，核实目标分支和远端提交。
 

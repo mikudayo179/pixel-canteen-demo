@@ -16,7 +16,7 @@
 
 - 在 [restaurant_theme.tres](../restaurant/restaurant_theme.tres) 的系统字体序列上工作，Windows 优先微软雅黑 UI。运行时由 [game_state.gd](../game_state.gd) 挂 Noto Sans SC 回退。文字清晰优先，角色、食材只用最近邻采样。1152 × 648 设计画布，canvas_items 等比缩放。
 - [panel_ui.gd](../counter/panel_ui.gd) 提供 _panel、_label、_button、_quiet、_option、_skin。标题菜单保留标题专用样式，列表用容器排布，固定镜头里的阅读带按安全区放置。新页面先复用样式和滚动容器。
-- [reader.gd](../counter/reader.gd) 处理排版、翻页输入、速度、显示与本次历史。宿主仍负责行号、演出、存档和选项。[dialogue_box.gd](../dialogue_box.gd) 给首夜、约见和日常用，[mainline.gd](../counter/mainline.gd) 也只向同一个阅读组件送当前句。主线禁止把 title 填进 speaker。
+- [reader.gd](../counter/reader.gd) 处理排版、翻页输入、速度、显示与本次历史。宿主仍负责行号、演出、存档和选项。[restaurant/shared/dialogue_box.gd](../restaurant/shared/dialogue_box.gd) 给首夜、约见和日常用，[mainline.gd](../counter/mainline.gd) 也只向同一个阅读组件送当前句。主线禁止把 title 填进 speaker。
 - 阅读框 (56,478)，1040 × 152，占宽 90.3%、高 23.5%。底边留 18，正文左留 38，名字 20，正文 23，行距增量 4，快捷项 15，正文宽 938。姓名前有短铜线。无姓名时名字与线都隐藏，正文在内容区域垂直居中。汉字全角约 40 个一行，现有正文按两行检查，长文先按语意拆句并检查演出索引。
 - 选项 19，左留 18。首夜中文宽 456，英文宽 540，主线宽 482。按字宽换行，选项之间留 7。陶叔的首单、工具箱及许平在门口时避开右侧人物。分支间一律不按结果上色。
 - 终端起点 (76,55)，1000 × 538。左栏宽 183，标题 22–23，正文 17–19，辅助 15–16。头像使用同一角色的 52 像素裁切，库存小图 26，背包主图 48，查看大图 64。保留像素比例。小计与库存数量右对齐。

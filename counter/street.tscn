@@ -1,8 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://daytime.tscn" id="day"]
+[ext_resource type="PackedScene" path="res://restaurant/shifts/daytime.tscn" id="day"]
 [ext_resource type="Script" path="res://counter/street.gd" id="script"]
-[ext_resource type="Script" path="res://counter/street_art.gd" id="art"]
+[ext_resource type="Script" path="res://assets/maps/district/street_art.gd" id="art"]
 [ext_resource type="Script" path="res://counter/street_header.gd" id="header"]
 
 [sub_resource type="StyleBoxEmpty" id="map_name"]

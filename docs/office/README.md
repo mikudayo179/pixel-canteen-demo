@@ -1,6 +1,6 @@
 # 04　公司值班室与担保部
 
-《吧台故事》· R186 · [地图总表](../Mainline-Maps.md) · [分场原文](../../restaurant/mainline.json) · [制作语料](../map-briefs/逐图语料/04_公司值班室与担保部.txt)
+《吧台故事》· R186 · [地图总表](../Mainline-Maps.md) · [分场原文](../../assets/story/mainline.json) · [制作语料](../map-briefs/逐图语料/04_公司值班室与担保部.txt)
 
 | [无字构图 · 384 × 216](01-composition.png) | [实机叠图 · 先查领用](02-overlay.png) |
 |---|---|
@@ -23,8 +23,8 @@
 
 ## 复用和新绘
 
-- 复用 [角色提示表](../../restaurant/cast_directions.json)、[角色层](../../counter/chapter_cast.gd)和[主线站位](../../counter/mainline.gd)。韩启明的滑椅、指屏、说听状态和椅子沿用现有资产。[住所](18-home.png)、[檐外](18-call.png)、[谈条件](18-terms.png)仅用联络窗。陆闻借用现有居家服上半身，桌下不显示。主管、来电人和接手人保留对白或纸面线索，没有另画角色或动作。
-- 新绘[环境](../../counter/office_room.gd)包括高窗、后排工位、磨砂隔板、轮迹、桌沿、接线位、主屏外壳和纸槽。[记录层](../../counter/office_records.gd)拆出主屏内容、共享屏、左右卡、中间一摞和落款。[分场控制](../../counter/office.gd)从原游标与已查物件重建状态。七场当前均无条件对白，若调整行序需同步核对切换点。未改剧情、交互或存档字段。
+- 复用 [角色提示表](../../assets/story/cast_directions.json)、[角色层](../../counter/chapter_cast.gd)和[主线站位](../../counter/mainline.gd)。韩启明的滑椅、指屏、说听状态和椅子沿用现有资产。[住所](18-home.png)、[檐外](18-call.png)、[谈条件](18-terms.png)仅用联络窗。陆闻借用现有居家服上半身，桌下不显示。主管、来电人和接手人保留对白或纸面线索，没有另画角色或动作。
+- 新绘[环境](../../assets/maps/story/office_room.gd)包括高窗、后排工位、磨砂隔板、轮迹、桌沿、接线位、主屏外壳和纸槽。[记录层](../../assets/maps/story/office_records.gd)拆出主屏内容、共享屏、左右卡、中间一摞和落款。[分场控制](../../assets/maps/story/office.gd)从原游标与已查物件重建状态。七场当前均无条件对白，若调整行序需同步核对切换点。未改剧情、交互或存档字段。
 - 本机审图包在 `build/R186-Office`。打开 `index.html` 可按一倍或三倍查看合成与实机图，并逐层开关。独立 PNG 均以左上角为原点。离线包不含可操作的游戏或玩家存档。
 
 ## 技术核对

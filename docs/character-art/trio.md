@@ -10,15 +10,15 @@
 
 | 人物与源稿 | 远看轮廓和近看习惯 | 图集 |
 |---|---|---|
-| [罗骁](../../tools/aseprite/luoxiao/side.aseprite) · `luoxiao` | 街区帮派骨干。宽肩、深酒红短夹克和收紧的袖口。开口前理袖，见到熟人先欠身，再用一只手压一压，让对方慢慢讲。候选爱好留给后续剧本。 | 255 帧，33 段 |
-| [纪原](../../tools/aseprite/jiyuan/side.aseprite) · `jiyuan` | 想做音乐的年轻维修工。翘发、蓝工装、卷起的黄袖和挂在颈边的耳机。平时手里不拿工具，查接头才捻起短线，等人时手指敲两下。 | 261 帧，33 段 |
-| [M-08](../../tools/aseprite/m08/side.aseprite) · `m08` | 退役的商业服务机器人。旧奶油色机壳、青绿色检修盖、琥珀灯、双爪与橡胶脚垫。先移屏上的视线，再转头看门口。理平手里的票根。票根用途、称呼和等候对象均留白。 | 212 帧，29 段 |
+| [罗骁](../../assets/aseprite/luoxiao/side.aseprite) · `luoxiao` | 街区帮派骨干。宽肩、深酒红短夹克和收紧的袖口。开口前理袖，见到熟人先欠身，再用一只手压一压，让对方慢慢讲。候选爱好留给后续剧本。 | 255 帧，33 段 |
+| [纪原](../../assets/aseprite/jiyuan/side.aseprite) · `jiyuan` | 想做音乐的年轻维修工。翘发、蓝工装、卷起的黄袖和挂在颈边的耳机。平时手里不拿工具，查接头才捻起短线，等人时手指敲两下。 | 261 帧，33 段 |
+| [M-08](../../assets/aseprite/m08/side.aseprite) · `m08` | 退役的商业服务机器人。旧奶油色机壳、青绿色检修盖、琥珀灯、双爪与橡胶脚垫。先移屏上的视线，再转头看门口。理平手里的票根。票根用途、称呼和等候对象均留白。 | 212 帧，29 段 |
 
-三个图集均为 80 × 92 透明像素格，脚底锚点 (40, 85)，高凳锚点 (40, 57)。同目录的 `palette.lua`、`side.lua` 和 `config.json` 分别管理颜色、画法和节奏。运行时按稳定 ID 读取 `assets/characters/<id>/side.png` 与 `restaurant/<id>.json`。同一 ID 供 [Person](../../counter/person.gd) 和 [主线角色](../../counter/story_actor.gd) 使用。
+三个图集均为 80 × 92 透明像素格，脚底锚点 (40, 85)，高凳锚点 (40, 57)。同目录的 `palette.lua`、`side.lua` 和 `config.json` 分别管理颜色、画法和节奏。运行时按稳定 ID 读取 `assets/characters/<id>/side.png` 与 `assets/characters/<id>/atlas.json`。同一 ID 供 [Person](../../counter/person.gd) 和 [主线角色](../../counter/story_actor.gd) 使用。
 
 ## 写新场次时怎样选表情
 
-[动作页](../trio/preview.html)可选人物、站立或高凳，半速播放、暂停、拖帧并复制提示。先在主线布局里选好身份和姿势，再用 [表情字典](../../restaurant/expressions.json) 中的中文名。每个表情都能站着或坐着演。说话者按 `voice` 匹配，听者另选。专属手势要求姿势相符。
+[动作页](../trio/preview.html)可选人物、站立或高凳，半速播放、暂停、拖帧并复制提示。先在主线布局里选好身份和姿势，再用 [表情字典](../../assets/characters/expressions.json) 中的中文名。每个表情都能站着或坐着演。说话者按 `voice` 匹配，听者另选。专属手势要求姿势相符。
 
 | 角色 | 说话 | 听者反应 | 站姿手势 | 坐姿手势 |
 |---|---|---|---|---|
@@ -57,7 +57,7 @@
 在工程根目录运行。日常重导使用现有分层稿，手动调整的源文件会保留。另存离线页时指定一个尚不存在的文件名。
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File tools/aseprite/export-story-cast.ps1 -Trio
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File assets/aseprite/export-story-cast.ps1 -Trio
 python tools/preview_chapter_cast.py --trio --standalone "$env:TEMP\trio-preview.html"
 godot --headless --path . --fixed-fps 30 res://tests/trio.tscn
 godot --headless --path . --fixed-fps 30 res://tests/trio.tscn -- --en --swap

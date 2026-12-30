@@ -160,7 +160,7 @@ P0 为阻断进度，当前没有此类缺图。以下按单人制作和局部�
 
 | 范围 | 本轮文件与边界 |
 |---|---|
-| 游戏 | `counter/daily.gd`、`counter/block.gd`、`counter/mainline.gd`、`restaurant/mainline.gd`、`restaurant/mainline.json`。另在 `game_state.gd` 只改住所过场，在 `restaurant/english.json` 增补交米提示 |
+| 游戏 | `counter/daily.gd`、`counter/block.gd`、`counter/mainline.gd`、`restaurant/mainline.gd`、`assets/story/mainline.json`。另在 `game_state.gd` 只改住所过场，在 `assets/story/english.json` 增补交米提示 |
 | 删除 | `opening.gd`、`opening.gd.uid`、`opening.tscn`。仅移除 `export_presets.cfg` 两个旧 opening 排除项 |
 | 测试 | 增加 `tests/map_links.gd`、`tests/map_links.gd.uid`、`tests/map_links.tscn`。加强 `tests/service_story.gd`、`tests/district.gd`、`tests/mainline.gd`、`tests/immersion.gd` |
 | 新建地图档案 | [docs/Story-Map-Audit.md](../Story-Map-Audit.md)、[docs/Map-Backlog.md](../Map-Backlog.md)、[docs/Map-Flow.md](../Map-Flow.md)、[docs/immersion/map-scenes.md](../immersion/map-scenes.md) |

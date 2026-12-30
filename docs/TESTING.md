@@ -123,7 +123,7 @@ $take = Join-Path $qa ("diners-" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $take | Out-Null
 & $g --path "$qa\project" --resolution 1152x648 --audio-driver Dummy --disable-vsync --fixed-fps 30 --quit-after 30000 res://tests/diners.tscn -- "--capture=$take" "--steps=$take\frames" 2>&1 | Tee-Object "$take\diners.log"
 # 检查 DINERS_PASS 及 12 条 VISIT_PASS 后，可在仓库根目录重新拼排实录。
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tools\aseprite\diners\preview-service.ps1 -Frames "$take\frames"
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\assets\aseprite\diners\preview-service.ps1 -Frames "$take\frames"
 ```
 
 ### 点餐与交付的前后层次

@@ -1,7 +1,7 @@
 extends "res://tests/street_people.gd"
 
 const Stage = preload("res://counter/mainline.tscn")
-const Entry = preload("res://counter/entrance.gd")
+const Entry = preload("res://assets/maps/diner/entrance.gd")
 var stage
 var view: Entry
 var prop
