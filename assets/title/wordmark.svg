@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="332" height="172" viewBox="0 0 166 86" shape-rendering="crispEdges">
+  <title>吧台故事 · Bar Story</title>
+  <defs>
+    <g id="name" fill-rule="evenodd">
+      <path d="M0 3H6V15H2V16H0zM2 5V13H4V5zM7 1H18V10H10V15H16V13H18V17H17V18H8V17H7zM10 3V8H12V3zM14 3V8H16V3z"/>
+      <path transform="translate(21)" d="M7 0H11V1H10V2H9V3H8V4H7V5H6V6H14V5H13V4H12V3H15V4H16V5H17V6H18V9H16V8H1V6H2V5H3V4H4V3H5V2H6V1H7zM2 10H17V18H14V17H5V18H2zM5 12V15H14V12z"/>
+      <path transform="translate(42)" d="M3 0H6V4H9V6H6V9H9V17H3V18H1V9H3V6H0V4H3zM3 11V15H7V11zM12 0H15V2H14V4H19V6H18V9H17V11H16V13H15V14H16V15H18V16H19V18H16V17H15V16H13V17H12V18H9V16H11V15H12V13H11V10H10V8H9V7H10V5H11V3H12zM12 6V8H13V11H14V9H15V6z"/>
+      <path transform="translate(64)" d="M8 0H11V1H19V2.5H11V4H18V8H11V9.5H18V12H19V13.5H18V16H15V15.5H11V17.5H10V18.5H6V17H8V15.5H1V14.5H8V13.5H0V12H8V11H1V9.5H8V8H1V4H8V2.5H0V1H8zM4 5.5V6.5H8V5.5zM11 5.5V6.5H15V5.5zM11 11V12H15V11zM11 13.5V14.5H15V13.5z"/>
+    </g>
+    <linearGradient id="paper" x2="0" y2="1">
+      <stop stop-color="#fff8de"/>
+      <stop offset="0.64" stop-color="#ffeab9"/>
+      <stop offset="1" stop-color="#ffc374"/>
+    </linearGradient>
+    <path id="star" d="M0 -3H1V-1H3V0H1V2H0V0H-2V-1H0z"/>
+  </defs>
+  <g transform="translate(69 0)">
+    <path fill="#fff1ce" d="M7 1h2v3H8v2h1v3H7V7H6V3h1zM13 0h2v3h-1v2h1v4h-2V7h-1V3h1zM19 1h2v3h-1v2h1v3h-2V7h-1V3h1z"/>
+    <path fill="#b13b35" d="M1 12h26v4h-1v2h-2v2h-2v2h-3v3H9v-3H6v-2H4v-2H2v-2H1z"/>
+    <path fill="#f86940" d="M2 14h24v2h-2v2h-2v2h-3v1H8v-1H6v-2H4v-2H2z"/>
+    <path fill="#ffb45c" d="M1 13h26v2H1zM4 16h3v2H4zM7 18h3v2H7zM9 23h10v2H9z"/>
+    <path fill="#ffecb7" d="M0 11h28v2H0zM10 23h8v1h-8z"/>
+  </g>
+  <g fill="#ffac64">
+    <use xlink:href="#star" x="59" y="12"/>
+    <use xlink:href="#star" x="105" y="18"/>
+    <path d="M50 19h2v2h-2zM111 8h2v2h-2z"/>
+  </g>
+  <g transform="translate(0 31) scale(2)">
+    <use xlink:href="#name" y="1" fill="#672636"/>
+    <use xlink:href="#name" y="0.5" fill="#bc482e"/>
+    <use xlink:href="#name" fill="url(#paper)"/>
+  </g>
+  <g fill="#ffb566" transform="translate(0 78)">
+    <path fill-rule="evenodd" d="M43 0h5v1h1v2h-1v1h1v2h-1v1h-5zM45 1v2h2V1zM45 4v2h2V4zM54 0h4v1h1v6h-2V5h-2v2h-2V1h1zM55 1v3h2V1zM63 0h5v1h1v3h-1v1h1v2h-2V5h-2v2h-2zM65 1v3h2V1zM78 0h5v1h-4v2h3v1h1v2h-1v1h-5V6h4V4h-3V3h-1V1h1zM87 0h6v1h-2v6h-2V1h-2zM98 0h4v1h1v5h-1v1h-4V6h-1V1h1zM99 1v5h2V1zM107 0h5v1h1v3h-1v1h1v2h-2V5h-2v2h-2zM109 1v3h2V1zM117 0h2v3h2V0h2v3h-1v1h-1v3h-2V4h-1V3h-1z"/>
+    <path d="M3 3h30v1H3zM133 3h30v1h-30z" fill="#a25d42"/>
+    <path d="M33 2h3v3h-3zM130 2h3v3h-3z"/>
+  </g>
+</svg>

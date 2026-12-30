@@ -1,5 +1,17 @@
 # 试玩构建的验证方法
 
+## 当前 main 的默认验收入口
+
+先按下文隔离存档，在副本运行标题画面，选「开始游戏」。若要自动化核对实际交付版，从标题一直营业到正式尾声再开店，运行
+
+```powershell
+& $g --path "$qa\project" --headless --fixed-fps 30 --quit-after 140000 res://tests/operating_route.tscn -- --route=B
+```
+
+检查 `IMMERSION_PASS B`、21 个收店夜、次日付费订单和完整日志。该场景继承 immersion，保留其独立零单路线，从第 3 天起按现有菜单补货，滚动到真实购买按钮，再通过订单、火候、取餐、交付和收款，逐笔核对现金和库存。正常速度录制此测试时用 `--max-fps 30`，去掉 `--headless --fixed-fps 30`。继承的接钥匙等检查以 30 帧每秒为采样口径。
+
+旧版 `restaurant_smoke`、`pointer_shift`、`first_shift` 仍会调用旧场景，建议在后台单独验兼容。确认游戏画面时从主菜单新档进入，按[收官版本记录](Main-20261230.md)里的场景路径核对。
+
 2026.12.30 补充。隔离目录跑 `res://tests/service_story.tscn` 检查上菜途中连点下一锅、切桌、暂停再恢复和预留校验。新档 `immersion --route=B` 与 `--ask`、`--trade` 的四种组合各跑一次。首夜汤面从订单到取餐要看按钮动词，首次普通单核对锅号和自动选中的收餐人。两次点错同菜目标都应保留托盘。另做一条每晚采购出餐的路线，核对正式尾声后仍能营业。旧版只测原流程，图形原速和固定步长结果分开记。
 
 本轮使用 Windows、Godot `4.8.stable.steam.6b1d9928d`、GL Compatibility，编辑器及 4.8.stable 导出模板位于 Steam 安装目录。手动回归按下述顺序进行。[本轮结果](V3.2.1.md)和[作者反馈](Playtest-V3.2.1.md)分开归档。
