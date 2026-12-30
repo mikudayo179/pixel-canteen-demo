@@ -255,7 +255,10 @@ func _render(advancing := false) -> void:
 		if closing:
 			captions.append(tr("关灯回家　·　下次收店接着讲"))
 		else:
-			captions = [flow.page.break_after,tr("回街区备货　·　%s　·　保留进度") % GameState.time_text()]
+			var onward: String = flow.page.break_after
+			if not preview:
+				onward = tr("先看") + "  ·  " + onward
+			captions = [onward,tr("回街区备货　·　%s　·　保留进度") % GameState.time_text()]
 	elif flow.at_last_line() and flow.page.has("end"):
 		var ending: String = flow.page.end
 		progress.text = tr("本段暂歇") if ending=="暂歇" else tr("终   /   ") + ending

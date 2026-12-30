@@ -14,6 +14,7 @@ func _run() -> void:
 		if arg.begins_with("--capture="):
 			_capture_dir = arg.trim_prefix("--capture=")
 	if not await _two_stoves():return
+	if not await _rush_delivery():return
 	if not await _runner_boxes():return
 	if not await _tao(false):return
 	if not await _tao(true):return
@@ -95,6 +96,37 @@ func _hand_over(key: String) -> bool:
 	if not await _until(func():return shop.states[key]=="eating","handoff "+key):return false
 	return _check(shop.shift.dining.has(key) and not shop.shift.payments.has(key) and shop.shift.tray.is_empty()
 		and not shop.captions.visible and not shop.prompt.visible,"the meal starts before payment or dialogue")
+
+func _rush_delivery() -> bool:
+	if not await _open_shift(4):return false
+	if not await _until(func():return shop.seated==3,"three seats before fast input"):return false
+	if not await _take("mint") or not await _take("violet"):return false
+	if not await _cook("mint","tofu") or not await _cook("violet"):return false
+	var left := GameState.inventory.duplicate()
+	var balance := GameState.money
+	if not await _until(func():return not shop.bar.jobs.grill.ready_meal.is_empty(),"second station ready"):return false
+	if not await _tray("mint"):return false
+	if not _check(shop.selected=="mint" and shop.hud.action.visible,"pickup selects actual recipient"):return false
+	await _press(shop.hud.action)
+	if not _check(shop._delivering(),"first handoff in flight"):return false
+	await _press(shop.hud.kitchen.grill)
+	await _press(shop.hud.kitchen.grill)
+	if not await _until(func():return shop.shift.carrying=="violet","one pickup after release"):return false
+	if not _check(shop.shift.dining.has("mint") and shop.shift.payments.is_empty() and GameState.money==balance,"first meal served once before payment"):return false
+	await _press(shop.hud.action)
+	await _select("amber")
+	if not _check(shop._delivering() and shop.selected=="amber","inspect another guest without revoking delivery"):return false
+	await _press(shop.hud.finish)
+	if not _check(shop.pause.visible and shop.pause.title_button.disabled,"cannot discard confirmed meal at close"):return false
+	await _press(shop.pause.resume_button)
+	if not await _restore_shift("confirmed delivery in motion"):return false
+	if not await _until(func():return shop.runtime.get("packed",false),"automatic completion after continue"):return false
+	if not _check(shop.shift.tray.is_empty() and shop.shift.dining.size()==2 and GameState.inventory==left and GameState.money==balance,"no second debit or early credit"):return false
+	if not await _until(func():return shop.shift.payments.size()==2,"both customers settle"):return false
+	var paid: int = shop.shift.payments.mint+shop.shift.payments.violet
+	if not await _restore_shift("both paid"):return false
+	await _frames(100)
+	return _check(GameState.money==balance+paid and GameState.inventory==left and GameState.completed_order_count==2,"two sales survive payment and exit")
 
 func _runner_boxes() -> bool:
 	if not await _open_shift(4,"mei",0,7):return false
@@ -233,6 +265,15 @@ func _reserve() -> bool:
 	if not await _until(func():return shop.states.get("mint")=="waiting","last tofu reserved"):return false
 	if not _check(not shop.runtime.can_add and shop.shift.orders.violet.recipe_id=="pan_tofu","no extra portion promised to Tao"):return false
 	if not await _take("mint"):return false
+	await _press(shop.hud.kitchen.pot)
+	if not await _until(func():return shop.recipes.visible,"preview reserved tofu"):return false
+	var opts := shop.recipes.extra_option
+	for i in opts.item_count:
+		if opts.get_item_metadata(i)=="tofu":
+			opts.select(i)
+			opts.item_selected.emit(i)
+	if not _check(shop.recipes.start_button.disabled and "预留" in shop.recipes.feedback.text and GameState.inventory.tofu==1,"last piece protected in preview"):return false
+	await _press(shop.recipes.close_button)
 	var result := shop.shift.start("pot","noodle_soup","tofu")
 	if not _check(not result.is_empty() and GameState.inventory.tofu==1,"an extra cannot use another ticket's tofu"):return false
 	if not await _cook("mint") or not await _tray("mint") or not await _hand_over("mint"):return false

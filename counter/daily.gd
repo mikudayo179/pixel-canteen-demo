@@ -10,6 +10,7 @@ var boxes: Boxes
 var feature := ""
 var featured_seat := ""
 var delay_plate := false
+var _next_tool := ""
 
 func _takeaway(key: String) -> bool:
 	return key==featured_seat and feature in ["meal_runner","fan_box"]
@@ -22,6 +23,18 @@ func _minutes_for(key: String, ordinary: int) -> int:
 
 func _update_orders() -> void:
 	super()
+	if not shift.tray.is_empty():
+		var label := tr("上菜中") if _delivering() else tr("托盘")
+		hud.tray_label.text = "%s  %s  →  %s" % [label,shift.tray.name,_name_of(shift.carrying)]
+		hud.tray_label.clip_text = true
+	for tool: String in shift.assigned:
+		var key: String = shift.assigned[tool]
+		var button: Button = hud.kitchen[tool]
+		var station = bar.jobs[tool]
+		if not station.ready_meal.is_empty():
+			button.text = "#%d %s" % [shift.people.find(key)+1,tr("取餐")]
+		elif not station.can_time_heat():
+			button.text = "#%d  %d%%" % [shift.people.find(key)+1,int(station.progress_ratio()*100)]
 	if _takeaway(featured_seat) and states.get(featured_seat)=="eating" and markers[featured_seat].visible:
 		_mark(featured_seat,tr("取餐中"))
 	elif runtime.get("held",false) and states.get(featured_seat)=="rated" and markers[featured_seat].visible:
@@ -131,6 +144,7 @@ func _service_music() -> void:
 func _ready() -> void:
 	super()
 	opened = true
+	recipes.preview_order = shift.plan_order
 	if feature in ["apprentice_short","meal_runner","fan_box"]:
 		boxes = Boxes.new()
 		# Tabletop props draw over the counter and behind the seated guests.
@@ -151,7 +165,58 @@ func _ready() -> void:
 	runtime.visit = feature
 	if not runtime.has("can_add") and data.cast.mint.id=="tao":
 		runtime.can_add = shift.orders.has("mint") and shift.orders.mint.recipe_id=="noodle_soup" and shift.spare_for("mint","tofu")
+	# The snapshot still owns a full tray until the cook actually arrives.
+	var handoff: String = GameState.sitting.get("handoff","")
+	if not handoff.is_empty() and handoff==shift.carrying and states.get(handoff)=="waiting" and shift.pending(handoff):
+		delay_plate = GameState.sitting.get("delay_plate",false) and _pickup_choice(handoff)
+		_pending = handoff
+		cast.cook.move_to(maxf(cast.owner.position.x+34,cast[handoff].position.x+18))
 	_save()
+
+func _save_room(state: Dictionary) -> void:
+	super(state)
+	if _delivering():
+		state.handoff = _pending
+		state.delay_plate = delay_plate
+
+func _use_tool(key: String) -> void:
+	if not bar.jobs.has(key) or get_tree().paused or captions.visible or not opened:
+		return
+	var tool = bar.jobs[key]
+	# A lit window belongs to the time of the click. Walking across the
+	# whole counter first used to turn a good hit into a missed one.
+	if tool.can_time_heat() and tool.try_heat_timing():
+		GameState.chime("heat")
+		_notice(tr("火候恰好！"))
+		_save()
+		return
+	if _delivering() or (not cast.cook.visual.held_meal().is_empty() and shift.tray.is_empty()):
+		if not tool.ready_meal.is_empty():
+			_next_tool = key
+			_notice(tr("送到后取餐") + "  /  " + _name_of(shift.assigned[key]))
+		elif tool.is_idle() and shift.tickets().size()>int(_delivering()):
+			_next_tool = key
+		return
+	if _pending==key:
+		return
+	if not tool.ready_meal.is_empty() and not shift.tray.is_empty():
+		_focus(shift.carrying)
+		return
+	_next_tool = ""
+	super(key)
+
+func _at_tool(key: String) -> void:
+	var collecting: bool = not bar.jobs[key].ready_meal.is_empty() and shift.tray.is_empty()
+	super(key)
+	if collecting and not shift.carrying.is_empty():
+		_focus(shift.carrying)
+
+func _ready_dish(tool: Node) -> void:
+	super(tool)
+	if shift.tray.is_empty():
+		_notice(_name_of(shift.assigned[tool.station_id])+"  /  "+tr("点厨具取餐，再按「上菜」。"))
+	else:
+		_notice(_hint())
 
 func _process(delta: float) -> void:
 	if departing or _closing or not is_node_ready():
@@ -159,6 +224,12 @@ func _process(delta: float) -> void:
 	if captions.visible or prompt.visible:
 		_update_edge()
 		return
+	if not _next_tool.is_empty() and _pending.is_empty() and cast.cook.visual.held_meal().is_empty():
+		var tool := _next_tool
+		_next_tool = ""
+		var preferred := shift.preferred
+		_use_tool(tool)
+		shift.preferred = preferred
 	if boxes:
 		var shown: bool = states.get(featured_seat)=="waiting" or (feature=="apprentice_short" and states.get(featured_seat)=="eating")
 		if shown!=boxes.visible:
@@ -258,7 +329,15 @@ func _start(id: String, extra: String) -> void:
 		_save()
 
 func _after_plate(key: String) -> void:
+	if selected==key:
+		_clear()
 	states[key] = "eating"
+	if shift.pending(selected):
+		# A different ticket can be inspected mid-walk. Once the tray is
+		# empty, replace its wrong-recipient warning with its own action.
+		var next_tool := _next_tool
+		_focus(selected)
+		_next_tool = next_tool
 	runtime.meal[key] = 5.0
 	var plate: Dictionary = shift.dining[key]
 	var id: String = data.cast[key].id
@@ -304,6 +383,15 @@ func _after_plate(key: String) -> void:
 	_notice(_name_of(key)+"   /   "+tr("正在用餐"))
 
 func _hint() -> String:
+	if _delivering():
+		return tr("上菜中")+"  /  "+_name_of(shift.carrying)
+	if not shift.tray.is_empty():
+		return tr("选中顾客，确认上菜")+"  /  "+_name_of(shift.carrying)
+	for tool: String in shift.assigned:
+		if not bar.jobs[tool].ready_meal.is_empty():
+			return _name_of(shift.assigned[tool])+"  /  "+tr("点厨具取餐，再按「上菜」。")
+	if not shift.assigned.is_empty():
+		return tr("亮起时点火候，也可以先接下一单。")
 	if story.early():
 		if states.has("mint") and states.mint=="gone":
 			return tr("碗收好了。可以和修一聊聊，或点右上角「晚些时候」。")
@@ -331,6 +419,10 @@ func _focus(key: String) -> void:
 	super(key)
 	if selected!=key or key.is_empty():
 		return
+	_next_tool = ""
+	if key==shift.carrying:
+		hud.heading.text = "#%d   %s    /    %s" % [shift.people.find(key)+1,_name_of(key),tr("已端起")]
+		hud.line.text = shift.tray.name
 	if _takeaway(key) and states.get(key)=="eating":
 		hud.line.text = tr("取餐中")
 	elif key=="owner":
@@ -503,6 +595,10 @@ func _evening_note() -> String:
 func _close_prompt() -> void:
 	super()
 	if pause.visible:
+		if _delivering():
+			pause.title_button.disabled = true
+			pause.message_label.text = tr("正在上菜，继续营业后送到。")
+			return
 		if story.early():
 			pause.get_node("Center/Panel/Padding/Content/Heading").text = tr("晚饭过后")
 			pause.title_button.text = tr("留灯等陶叔")
@@ -518,7 +614,7 @@ func _close_prompt() -> void:
 			pause.message_label.text = tr("还有客人在用餐，请等结账后再收店。")
 
 func _go_home() -> void:
-	if departing or not shift.dining.is_empty() or (story.early() and not shift.tickets().is_empty()):
+	if departing or _delivering() or not shift.dining.is_empty() or (story.early() and not shift.tickets().is_empty()):
 		return
 	_resume()
 	departing = true

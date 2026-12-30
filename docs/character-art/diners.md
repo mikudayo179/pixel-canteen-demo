@@ -1,5 +1,7 @@
 # 日常营业的五位食客
 
+2026.12.30 收官整合保留进出通道和业务时点。靠凳收步、起身提盒、邻座说话时吃完一口、陶叔加料与未加料两种反应见 counter/diner.gd、luwen.gd 和 tao.gd。送达后等交接帧松手再走向下一口锅。回看洒水一幕保留盘沿，不重复泼水。用 tests/diners、dining、service_story 复核，后者另测连续点锅、到桌前改看另一人、暂停及存退。原速观感和高凳一场的站姿仍待作者判断。
+
 [进出、落座与起身实机对照](../dining/motion/README.md)
 
 [人物索引](README.md) · [动作合看](../diners/service.gif) · [用餐纠错](cases.md) · [隔离测试](../TESTING.md)

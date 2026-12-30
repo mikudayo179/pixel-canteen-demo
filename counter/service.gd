@@ -102,10 +102,7 @@ func spare_for(key: String, extra: String) -> bool:
 			return false
 	return true
 
-func start(tool: String, id: String, extra: String) -> String:
-	var recipe: Dictionary = GameState.catalog.recipes.get(id, {})
-	if id not in GameState.active_menu or recipe.get("station") != tool or not stations[tool].is_idle():
-		return tr("无法开始。请确认食材、厨具与当前菜单。")
+func plan_order(id: String, extra: String) -> Dictionary:
 	var dish := GameState.catalog.meal(id, extra, 60)
 	var target := ""
 	# Reserve a real diner for each job. A flexible taste ticket may also match
@@ -123,21 +120,30 @@ func start(tool: String, id: String, extra: String) -> String:
 			if order.requested_tag.is_empty():
 				break
 	if target == "":
-		return tr("这道菜暂时没有客人点。")
+		return {"reason":tr("这道菜暂时没有客人点。")}
 	var stock := GameState.inventory.duplicate()
 	var cost := GameState.catalog.cost(id,extra)
 	if not _reserve(stock, cost):
-		return tr("剩余食材不足。")
+		return {"reason":tr("剩余食材不足。")}
 	for key: String in orders:
 		if key == target or key in assigned.values() or key == carrying or payments.has(key):
 			continue
 		if orders[key].outcome!="open":
 			continue
 		if not _reserve(stock, GameState.catalog.cost(orders[key].recipe_id)):
-			return tr("这份菜会占用另一桌预留的食材。")
-	if not GameState.consume_ingredients(cost):
+			return {"reason":tr("这份菜会占用另一桌预留的食材。")}
+	return {"target":target,"table":seat_index(target)+1,"left":stock,"cost":cost}
+
+func start(tool: String, id: String, extra: String) -> String:
+	var recipe: Dictionary = GameState.catalog.recipes.get(id, {})
+	if id not in GameState.active_menu or recipe.get("station") != tool or not stations[tool].is_idle():
+		return tr("无法开始。请确认食材、厨具与当前菜单。")
+	var plan := plan_order(id,extra)
+	if plan.has("reason"):
+		return plan.reason
+	if not GameState.consume_ingredients(plan.cost):
 		return tr("剩余食材不足。")
-	assigned[tool] = target
+	assigned[tool] = plan.target
 	stations[tool].start_job(id,extra,recipe.seconds)
 	GameState.chime("cook")
 	return ""

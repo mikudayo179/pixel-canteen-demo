@@ -265,10 +265,18 @@ func _clear() -> void:
 	hud.clear()
 	_highlight()
 
+func _delivering() -> bool:
+	return shift.house and not _pending.is_empty() and _pending==shift.carrying
+
+func _cancel_walk() -> void:
+	# Browsing another order or opening a menu must not revoke a handoff.
+	if not _delivering():
+		_pending = ""
+
 func _focus(key: String) -> void:
 	if not opened or captions.visible or not cast.has(key) or not cast[key].profile.interactable:
 		return
-	_pending = ""
+	_cancel_walk()
 	selected = key
 	var title := _name_of(key)
 	var greeting: Array = data.greetings[cast[key].profile.dialogue]
@@ -485,7 +493,7 @@ func _tickets() -> void:
 	if not opened or captions.visible:
 		return
 	var closing := hud.orders.visible
-	_pending = ""
+	_cancel_walk()
 	_clear()
 	if closing:
 		return
@@ -506,7 +514,7 @@ func _refresh_tickets() -> void:
 func _inventory() -> void:
 	if not opened or captions.visible:
 		return
-	_pending = ""
+	_cancel_walk()
 	_clear()
 	get_tree().paused = true
 	pantry.open_panel("bag")
@@ -536,7 +544,7 @@ func _escape() -> void:
 func _close_prompt() -> void:
 	if not opened or captions.visible:
 		return
-	_pending = ""
+	_cancel_walk()
 	_clear()
 	get_tree().paused = true
 	pause.open_menu()

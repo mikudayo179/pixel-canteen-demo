@@ -1,5 +1,7 @@
 # 试玩构建的验证方法
 
+2026.12.30 补充。隔离目录跑 `res://tests/service_story.tscn` 检查上菜途中连点下一锅、切桌、暂停再恢复和预留校验。新档 `immersion --route=B` 与 `--ask`、`--trade` 的四种组合各跑一次。首夜汤面从订单到取餐要看按钮动词，首次普通单核对锅号和自动选中的收餐人。两次点错同菜目标都应保留托盘。另做一条每晚采购出餐的路线，核对正式尾声后仍能营业。旧版只测原流程，图形原速和固定步长结果分开记。
+
 本轮使用 Windows、Godot `4.8.stable.steam.6b1d9928d`、GL Compatibility，编辑器及 4.8.stable 导出模板位于 Steam 安装目录。手动回归按下述顺序进行。[本轮结果](V3.2.1.md)和[作者反馈](Playtest-V3.2.1.md)分开归档。
 
 地图衔接另跑 `res://tests/map_links.tscn`，核对带米、备货取消、南门返回、试演只读、条件下一幕、机位和核账回退。暂歇用 immersion 的 `--route=B`，分别追加 `--pause=stop`、`--pause=sublet`、`--pause=ask`、`--pause=short`，检查逐夜重谈。参数、场景组合与实测结果见[地图首轮记录](map-review/Report-1216.md)。未提交的测试需随运行依赖复制到隔离工程。

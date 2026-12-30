@@ -234,16 +234,24 @@ func _run() -> void:
 				if not _check(first.ticket.get_global_rect().encloses(room.hud.kitchen.pot.get_global_rect()),"pot within ticket"):return
 				await _capture("ticket-"+key)
 				await _press(room.hud.kitchen.pot)
-				if not await _until(func():return room.recipes.visible,"open pot "+key): return
-				await _frames(5)
-				if not _check(not first.ticket.visible and not room.recipes.recipe_list.is_visible_in_tree(),"no duplicate ticket in cooking panel"):return
-				if key=="mint":
-					if not _check(room.recipes.start_button.disabled,"salt decision required"):return
-					await _press(room.recipes.salt_options.get_child("ABC".find(route)))
-					if not _check(room.recipes.salt_level=="ABC".find(route)+1,"choose salt by click"):return
-				await _capture("recipe"+key)
-				if not _check(not room.recipes.start_button.disabled,"ingredients automatic "+key):return
-				await _press(room.recipes.start_button)
+				if first.serving_first and key in ["amber","violet"]:
+					if not await _until(func():return room.shift.assigned.get("pot")==key,"one click for the fixed soup "+key):return
+					if not _check(not room.recipes.visible and room.bar.jobs.pot.job.extra_id==first.recipes.fixed_extra and room.bar.jobs.pot.job.recipe_id=="noodle_soup","correct fixed ingredients, no redundant prompt "+key):return
+					var stock := GameState.inventory.duplicate()
+					_click(room.hud.kitchen.pot.get_global_rect().get_center())
+					await _frames(3)
+					if not _check(stock==GameState.inventory and room.shift.assigned.size()==1,"no duplicate start "+key):return
+				else:
+					if not await _until(func():return room.recipes.visible,"open pot "+key): return
+					await _frames(5)
+					if not _check(not first.ticket.visible and not room.recipes.recipe_list.is_visible_in_tree(),"no duplicate ticket in cooking panel"):return
+					if key=="mint":
+						if not _check(room.recipes.start_button.disabled,"salt decision required"):return
+						await _press(room.recipes.salt_options.get_child("ABC".find(route)))
+						if not _check(room.recipes.salt_level=="ABC".find(route)+1,"choose salt by click"):return
+					await _capture("recipe"+key)
+					if not _check(not room.recipes.start_button.disabled,"ingredients automatic "+key):return
+					await _press(room.recipes.start_button)
 				if key=="amber" and not current_edition:continue
 				if current_edition and not _check(not room.captions.visible,"uninterrupted heat "+key):return
 				if key=="mint":
@@ -259,6 +267,7 @@ func _run() -> void:
 			if key!="mint":
 				await _select(key)
 			if not _check(room.hud.action.is_visible_in_tree() and first.ticket.get_global_rect().encloses(room.hud.action.get_global_rect()),"serve from ticket "+key):return
+			if not _check(room.hud.action.text==tr("上菜"),"tray action matches carried bowl "+key):return
 			await _capture("serve-"+key)
 			await _press(room.hud.action)
 			if not await _until(func():return room.shift.dining.has(key),"eating "+key):return

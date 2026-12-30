@@ -262,7 +262,15 @@ func _populate_recipes(for_menu: bool) -> void:
 		var detail: String = tr("%s  ·  %s  ·  %.1f 秒  ·  售价 %d") % [
 			" + ".join(needs), tr(station), float(recipe["seconds"]), int(recipe["price"])
 		]
-		detail += tr("  ·  可做 %d 份") % GameState.catalog.portions(id)
+		var portions := GameState.catalog.portions(id)
+		if portions>0:
+			detail += tr("  ·  可做 %d 份") % portions
+		else:
+			var missing := PackedStringArray()
+			for item: String in ingredients:
+				if GameState.inventory.get(item,0)<ingredients[item]:
+					missing.append(tr(GameState.catalog.ingredients[item].name))
+			detail += "  ·  " + tr("缺 %s") % " / ".join(missing)
 		var tags: String = _tag_caption(recipe)
 		if not tags.is_empty():
 			detail += "\n" + tags

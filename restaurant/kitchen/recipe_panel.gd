@@ -23,6 +23,7 @@ var salt_options := HBoxContainer.new()
 var salt_level := 0
 var guest_name := ""
 var choose_salt := false
+var preview_order: Callable
 @onready var tickets: Label = $Center/Panel/Padding/Content/Selection/Side/Tickets
 
 func _ready() -> void:
@@ -219,6 +220,16 @@ func _refresh_details() -> void:
 				feedback.text = tr("这道菜暂时没有客人点。")
 			else:
 				feedback.text = tr("暂无匹配的已接订单。可提前制作。")
+	if can_start and preview_order.is_valid():
+		var plan: Dictionary = preview_order.call(recipe_id,extra_id)
+		if plan.has("reason"):
+			feedback.text = plan.reason
+			start_button.disabled = true
+		else:
+			feedback.text = tr("本锅给 #%d") % plan.table
+			if recipe_id=="noodle_soup" and extra_id.is_empty():
+				var tofu := int(plan.left.get("tofu",0))
+				feedback.text += "  ·  " + (tr("可加豆腐") if tofu>0 else tr("没有多余豆腐"))
 	if _first_bowl():
 		if recipe_id!="egg_rice" or not can_start:
 			start_button.disabled = true

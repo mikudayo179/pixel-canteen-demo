@@ -15,6 +15,7 @@ var diner_name: Label
 var dish_title: Label
 var timing: ProgressBar
 var meal_icon := TextureRect.new()
+var _redirect_until := 0.0
 
 const THRESHOLD := Vector2(31,85)
 const COUNTER_END := Vector2(53,56)
@@ -220,6 +221,7 @@ func _run_script() -> void:
 		return
 	_pending = ""
 	target = ""
+	_redirect_until = 0
 	ticket.hide()
 	_clear()
 	hud.show_actions(false)
@@ -286,6 +288,8 @@ func _run_script() -> void:
 			recipes.fixed_extra = action[2] if action.size()>2 else ""
 			recipes.choose_salt = target=="mint"
 			recipes.guest_name = tr(row.alias) if row.has("alias") else _name_of(target)
+			if serving_first and target=="mint":
+				recipes.guest_name += "  ·  " + tr("少盐")
 			diner_name.text = recipes.guest_name
 			dish_title.text = GameState.catalog.meal(shift.orders[target].recipe_id,recipes.fixed_extra,0).name
 			hud.bag.show()
@@ -472,13 +476,22 @@ func _update_orders() -> void:
 		hud.kitchen[key].visible = not carrying and key==station
 	hud.action.visible = carrying
 	hud.action.disabled = _pending==target
+	# The generic station callback may still have "Collect" on this shared
+	# button. The ticket owns its verb, including on resume.
+	if carrying:
+		hud.action.text = tr("上菜中") if _pending==target else tr("上菜")
+		diner_name.text = recipes.guest_name + "   /   " + tr("已端起")
+	else:
+		diner_name.text = recipes.guest_name
+		if _seconds<_redirect_until:
+			diner_name.text += "  →  " + tr(GameState.Catalog.STATION_NAMES[station])
 	timing.visible = not stove.job.is_empty()
 	timing.value = 100.0*stove.progress_ratio()
 	pot.disabled = not _pending.is_empty() or (timing.visible and not stove.can_time_heat())
 	if not stove.ready_meal.is_empty():
 		pot.text = tr("取餐")
 		pot.disabled = not _pending.is_empty()
-	elif stove.is_idle() and station!="pot":
+	elif stove.is_idle() and (station!="pot" or (serving_first and not recipes.choose_salt)):
 		pot.text = tr(GameState.Catalog.STATION_NAMES[station]) + " · " + tr("开火")
 	elif stove.is_idle():
 		pot.text = tr("汤锅 · 选盐量") if recipes.choose_salt else tr("汤锅 · 烹饪")
@@ -486,6 +499,8 @@ func _update_orders() -> void:
 		pot.text = tr("把握火候")
 	elif stove.job.get("timed_well",false):
 		pot.text = tr("火候恰好！")
+	elif stove.progress_ratio()<0.5:
+		pot.text = tr("留意火候")
 
 func _focus(key: String) -> void:
 	if key!=target or key.is_empty() or locked:
@@ -514,12 +529,19 @@ func _ready_dish(tool: Node) -> void:
 	_update_orders()
 
 func _use_tool(key: String) -> void:
-	if not target.is_empty() and key==shift.tool_for(target) and shift.tray.is_empty() and not locked and _pending.is_empty():
-		super(key)
+	if target.is_empty() or not shift.tray.is_empty() or locked or not _pending.is_empty():
+		return
+	if key!=shift.tool_for(target):
+		_redirect_until = _seconds+1.6
+		return
+	_redirect_until = 0
+	super(key)
 
 func _at_tool(key: String) -> void:
-	if target in ["green","red"] and bar.jobs[key].is_idle() and shift.tray.is_empty():
-		var error := shift.start(key,shift.orders[target].recipe_id,"")
+	# Only Tao has a seasoning decision. The later two soups have fixed
+	# ingredients on the current night. Older tables keep their prompts.
+	if (target in ["green","red"] or (serving_first and target in ["amber","violet"])) and bar.jobs[key].is_idle() and shift.tray.is_empty():
+		var error := shift.start(key,shift.orders[target].recipe_id,recipes.fixed_extra)
 		if not error.is_empty():
 			hud.hint.show()
 			_notice(error)
@@ -660,7 +682,7 @@ func _stage(action: PackedStringArray) -> float:
 				hud.hint.text = _name_of(key) + "   ·   " + tr("谢谢招待。") + "   +$%d" % shift.payments[key]
 				_notice_until = _seconds+1.4
 				hud.hint.show()
-				return 1.25
+				return 0.68 if serving_first else 1.25
 			if key=="mint":
 				runtime.erase("kit")
 				runtime.erase("water")
@@ -689,6 +711,10 @@ func _stage(action: PackedStringArray) -> float:
 				runtime.erase("cooler")
 			var seconds := absf(cast[key].position.x-18)/85.0
 			_exit_guest(key)
+			# Start the next entrance in the back lane while the previous
+			# walk-in is still walking out in front of the stools.
+			if serving_first and key in ["green","red"]:
+				return maxf(0.35,seconds-0.78)
 			return seconds + (0.55 if story.continuous() and not serving_first else 0.05)
 		"wipe":
 			if props.owner_art:cast.cook.look = -1
