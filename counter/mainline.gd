@@ -44,7 +44,7 @@ func _ready() -> void:
 		if not story.run.get("mainline") is Dictionary:
 			story.run.mainline = {}
 		closing = story.closing_story()
-		flow.open(story.run.mainline,story.run.flags)
+		flow.open(story.run.mainline,story.run.flags,story.run.has("mail"))
 		if (closing or story.paced()) and not GameState.has_seen_story_event("serial_met"):
 			GameState.mark_story_event_seen("serial_met")
 			story.run.erase("skipped_meeting")
@@ -461,6 +461,11 @@ func _inspect(slot: int) -> void:
 func _save() -> bool:
 	if preview:
 		return true
+	if story.notebook.mail.enabled():
+		if flow.state.id in ["call","own"] and flow.at_last_line() and flow.with_mail:
+			story.run.mail.mei = true
+		if flow.state.id in ["confide","father","father_msg","invite","safe"]:story.run.mail.son = true
+		if flow.state.id=="sunday":story.notebook.mail.negotiation()
 	# Only completed scenes can change the optional remarks at the counter.
 	if _interlude():
 		story.run.counter_note = flow.page.get("counter_note","")

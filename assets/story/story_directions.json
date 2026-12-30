@@ -395,13 +395,19 @@
       {"stage":"fold","speaker":"韩启明","expressions":{"mei":"看出"}},
       {"stage":"fold","speaker":"梅姐","voice":"mei","expressions":{"mei":"报数"}},
       {"stage":"fold","speaker":"韩启明","expressions":{"mei":"听清"}},
-      {"stage":"fold","cue":"她把折页翻","expressions":{"mei":"掂量"}}
+      {"stage":"fold","cue":"她把折页翻","expressions":{"mei":"掂量"}},
+      {"stage":"fold","gate":"mail","speaker":"门外留言牌","expressions":{"mei":"看出"}},
+      {"stage":"fold","gate":"mail","speaker":"梅姐","voice":"mei","expressions":{"mei":"追问"}},
+      {"stage":"fold","gate":"mail","speaker":"陆闻","expressions":{"mei":"听清"}}
     ],
     "own": [
       {"stage":"fold","cue":"梅姐自己到","expressions":{"mei":"看出"}},
       {"stage":"fold","speaker":"梅姐","voice":"mei","expressions":{"mei":"报数"}},
       {"stage":"fold","speaker":"梅姐","voice":"mei","expressions":{"mei":"追问"}},
-      {"stage":"fold","cue":"她把折页夹","expressions":{"mei":"掂量"}}
+      {"stage":"fold","cue":"她把折页夹","expressions":{"mei":"掂量"}},
+      {"stage":"fold","gate":"mail","speaker":"门外留言牌","expressions":{"mei":"看出"}},
+      {"stage":"fold","gate":"mail","speaker":"梅姐","voice":"mei","expressions":{"mei":"追问"}},
+      {"stage":"fold","gate":"mail","speaker":"陆闻","expressions":{"mei":"听清"}}
     ],
     "qiu": [
       {"stage":"route"},

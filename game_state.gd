@@ -334,6 +334,9 @@ func go_home() -> Error:
 	if story.active:
 		story.on_return()
 	minute = 1380
+	if story.notebook.mail.enabled():
+		story.notebook.sync(story)
+		story.notebook.mail.homecoming(story.notebook)
 	sitting.clear()
 	return enter_stage()
 
@@ -342,12 +345,15 @@ func sleep_until_morning() -> Error:
 		return ERR_INVALID_PARAMETER
 	advance_day()
 	story.morning_home = story.active
+	story.notebook.mail.morning()
 	return enter_stage()
 
 func visit_apartment(inside: bool) -> Error:
 	if not story.active or stage != "daytime" or day_number==1:
 		return ERR_INVALID_PARAMETER
+	var leaving := story.morning_home and not inside
 	story.morning_home = inside
+	if leaving:story.notebook.mail.leave_home()
 	return enter_stage()
 
 func visit(map_id: String) -> void:

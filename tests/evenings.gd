@@ -33,6 +33,11 @@ func _run() -> void:
 		return
 	await super()
 
+# Start the existing full-route regression from a pre-mail first-night save.
+func _owner_line(row: Dictionary) -> bool:
+	GameState.story.run.erase("mail")
+	return await super(row)
+
 func _new_later() -> void:
 	var home = get_tree().current_scene
 	await _frames(25)
@@ -123,7 +128,8 @@ func _close_daily() -> void:
 		if "--live" in flags:
 			await _price_read()
 			return
-	if GameState.day_number in [3,4] and "--nochat" not in flags and "--skip" not in flags:
+	var later_friday := GameState.day_number==11 and "--late" not in flags
+	if (GameState.day_number in [3,4] or later_friday) and "--nochat" not in flags and "--skip" not in flags:
 		var thursday := GameState.day_number==3
 		await _frames(560 if not thursday else 324)
 		for key in (["mint","amber"] if thursday else ["violet"]):
@@ -131,6 +137,12 @@ func _close_daily() -> void:
 			await _select(key)
 			await _press(room.hud.chat)
 			await _frames(24)
+			if GameState.day_number==4:
+				if not _check(room.captions.visible and room.captions.dialogue_lines.size()==1 and not GameState.story.run.notebook.echo.has("j1.jiang"),"legacy Friday repayment stands alone"):return
+			if later_friday:
+				var old: Dictionary = GameState.story.run.notebook
+				var expected: String = GameState.story.notebook.book.stories.j1.echo.jiang[old.answers.j1]
+				if not _check(room.captions.visible and room.captions.body_label.text==expected,"legacy answer heard at next visit"):return
 			if thursday and key=="mint":
 				await _capture("wrist")
 				if not _check(room.captions.dialogue_lines.size()>=5,"wrist kept"):return
@@ -139,6 +151,7 @@ func _close_daily() -> void:
 				if i==0 or i==5 or (not thursday and i==1):
 					await _capture("echo-"+actor+"-"+str(i))
 				await _press(room.captions.next_button)
+			if GameState.day_number==4 and "--late" not in flags:continue
 			if "--late" not in flags:
 				if not _check(GameState.story.run.notebook.echo.has({"tao":"t1","lin":"l1","jiang":"j1"}[actor]+"."+actor),"seen response "+actor):return
 			elif not _check(GameState.story.run.notebook.echo.is_empty(),"no false callback"):return

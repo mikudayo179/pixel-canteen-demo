@@ -2,9 +2,9 @@
 
 只读本页，再按任务搜一个场名或事件键。新裁定优先，改完同步本页中变化的句子。验证记录留在报告里。
 
-第三轮接续见[可玩稿与实机图](../third/index.html)和[逐集条件](../third/Stories.md)。新增日常待作者审阅。五章入口和四结局不变。终端按本档真实经历开放本机小剧场，不产生联络权限。内容改 assets/story/evenings.json，条件、版本和续读看 restaurant/notebook.gd，住所提示看 home/apartment.gd，目录看 home/device.gd，手空时主动回访看 counter/daily.gd。改了重跑 tests/terminal、evenings 和原分支回归。不要用天数、座位、旧信箱已读或试演替代事件。改主线行首同时核 assets/story/story_directions.json。
+新档住所终端采用[住所私信二稿](../终端闲聊工作语料/README.md)，七位来信人、十一个话题。作者确认店外留言、修一和韩启明私人号、梅姐先获许可、江岚与陶叔各自的生活细节、周五还款同场接话。玩家选句才发，过期留记录。正文和头像见 assets/story/messages.json，收店与时限看 restaurant/mail.gd、game_state.gd，回访看 counter/daily.gd。call 和 own 的插句只对带 run.mail 的档生效，同步检查两套 directions。改动后跑 tests/private_mail、mail_route、continuity 和原路线。
 
-[住所私信首稿与审读意见](../终端闲聊工作语料/README.md)已归档。远程消息、联络方式和回店回应均待确认与接入，核对现行游戏时仍按上段的本机片段处理。
+不带 run.mail 的旧档保留[本机片段](../third/Stories.md)，不从旧照片、人物档案或旧回访推断收发。旧内容在 assets/story/evenings.json，档案和事实看 restaurant/notebook.gd，提示看 home/apartment.gd，目录看 home/device.gd。旧版测试为 tests/terminal 和 evenings。
 
 主工程运行 `python tools/map_context.py noodles --lines` 可只看一场对白与演出，把 noodles 换成分场键。用 `Select-String -Path docs/immersion/flow.md -Pattern "\bnoodles\b"` 查对应的入口和去向。
 

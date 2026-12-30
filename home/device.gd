@@ -5,6 +5,7 @@ signal read_changed
 const Notebook = preload("res://restaurant/notebook.gd")
 var story := GameState.story
 var notes: Notebook = story.notebook
+var mail := notes.mail
 var shell: Panel
 var shade: ColorRect
 var tabs := {}
@@ -32,6 +33,7 @@ var tab_names := {"new":"待查阅","inbox":"闲聊","profile":"人物档案","q
 func build() -> Panel:
 	size = Vector2(1152,648)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tab_names.inbox = "私信" if mail.enabled() else "本机片段"
 	profiles = JSON.parse_string(FileAccess.get_file_as_string("res://assets/story/counter.json")).cast
 	shade = ColorRect.new()
 	shade.color = Color("040b17b9")
@@ -69,7 +71,8 @@ func _visibility() -> void:
 func refresh_status() -> void:
 	var failed := GameState.last_save_error!=OK
 	stamp.add_theme_color_override("font_color",Color("ffb19a" if failed else "8ddac7"))
-	stamp.text = tr("暂时无法存档，请检查磁盘。") if failed else tr("仅限本机")+"     /     "+GameState.time_text()
+	var place := "住所" if mail.enabled() and page in ["new","inbox"] else "仅限本机"
+	stamp.text = tr("暂时无法存档，请检查磁盘。") if failed else tr(place)+"     /     "+GameState.time_text()
 	for key in tabs:
 		var active: bool = key==page
 		_active(tabs[key],active)
@@ -83,7 +86,11 @@ func section(id: String) -> String:
 	return "profile" if id.begins_with("p.") else "inbox"
 
 func _input(event: InputEvent) -> void:
-	if not shell.visible or not event is InputEventKey or not event.pressed:return
+	if not shell.visible:return
+	if opened.begins_with("m.") and event is InputEventMouseButton and event.double_click:
+		get_viewport().set_input_as_handled()
+		return
+	if not event is InputEventKey or not event.pressed:return
 	if event.echo and event.keycode not in [KEY_PAGEUP,KEY_PAGEDOWN]:return
 	if event.keycode==KEY_ESCAPE:
 		closed.emit()
@@ -94,6 +101,7 @@ func _input(event: InputEvent) -> void:
 	elif event.keycode==KEY_E:
 		if is_instance_valid(advance):advance.pressed.emit()
 		elif not replies.is_empty():replies[0].grab_focus()
+		elif is_instance_valid(back) and opened.begins_with("m."):back.pressed.emit()
 		else:closed.emit()
 	elif not replies.is_empty() and event.keycode in [KEY_1,KEY_2,KEY_3]:
 		var at: int = int(event.keycode)-int(KEY_1)
@@ -156,6 +164,8 @@ func show_page(id: String) -> void:
 	source = id
 	if id=="new":
 		_updates(notes.unread.duplicate())
+	elif id=="inbox" and mail.enabled():
+		_letters()
 	elif id in ["inbox","profile"]:
 		_directory(id)
 	elif id=="stock":
@@ -206,6 +216,17 @@ func _tile(stack: Control, key: String, width: int) -> void:
 	var x := 17
 	var sub := ""
 	var actor := ""
+	if key.begins_with("m."):
+		var who := key.substr(2)
+		var row: Dictionary = mail.inbox[mail.unreads(who)[0]]
+		_portrait(b,who,11,11,true)
+		_text(b,78,4,510,36,tr(mail.people[who].name)+"   ·   "+_channel(who),"ffe1b0",18)
+		var preview := _label(b,Rect2(78,38,width-200,27),15,"a7c7cc")
+		preview.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		preview.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		preview.text = row.lines[0][1]
+		_text(b,width-104,10,98,49,_status(key),"ffca83",15)
+		return
 	if key=="quest":sub = tr("委托资料")
 	elif key.begins_with("p."):
 		actor = key.substr(2)
@@ -224,14 +245,14 @@ func _tile(stack: Control, key: String, width: int) -> void:
 
 func _updates(keys: Array) -> void:
 	_clear("new")
-	_page_title(tr("这次回家") if keys.size()<notes.unread.size() else tr("待查阅"),tr("仅限本机"))
+	_page_title(tr("这次回家") if keys.size()<notes.unread.size() else tr("待查阅"),tr("住所" if mail.enabled() else "仅限本机"))
 	var stack := _list(Rect2(10,70,751,354),728)
 	directory_scroll = messages
 	var ordered := keys.filter(func(k):return section(k)=="inbox")
 	ordered.append_array(keys.filter(func(k):return section(k)!="inbox"))
 	for id in ordered:
 		if notes.versions.has(id) and not notes.done(id):_tile(stack,id,728)
-	if entries.is_empty():_text(feed,15,89,710,56,tr("都看过了。以前的小事收在闲聊里。"))
+	if entries.is_empty():_text(feed,15,89,710,56,tr("都看过了。"))
 	else:_restore(entries)
 
 func _restore(buttons: Dictionary) -> void:
@@ -249,7 +270,7 @@ func _directory(id: String) -> void:
 		for key in notes.people:_tile(grid,"p."+key,728)
 		if not entries.is_empty():_restore(entries)
 		return
-	_page_title(tr("闲聊"),tr("那时的片段  ·  当面"))
+	_page_title(tr("本机片段"),tr("那时的片段  ·  当面"))
 	var stack := _list(Rect2(4,70,219,355),197)
 	directory_scroll = messages
 	for key in notes.people:
@@ -285,6 +306,11 @@ func _render_titles() -> void:
 		if current in notes.episodes[key].cast:_tile(stack,key,508)
 
 func _open(key: String) -> void:
+	if key.begins_with("m."):
+		var who := key.substr(2)
+		var ids := mail.unreads(who)
+		_letters(who,ids[0] if ids else mail.contacts()[who][0])
+		return
 	_clear(section(key))
 	opened = key
 	if key=="quest":
@@ -402,6 +428,162 @@ func _bubble(stack: Control, raw: String) -> void:
 	label.position = Vector2(x+14 if spoken else x,0)
 	label.size = Vector2(w-28,h)
 	label.text = content
+
+# Mail uses static atlas regions. Never instantiate a restaurant actor or
+# use a seat, age variant or profile default for a missing portrait.
+func _portrait(parent: Control, who: String, x: int, y: int, large := false) -> void:
+	var person: Dictionary = mail.people[who]
+	var side := 52 if large else 48
+	var rect: Array = person.list if large else person.bubble
+	var frame := _panel(parent,Rect2(x,y,side,side),"245052" if who=="player" else "22374b",0)
+	frame.mouse_filter = MOUSE_FILTER_IGNORE
+	if not ResourceLoader.exists(person.atlas):
+		var name_tag := _text(frame,0,0,side,side,person.name,"ffe1b0",12)
+		name_tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		return
+	var tile := AtlasTexture.new()
+	tile.atlas = load(person.atlas)
+	tile.region = Rect2(rect[0],rect[1],rect[2],rect[3])
+	var image := TextureRect.new()
+	image.texture = tile
+	image.texture_filter = TEXTURE_FILTER_NEAREST
+	image.mouse_filter = MOUSE_FILTER_IGNORE
+	image.size = frame.size
+	frame.add_child(image)
+
+func _channel(who: String) -> String:
+	return tr("私人号" if who in ["saeki","han"] else "食堂留言")
+
+# Break at a nearby pause instead of leaving a word alone on line two.
+# This only affects display. The saved text is always the actual draft.
+func _wrap(line: String, width: int) -> String:
+	if line.length()<=width:return line
+	for i in range(width-1,maxi(line.length()-width-2,5),-1):
+		if line[i] in "，。？！、" and i<line.length()-3:return line.left(i+1)+"\n"+line.substr(i+1)
+	return line
+
+func _letters(who := "", id := "") -> void:
+	_clear("inbox")
+	var groups := mail.contacts()
+	if who!="" and not mail.inbox[id].read:
+		mail.inbox[id].read = true
+		mail.inbox[id].told = true
+		notes.refresh()
+		read_changed.emit()
+	_text(feed,0,0,200,34,tr("来信"),"f6ecda",20)
+	_panel(feed,Rect2(219,0,1,428),"334955",0)
+	var left := _list(Rect2(0,44,216,381),198)
+	directory_scroll = messages
+	for person: String in groups:
+		var ids := mail.unreads(person)
+		var newest: Dictionary = mail.inbox[ids[0] if ids else groups[person][0]]
+		var b := _row(left,198,117,_open.bind("m."+person))
+		contacts[person] = b
+		_active(b,person==who)
+		_portrait(b,person,10,8,true)
+		_text(b,69,5,126,30,tr(mail.people[person].name),"ffdf9f" if ids else "eef1e3",16)
+		_text(b,69,34,126,24,("● " if ids else "")+_channel(person),"ffca83" if ids else "a1c9cd",14)
+		var first: String = newest.lines[0][1]
+		var preview := _text(b,11,63,178,48,_wrap(first,11),"c9dce3",15)
+		preview.max_lines_visible = 2
+		preview.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	if who.is_empty():
+		_text(feed,243,4,508,44,tr("选择一位联系人" if contacts else "暂时没有来信。"),"e8dabb",19)
+		_text(feed,243,62,505,80,tr("私人号仅双方可见。食堂留言来自店外的留言地址，由你在住所回复。"),"9bc5c7",16)
+		if contacts:
+			var selected: Button = contacts.get(current,contacts.values()[0])
+			selected.grab_focus()
+			directory_scroll.ensure_control_visible.call_deferred(selected)
+		return
+	current = who
+	opened = "m."+who
+	var row: Dictionary = mail.inbox[id]
+	directory_scroll.ensure_control_visible.call_deferred(contacts[who])
+	var series: Array = groups[who]
+	var at := series.find(id)
+	_text(feed,236,0,310,36,tr(mail.people[who].name)+"   ·   "+_channel(who),"ffdfab",18)
+	for step in [-1,1]:
+		if at+step<0 or at+step>=series.size():continue
+		var history := _quiet(feed,Rect2(558 if step==1 else 662,0,100,36),("‹ "+tr("较早") if step==1 else tr("较新")+" ›")+(" •" if not mail.inbox[series[at+step]].read else ""))
+		history.focus_mode = FOCUS_ALL
+		history.pressed.connect(_letters.bind(who,series[at+step]))
+	var weekday: String = ["周一","周二","周三","周四","周五","周六","周日"][row.day%7]
+	var clock: String = tr("第 %d 天") % row.day+"   "+tr(weekday)+"  "+row.lines[0][3]
+	var signature := tr("陆闻") if who in ["saeki","han"] else tr("佐伯食堂")+" · "+tr("陆闻")
+	_text(feed,237,35,520,26,clock+"     /     "+tr("署名")+"   "+signature,"94cfc1",14)
+	var choices := mail.options(id)
+	var bottom := 288 if choices.size()==2 else 338 if choices else 370
+	var stack := _list(Rect2(235,70,540,bottom-74),516)
+	stack.add_theme_constant_override("separation",5)
+	var last := ""
+	var day: int = row.day
+	for line in row.lines:
+		if day!=line[2]:
+			day = line[2]
+			var when := _text(stack,0,0,516,23,tr("第 %d 天") % day+"   "+line[3],"9bbcc3",14)
+			when.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			when.custom_minimum_size.y = 23
+			last = ""
+		_letter_line(stack,line[0],line[1],line[0]!=last)
+		last = line[0]
+	# Align the first visible line on opening the latest group. Leave the
+	# previous bubble entirely above the fold, still reachable by scrolling.
+	var fit := 0
+	for i in range(stack.get_child_count()-1,-1,-1):
+		var h := int(stack.get_child(i).custom_minimum_size.y)
+		if fit+h>int(messages.size.y):
+			var gap := Control.new()
+			gap.custom_minimum_size.y = maxi(0,int(messages.size.y)-fit-5)
+			stack.add_child(gap)
+			stack.move_child(gap,i+1)
+			break
+		fit += h+5
+	_bottom(revision)
+	_panel(feed,Rect2(236,bottom,537,1),"324b58",0)
+	var status := "已回复" if row.has("sent") else "已过期"
+	if choices:status = "还可以问一句" if choices.size()==1 else "选择回复"
+	_text(feed,237,bottom+1,302,37,tr(status),"ffcb89" if choices else "9bcec3",15)
+	back = _quiet(feed,Rect2(613,bottom+2,156,34),"‹  "+tr("返回目录"))
+	back.focus_mode = FOCUS_ALL
+	back.pressed.connect(_return)
+	for i in choices.size():
+		var reply := _button(feed,Rect2(236,bottom+40+i*50,537,46),str(i+1)+"    "+choices[i])
+		reply.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+		reply.focus_mode = FOCUS_ALL
+		reply.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		for state in ["normal","hover","pressed","focus"]:
+			reply.get_theme_stylebox(state).content_margin_left = 16
+		reply.add_theme_font_size_override("font_size",16)
+		reply.pressed.connect(_send.bind(id,i,revision))
+		replies.append(reply)
+	if replies.is_empty():back.grab_focus()
+	else:replies[0].grab_focus()
+
+func _send(id: String, index: int, token: int) -> void:
+	if token!=revision or not shell.visible or not mail.send(id,index):return
+	read_changed.emit()
+	_letters(current,id)
+
+func _letter_line(stack: Control, person: String, content: String, first: bool) -> void:
+	var mine := person=="player"
+	var holder := Control.new()
+	stack.add_child(holder)
+	var text := _wrap(content,26)
+	var body := _text(holder,0,0,442,0,text,"f4eddf",16)
+	var font := body.get_theme_font("font")
+	var w := mini(448,ceili(font.get_multiline_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,16).x)+26)
+	var h := maxi(39,ceili(body.get_minimum_size().y)+15)
+	var x := 459-w if mine else 57
+	var tile := _panel(holder,Rect2(x,0,w,h),"224e50" if mine else "223548",0)
+	tile.mouse_filter = MOUSE_FILTER_IGNORE
+	holder.move_child(tile,0)
+	body.position = Vector2(x+12,0)
+	body.size = Vector2(w-23,h)
+	h = maxi(h,ceili(body.get_minimum_size().y)+12)
+	tile.size.y = h
+	body.size.y = h
+	if first:_portrait(holder,person,468 if mine else 0,0)
+	holder.custom_minimum_size = Vector2(516,maxi(48 if first else 0,h))
 
 func _avatar(parent: Control, key: String, x: int, y: int) -> void:
 	var role: String = story.edition.directory.get(key,{}).get("role","mint")

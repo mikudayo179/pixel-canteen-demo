@@ -154,7 +154,28 @@ New-Item -ItemType Directory -Force -Path $shots
 - 对照[实机图](ui-review/index.html)检查首单人物、选择上下文、终端遮罩、到账与库存状态、底层点击、关闭焦点。roof 图形模式同时验证票据、选项和两条分支的无 UI 像素。测试以退出码 0、有对应 PASS、无脚本错误为准。roof_walk 是手动场景，单独打开到帧上限不能算通过。
 - 结果与局限看[第二轮报告](Story-Polish.md)。测试只在独立目录写临时存档。自动操作、定位截帧与作者亲自试玩分别记录。
 
-## 第三轮人物与终端
+## 住所私信二稿
+
+沿用上文独立目录，以下每行是一组参数。使用同一份最新源码，含未提交的新文件。进程重启三步必须同一个独立用户目录，测试槽已存在时改用新的目录。先测修一、江岚与首周五，再测扩展分支。
+
+~~~powershell
+$common = @('--path', "$qa\project", '--headless', '--audio-driver', 'Dummy', '--fixed-fps', '30', '--quit-after', '140000')
+& $g @common res://tests/private_mail.tscn
+& $g @common res://tests/private_mail.tscn -- --receive
+& $g @common res://tests/private_mail.tscn -- --read
+& $g @common res://tests/private_mail.tscn -- --sent
+& $g @common res://tests/private_mail.tscn -- --more
+& $g @common res://tests/mail_route.tscn -- --route=B
+& $g @common res://tests/mail_route.tscn -- --route=B --trade --other
+& $g @common res://tests/continuity.tscn
+~~~
+
+- private_mail 查 MAIL_PASS 和 FRIDAY 原句。--more 用定点存档验证每个选项、追发、延迟、忙碌、身份、历史、提醒和旧档。七人同时来信仅用于版面检查。收件日不能由该布局推定。另核 --receive、--read、--sent 三次启动的收件、已读后实发、重开不追发。
+- mail_route 从标题实际游玩。查 MAIL NIGHT、MAIL ROUTE、IMMERSION_PASS 和日志全文。分别经过 call 与 own，检查两种回复、还款、发送后落盘、整条路线和尾声再开店。普通 immersion 四结局和 operating_route 仍需另跑。
+- 图形检查将 --headless 换为 --windowed --resolution 1152x648、1280x720 或 --fullscreen。场景后的 -- 之后加 --capture=独立空目录，可加 --en。检查 DISPLAY 的真实尺寸和模式、中文长句、旧消息回看、焦点和提示。界面按语言切换，二稿正文保留中文。仅固定帧自动化不能代表手感、原速节奏和作者认可。
+- 对照[当前条件](终端闲聊工作语料/README.md)。旧终端测试继续执行下列场景，含 evenings 默认和 --other。旧档还款当班仅说还款，照片回应在下次见面核对。
+
+## 第三轮人物与终端（旧档）
 
 在上面建好的独立工程、独立 user 目录内运行。每组图另建一个空目录。先做导入，实时时段不要加 --fixed-fps。
 

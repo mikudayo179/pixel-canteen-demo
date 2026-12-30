@@ -49,13 +49,14 @@ func _pc_marker() -> void:
 func _summary(keys: Array) -> String:
 	if keys.size()==1:
 		var key: String = keys[0]
+		if key.begins_with("m."):return tr("%s 发来一条消息") % tr(device.mail.people[key.substr(2)].name)
 		if key=="quest":return tr("《序列号》有新进展")
 		if device.section(key)=="profile":return tr("人物档案有更新")
-		return tr("%s 有一则新闲聊") % device._name(device.notes.episodes[key].cast[0])
+		return tr("%s 有一则本机片段") % device._name(device.notes.episodes[key].cast[0])
 	var totals := {"inbox":0,"profile":0,"quest":0}
 	for key in keys:totals[device.section(key)] += 1
 	var words := []
-	if totals.inbox:words.append(tr("%d 则新闲聊")%totals.inbox)
+	if totals.inbox:words.append(tr("%d 条私信" if device.mail.enabled() else "%d 则本机片段")%totals.inbox)
 	if totals.profile:words.append(tr("%d 份人物档案更新")%totals.profile)
 	if totals.quest:words.append(tr("委托有进展"))
 	return "   ·   ".join(words)
@@ -123,7 +124,7 @@ func _update_hint() -> void:
 	if GameState.last_save_error != OK:
 		return
 	if not story.run.is_empty():
-		hint.text = story.objective()+"    /    "+tr("点击右上角前往街区。") if morning else tr("电脑里有闲聊和账本。点击床睡到明天。")
+		hint.text = story.objective()+"    /    "+tr("点击右上角前往街区。") if morning else tr("电脑里有私信和账本。点击床睡到明天。" if story.run.has("mail") else "电脑里有闲聊和账本。点击床睡到明天。")
 		return
 	if _new_message():
 		hint.text = tr("电脑收到一封新消息。打开收件箱，查看旧资料。")

@@ -8,7 +8,8 @@
 | [supper.json](supper.json) | 新档首夜。按实际接单、烹饪与上菜事件推进 |
 | [mainline.json](mainline.json) | 从周三开始的主线。按场次 ID 查台词、查物、选择和出口 |
 | [cast_directions.json](cast_directions.json) · [story_directions.json](story_directions.json) | 对应场次的出场、动作、站位和表情提示 |
-| [evenings.json](evenings.json) | 住所终端中的 24 集日常故事。另见[解锁条件](../../docs/third/Stories.md) |
+| [messages.json](messages.json) | 新档住所私信二稿、回店短句、八人图集裁切。见[时机与旧档说明](../../docs/终端闲聊工作语料/README.md) |
+| [evenings.json](evenings.json) | 旧档本机片段的 24 集日常故事。另见[解锁条件](../../docs/third/Stories.md) |
 | [english.json](english.json) | 英文界面及已接入的文本映射 |
 | [counter.json](counter.json) · [chapter.json](chapter.json) | 吧台人物资料及早期章节事件 |
 

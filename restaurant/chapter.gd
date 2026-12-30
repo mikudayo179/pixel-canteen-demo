@@ -49,7 +49,7 @@ func contacts() -> Dictionary:
 func begin() -> void:
 	active = true
 	radio = true
-	run = {"paced":true,"continuous":true,"service_first":true,"name":tr("陆闻"), "page":0,
+	run = {"mail":notebook.Mail.start(),"paced":true,"continuous":true,"service_first":true,"name":tr("陆闻"), "page":0,
 		"cursor":0,"flags":{},"choices":{},"tasks":{},"memory":{},"ledger":{},"log":{}}
 
 func can_play() -> bool:
@@ -91,7 +91,7 @@ func next_service_story() -> Mainline:
 			or not GameState.has_seen_story_event("serial_unlocked") or run.has("cleared_ending"):
 		return null
 	var flow := Mainline.new()
-	flow.open(run.get("mainline",{}).duplicate(true),run.flags)
+	flow.open(run.get("mainline",{}).duplicate(true),run.flags,run.has("mail"))
 	if flow.at_last_line() and flow.page.has("end"):
 		if flow.page.end!="暂歇":
 			return null
@@ -229,6 +229,7 @@ func restore(data: Dictionary) -> void:
 		if not run.is_empty():
 			run.name = tr("陆闻")
 			if run.has("notebook"):Notebook.repair(run)
+			notebook.mail.repair(run)
 			run.page = mini(run.page,edition.prologue.size()-1) if not paced() else run.page
 		# A damaged optional bookmark must not strand the rest of a V4 save.
 		if not run.get("mainline",{}) is Dictionary:

@@ -8,6 +8,7 @@ var home_file := "res://home/apartment.tscn"
 
 func _seed() -> void:
 	GameState.start_edition()
+	GameState.story.run.erase("mail") # Pre-private-message fixture.
 	GameState.saving_enabled = true
 	GameState.day_number = 1
 	GameState.stage = "home"

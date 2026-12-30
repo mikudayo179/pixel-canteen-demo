@@ -3,6 +3,8 @@ extends RefCounted
 # Only the little ledger lives in run. Rebuild what Lu can know from this
 # bookmark each time, including a pre-notebook save. Never consult a preview.
 const Story = preload("res://restaurant/mainline.gd")
+const Mail = preload("res://restaurant/mail.gd")
+var mail := Mail.new()
 const FILE := "res://assets/story/evenings.json"
 var book: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(FILE))
 var state: Dictionary
@@ -33,7 +35,7 @@ func _route(run: Dictionary) -> void:
 	if mark.is_empty():return
 	var flow := Story.new()
 	if not flow.book.has(mark.get("id","")) or not mark.get("flags") is Dictionary:return
-	flow.open(mark.duplicate(true),run.flags)
+	flow.open(mark.duplicate(true),run.flags,run.has("mail"))
 	var saved := flow.state
 	var stop: String = saved.id
 	var finished := flow.at_last_line() and not flow.inspecting() and flow.actions.is_empty()
@@ -116,6 +118,10 @@ func sync(chapter) -> void:
 				rev += "."+row[0]
 		people[key] = {"name":entry.name,"bio":"\n\n".join(info),"tag":entry.tag}
 		versions["p."+key] = rev
+	if mail.enabled():
+		for who in mail.contacts():versions["m."+who] = "1"
+		refresh()
+		return
 	for key in book.stories:
 		var item: Dictionary = book.stories[key]
 		if not permits(item.when) or not people.has_all(item.cast):continue
@@ -130,6 +136,7 @@ func sync(chapter) -> void:
 	refresh()
 
 func done(id: String) -> bool:
+	if id.begins_with("m."):return mail.unreads(id.substr(2)).is_empty()
 	return versions.has(id) and state.seen.get(id)==versions[id]
 
 func refresh() -> void:
@@ -138,11 +145,18 @@ func refresh() -> void:
 	for key in versions:
 		if done(key):continue
 		unread.append(key)
-		if state.told.get(key)!=versions[key]:fresh.append(key)
+		if key.begins_with("m."):
+			for id in mail.unreads(key.substr(2)):
+				if not mail.inbox[id].told:
+					fresh.append(key)
+					break
+		elif state.told.get(key)!=versions[key]:fresh.append(key)
 
 func notify(keys: Array) -> void:
 	for key in keys:
-		if versions.has(key):state.told[key] = versions[key]
+		if key.begins_with("m."):
+			for id in mail.unreads(key.substr(2)):mail.inbox[id].told = true
+		elif versions.has(key):state.told[key] = versions[key]
 	refresh()
 
 func mark(id: String) -> void:
@@ -174,7 +188,7 @@ func lines(id: String) -> Array:
 # Service owns this operation. Only the completed answer in this particular
 # save may come back, after the player deliberately asks for conversation.
 func reply(run: Dictionary, person: String) -> String:
-	if not run.has("notebook") or not GameState.saving_enabled:return ""
+	if run.has("mail") or not run.has("notebook") or not GameState.saving_enabled:return ""
 	var saved: Dictionary = run.notebook
 	for id in book.stories:
 		var row: Dictionary = book.stories[id]

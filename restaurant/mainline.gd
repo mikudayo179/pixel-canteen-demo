@@ -15,7 +15,10 @@ var lines: Array[String] = []
 var thoughts: Array[int] = []
 var actions: Array[Dictionary] = []
 
-func open(saved: Dictionary, tuesday: Dictionary) -> void:
+var with_mail := false
+
+func open(saved: Dictionary, tuesday: Dictionary, letters := false) -> void:
+	with_mail = letters
 	state = saved
 	if not book.has(state.get("id","")) or not state.get("flags") is Dictionary:
 		state.clear()
@@ -43,6 +46,8 @@ func open(saved: Dictionary, tuesday: Dictionary) -> void:
 
 func matches(condition: String) -> bool:
 	for term in condition.split(",",false):
+		# Edition gate only, never stored as a player decision.
+		if term=="mail" and with_mail:continue
 		if state.flags.has(term.trim_prefix("!")) == term.begins_with("!"):
 			return false
 	return true

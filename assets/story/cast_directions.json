@@ -131,6 +131,9 @@
     {"stage":"terminal","voice":"han"},
     {"stage":"terminal","voice":""},
     {"stage":"terminal","voice":"han"},
+    null,
+    null,
+    null,
     null
   ],
   "terms": [

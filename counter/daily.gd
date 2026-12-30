@@ -255,6 +255,9 @@ func _process(delta: float) -> void:
 	for key: String in states.keys():
 		match states[key]:
 			"waiting":
+				if data.cast[key].id in ["tao","lin"] and not runtime.has("mail_"+key):
+					story.notebook.mail.seated(data.cast[key].id)
+					runtime["mail_"+key] = true
 				if data.cast[key].id=="jiang" and not runtime.has("friday"):
 					_friday()
 				if not shift.orders.has(key):
@@ -314,6 +317,7 @@ func _friday() -> void:
 	# Repayment is cash, not another dish, order, rating or tip.
 	runtime.repaid = true
 	story.run.ledger.jiang = "paid"
+	if story.notebook.mail.enabled():story.run.mail.paid_day = GameState.day_number
 	GameState.record_sale(amount)
 	_notice(tr("她把上次的面钱压在碟子下。") + "  +$%d" % amount)
 	_save()
@@ -469,13 +473,19 @@ func _talk() -> void:
 		return
 	if heard.has(selected):return
 	var key := selected
+	if key!="owner" and states.get(key)!="waiting":return
 	var profile: Dictionary = data.cast[key]
 	var memory := story.note(profile.id)
 	var words := ""
 	var lines: Array[Dictionary] = []
 	var comeback := ""
 	if not story.early() and shift.assigned.is_empty() and shift.tray.is_empty() and shift.carrying.is_empty():
-		comeback = story.notebook.reply(story.run,profile.id)
+		if story.notebook.mail.enabled():
+			comeback = story.notebook.mail.visit(profile.id,runtime.get("repaid",false))
+		elif profile.id!="jiang" or not runtime.has("repaid"):
+			# A legacy photo answer is not a reply about Friday. Leave its
+			# old vignette available for another visit, outside repayment.
+			comeback = story.notebook.reply(story.run,profile.id)
 	# Formal events run in saeki.gd. During open service, new tasks take
 	# precedence over a one-time bond line and rotating everyday lines.
 	if key=="owner":
@@ -501,7 +511,10 @@ func _talk() -> void:
 		words = story.edition.wrist_chat[1][1]
 		story.note("tao").seen.append("wrist_chat")
 	elif profile.id=="jiang" and runtime.has("repaid"):
-		words = "这回我带了两份钱。今天那份，等吃完再给你。"
+		var repayment: Dictionary = story.notebook.mail.topics["02"].visit
+		var possible := shift.orders.has(key) and (key in shift.assigned.values() or shift.carrying==key or GameState.can_consume(GameState.catalog.cost(shift.orders[key].recipe_id)))
+		words = repayment.meal if possible else repayment.empty
+		if story.notebook.mail.enabled() and comeback!="":words = comeback
 	elif profile.id=="guest_green" and GameState.day_number==2 and story.run.get("served_first",false):
 		if story.run.has("notebook"):story.run.notebook.visits["green_stir"] = "heard"
 		words = "昨儿那碗，葱都沉底了。今天我先拌两下。" if story.continuous() else "昨天我第一个来的。今天还是头一个？"
@@ -518,8 +531,8 @@ func _talk() -> void:
 		words = profile.talk[memory.last]
 	if key==featured_seat and feature=="meal_runner" and GameState.minute>1095:
 		words = "下一班就到。这回我可得赶上。"
-	if comeback!="" and words!=comeback:
-		# The repayment, Saeki's task hint and the wrist exchange take priority.
+	if not story.notebook.mail.enabled() and comeback!="" and words!=comeback:
+		# Legacy only. Saeki's task hint and the wrist exchange take priority.
 		if lines.is_empty():
 			lines.append({"id":key,"speaker":_name_of(key),"text":tr(words),"pitch":profile.pitch,"tone":0,"event":""})
 		lines.append({"id":key,"speaker":_name_of(key),"text":comeback,"pitch":profile.pitch,"tone":0,"event":""})
@@ -536,6 +549,10 @@ func _talk() -> void:
 	# Dialogue pauses the kitchen nodes too. Room timers alone do not stop a pot.
 	for tool in bar.jobs.values():tool.set_process(false)
 	captions.play(lines)
+	if story.notebook.mail.enabled() and comeback!="" and words==comeback and captions.visible:
+		story.notebook.mail.heard(profile.id)
+		heard[key] = true
+		_save()
 
 func _conversation_ended() -> void:
 	captions.reader.set_auto(false)
