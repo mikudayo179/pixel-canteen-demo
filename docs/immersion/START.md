@@ -4,6 +4,8 @@
 
 新档住所终端采用[住所私信二稿](../终端闲聊工作语料/README.md)，七位来信人、十一个话题。作者确认店外留言、修一和韩启明私人号、梅姐先获许可、江岚与陶叔各自的生活细节、周五还款同场接话。玩家选句才发，过期留记录。正文和头像见 assets/story/messages.json，收店与时限看 restaurant/mail.gd、game_state.gd，回访看 counter/daily.gd。call 和 own 的插句只对带 run.mail 的档生效，同步检查两套 directions。改动后跑 tests/private_mail、mail_route、continuity 和原路线。
 
+终端翻译在显示时读取 assets/story/english.json。改私信、旧档片段、人物档案或回访时同步原文键与英文，存档仍保存原句和选择。跑 tests/terminal_language 检查中英切换、联系人预览、回复和旧档。周三主线的 noodles、wrist、reader、outside、giveback、boxes 通过 assets/story/mainline_en.json 按分场和完整原句显示英文。演出、条件判断与存档保留原值，后续场次仍为中文。改原文时对照说话人、情境变体和查物，跑 tests/en_review、reading 和 mainline。
+
 不带 run.mail 的旧档保留[本机片段](../third/Stories.md)，不从旧照片、人物档案或旧回访推断收发。旧内容在 assets/story/evenings.json，档案和事实看 restaurant/notebook.gd，提示看 home/apartment.gd，目录看 home/device.gd。旧版测试为 tests/terminal 和 evenings。
 
 主工程运行 `python tools/map_context.py noodles --lines` 可只看一场对白与演出，把 noodles 换成分场键。用 `Select-String -Path docs/immersion/flow.md -Pattern "\bnoodles\b"` 查对应的入口和去向。

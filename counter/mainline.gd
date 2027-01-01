@@ -11,6 +11,13 @@ var map_actors := {}
 var indoor := false
 var story := GameState.story
 var flow := Story.new()
+# Display only. Conditional filtering, staging and saves all use the original text.
+static var english: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/story/mainline_en.json"))
+
+func _local(original: String) -> String:
+	if GameState.language!="en":return original
+	return english.get(flow.state.id,{}).get(original,original)
+
 var preview := false
 var closing := false
 var place: Label
@@ -126,6 +133,7 @@ func _stamp() -> void:
 	# Only a neutral place/time is needed by the reader.
 	if place.text==flow.page.place:
 		place.text = SHORT_PLACES.get(id,place.text)
+	place.text = _local(place.text)
 	if place.text==last_place and id==last_id:return
 	var camera := id==last_id
 	var incoming := last_id.is_empty()
@@ -136,6 +144,7 @@ func _stamp() -> void:
 	if not camera and not incoming and not id in TIME_CUTS:return
 	# Camera labels still carry operational distinctions (outside vs inside).
 	slate.size.x = place.get_theme_font("font").get_string_size(place.text,HORIZONTAL_ALIGNMENT_LEFT,-1,17).x+36
+	place.size.x = slate.size.x-34
 	slate.modulate.a = 1
 	slate.show()
 	arrival = create_tween()
@@ -183,7 +192,7 @@ func _show_scene(advancing := false) -> void:
 		place.text = "回想周三上午　·　佐伯食堂"
 	elif flow.state.id=="noodles" and not preview and GameState.day_number==int(story.tuesday.quest.day):
 		var arrival: int = story.run.get("arrival",GameState.minute)
-		place.text = "到店  %02d:%02d　·　佐伯食堂" % [arrival / 60,arrival % 60]
+		place.text = _local("到店  %02d:%02d　·　佐伯食堂") % [arrival / 60,arrival % 60]
 	var shot: String = page.shot
 	if flow.state.id == "reader" and flow.matches("consult_owner"):
 		shot = "awning"
@@ -255,7 +264,7 @@ func _render(advancing := false) -> void:
 		if closing:
 			captions.append(tr("关灯回家　·　下次收店接着讲"))
 		else:
-			var onward: String = flow.page.break_after
+			var onward := _local(flow.page.break_after)
 			if not preview:
 				onward = tr("先看") + "  ·  " + onward
 			captions = [onward,tr("回街区备货　·　%s　·　保留进度") % GameState.time_text()]
@@ -270,7 +279,7 @@ func _render(advancing := false) -> void:
 				captions = [tr("关灯回家")]
 	elif flow.at_last_line() and not flow.actions.is_empty():
 		for action in flow.actions:
-			captions.append(action.text)
+			captions.append(_local(action.text))
 	previous.visible = (captions.is_empty() or _interlude()) and (flow.state.line > 0 or not flow.state.seen.is_empty())
 	forward.visible = captions.is_empty()
 	forward.text = "▼"
@@ -351,6 +360,13 @@ func _render(advancing := false) -> void:
 	_stamp()
 	var category := "item" if detail else ("thought" if who.is_empty() and flow.state.line in flow.thoughts else "line")
 	var location := place.text if flow.state.id in TIME_CUTS else ""
+	if detail:
+		who = _local(who)
+		text = _local(text)
+	else:
+		var line := _local(flow.lines[flow.state.line])
+		who = line.get_slice("|",0) if line.contains("|") else ""
+		text = line.get_slice("|",1) if not who.is_empty() else line
 	reading.line(who,text,category,location,work.visible or not captions.is_empty())
 	if detail:speaker.add_theme_color_override("font_color",Color("9addcc"))
 	else:speaker.add_theme_color_override("font_color",Color("ffce88"))
@@ -444,7 +460,7 @@ func _show_objects() -> void:
 		if not b.visible:
 			continue
 		var id := item_order[i]
-		b.text = "%d   %s" % [i+1,page.items[id].name]
+		b.text = "%d   %s" % [i+1,_local(page.items[id].name)]
 		b.disabled = id in flow.state.seen or (not packing and not page.get("free_order",false) and index!=id)
 		b.modulate = Color("837e84") if b.disabled else Color.WHITE
 	hint.text = tr("按客人口味装盒   ·   ▼ 重听要求") if packing else tr("点选物件或按数字键查看")
@@ -533,7 +549,7 @@ func _select(index: int) -> void:
 			return
 		flow.revisit_sunday()
 	else:
-		var chosen: String = flow.actions[index].text
+		var chosen := _local(flow.actions[index].text)
 		if not flow.next(index):return
 		GameState.remember_line("",chosen,"choice")
 	# Only a fresh decision starts the handoff. Loading the same page restores its end pose.

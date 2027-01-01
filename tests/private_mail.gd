@@ -363,7 +363,7 @@ func _callbacks() -> bool:
 		await _select(key)
 		await _press(room.hud.chat)
 		await _frames(32)
-		if not _check(room.captions.visible and room.captions.dialogue_lines.size()==1 and room.captions.body_label.text==expected and mail.inbox[id].has("heard"),"visible visit "+who):return false
+		if not _check(room.captions.visible and room.captions.dialogue_lines.size()==1 and room.captions.body_label.text==tr(expected) and mail.inbox[id].has("heard"),"visible visit "+who):return false
 		await _capture("visit-"+who)
 		await _read()
 		if not _check(mail.visit(who,false)=="","never twice "+who):return false
@@ -399,7 +399,7 @@ func _priority() -> bool:
 		room.shift.assigned.clear()
 		room.shift.carrying = ""
 		room.shift.tray = {}
-		if not _check(room.captions.visible and room.captions.body_label.text!=line and mail.visit(who,false)==line and not mail.inbox[id].has("heard"),"priority without consuming "+reason):return false
+		if not _check(room.captions.visible and room.captions.body_label.text!=tr(line) and mail.visit(who,false)==line and not mail.inbox[id].has("heard"),"priority without consuming "+reason):return false
 		await _read()
 	return true
 

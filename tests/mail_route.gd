@@ -67,7 +67,7 @@ func _close_daily() -> void:
 			await _select("owner")
 			await _press(room.hud.chat)
 			if not _check(room.captions.visible and room.captions.dialogue_lines.size()==1,"owner gets one line"):return
-			if not _check(room.captions.body_label.text==mail.topics["01"].visit["follow_B" if other else "follow_A"],"owner echoes actual follow"):return
+			if not _check(room.captions.body_label.text==tr(mail.topics["01"].visit["follow_B" if other else "follow_A"]),"owner echoes actual follow"):return
 			print("OWNER ",room.captions.body_label.text)
 			await _read()
 		3:
@@ -83,7 +83,7 @@ func _close_daily() -> void:
 			await _select("violet")
 			await _press(room.hud.chat)
 			await _frames(44)
-			if not _check(room.captions.visible and room.captions.dialogue_lines.size()==1 and room.captions.body_label.text==mail.topics["02"].visit["B" if other else "A"],"actual Friday"):return
+			if not _check(room.captions.visible and room.captions.dialogue_lines.size()==1 and room.captions.body_label.text==tr(mail.topics["02"].visit["B" if other else "A"]),"actual Friday"):return
 			await _capture("mail-friday")
 			await _read()
 	await super()

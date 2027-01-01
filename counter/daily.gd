@@ -535,7 +535,7 @@ func _talk() -> void:
 		# Legacy only. Saeki's task hint and the wrist exchange take priority.
 		if lines.is_empty():
 			lines.append({"id":key,"speaker":_name_of(key),"text":tr(words),"pitch":profile.pitch,"tone":0,"event":""})
-		lines.append({"id":key,"speaker":_name_of(key),"text":comeback,"pitch":profile.pitch,"tone":0,"event":""})
+		lines.append({"id":key,"speaker":_name_of(key),"text":tr(comeback),"pitch":profile.pitch,"tone":0,"event":""})
 	memory.met = true
 	memory.day = GameState.day_number
 	runtime.visits[key] = words

@@ -439,7 +439,14 @@ func _friday() -> bool:
 			await _press(room.hud.chat)
 			await _frames(45)
 			await _capture("friday")
-			if not _check(room.states.violet=="waiting" and room.captions.visible and room.captions.body_label.text==tr("上回站在外头，菜单没看清，倒看中了这张凳子。" if route=="A" and not continuous else "这回我带了两份钱。今天那份，等吃完再给你。"),"Friday remembers the invitation"):return false
+			var expected := "这回我带了两份钱。今天那份，等吃完再给你。"
+			if paid==0:
+				expected = "上回站在外头，菜单没看清，倒看中了这张凳子。"
+			elif continuous and route in ["A","C"]:
+				# These routes served both Thursday orders without restocking.
+				if not _check(GameState.inventory.get("noodles",0)==0 and GameState.inventory.get("broth",0)==0 and not room.shift.orders.has("violet"),"Friday repayment without a new bowl"):return false
+				expected = "这回我带了两份钱。碟子底下那份，是上回的面钱。"
+			if not _check(room.states.violet=="waiting" and room.captions.visible and room.captions.body_label.text==tr(expected),"Friday remembers the invitation"):return false
 			return true
 		await _frames(40)
 		await _close_daily()

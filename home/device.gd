@@ -203,7 +203,7 @@ func _name(id: String) -> String:
 func _caption(key: String) -> String:
 	if key=="quest":return tr("序列号")
 	if key.begins_with("p."):return _name(key.substr(2))
-	return notes.episodes[key].title
+	return tr(notes.episodes[key].title)
 
 func _status(key: String) -> String:
 	if notes.done(key):return tr("已读")
@@ -224,13 +224,13 @@ func _tile(stack: Control, key: String, width: int) -> void:
 		var preview := _label(b,Rect2(78,38,width-200,27),15,"a7c7cc")
 		preview.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		preview.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		preview.text = row.lines[0][1]
+		preview.text = tr(row.lines[0][1])
 		_text(b,width-104,10,98,49,_status(key),"ffca83",15)
 		return
 	if key=="quest":sub = tr("委托资料")
 	elif key.begins_with("p."):
 		actor = key.substr(2)
-		sub = notes.people[actor].tag
+		sub = tr(notes.people[actor].tag)
 	else:
 		var item: Dictionary = notes.episodes[key]
 		actor = item.cast[0]
@@ -322,7 +322,9 @@ func _open(key: String) -> void:
 		_text(feed,86,3,465,48,_name(id),"ffcf91",23)
 		_panel(feed,Rect2(14,68,736,1),"476270",0)
 		var stack := _list(Rect2(14,89,740,325),709)
-		var note := _text(stack,0,0,709,0,bio.bio,"e1e8e6",20)
+		var paragraphs := PackedStringArray()
+		for paragraph in bio.bio.split("\n\n"):paragraphs.append(tr(paragraph))
+		var note := _text(stack,0,0,709,0,"\n\n".join(paragraphs),"e1e8e6",20)
 		note.custom_minimum_size.x = 709
 		note.add_theme_constant_override("line_spacing",5)
 	else:
@@ -356,8 +358,8 @@ func _thread() -> void:
 	_clear("inbox")
 	opened = id
 	var item: Dictionary = notes.episodes[id]
-	_text(feed,12,0,540,36,item.title,"ffda9e",23)
-	_text(feed,12,38,716,30,item.source,"90c9c2",16)
+	_text(feed,12,0,540,36,tr(item.title),"ffda9e",23)
+	_text(feed,12,38,716,30,tr(item.source),"90c9c2",16)
 	_back_button()
 	var rows := notes.lines(id)
 	var limit := mini(rows.size(),offset+3)
@@ -368,7 +370,7 @@ func _thread() -> void:
 		var options := notes.responses(id)
 		var width := int(744.0/options.size())
 		for i in options.size():
-			var b := _button(feed,Rect2(10+i*width,370,width-7,48),str(i+1)+"   "+options[i][0])
+			var b := _button(feed,Rect2(10+i*width,370,width-7,48),str(i+1)+"   "+tr(options[i][0]))
 			b.focus_mode = FOCUS_ALL
 			b.pressed.connect(_answer.bind(i))
 			replies.append(b)
@@ -414,7 +416,7 @@ func _bubble(stack: Control, raw: String) -> void:
 	stack.add_child(line)
 	var spoken := bits.size()==2
 	var label := _text(line,0,0,600,0,"","f5efe1" if spoken else "b1c5ca",18)
-	var content := str(bits[-1])
+	var content := tr(bits[-1])
 	var font := label.get_theme_font("font")
 	var w := clampf(font.get_string_size(content,HORIZONTAL_ALIGNMENT_LEFT,-1,18).x+34,84,588)
 	var h := maxf(46,font.get_multiline_string_size(content,HORIZONTAL_ALIGNMENT_LEFT,w-30,18).y+19)
@@ -424,7 +426,7 @@ func _bubble(stack: Control, raw: String) -> void:
 		var tile := _panel(line,Rect2(x,0,w,h),"224e50" if mine else "223548",0)
 		tile.mouse_filter = MOUSE_FILTER_IGNORE
 		line.move_child(tile,0)
-		if not mine:_text(line,4,0,98,int(h),bits[0],"ffcf91",16)
+		if not mine:_text(line,4,0,98,int(h),tr(bits[0]),"ffcf91",16)
 	label.position = Vector2(x+14 if spoken else x,0)
 	label.size = Vector2(w-28,h)
 	label.text = content
@@ -438,7 +440,7 @@ func _portrait(parent: Control, who: String, x: int, y: int, large := false) -> 
 	var frame := _panel(parent,Rect2(x,y,side,side),"245052" if who=="player" else "22374b",0)
 	frame.mouse_filter = MOUSE_FILTER_IGNORE
 	if not ResourceLoader.exists(person.atlas):
-		var name_tag := _text(frame,0,0,side,side,person.name,"ffe1b0",12)
+		var name_tag := _text(frame,0,0,side,side,tr(person.name),"ffe1b0",12)
 		name_tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		return
 	var tile := AtlasTexture.new()
@@ -457,7 +459,7 @@ func _channel(who: String) -> String:
 # Break at a nearby pause instead of leaving a word alone on line two.
 # This only affects display. The saved text is always the actual draft.
 func _wrap(line: String, width: int) -> String:
-	if line.length()<=width:return line
+	if GameState.language=="en" or line.length()<=width:return line
 	for i in range(width-1,maxi(line.length()-width-2,5),-1):
 		if line[i] in "，。？！、" and i<line.length()-3:return line.left(i+1)+"\n"+line.substr(i+1)
 	return line
@@ -483,7 +485,7 @@ func _letters(who := "", id := "") -> void:
 		_portrait(b,person,10,8,true)
 		_text(b,69,5,126,30,tr(mail.people[person].name),"ffdf9f" if ids else "eef1e3",16)
 		_text(b,69,34,126,24,("● " if ids else "")+_channel(person),"ffca83" if ids else "a1c9cd",14)
-		var first: String = newest.lines[0][1]
+		var first := tr(newest.lines[0][1])
 		var preview := _text(b,11,63,178,48,_wrap(first,11),"c9dce3",15)
 		preview.max_lines_visible = 2
 		preview.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -547,7 +549,7 @@ func _letters(who := "", id := "") -> void:
 	back.focus_mode = FOCUS_ALL
 	back.pressed.connect(_return)
 	for i in choices.size():
-		var reply := _button(feed,Rect2(236,bottom+40+i*50,537,46),str(i+1)+"    "+choices[i])
+		var reply := _button(feed,Rect2(236,bottom+40+i*50,537,46),str(i+1)+"    "+tr(choices[i]))
 		reply.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 		reply.focus_mode = FOCUS_ALL
 		reply.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -568,7 +570,8 @@ func _letter_line(stack: Control, person: String, content: String, first: bool) 
 	var mine := person=="player"
 	var holder := Control.new()
 	stack.add_child(holder)
-	var text := _wrap(content,26)
+	# Keep original lines in saves so that switching language also updates history.
+	var text := _wrap(tr(content),26)
 	var body := _text(holder,0,0,442,0,text,"f4eddf",16)
 	var font := body.get_theme_font("font")
 	var w := mini(448,ceili(font.get_multiline_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1,16).x)+26)

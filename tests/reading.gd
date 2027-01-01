@@ -42,7 +42,7 @@ func _run() -> void:
 	if not _check(not r.byline.visible and not r.mark.visible and not scene.slate.visible and scene.flow.page.title not in r.words.text,"no heading byline or permanent slate"):return
 	_open("noodles",0)
 	await _frames(4)
-	if not _check(r.byline.visible and r.byline.text=="林澄","dialogue byline"):return
+	if not _check(r.byline.visible and r.byline.text==tr("林澄"),"dialogue byline"):return
 	_key(KEY_H)
 	await _frames(2)
 	await _capture("hidden")
@@ -128,7 +128,7 @@ func _run() -> void:
 	_key(KEY_L)
 	await _frames(6)
 	await _capture("history")
-	if not _check("拿旧终端试试" not in str(GameState.transcript) and "先还给林澄" in str(GameState.transcript),"no other answer in log"):return
+	if not _check(("Try the old reader" if GameState.language=="en" else "拿旧终端试试") not in str(GameState.transcript) and ("Give it back" if GameState.language=="en" else "先还给林澄") in str(GameState.transcript),"no other answer in log"):return
 	_key(KEY_ESCAPE)
 	await _frames(2)
 	_open("reader",99)

@@ -78,7 +78,7 @@ func _run() -> void:
 	get_tree().current_scene = null
 	_checkpoint_path = "user://mainline_%d_%d.cfg" % [OS.get_process_id(),Time.get_ticks_usec()]
 	GameState.checkpoint_path = _checkpoint_path
-	GameState.set_language("zh")
+	GameState.set_language("en" if "--en" in OS.get_cmdline_user_args() else "zh")
 	for arg in OS.get_cmdline_user_args():
 		if arg.begins_with("--capture="):
 			_capture_dir = arg.trim_prefix("--capture=")
@@ -98,7 +98,7 @@ func _run() -> void:
 	chapter.run.erase("paced")
 	chapter.run.name = "旧昵称"
 	GameState.save_checkpoint("daytime")
-	if not _check(not GameState.load_checkpoint().is_empty() and GameState.story.run.name=="陆闻","legacy save retains progress but resets the name"):return
+	if not _check(not GameState.load_checkpoint().is_empty() and GameState.story.run.name==tr("陆闻"),"legacy save retains progress but resets the name"):return
 	chapter = GameState.story
 	GameState.enter_stage()
 	await _frames(22)
@@ -114,7 +114,7 @@ func _run() -> void:
 	await _capture("noodles")
 	_key(KEY_E)
 	await _frames(3)
-	if not _check(stage.speaker.text=="陆闻","fixed mainline name"):return
+	if not _check(stage.speaker.text==tr("陆闻"),"fixed mainline name"):return
 	await _press(stage.previous)
 	if not _check(stage.flow.state.line==0,"previous line"):return
 	await _press(stage.forward)
@@ -141,7 +141,7 @@ func _run() -> void:
 		if stage.flow.inspecting():break
 		stage._forward()
 	await _press(stage.forward)
-	if not _check(stage.entrance.camera=="side" and "侧门雨棚" in stage.place.text,"off-street chip reading"):return
+	if not _check(stage.entrance.camera=="side" and ("Side door awning" if GameState.language=="en" else "侧门雨棚") in stage.place.text,"off-street chip reading"):return
 	await _capture("reader")
 	_key(KEY_ESCAPE)
 	await _frames(8)
@@ -162,7 +162,7 @@ func _run() -> void:
 	stage = get_tree().current_scene as Mainline
 	if not _check(stage and stage.flow.state.seen==[0] and stage.flow.state.id=="reader" and stage.flow.matches("read"),"resume between two chip readings"):return
 	if not _check(GameState.sound.theme=="case","restore reader music"):return
-	if not _check("侧门雨棚" in stage.place.text,"restored side door label"):return
+	if not _check(("Side door awning" if GameState.language=="en" else "侧门雨棚") in stage.place.text,"restored side door label"):return
 	await _press(stage.forward)
 	var previous_id := ""
 	var plans := [
@@ -213,7 +213,7 @@ func _run() -> void:
 	await _press(stage.buttons[1])
 	await _frames(20)
 	if not _check(get_tree().current_scene is Street and GameState.minute==650 and GameState.inventory==stock and GameState.money==balance and GameState.sitting.is_empty(),"free play undisturbed"):return
-	if not await _terminal("reported","十位原号"):return
+	if not await _terminal("reported","Ten digits verified" if GameState.language=="en" else "十位原号"):return
 	# A Friday save from before the appointment fix, without any new fields.
 	GameState.story.run.erase("mainline_open")
 	GameState.story.run.erase("mainline")
@@ -234,7 +234,7 @@ func _run() -> void:
 	if not _check(stage.flow.state.id=="boxes" and stage.flow.matches("!read"),"returned unread on old save"):return
 	await _press(stage.street)
 	await _frames(24)
-	if not await _terminal("returned","没有读号"):return
+	if not await _terminal("returned","without reading it" if GameState.language=="en" else "没有读号"):return
 	block = get_tree().current_scene as Street
 	block._switch_market(true)
 	await _frames(22)

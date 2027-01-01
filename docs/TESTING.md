@@ -150,7 +150,7 @@ New-Item -ItemType Directory -Force -Path $shots
 ```
 
 - reading 需要 READING_PASS，确认逐字补完、双击、H 恢复、L 不改分支、R 调节与配置读回、A 在选择和查物前停下、试演不存档。--live 需要 LIVE_PASS，用系统时钟测自动停留与转场，不能加 --fixed-fps。窗口另跑 1280x720、1920x1080，后者可在场景参数加 --fit-window 使用无边框精确尺寸。全屏用 --fullscreen 替代 --resolution。以日志 WINDOW 和实际 PNG 尺寸为准。
-- immersion B 从新档先经营再续主线。依次测无附加参数、--ask、--trade、--ask --trade。暂歇单独用 --ask 加 --pause=stop、sublet、ask、short 中的一项。--route=C --trade 测赴约。--v1 和 --v2 分开跑，saeki 的 A/B/C 测更早的 tuesday。--line=263、272、408 分别检查汤碗、姓名与冷运箱恢复。--en 检查英文界面，中文主线保持原文。
+- immersion B 从新档先经营再续主线。依次测无附加参数、--ask、--trade、--ask --trade。暂歇单独用 --ask 加 --pause=stop、sublet、ask、short 中的一项。--route=C --trade 测赴约。--v1 和 --v2 分开跑，saeki 的 A/B/C 测更早的 tuesday。--line=263、272、408 分别检查汤碗、姓名与冷运箱恢复。--en 检查英文界面和周三前六场，后续主线保持中文。
 - 对照[实机图](ui-review/index.html)检查首单人物、选择上下文、终端遮罩、到账与库存状态、底层点击、关闭焦点。roof 图形模式同时验证票据、选项和两条分支的无 UI 像素。测试以退出码 0、有对应 PASS、无脚本错误为准。roof_walk 是手动场景，单独打开到帧上限不能算通过。
 - 结果与局限看[第二轮报告](Story-Polish.md)。测试只在独立目录写临时存档。自动操作、定位截帧与作者亲自试玩分别记录。
 
@@ -160,6 +160,15 @@ New-Item -ItemType Directory -Force -Path $shots
 
 ~~~powershell
 $common = @('--path', "$qa\project", '--headless', '--audio-driver', 'Dummy', '--fixed-fps', '30', '--quit-after', '140000')
+& $g @common res://tests/terminal_language.tscn
+& $g @common res://tests/en_review.tscn -- --en
+& $g @common res://tests/reading.tscn -- --en
+& $g @common res://tests/mainline.tscn -- --en
+& $g @common res://tests/private_mail.tscn -- --en
+& $g @common res://tests/private_mail.tscn -- --en --more
+& $g @common res://tests/terminal.tscn -- --en
+& $g @common res://tests/mail_route.tscn -- --route=B --en
+& $g @common res://tests/mail_route.tscn -- --route=B --trade --other --en
 & $g @common res://tests/private_mail.tscn
 & $g @common res://tests/private_mail.tscn -- --receive
 & $g @common res://tests/private_mail.tscn -- --read
@@ -171,8 +180,11 @@ $common = @('--path', "$qa\project", '--headless', '--audio-driver', 'Dummy', '-
 ~~~
 
 - private_mail 查 MAIL_PASS 和 FRIDAY 原句。--more 用定点存档验证每个选项、追发、延迟、忙碌、身份、历史、提醒和旧档。七人同时来信仅用于版面检查。收件日不能由该布局推定。另核 --receive、--read、--sent 三次启动的收件、已读后实发、重开不追发。
+- en_review 查 EN_REVIEW_PASS。核对读号和归还、迟到、收店回想、两位徒弟的查物与备餐状态。用 1152×648 和 1360×765 复查换行，切回中文后应保持原有分支。reading 和 mainline 再各跑一次不带 --en 的中文路线。
+- terminal_language 查 TERMINAL_LANGUAGE_PASS。用同一隔离档从中文切英文回复梅姐，切回中文核对记录。检查 messages 和 evenings 的译文、可见气泡和按钮宽度。联系人集中投递只用于排版，实际许可、时限、周五回话按 mail_route 和 private_mail 复验。用英文运行同样要检查日志和截图。
+- immersion 当前 A、C 路线在未补货的周五核对无新单时的还款句。有餐、无餐、未实发、实际回复各分支另跑 private_mail。回访显示的文字与当前语言匹配，存档仍核原句。
 - mail_route 从标题实际游玩。查 MAIL NIGHT、MAIL ROUTE、IMMERSION_PASS 和日志全文。分别经过 call 与 own，检查两种回复、还款、发送后落盘、整条路线和尾声再开店。普通 immersion 四结局和 operating_route 仍需另跑。
-- 图形检查将 --headless 换为 --windowed --resolution 1152x648、1280x720 或 --fullscreen。场景后的 -- 之后加 --capture=独立空目录，可加 --en。检查 DISPLAY 的真实尺寸和模式、中文长句、旧消息回看、焦点和提示。界面按语言切换，二稿正文保留中文。仅固定帧自动化不能代表手感、原速节奏和作者认可。
+- 图形检查将 --headless 换为 --windowed --resolution 1152x648、1280x720 或 --fullscreen。场景后的 -- 之后加 --capture=独立空目录，可加 --en。检查 DISPLAY 的真实尺寸和模式、中文长句、旧消息回看、焦点和提示。切换语言后核对私信正文、回复和历史。存档应保留中文原句与选择。仅固定帧自动化不能代表手感、原速节奏和作者认可。
 - 对照[当前条件](终端闲聊工作语料/README.md)。旧终端测试继续执行下列场景，含 evenings 默认和 --other。旧档还款当班仅说还款，照片回应在下次见面核对。
 
 ## 第三轮人物与终端（旧档）

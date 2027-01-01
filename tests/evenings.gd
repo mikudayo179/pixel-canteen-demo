@@ -142,7 +142,7 @@ func _close_daily() -> void:
 			if later_friday:
 				var old: Dictionary = GameState.story.run.notebook
 				var expected: String = GameState.story.notebook.book.stories.j1.echo.jiang[old.answers.j1]
-				if not _check(room.captions.visible and room.captions.body_label.text==expected,"legacy answer heard at next visit"):return
+				if not _check(room.captions.visible and room.captions.body_label.text==tr(expected),"legacy answer heard at next visit"):return
 			if thursday and key=="mint":
 				await _capture("wrist")
 				if not _check(room.captions.dialogue_lines.size()>=5,"wrist kept"):return
